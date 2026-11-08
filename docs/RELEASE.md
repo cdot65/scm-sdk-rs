@@ -1,0 +1,53 @@
+# Release boundaries
+
+Source version and package identity remain `scm-sdk` 0.2.5. This independent source
+history does not publish a release. Preserve existing version lines, original
+source/tag/registry receipts and historical GitHub history/releases. The desktop
+consumer remains pinned to published =0.2.4; source migration does not upgrade it.
+
+Release initiation is manual from an explicitly approved commit and product version.
+Before publication, inspect existing crates.io, original Forgejo/GitHub releases
+and immutable tag/artifact bindings as well as the new destination. A new empty
+repository never permits different bytes under a used version. README/repository
+metadata changes can affect package bytes even when Rust implementation is
+unchanged. Do not republish 0.2.5 unless the exact already-accepted digest matches.
+
+Forgejo orchestrates builds and any protected signing/publication. Build once for
+each admitted target; bind exact source, immutable input, toolchain and verification
+manifests. Review any signing/packaging transformation and accept the final bytes
+by hash. Promote unchanged accepted bytes. Retry transport only after checking
+remote status and digest; conflicts stop publication instead of rebuilding,
+overwriting or deleting/recreating a version.
+
+Ordinary PR jobs have no publication, production, deployment or signing credentials.
+Repository-scoped secrets alone do not isolate same-repository PRs. A verified
+external workload policy or protected operation service must resolve approved
+revision/workflow, required results and accepted hashes without executing untrusted
+privileged instructions. Keep privileged operations disabled until intended access
+and same-repository/fork denial tests pass. Production promotion is a separate
+explicit control; serialize it without cancelling in-flight operations.
+
+The retained Rust evidence distinguishes compile-only no-run doctests from the
+original x86_64-unknown-linux-gnu public-consumer compile/execute probes. Keep
+those scopes and original timestamps explicit; source checks do not rerun or
+relabel either result.
+
+Existing platform scope is preserved. The old native labels do not prove new
+Mac ARM64, Linux ARM64 or Windows AMD64 capability; each affected pool needs real
+readiness. Desktop-only platform deferrals are not silently applied to this SDK.
+Source/root changes alone do not trigger the full Rust/native matrix; release
+qualification itself needs an explicit recorded scope. Complete focused checks and
+cross-consumer review before costly acceptance.
+
+Historical private-material receipts depend on their original Git ancestry. Keep
+them unchanged at the original source; never rewrite their heads or invent a fresh
+scan. The destination remains blocked until a valid scoped scan/reuse case and all
+applicable assertions in [verification coverage](verification-coverage.json) are
+accounted for. [Verification status](verification-status.json) is not a release pass.
+
+No new GitHub distribution or mirror is enabled. Any future GitHub destination
+needs explicit project/destination opt-in and verified access. Existing docs URLs
+remain consumer requirements; Forgejo-built accepted output replaces any old
+GitHub build handoff only at recorded consumer cutover. Historical procedures and
+receipts remain accessible at the
+[original selected source](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/RELEASE.md).

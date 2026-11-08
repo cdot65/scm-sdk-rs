@@ -1,0 +1,22 @@
+# Source candidate only; Actions/profile admission remains an operator gate.
+name: Credential-free SDK qualification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: sdk-source-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts-and-package:
+    name: contracts-and-package
+    uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@ecd60974285cd6d1c466c3cec191bfcdb666c88c
+    with:
+      project-directory: .
+      script: tools/check-source.cjs
+      script-sha256: 7e1efd1a1abf43387107b1408908004aba7ecb4236013d00f59d5150a6842a60
+      node-version: 22.23.2

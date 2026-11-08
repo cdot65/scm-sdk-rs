@@ -1,0 +1,20 @@
+# Cargo builds both the root workspace and standalone consumer workspaces.
+target/
+/.local/
+*.env
+.env*
+credentials*.json
+tenant*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+__pycache__/
+.pytest_cache/
+node_modules/
+
+# Owned disposable exact-input/cache staging; never source.
+/tools/.npm-stage-*/
+# Recovery survives disposable staging cleanup if a generated-module rollback fails.
+/tools/.npm-recovery-*/

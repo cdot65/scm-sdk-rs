@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "owner": "goshawks.io",
+  "package": "scm-sdk-uv-linux-amd64",
+  "version": "0.13.1-eadd9d27c134ab5a-aa5138b9f0f3f7b9",
+  "file": "capsule.tar.gz",
+  "sha256": "aa5138b9f0f3f7b9faf84d911fb0b41206aeb5a63717995f412e74f8189cd699",
+  "size": 16714493,
+  "license": {
+    "identifier": "MIT OR Apache-2.0",
+    "path": "licenses/LICENSE-MIT"
+  },
+  "source": {
+    "url": "https://github.com/astral-sh/uv/releases/tag/0.13.1",
+    "revision": "0.13.1",
+    "path": "."
+  },
+  "consumer": {
+    "repository": "goshawks.io/scm-sdk-rs",
+    "recipe": "tools/current_source.py"
+  },
+  "download_url": "https://git.cdot.io/api/packages/goshawks.io/generic/scm-sdk-uv-linux-amd64/0.13.1-eadd9d27c134ab5a-aa5138b9f0f3f7b9/capsule.tar.gz"
+}

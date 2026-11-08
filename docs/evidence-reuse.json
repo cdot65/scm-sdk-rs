@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "disposition": "reused_unchanged_impact_not_new_execution",
+  "original_source_commit": "f52675003208edcbb7fad5564405ebe3cf0903ea",
+  "original_run": {
+    "id": 5563,
+    "index_in_repo": 57,
+    "commit_sha": "f52675003208edcbb7fad5564405ebe3cf0903ea",
+    "status": "success",
+    "event": "push",
+    "started": "2026-11-07T10:50:32Z",
+    "stopped": "2026-11-07T11:24:54Z",
+    "html_url": "https://git.cdot.io/cdot/scm-sdk-rs/actions/runs/57",
+    "workflow_id": "ci.yml"
+  },
+  "original_rust_statuses": [
+    {
+      "context": "Credential-free SDK qualification / rust (dlp, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/9",
+      "created_at": "2026-11-07T10:56:39Z",
+      "updated_at": "2026-11-07T10:56:39Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (default, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/6",
+      "created_at": "2026-11-07T10:56:40Z",
+      "updated_at": "2026-11-07T10:56:40Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (default-tracing, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/8",
+      "created_at": "2026-11-07T10:56:40Z",
+      "updated_at": "2026-11-07T10:56:40Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (agentguard, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/2",
+      "created_at": "2026-11-07T10:57:05Z",
+      "updated_at": "2026-11-07T10:57:05Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (default-tracing, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/7",
+      "created_at": "2026-11-07T10:57:27Z",
+      "updated_at": "2026-11-07T10:57:27Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (default, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/5",
+      "created_at": "2026-11-07T10:57:28Z",
+      "updated_at": "2026-11-07T10:57:28Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (agentguard, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/1",
+      "created_at": "2026-11-07T10:58:03Z",
+      "updated_at": "2026-11-07T10:58:03Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (all, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/4",
+      "created_at": "2026-11-07T10:58:37Z",
+      "updated_at": "2026-11-07T10:58:37Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (all, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/3",
+      "created_at": "2026-11-07T11:01:59Z",
+      "updated_at": "2026-11-07T11:01:59Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (gateway, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/11",
+      "created_at": "2026-11-07T11:02:43Z",
+      "updated_at": "2026-11-07T11:02:43Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (gateway, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/12",
+      "created_at": "2026-11-07T11:02:44Z",
+      "updated_at": "2026-11-07T11:02:44Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (gateway-json-unification, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/14",
+      "created_at": "2026-11-07T11:02:44Z",
+      "updated_at": "2026-11-07T11:02:44Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (dlp, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/10",
+      "created_at": "2026-11-07T11:02:45Z",
+      "updated_at": "2026-11-07T11:02:45Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (iam, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/15",
+      "created_at": "2026-11-07T11:02:45Z",
+      "updated_at": "2026-11-07T11:02:45Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (json-unification, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/17",
+      "created_at": "2026-11-07T11:02:47Z",
+      "updated_at": "2026-11-07T11:02:47Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (iam, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/16",
+      "created_at": "2026-11-07T11:03:27Z",
+      "updated_at": "2026-11-07T11:03:27Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (json-unification, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/18",
+      "created_at": "2026-11-07T11:03:37Z",
+      "updated_at": "2026-11-07T11:03:37Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (gateway-json-unification, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/13",
+      "created_at": "2026-11-07T11:04:28Z",
+      "updated_at": "2026-11-07T11:04:28Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (minimal, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/22",
+      "created_at": "2026-11-07T11:05:03Z",
+      "updated_at": "2026-11-07T11:05:03Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (minimal, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/21",
+      "created_at": "2026-11-07T11:05:04Z",
+      "updated_at": "2026-11-07T11:05:04Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (models, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/26",
+      "created_at": "2026-11-07T11:09:14Z",
+      "updated_at": "2026-11-07T11:09:14Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (models, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/25",
+      "created_at": "2026-11-07T11:10:08Z",
+      "updated_at": "2026-11-07T11:10:08Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (management, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/20",
+      "created_at": "2026-11-07T11:10:12Z",
+      "updated_at": "2026-11-07T11:10:12Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (model-security, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/24",
+      "created_at": "2026-11-07T11:10:12Z",
+      "updated_at": "2026-11-07T11:10:12Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (model-security, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/23",
+      "created_at": "2026-11-07T11:10:28Z",
+      "updated_at": "2026-11-07T11:10:28Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (management, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/19",
+      "created_at": "2026-11-07T11:10:29Z",
+      "updated_at": "2026-11-07T11:10:29Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (probe-base, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/29",
+      "created_at": "2026-11-07T11:11:06Z",
+      "updated_at": "2026-11-07T11:11:06Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (probe-base, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/30",
+      "created_at": "2026-11-07T11:11:10Z",
+      "updated_at": "2026-11-07T11:11:10Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (native-probes, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/28",
+      "created_at": "2026-11-07T11:12:29Z",
+      "updated_at": "2026-11-07T11:12:29Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (native-probes, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/27",
+      "created_at": "2026-11-07T11:14:00Z",
+      "updated_at": "2026-11-07T11:14:00Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (reqwest-transport, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/39",
+      "created_at": "2026-11-07T11:14:31Z",
+      "updated_at": "2026-11-07T11:14:31Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (realtime, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/32",
+      "created_at": "2026-11-07T11:16:21Z",
+      "updated_at": "2026-11-07T11:16:21Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (reqwest-transport, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/40",
+      "created_at": "2026-11-07T11:16:25Z",
+      "updated_at": "2026-11-07T11:16:25Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (realtime, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/31",
+      "created_at": "2026-11-07T11:16:39Z",
+      "updated_at": "2026-11-07T11:16:39Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (realtime-tracing, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/34",
+      "created_at": "2026-11-07T11:16:58Z",
+      "updated_at": "2026-11-07T11:16:58Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (tracing, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/43",
+      "created_at": "2026-11-07T11:18:09Z",
+      "updated_at": "2026-11-07T11:18:09Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (tracing, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/44",
+      "created_at": "2026-11-07T11:18:11Z",
+      "updated_at": "2026-11-07T11:18:11Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (red-team, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/36",
+      "created_at": "2026-11-07T11:18:21Z",
+      "updated_at": "2026-11-07T11:18:21Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (realtime-tracing, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/33",
+      "created_at": "2026-11-07T11:19:40Z",
+      "updated_at": "2026-11-07T11:19:40Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (red-team-json-unification, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/38",
+      "created_at": "2026-11-07T11:19:41Z",
+      "updated_at": "2026-11-07T11:19:41Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (red-team, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/35",
+      "created_at": "2026-11-07T11:19:42Z",
+      "updated_at": "2026-11-07T11:19:42Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (red-team-json-unification, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/37",
+      "created_at": "2026-11-07T11:19:43Z",
+      "updated_at": "2026-11-07T11:19:43Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (scan, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/41",
+      "created_at": "2026-11-07T11:21:41Z",
+      "updated_at": "2026-11-07T11:21:41Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (scan, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/42",
+      "created_at": "2026-11-07T11:22:05Z",
+      "updated_at": "2026-11-07T11:22:05Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (ws-transport, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/48",
+      "created_at": "2026-11-07T11:23:39Z",
+      "updated_at": "2026-11-07T11:23:39Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (ws-tracing, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/45",
+      "created_at": "2026-11-07T11:23:40Z",
+      "updated_at": "2026-11-07T11:23:40Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (ws-tracing, 1.99.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/46",
+      "created_at": "2026-11-07T11:24:00Z",
+      "updated_at": "2026-11-07T11:24:00Z"
+    },
+    {
+      "context": "Credential-free SDK qualification / rust (ws-transport, 1.89.0) (push)",
+      "status": "success",
+      "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/47",
+      "created_at": "2026-11-07T11:24:54Z",
+      "updated_at": "2026-11-07T11:24:54Z"
+    }
+  ],
+  "original_contract_job": {
+    "context": "Credential-free SDK qualification / contracts-and-package (push)",
+    "status": "success",
+    "target_url": "/cdot/scm-sdk-rs/actions/runs/57/jobs/0",
+    "created_at": "2026-11-07T11:03:43Z",
+    "updated_at": "2026-11-07T11:03:43Z"
+  },
+  "workspace_metadata_delta": {
+    "path": "Cargo.toml",
+    "only_change": "repository URL cdot/scm-sdk-rs -> goshawks.io/scm-sdk-rs",
+    "CARGO_PKG_REPOSITORY_use_in_library": false
+  },
+  "scope": "Preserve actual original Linux Rust compilation/format/lint/test/rustdoc matrix outcomes for unchanged library source, examples, lockfiles, checker and toolchain contracts. This is not current candidate artifact equivalence, new-fleet, additional native-platform, package/release or credential-boundary evidence.",
+  "original_conditions": {
+    "server": "Forgejo15.0.6",
+    "workflow": "ci.yml at exact selected source",
+    "toolchains": [
+      "1.89.0",
+      "1.99.0"
+    ],
+    "Node": "22.23.2",
+    "Python": "3.14.7 declared by original workflow/bootstrap",
+    "uv": "0.13.1 declared original pin",
+    "job_image_digest": "not recorded by this API observation; no new execution-environment equivalence asserted"
+  },
+  "rationale": "The changed bootstrap, instructions, historical bookkeeping and disabled workflow do not affect Rust library/test inputs. All library source/examples and locked dependencies remain byte-identical; the changed repository metadata is unused by Rust implementation. New package bytes and changed workflow/private/ancestry assertions remain unaccepted. Original API statuses and timestamps remain bound to selected source, never relabeled as new runs.",
+  "limits": [
+    "Original per-command run57 log streams were not fetched; observed49actualsuccess contexts bound exactsource and reviewed original workflow",
+    "Native application exact-byte equivalence is not claimed",
+    "No requirement to refresh full Rust suite merely for namespace/root fingerprints",
+    "Newer main advance excluded from this selected candidate and carryproof"
+  ]
+}

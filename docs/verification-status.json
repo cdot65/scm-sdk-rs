@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "source_repository": "goshawks.io/scm-sdk-rs",
+  "preparation_state": "source_preparation_not_repository_acceptance",
+  "legacy_phase_gates": {
+    "enabled": false,
+    "reason": "New parentless history excludes old phase/check/review receipts; old gate ancestry and publication assumptions do not bind this source."
+  },
+  "ordinary_ci": {
+    "enabled": false,
+    "source_wrapper": "implemented_source_candidate_not_activated",
+    "shared_workflow_pin": "ecd60974285cd6d1c466c3cec191bfcdb666c88c",
+    "reason": "Shared ordinary Node infrastructure has a bounded qualification; SDK Linux Python3.14.7/uv0.13.1/offline input integration, actual wrapper contexts and independent admission remain pending",
+    "project_success_authorizes_protected_operations": false
+  },
+  "private_material": {
+    "status": "blocked_pending_secure_scan_or_explicit_valid_evidence_reuse",
+    "historical_receipt": "Original source receipts unchanged; never rewrite headCommit or relabel as newly executed",
+    "protocol": "docs/PRIVATE_MATERIAL_ADMISSION.md"
+  },
+  "publishing": {
+    "enabled": false,
+    "reason": "Manual approved release workflow and version/digest collision checks required; existing 0.2.5 must not be republished with different bytes"
+  },
+  "input_registry": {
+    "manifest": "contracts/inputs/typescript-reference.json",
+    "source_bootstrap": "preloaded_exact_archive_no_old_owner_fetch",
+    "npm_tooling_manifest": "contracts/inputs/npm-tooling.json",
+    "python_runtime_manifest": "contracts/inputs/python-linux-amd64.json",
+    "uv_runtime_manifest": "contracts/inputs/uv-linux-amd64.json"
+  },
+  "assertion_coverage": "docs/verification-coverage.json",
+  "unresolved": [
+    "Current-source replacements and retained semantic readsets require independent scope review; original116 command outcomes are not new execution",
+    "Legacy private, live, phase and publication bindings stay separate and unadmitted",
+    "SDK-specific Linux Python/uv/offline input integration and actual new wrapper contexts remain pending; the qualified common Node profile is not this complete SDK proof",
+    "Additional native platforms, protected/private authorization and consumer/release gates require their own affected evidence"
+  ],
+  "source_selection": {
+    "selected_source_commit": "a15321caec5155360eff506cfe99a1c58fc1d51e",
+    "previous_selection": "f52675003208edcbb7fad5564405ebe3cf0903ea",
+    "refresh": "Deliberate exact default-source refresh; all 2764 shared entries unchanged; only the added historical CI observation is excluded",
+    "cutover_status": "not frozen or switched; later intervening source work still requires reconciliation"
+  },
+  "evidence_reuse": {
+    "record": "docs/evidence-reuse.json",
+    "original_linux_rust_contexts": 48,
+    "new_execution": false,
+    "new_fleet_qualification": false
+  },
+  "tooling_install": {
+    "status": "actual_preloaded_capsule_offline_entrypoint_passed",
+    "entrypoint": "tools/bootstrap_reference.py",
+    "internal_helper": "tools/bootstrap_tooling.py",
+    "original_package_lock_unchanged": true,
+    "capsule_sha256": "7af5eb42ce69d737120024f18f2a798cd220f9b8fb9f04b7c37791c433491b95",
+    "actual_runtime": {
+      "Node": "22.23.2",
+      "npm": "10.9.8",
+      "Python": "3.14.7"
+    },
+    "network": "No registry fallback; fixed offline cache/install; no Verdaccio egress required",
+    "scope": "Local affected tooling proof only, not new-fleet/library release/private-material acceptance",
+    "boundary_regressions": "27 focused checks passed on pinned runtimes, including FIFO/drive-path denial, recovery retention, exact integrity, wrong npm and actual empty-cache failure",
+    "original_generation": 2,
+    "new_Linux_execution": false
+  },
+  "source_preparation_generation": 3,
+  "generation1_tooling_observation": {
+    "result": "blocked_local_transport",
+    "failure": "Original npm transport refused; original record/log retained unchanged in private effort",
+    "record": "sdk-preparation-focused-checks.json/.log"
+  },
+  "current_source": {
+    "coverage": "docs/current-source-coverage.json",
+    "migration_policy": "docs/current-source-policy.json",
+    "static_consistency_scope": "wiring and unchanged-input reuse conditions only",
+    "current_generation": "source_candidate_pending_independent_review",
+    "Linux_execution_or_fleet_admission": "pending",
+    "private_source_or_final_package_acceptance": "pending separate protected operation",
+    "actual_required_check_contexts": [],
+    "required_context_status": "pending actual Forgejo expansion, not guessed from source",
+    "Linux_filesystem_requirement": "case-sensitive; original upstream Python archive paths preserved"
+  }
+}

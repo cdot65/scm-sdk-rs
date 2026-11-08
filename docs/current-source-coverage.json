@@ -1,0 +1,3219 @@
+{
+  "schema_version": 1,
+  "source": "cdot/scm-sdk-rs",
+  "selected_source_commit": "a15321caec5155360eff506cfe99a1c58fc1d51e",
+  "original_review_sha256": "5ec77805b7220f9e526a5694eac8720f68d7cb52775d42f7a059dd06e167c7c0",
+  "live_binding_refinement_sha256": "4a503a6101e9f052997ef17a7bcce42de368c013a1afe832a7b6429bb388f2af",
+  "assertions": [
+    {
+      "id": "source-phase25-001",
+      "original_command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)contracts/vendor/red-team-management/0.86.0/*.yaml",
+        ":(exclude)contracts/sources/typescript-0.35.0/*",
+        ":(exclude)contracts/vendor/portkey-mcp-tags/8e5da0e/*.yaml",
+        ":(exclude)contracts/vendor/portkey-access/a27feb9/*.yaml"
+      ],
+      "original_executed_at": "2026-11-06T17:50:47.893096+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_current_root_diff_binding",
+      "current_disposition": "current_source_and_final_root_diff_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "New parentless root has no original worktree/index comparison. Check the reviewed staged root and later descendant diff scope, with intentional vendor whitespace exceptions explicit. Never call historical zero-exit evidence a new root whitespace check.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-002",
+      "original_command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)contracts/vendor/red-team-management/0.86.0/*.yaml",
+        ":(exclude)contracts/sources/typescript-0.35.0/*",
+        ":(exclude)contracts/vendor/portkey-mcp-tags/8e5da0e/*.yaml",
+        ":(exclude)contracts/vendor/portkey-access/a27feb9/*.yaml"
+      ],
+      "original_executed_at": "2026-11-06T17:50:47.977998+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_current_root_diff_binding",
+      "current_disposition": "current_source_and_final_root_diff_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "New parentless root has no original worktree/index comparison. Check the reviewed staged root and later descendant diff scope, with intentional vendor whitespace exceptions explicit. Never call historical zero-exit evidence a new root whitespace check.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-003",
+      "original_command": [
+        "python",
+        "tools/verify-contracts.py"
+      ],
+      "original_executed_at": "2026-11-06T17:50:48.570996+00:00",
+      "original_exit_code": 0,
+      "impact": "focused_data_superset_already_executed",
+      "current_disposition": "original_focused_preparation_result_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Original contract inventory assertion covered by the recorded generation2 affected-input verification; preserve its actual timestamp and source binding. Not fleet/Rust/private acceptance.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-004",
+      "original_command": [
+        "python",
+        "tools/verify-contracts.py",
+        "--baseline",
+        ".local/typescript"
+      ],
+      "original_executed_at": "2026-11-06T17:50:49.158171+00:00",
+      "original_exit_code": 0,
+      "impact": "focused_data_superset_already_executed",
+      "current_disposition": "original_focused_preparation_result_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Original contract inventory assertion covered by the recorded generation2 affected-input verification; preserve its actual timestamp and source binding. Not fleet/Rust/private acceptance.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-005",
+      "original_command": [
+        "python",
+        "tools/verify-contracts.py",
+        "--self-test"
+      ],
+      "original_executed_at": "2026-11-06T17:50:54.203508+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-006",
+      "original_command": [
+        "python",
+        "tools/red_team_management.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:50:54.795236+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-007",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_red_team_management.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:00.193893+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-008",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_management_phases.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:00.439825+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-009",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_review_phase.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:00.980216+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-010",
+      "original_command": [
+        "python",
+        "scripts/check-private-material.py",
+        "--check",
+        "docs/checks/phase-25-private-material.json"
+      ],
+      "original_executed_at": "2026-11-06T17:51:01.351092+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_protected_material_admission",
+      "current_disposition": "blocked_separate_protected_source_admission",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Old Git-ancestry/private scanner receipt does not authorize the new root. Requires separately qualified protected scanner/launcher, exact public artifacts and selected-input binding, authenticated result and spill/cleanup proof. Never ordinary CI. First proposal all605 candidate files/no tenant exceptions is a conservative source superset, not package membership.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "external independently reviewed protected source-data operation; never this ordinary project helper"
+      ]
+    },
+    {
+      "id": "source-phase25-011",
+      "original_command": [
+        "python",
+        "tools/red_team_management.py",
+        "--check",
+        "--current-source-compatibility"
+      ],
+      "original_executed_at": "2026-11-06T17:51:02.375702+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-012",
+      "original_command": [
+        "tools/node_modules/.bin/tsx",
+        "tools/verify-gateway-specimens.mts",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:51:03.201905+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-013",
+      "original_command": [
+        "python",
+        "tools/verify_gateway_bindings.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:51:03.774891+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-014",
+      "original_command": [
+        "python",
+        "tools/management_fixtures.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:51:04.098552+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-015",
+      "original_command": [
+        "python",
+        "tools/management_consumers.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:51:04.205410+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-016",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_management_consumers.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:04.343686+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-017",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_management_fixtures.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:05.011068+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-018",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_red_team_management_models.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:06.285882+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-019",
+      "original_command": [
+        "git",
+        "diff",
+        "--check",
+        "b65f3c9..HEAD",
+        "--",
+        ".",
+        ":(exclude)contracts/vendor/portkey-access/a27feb9/*.yaml",
+        ":(exclude)contracts/vendor/red-team-management/0.86.0/*.yaml",
+        ":(exclude)contracts/sources/typescript-0.35.0/*",
+        ":(exclude)contracts/vendor/portkey-mcp-tags/8e5da0e/*.yaml"
+      ],
+      "original_executed_at": "2026-11-06T17:51:06.770052+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_old_ancestry_with_exact_source_equivalence",
+      "current_disposition": "selected_tree_and_frozen_readset_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Named historical commits/ranges are absent in the parentless root. Preserve the old source assertion and prove approved blob/tree equivalence plus explicit namespace-only deltas; do not transplant old history or manufacture refs.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-020",
+      "original_command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)contracts/vendor/portkey-access/a27feb9/*.yaml",
+        ":(exclude)contracts/vendor/red-team-management/0.86.0/*.yaml",
+        ":(exclude)contracts/sources/typescript-0.35.0/*",
+        ":(exclude)contracts/vendor/portkey-mcp-tags/8e5da0e/*.yaml"
+      ],
+      "original_executed_at": "2026-11-06T17:51:06.862634+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_current_root_diff_binding",
+      "current_disposition": "current_source_and_final_root_diff_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "New parentless root has no original worktree/index comparison. Check the reviewed staged root and later descendant diff scope, with intentional vendor whitespace exceptions explicit. Never call historical zero-exit evidence a new root whitespace check.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-021",
+      "original_command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".",
+        ":(exclude)contracts/vendor/portkey-access/a27feb9/*.yaml",
+        ":(exclude)contracts/vendor/red-team-management/0.86.0/*.yaml",
+        ":(exclude)contracts/sources/typescript-0.35.0/*",
+        ":(exclude)contracts/vendor/portkey-mcp-tags/8e5da0e/*.yaml"
+      ],
+      "original_executed_at": "2026-11-06T17:51:06.949919+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_current_root_diff_binding",
+      "current_disposition": "current_source_and_final_root_diff_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "New parentless root has no original worktree/index comparison. Check the reviewed staged root and later descendant diff scope, with intentional vendor whitespace exceptions explicit. Never call historical zero-exit evidence a new root whitespace check.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-022",
+      "original_command": [
+        "node",
+        "tools/portkey-access.mjs",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:51:07.231170+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-023",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_auxiliary_evidence.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:11.131023+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-024",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_ci.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:15.202710+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_old_ci_workflow_contract",
+      "current_disposition": "current_ci_contract_and_preserved_product_fixtures",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "test_ci.py reads excluded .forgejo/workflows/ci.yml and native-platforms.yml at import. Split retained synthetic helper/policy assertions from legacy scheduling/publication/history assertions, then test the real new pinned shared caller/runtime/input/no-privilege/check-name contract. Do not execute unchanged old module as if it were new CI.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "tools/test_ci.py",
+        "tools/test_current_source.py"
+      ]
+    },
+    {
+      "id": "source-phase25-025",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_codex_review.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:15.513902+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-026",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_dependency_policy.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:15.698654+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-027",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_g10_release.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:16.092775+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-028",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_g25.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:17.189603+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-029",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_g25_documentation.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:17.306676+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-030",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_g25_generation.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:24.685852+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-031",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_g25_report.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:24.817983+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-032",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_live_acceptance_docs.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:24.937464+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-033",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_live_evidence.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:25.136405+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-034",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_management_package.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:25.308578+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-035",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_mcp_tags_live.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:25.460039+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-036",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_model_fixtures.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:33.189533+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-037",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_model_generation.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:51:36.231350+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-038",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_native_exports.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:02.072446+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-039",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_native_fixtures.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:02.202316+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-040",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_native_operations.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:14.943687+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-041",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_package_policy.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:15.113793+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-042",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_phase_checkpoint.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:15.273914+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-043",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_portkey_access.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:21.966118+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-044",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_portkey_mcp_tags.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:25.121269+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-045",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_qualification.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:27.008636+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-046",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_red_team_dataplane.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:28.550289+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-047",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_release_020.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:28.697851+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-048",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_release_022.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:28.818411+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-049",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_release_023.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:29.008559+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-050",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_release_024.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:29.208338+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-051",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_release_025.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:31.018790+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-052",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_release_delivery.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:31.185071+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-053",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_schema_oracle.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:31.452843+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-054",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_site_binding.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:31.772535+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-055",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_typescript035_governance.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:34.501233+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-056",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_typescript035_implementation.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:36.412564+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-057",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_typescript035_oracle.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:39.694755+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-058",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_typescript035_profiles.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:45.190703+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-059",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_typescript035_source.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:46.484683+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-060",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_vendor_red_team_plan.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:46.723182+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-061",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_verify_gateway_bindings.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:52:47.985817+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-062",
+      "original_command": [
+        "node",
+        "tools/red-team-dataplane.mjs",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:48.333878+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-063",
+      "original_command": [
+        "node",
+        "tools/make-red-team-fixtures.mjs",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:48.807317+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-064",
+      "original_command": [
+        "node",
+        "tools/make-red-team-wire-fixtures.mjs",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:49.337177+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-065",
+      "original_command": [
+        "python",
+        "tools/red_team_dataplane.py",
+        "--check",
+        "--require-complete"
+      ],
+      "original_executed_at": "2026-11-06T17:52:50.056077+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-066",
+      "original_command": [
+        "python",
+        "tools/generate_validation.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:50.383659+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-067",
+      "original_command": [
+        "python",
+        "tools/generate_models.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:53.558355+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-068",
+      "original_command": [
+        "python",
+        "tools/generate_constants.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:53.801767+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-069",
+      "original_command": [
+        "python",
+        "tools/response_defaults.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:54.213193+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-070",
+      "original_command": [
+        "python",
+        "tools/model_fixtures.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:54.854577+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-071",
+      "original_command": [
+        "python",
+        "tools/verify_native_fixtures.py",
+        "--require-test-bindings"
+      ],
+      "original_executed_at": "2026-11-06T17:52:55.200662+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-072",
+      "original_command": [
+        "python",
+        "tools/native_operations.py",
+        "--check",
+        "--require-through-phase",
+        "8"
+      ],
+      "original_executed_at": "2026-11-06T17:52:55.919489+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-073",
+      "original_command": [
+        "python",
+        "tools/native_exports.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:58.779784+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-074",
+      "original_command": [
+        "python",
+        "tools/qualification.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:52:59.608369+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-075",
+      "original_command": [
+        ".local/typescript/node_modules/.bin/tsx",
+        "tools/schema-oracle.mts",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:53:06.014483+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-076",
+      "original_command": [
+        "tools/node_modules/.bin/tsx",
+        "tools/helper-oracle.mts",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:53:06.828053+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-077",
+      "original_command": [
+        "python",
+        "scripts/check-dependencies.py",
+        "--output",
+        "docs/checks/phase-25-dependencies.json"
+      ],
+      "original_executed_at": "2026-11-06T17:53:07.987947+00:00",
+      "original_exit_code": 0,
+      "impact": "refresh_dependency_provenance_binding",
+      "current_disposition": "frozen_dependency_readset_and_locked_input_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Lock/dependency policy remains retained. New provenance/output binding must identify current approved source and pinned runtime, write to external ledger rather than historical docs/checks, and preserve original report unchanged. Execute affected policy assertions only if namespace/package-input change reaches them.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-078",
+      "original_command": [
+        "git",
+        "diff",
+        "--check",
+        "56a88d2..HEAD",
+        "--",
+        ".",
+        ":(exclude)contracts/vendor/portkey-mcp-tags/8e5da0e/*.yaml",
+        ":(exclude)contracts/vendor/portkey-access/a27feb9/*.yaml",
+        ":(exclude)contracts/sources/typescript-0.35.0/*",
+        ":(exclude)contracts/vendor/red-team-management/0.86.0/*.yaml"
+      ],
+      "original_executed_at": "2026-11-06T17:53:08.173439+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_old_ancestry_with_exact_source_equivalence",
+      "current_disposition": "selected_tree_and_frozen_readset_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Named historical commits/ranges are absent in the parentless root. Preserve the old source assertion and prove approved blob/tree equivalence plus explicit namespace-only deltas; do not transplant old history or manufacture refs.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-079",
+      "original_command": [
+        "node",
+        "tools/portkey-mcp-tags.mjs",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:53:08.397315+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-080",
+      "original_command": [
+        "python",
+        "tools/portkey_mcp_tags.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:53:08.768695+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-081",
+      "original_command": [
+        "python",
+        "tools/mcp_tags_live.py",
+        "--check",
+        "docs/checks/phase-31-mcp-tags-live-attempt-02.json"
+      ],
+      "original_executed_at": "2026-11-06T17:53:08.898697+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-082",
+      "original_command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "b66133892b4f58f541897d62296ea3f918227dd7",
+        "--",
+        "crates/scm-sdk",
+        "Cargo.toml",
+        "Cargo.lock",
+        "LICENSE",
+        "NOTICE"
+      ],
+      "original_executed_at": "2026-11-06T17:53:08.987981+00:00",
+      "original_exit_code": 0,
+      "impact": "replace_old_ancestry_with_exact_source_equivalence",
+      "current_disposition": "selected_tree_and_frozen_readset_replacement",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Named historical commits/ranges are absent in the parentless root. Preserve the old source assertion and prove approved blob/tree equivalence plus explicit namespace-only deltas; do not transplant old history or manufacture refs.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "current_source.py static frozen readsets; independent full curated source/tree proof; final Git root/diff check remains external"
+      ]
+    },
+    {
+      "id": "source-phase25-083",
+      "original_command": [
+        "python",
+        "tools/airs_drift.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T17:53:09.418939+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-084",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_airs_drift.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:53:19.175799+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-085",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_historical_delivery.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T17:53:19.966013+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-086",
+      "original_command": [
+        "python",
+        "tools/red_team_management.py",
+        "--check",
+        "--require-through-phase",
+        "25"
+      ],
+      "original_executed_at": "2026-11-06T17:53:21.269831+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-087",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.89.0",
+        "--feature-set",
+        "minimal",
+        "--output",
+        "docs/checks/phase-25-rust-1.89.0-minimal.json"
+      ],
+      "original_executed_at": "2026-11-06T17:53:38.661270+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-088",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.89.0",
+        "--feature-set",
+        "default",
+        "--output",
+        "docs/checks/phase-25-rust-1.89.0-default.json"
+      ],
+      "original_executed_at": "2026-11-06T17:54:19.764918+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-089",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.89.0",
+        "--feature-set",
+        "all",
+        "--output",
+        "docs/checks/phase-25-rust-1.89.0-all.json"
+      ],
+      "original_executed_at": "2026-11-06T17:55:43.671605+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-090",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "minimal",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-minimal.json"
+      ],
+      "original_executed_at": "2026-11-06T17:57:10.087162+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-091",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "default",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-default.json"
+      ],
+      "original_executed_at": "2026-11-06T17:59:21.178013+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-092",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "all",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-all.json"
+      ],
+      "original_executed_at": "2026-11-06T18:00:55.264768+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-093",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "gateway",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-gateway.json"
+      ],
+      "original_executed_at": "2026-11-06T18:01:25.086981+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-094",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "gateway-json-unification",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-gateway-json-unification.json"
+      ],
+      "original_executed_at": "2026-11-06T18:01:55.240759+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-095",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "default-tracing",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-default-tracing.json"
+      ],
+      "original_executed_at": "2026-11-06T18:02:29.894173+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-096",
+      "original_command": [
+        "python",
+        "tools/g25_audit.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:02:30.477697+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-097",
+      "original_command": [
+        "python",
+        "tools/g25_fixtures.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:02:31.782209+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-098",
+      "original_command": [
+        "python",
+        "tools/g25_report.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:02:32.039501+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-099",
+      "original_command": [
+        "tools/node_modules/.bin/tsx",
+        "tools/g25-oracle.mts",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:02:34.812974+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-100",
+      "original_command": [
+        "tools/node_modules/.bin/tsc",
+        "--noEmit",
+        "--target",
+        "ES2022",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "--strict",
+        "--skipLibCheck",
+        "--esModuleInterop",
+        "--types",
+        "node",
+        "--typeRoots",
+        ".local/typescript/node_modules/@types",
+        "tools/g25-oracle.mts"
+      ],
+      "original_executed_at": "2026-11-06T18:02:35.367839+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-101",
+      "original_command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_g25*.py",
+        "-v"
+      ],
+      "original_executed_at": "2026-11-06T18:02:41.329365+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-102",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.89.0",
+        "--feature-set",
+        "red-team",
+        "--output",
+        "docs/checks/phase-25-rust-1.89.0-red-team.json"
+      ],
+      "original_executed_at": "2026-11-06T18:03:31.123938+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-103",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "red-team",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-red-team.json"
+      ],
+      "original_executed_at": "2026-11-06T18:04:23.528763+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-104",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "json-unification",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-json-unification.json"
+      ],
+      "original_executed_at": "2026-11-06T18:04:39.572648+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-105",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.89.0",
+        "--feature-set",
+        "red-team-json-unification",
+        "--output",
+        "docs/checks/phase-25-rust-1.89.0-red-team-json-unification.json"
+      ],
+      "original_executed_at": "2026-11-06T18:05:32.929817+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-106",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "red-team-json-unification",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-red-team-json-unification.json"
+      ],
+      "original_executed_at": "2026-11-06T18:06:27.897584+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-107",
+      "original_command": [
+        "python",
+        "tools/generate_models.py",
+        "--verify-fixtures"
+      ],
+      "original_executed_at": "2026-11-06T18:06:31.041225+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-108",
+      "original_command": [
+        "python",
+        "scripts/check-native-exports.py",
+        "--toolchain",
+        "1.89.0",
+        "--output",
+        "docs/checks/phase-25-native-exports-1.89.0.json"
+      ],
+      "original_executed_at": "2026-11-06T18:06:36.743503+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_offline_native_export_probe_evidence",
+      "current_disposition": "original_offline_probe_result_retained_no_direct_replay",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Separate offline Rust public-consumer compile/execute probes, not hardware/application gates. Exact probe/checker/library inputs are retained. Original passed source evidence stays historical; no new host/compiler output equivalence or current native-platform claim. No broad native rerun for namespace/root-only changes.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-109",
+      "original_command": [
+        "python",
+        "scripts/check-native-exports.py",
+        "--toolchain",
+        "1.99.0",
+        "--output",
+        "docs/checks/phase-25-native-exports-1.99.0.json"
+      ],
+      "original_executed_at": "2026-11-06T18:06:41.814324+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_offline_native_export_probe_evidence",
+      "current_disposition": "original_offline_probe_result_retained_no_direct_replay",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Separate offline Rust public-consumer compile/execute probes, not hardware/application gates. Exact probe/checker/library inputs are retained. Original passed source evidence stays historical; no new host/compiler output equivalence or current native-platform claim. No broad native rerun for namespace/root-only changes.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-110",
+      "original_command": [
+        "python",
+        "tools/verify_typescript035_source.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:06:42.137613+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-111",
+      "original_command": [
+        "python",
+        "tools/typescript035_profiles.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:06:42.679103+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_product_assertions_with_explicit_current_readset",
+      "current_disposition": "retained_semantics_pending_transitive_readset_acceptance",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Retained product/model/schema/fixture/checker assertion logic is unchanged at this source selection. Preserve historical success as source evidence; no destination execution claimed. Complete exact transitive input/readset binding before admitting a reused assertion; where a retained CLI also consults changed docs/old phase state, split that binding instead of silently dropping assertions or blindly rerunning all116.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-112",
+      "original_command": [
+        "python",
+        "tools/live_evidence.py",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:06:42.800086+00:00",
+      "original_exit_code": 0,
+      "impact": "split_historical_fixtures_from_retained_semantics",
+      "current_disposition": "historical_binding_pending_separate_scope",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "This suite/check mixes retained product or synthetic assertions with historical docs/phase/check/release/live bindings. Old receipts were intentionally excluded. Preserve original assertion meaning/outcomes; keep synthetic/product checks, replace current-root assertions explicitly, and retain historical release/live facts outside acceptance. Direct invocation is not approved unchanged and no fresh service call is implied.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "explicit historical binding stays unadmitted; selected independent CI product/synthetic fixtures run in new test_ci; other mixed-suite current scope remains pending"
+      ]
+    },
+    {
+      "id": "source-phase25-113",
+      "original_command": [
+        "tools/node_modules/.bin/tsx",
+        "tools/typescript035-oracle.mts",
+        "--check"
+      ],
+      "original_executed_at": "2026-11-06T18:06:43.287177+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-114",
+      "original_command": [
+        "tools/node_modules/.bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "NodeNext",
+        "--moduleResolution",
+        "NodeNext",
+        "--skipLibCheck",
+        "--typeRoots",
+        "tools/node_modules/@types",
+        "tools/typescript035-oracle.mts"
+      ],
+      "original_executed_at": "2026-11-06T18:06:43.694118+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_oracle_semantics_replace_input_runtime_integration",
+      "current_disposition": "retained_oracle_semantics_pending_new_runtime_integration",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Oracle/source corpus bytes remain retained; prior semantic outcomes stay historical. Imported .local/typescript/tools/node_modules entrypoints depend on changed preload/bootstrap behavior. Focused cold/warm/error transport evidence and one aggregate exact-runtime caller smoke/typecheck must cover the used oracle entrypoints; no reason to replay unrelated Rust or every old phase command.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "retained_product_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "exact preloaded source/npm capsule and new Linux runtime integration; oracle semantic result remains original/pending its explicit transitive-readset review"
+      ]
+    },
+    {
+      "id": "source-phase25-115",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.89.0",
+        "--feature-set",
+        "management",
+        "--output",
+        "docs/checks/phase-25-rust-1.89.0-management.json"
+      ],
+      "original_executed_at": "2026-11-06T18:07:02.287311+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    },
+    {
+      "id": "source-phase25-116",
+      "original_command": [
+        "python",
+        "scripts/check-rust.py",
+        "--toolchain",
+        "1.99.0",
+        "--feature-set",
+        "management",
+        "--output",
+        "docs/checks/phase-25-rust-1.99.0-management.json"
+      ],
+      "original_executed_at": "2026-11-06T18:07:39.979481+00:00",
+      "original_exit_code": 0,
+      "impact": "retain_original_linux_rust_evidence",
+      "current_disposition": "original_linux_rust_evidence_retained",
+      "current_command_executed_by_this_record": false,
+      "scope_note": "Keep original Linux Rust results under exact 181-file checker/library/toolchain readset equivalence. Workspace URL-only metadata is not consumed by Rust library code. No rerun for root, owner or profile identity; no new artifact/image/native-platform claim.",
+      "current_readset": {
+        "path": "docs/current-source-policy.json",
+        "section": "rust_readset",
+        "scope": "necessary unchanged-input condition; no new command execution or protected authority"
+      },
+      "replacement_checks": [
+        "frozen readset consistency and recorded unchanged-impact rationale; original result retained, no blanket new pass"
+      ]
+    }
+  ],
+  "original_ci_suite": {
+    "path": "docs/ci-source/test_ci.py.original",
+    "sha256": "5ec78d9cdd2fea03f43d6a13fb001d256d3832c78ff57bc0e246b78b7f122684",
+    "methods": [
+      {
+        "method": "test_committed_range_gate_has_full_history_and_current_documentation",
+        "original_method_sha256": "d91421830e9ed555450898ed6b7e4c5bd8cf33d0cbd33157a1f97525f0447f6b",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_committed_range_fails_on_shallow_history_and_passes_after_full_fetch",
+        "original_method_sha256": "c27dd313f53e64a2800b217b7ca7c232f8c3cf1ab53963b0975ea10864642fea",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_workflows_share_reviewed_tool_versions_and_read_only_permissions",
+        "original_method_sha256": "acf08cc74c7bbfe5615869a0c33eca35dea3ea63786f1d757a8514205bfd2c47",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_documentation_distinguishes_no_run_examples_and_native_gnu_evidence",
+        "original_method_sha256": "e119d76f39aebcbca92db04c8f6a6b1ce282ddbc9464b1f7d0fe70f40699f405",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_push_workflow_contains_only_required_registered_runner_jobs",
+        "original_method_sha256": "5107be4d7c4616a946f1cabfba2a00c4cfa7483c6883b9342d302f756a618557",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_current_documented_job_counts_match_the_configured_matrix",
+        "original_method_sha256": "9910c42da3c3360efdaf28c5657ddc7909c0a7a9b40248acb486d591ec7fbc5c",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_current_documented_gate_command_counts_match_selected_commands",
+        "original_method_sha256": "1d86890bc99082db75eefdf3372b701d1b1a6ffe6b87f15da3845432835b6a84",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_native_workflow_is_dispatch_only_without_a_job_admission_condition",
+        "original_method_sha256": "7c489cc42dc4ddb169b74e15960e4c6b88e4ea27f2322a8fbc0992f29c466c57",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_qualification_prepares_complete_locked_graph_before_offline_checks",
+        "original_method_sha256": "0d988cbe1cd2de463b4f923cd6dcc4af0b8a287e5d4cff61297e79601aa66525",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_nested_cargo_build_outputs_do_not_change_source_or_consume_its_budget",
+        "original_method_sha256": "8596f6dc855dfdeadd0d9098e6620d55ccdf65310c69e1725b55afeab66fab7f",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_export_checker_owns_default_build_directory_and_preserves_caller_choice",
+        "original_method_sha256": "23ba16f5fd2c3647ff31d0cb9a4a70e4e04efcb52ac101548b8ae6b79b109e00",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_phase_timeout_preserves_partial_output_and_a_failing_report",
+        "original_method_sha256": "2e5f2b4790447403f874b141bd73e56c3660bbca12d1744e53e3705013e9eb88",
+        "disposition": "historical_phase_source_retained_current_runner_failure_tests_replace_scope"
+      },
+      {
+        "method": "test_phase_timeout_stops_a_child_in_the_checker_process_group",
+        "original_method_sha256": "96418bbb6f106cc30ed21bed1ded8d9d8e85907e3320cc166058d952d010a654",
+        "disposition": "historical_phase_source_retained_current_runner_failure_tests_replace_scope"
+      },
+      {
+        "method": "test_release_document_guards_run_when_the_development_version_changes",
+        "original_method_sha256": "fd481c6ec3d437cf0cf5be1eefe30e9601bccfb74b91807d40916749a010115b",
+        "disposition": "retained_synthetic_publication_fixture_with_explicit_helper_binding"
+      },
+      {
+        "method": "test_verified_publication_is_consistent_in_current_release_documents",
+        "original_method_sha256": "958112247bc9ffb698eb4e66b79bd26344445b0eef051eb88b41b92f6bea62bd",
+        "disposition": "retained_fixture_helper_only_actual_publication_gate_pending"
+      },
+      {
+        "method": "test_current_release_receipt_links_exist_or_use_plain_paths",
+        "original_method_sha256": "a560fd82bdfdba10c32ee94a6d3ed8b0e0408bc99ae76034d400de697f8b6d9e",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_release_documents_require_a_valid_linked_registry_receipt",
+        "original_method_sha256": "b860eaba6c993d97ac0214a6b28377b4995c9f05113356100ca1f08a035a6d38",
+        "disposition": "retained_synthetic_publication_fixture_with_explicit_helper_binding"
+      },
+      {
+        "method": "test_every_job_installs_pinned_node_before_selecting_uv",
+        "original_method_sha256": "cae2e47fade90ba937acb61d7927fa0524ac7faf90c3591afad57a9f6b7ed819",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_live_policy_has_one_unambiguous_filename_and_current_inbound_link",
+        "original_method_sha256": "639d103fc15832dbd4ddcfec4b866d4b055df15a30ae335c41720ddf0a51c28e",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_failed_phase_check_logs_bounded_diagnostics_and_preserves_full_report",
+        "original_method_sha256": "467426068fc6adb2ccbe6a6ef12cb40a7ab29f45f8035fdc39b7f3da081a55e4",
+        "disposition": "historical_phase_source_retained_current_runner_failure_tests_replace_scope"
+      },
+      {
+        "method": "test_compilers_match_supported_msrv_and_current_pin",
+        "original_method_sha256": "9fc91e71fb3b8512199a2e09a4fb8886068e61d9d7a8a109ee398391619e8cce",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_every_native_feature_has_an_isolated_job",
+        "original_method_sha256": "916a8b00476df6c69aa04d79dab94f2848c7e36bd6769528fba42050f709b08c",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_management_example_executes_on_both_compilers_and_red_team_features",
+        "original_method_sha256": "dda16c93b60316677d2bb1d1f68e957377b1e8cb3e1b8035eca0adec7eeb2bf4",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_node_matches_owned_pin_and_phase_gate_verifies_only",
+        "original_method_sha256": "ba392376463678dad48f608b07fcfa5b0a4e18fed4aa9b6b10ae75824680d4b5",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_ci_contract_subset_cannot_replace_complete_phase_qualification",
+        "original_method_sha256": "abd92604d7dbd22c12418bc8ac2e856261237a2b93454e25a8743d9da42c9f27",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_active_management_ci_preserves_exact_vendor_bytes_and_scoped_receipts",
+        "original_method_sha256": "b365ce09d2f0b261d9a0cc405b882afc346fc6a171cd41162cffb740a221c8d5",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_vendor_input_keeps_exact_upstream_bytes_outside_owned_whitespace_style",
+        "original_method_sha256": "c2cf1720b3d549eba58ae760fc3a233980a7390c3803f13e2bedd15c3ec89670",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_actions_and_credentials_are_bounded",
+        "original_method_sha256": "829fc54d1251ca41a9bab44418700174c053204f84f5f177024b67a82b40181e",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_every_job_bootstraps_rust_before_running_commands",
+        "original_method_sha256": "38844c7817f2e02648a2a1f7b0c3a128464708e31204aae6370657ebbeb3289e",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_python_pin_supports_tomllib_and_filtered_tar_extraction",
+        "original_method_sha256": "1021ccdf29b57a86cf80bebf59c10e55f7bfca796a462f478e73efae410ebe55",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_python_bootstrap_rejects_unverified_uv_before_executing_it",
+        "original_method_sha256": "1f4649792f9a9f081c7524d66f29a6bcc4b39daa80d2c7e17b799efca73e3419",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_uv_checksums_cover_every_configured_host_and_libc",
+        "original_method_sha256": "f13255d296044b169dcc09e89d2374d1c1ba4ceeeb34f993c390ba446b9471ea",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_uv_integrity_checks_reject_unsupported_hosts_stale_pins_and_changed_bytes",
+        "original_method_sha256": "b1b9c2c0763356849898f1b70815be93a543893fe949c194c28d6013de82bb4e",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_uv_selection_creates_distinct_empty_tool_caches",
+        "original_method_sha256": "586b00b3f366a757a62045b6741adf9b264adf04275a008982bcec917018430f",
+        "disposition": "retained_exact_product_or_synthetic_assertion"
+      },
+      {
+        "method": "test_ci_documentation_matches_action_pins_and_setup_effects",
+        "original_method_sha256": "8d01ab0c1912fe67e6b1144643e1d16d141a3b6adf36c9b9bd2c2679afc058d8",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_portable_python_bootstrap_uses_pinned_job_local_tools",
+        "original_method_sha256": "f1c1966cc50fa57406ca48484299a97cce956eb6905df61bdcedcbcf8a6acffb",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      },
+      {
+        "method": "test_additional_targets_are_manual_and_assert_actual_host",
+        "original_method_sha256": "8b3f25d0b5a0f9454e041768583dbb036cf09e668cfa9d8f911e9eb81cab7170",
+        "disposition": "replaced_current_ci_or_retained_historical_binding"
+      }
+    ]
+  },
+  "new_current_source_scope": [
+    "exact preloaded input and Linux runtime identity",
+    "current thin workflow contract and extraction/negative fixtures",
+    "frozen migration product/readset equivalence",
+    "existing frozen corpus verification and affected bootstrap regressions"
+  ],
+  "not_granted": [
+    "private or protected admission",
+    "current historical service/publication assertions",
+    "new Rust/native qualification",
+    "final package membership or release acceptance"
+  ],
+  "overall_destination_readiness": "pending remaining protected, profile, source, consumer and package gates"
+}

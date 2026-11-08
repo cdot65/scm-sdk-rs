@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "owner": "goshawks.io",
+  "package": "scm-sdk-typescript-reference",
+  "version": "0.34.0-4a80dbdb3dc14365-3e3cf2ec73f52da5",
+  "file": "source.tar.gz",
+  "sha256": "3e3cf2ec73f52da5d822d44a6af5c441eefbc12bc3e47f19d497ac76eef5db47",
+  "size": 556873,
+  "license": {
+    "identifier": "Apache-2.0",
+    "path": "LICENSE"
+  },
+  "source": {
+    "url": "https://github.com/cdot65/prisma-airs-sdk",
+    "revision": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
+    "path": "src"
+  },
+  "consumer": {
+    "repository": "goshawks.io/scm-sdk-rs",
+    "recipe": "tools/bootstrap_reference.py"
+  },
+  "download_url": "https://git.cdot.io/api/packages/goshawks.io/generic/scm-sdk-typescript-reference/0.34.0-4a80dbdb3dc14365-3e3cf2ec73f52da5/source.tar.gz"
+}

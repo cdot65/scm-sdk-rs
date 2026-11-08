@@ -1,0 +1,1558 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
+  "operations": [
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.getMcpServers",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "get_mcp_servers"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.syncMcpServers",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "sync_mcp_servers"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/admin-guardrails-client.ts:AIGatewayAdminGuardrailsClient.upsertMcpServer",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAdminGuardrailsClient",
+      "methods": [
+        "upsert_mcp_server"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/admin_guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.createService",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "create_service"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.createUser",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "create_user"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.deleteService",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "delete_service"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.deleteUser",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "delete_user"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.getService",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "get_service"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.getUser",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "get_user"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.listService",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "list_service"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.listUser",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "list_user"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.rotateService",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "rotate_service"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.rotateUser",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "rotate_user"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.updateService",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "update_service"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/api-keys-client.ts:AIGatewayApiKeysClient.updateUser",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayApiKeysClient",
+      "methods": [
+        "update_user"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/api_keys.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_api_key_methods_preserve_separate_routes_and_rotation_defaults",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/audit-logs-client.ts:AIGatewayAuditLogsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayAuditLogsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/audit_logs.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::audit_dates_use_exact_js_utc_milliseconds_and_full_range_without_redacting_data",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.getCatalog",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "get_catalog"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.getMcpServers",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "get_mcp_servers"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.syncMcpServers",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "sync_mcp_servers"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/guardrails-client.ts:AIGatewayGuardrailsClient.upsertMcpServer",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayGuardrailsClient",
+      "methods": [
+        "upsert_mcp_server"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping_schema",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.catalog",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "catalog"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.deleteModels",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "delete_models"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.getModels",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "get_models"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.getWorkspaces",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "get_workspaces"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.resolveProviderId",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "resolve_provider_id"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::provider_resolution_selects_first_match_and_unknown_errors_omit_input_values",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "Unknown provider errors omit input/provider values; reference processing has an explicit allocation bound."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.setModels",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "set_models"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.setWorkspaces",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "set_workspaces"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/integrations-client.ts:AIGatewayIntegrationsClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayIntegrationsClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_integration_methods_preserve_catalog_resolution_and_model_workspace_contracts",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.getCapabilities",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "get_capabilities"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.getMetadata",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "get_metadata"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.getWorkspaces",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "get_workspaces"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::empty_optional_successes_required_structures_and_workspace_union_errors_are_distinct",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.setCapabilities",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "set_capabilities"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.setWorkspaces",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "set_workspaces"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-integrations-client.ts:AIGatewayMcpIntegrationsClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_ten_mcp_integration_methods_preserve_admin_shapes_and_ordered_workspace_union",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.deleteConnections",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "delete_connections"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.getCapabilities",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "get_capabilities"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.getConnections",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "get_connections"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.getUserAccess",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "get_user_access"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.test",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "test"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.updateCapabilities",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "update_capabilities"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/mcp-servers-client.ts:AIGatewayMcpServersClient.updateUserAccess",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayMcpServersClient",
+      "methods": [
+        "update_user_access"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/model-pricing-client.ts:AIGatewayModelPricingClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayModelPricingClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::public_pricing_preserves_unevaluated_recursive_prices_and_exact_segments",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::public_pricing_defaults_to_zero_retries_and_explicit_overrides_remain_bounded",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::public_pricing_never_follows_redirects_and_honors_deadline_and_cancellation",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::empty_optional_successes_required_structures_and_workspace_union_errors_are_distinct",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "Explicit credential-free Client owns endpoint/transport/TLS/policy; the default 60s bounds the whole operation instead of resetting per attempt, retries default to zero, and native deadlines cap at 24h instead of the Node timer maximum."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/plugins-client.ts:AIGatewayPluginsClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayPluginsClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/plugins.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::both_plugin_methods_preserve_secret_bodies_without_debug_disclosure",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/plugins-client.ts:AIGatewayPluginsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayPluginsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/plugins.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::both_plugin_methods_preserve_secret_bodies_without_debug_disclosure",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/secret-references-client.ts:AIGatewaySecretReferencesClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewaySecretReferencesClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/secret_references.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_five_secret_reference_methods_keep_credentials_local_and_nullable_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/secret-references-client.ts:AIGatewaySecretReferencesClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewaySecretReferencesClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/secret_references.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_five_secret_reference_methods_keep_credentials_local_and_nullable_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/secret-references-client.ts:AIGatewaySecretReferencesClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewaySecretReferencesClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/secret_references.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_five_secret_reference_methods_keep_credentials_local_and_nullable_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/secret-references-client.ts:AIGatewaySecretReferencesClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewaySecretReferencesClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/secret_references.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_five_secret_reference_methods_keep_credentials_local_and_nullable_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/secret-references-client.ts:AIGatewaySecretReferencesClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewaySecretReferencesClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/secret_references.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_five_secret_reference_methods_keep_credentials_local_and_nullable_updates",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.create",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "create"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.delete",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "delete"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.get",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "get"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.list",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "list"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.listEntities",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "list_entities"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.resetEntity",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "reset_entity"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    },
+    {
+      "baselineId": "src/ai-gateway/usage-limits-client.ts:AIGatewayUsageLimitsClient.update",
+      "feature": "gateway",
+      "namespace": "scm_sdk::airs::gateway::AIGatewayUsageLimitsClient",
+      "methods": [
+        "update"
+      ],
+      "source": "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+      "tests": [
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_seven_usage_policy_methods_preserve_zero_page_size_and_no_body_reset",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_forty_four_mutations_preserve_unknown_outcomes_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_eight_typed_mutations_retain_unknown_decode_failures_without_replay",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::invalid_ids_query_dialects_strict_bodies_and_cross_field_inputs_fail_before_auth",
+        "crates/scm-sdk/tests/gateway_control_contracts.rs::all_thirty_frozen_control_cases_and_twelve_sibling_cases_exhaust_the_available_corpus"
+      ],
+      "deliberateDifferences": [
+        "No mutation replay; ambiguous post-send failures retain RemoteOutcome::Unknown."
+      ],
+      "optionParity": "complete",
+      "deliveredInPhase": 6,
+      "liveAcceptance": "unverified"
+    }
+  ]
+}

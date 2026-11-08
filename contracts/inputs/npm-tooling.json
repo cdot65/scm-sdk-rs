@@ -1,0 +1,23 @@
+{
+  "consumer": {
+    "recipe": "tools/bootstrap_reference.py",
+    "repository": "goshawks.io/scm-sdk-rs"
+  },
+  "download_url": "https://git.cdot.io/api/packages/goshawks.io/generic/scm-sdk-npm-tooling/lock-faf15329ade395ab-7af5eb42ce69d737/capsule.tar.gz",
+  "file": "capsule.tar.gz",
+  "license": {
+    "identifier": "MIT AND Apache-2.0 AND BSD-3-Clause AND Python-2.0",
+    "path": "licenses/index.json"
+  },
+  "owner": "goshawks.io",
+  "package": "scm-sdk-npm-tooling",
+  "schema_version": 1,
+  "sha256": "7af5eb42ce69d737120024f18f2a798cd220f9b8fb9f04b7c37791c433491b95",
+  "size": 120820741,
+  "source": {
+    "path": "tools/package-lock.json",
+    "revision": "f52675003208edcbb7fad5564405ebe3cf0903ea",
+    "url": "https://git.cdot.io/cdot/scm-sdk-rs"
+  },
+  "version": "lock-faf15329ade395ab-7af5eb42ce69d737"
+}
