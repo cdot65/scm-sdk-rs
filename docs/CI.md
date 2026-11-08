@@ -97,3 +97,11 @@ consumer qualification, not a replay of the unrelated 48-job Rust matrix,
 historical live-service suites, native applications or P09/P10 gates. Rust
 format/lint/feature tests remain selected by actual Rust/dependency changes;
 Cargo package/version/publication and protected/native consumers remain separate.
+
+
+The negative source-copy test excludes `.fleet`, the shared job's ephemeral
+scratch/evidence directory, when building its deliberately mutated fixture.
+With the qualified caller, TMPDIR is nested below `.fleet/node-scratch`; copying
+that directory would traverse the test's own destination. Checked source files
+remain in the copy, and the test still modifies the library and workspace inputs
+and requires the strict reuse checker to reject both changes.

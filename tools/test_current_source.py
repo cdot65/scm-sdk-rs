@@ -555,7 +555,7 @@ if(e.PATH!=='/approved/bin:/usr/bin:/bin'||e.SCM_SDK_PROJECT_NODE!=='/approved/b
 
     def test_changed_library_or_workspace_invalidates_reuse_without_running_rust(self):
         copy_root = self.root / "source"
-        shutil.copytree(ROOT, copy_root, ignore=shutil.ignore_patterns('.git', '.local', 'node_modules', '__pycache__', 'target'))
+        shutil.copytree(ROOT, copy_root, ignore=shutil.ignore_patterns('.git', '.local', '.fleet', 'node_modules', '__pycache__', 'target'))
         for relative in ("crates/scm-sdk/src/lib.rs", "Cargo.toml"):
             path = copy_root / relative
             original = path.read_bytes()
