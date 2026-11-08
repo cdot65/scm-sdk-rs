@@ -14,5 +14,5 @@ jobs:
     with:
       project-directory: .
       script: tools/check-source.cjs
-      script-sha256: 7e1efd1a1abf43387107b1408908004aba7ecb4236013d00f59d5150a6842a60
+      script-sha256: 0eb04745c9551dec458b62b60cc62417ab1319635d9c0dfe5ffe6b7532048a38
       node-version: 22.23.2
