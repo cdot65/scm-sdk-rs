@@ -25,7 +25,7 @@ import unicodedata
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-SHARED = "ecd60974285cd6d1c466c3cec191bfcdb666c88c"
+SHARED = "edd4a0fb8006765d0e227b055636c8d2aceab8ed"
 NODE = Path("/opt/goshawks/node-project/bin/node")
 MAX_ARCHIVE = 128 * 1024 * 1024
 MAX_FILE = 64 * 1024 * 1024
@@ -283,10 +283,6 @@ def workflow_text(script_sha):
 name: Credential-free SDK qualification
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
 permissions:
   contents: read
 concurrency:

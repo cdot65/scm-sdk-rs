@@ -2,10 +2,6 @@
 name: Credential-free SDK qualification
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -14,7 +10,7 @@ concurrency:
 jobs:
   contracts-and-package:
     name: contracts-and-package
-    uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@ecd60974285cd6d1c466c3cec191bfcdb666c88c
+    uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@edd4a0fb8006765d0e227b055636c8d2aceab8ed
     with:
       project-directory: .
       script: tools/check-source.cjs

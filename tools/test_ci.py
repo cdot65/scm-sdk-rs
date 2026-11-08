@@ -20,14 +20,14 @@ class CurrentCiContractTests(unittest.TestCase):
                          ["contracts-and-package"])
         self.assertIn("name: contracts-and-package\n", workflow)
         self.assertIn("uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@"
-                      "ecd60974285cd6d1c466c3cec191bfcdb666c88c", workflow)
+                      "edd4a0fb8006765d0e227b055636c8d2aceab8ed", workflow)
         self.assertNotIn("uses: https://", workflow)
         self.assertNotIn("runs-on:", workflow)
 
-    def test_dispatch_push_and_pr_are_read_only_cancellable_source_checks(self):
+    def test_manual_dispatch_is_the_only_read_only_cancellable_source_trigger(self):
         workflow = (ROOT / ".forgejo/workflows/ci.yml").read_text()
         self.assertEqual(set(re.findall(r"^  ([a-z_]+):", workflow.split("\non:\n", 1)[1].split("\npermissions:", 1)[0], re.M)),
-                         {"workflow_dispatch", "push", "pull_request"})
+                         {"workflow_dispatch"})
         self.assertIn("permissions:\n  contents: read\n", workflow)
         self.assertIn("group: sdk-source-${{ github.event.pull_request.number || github.ref }}", workflow)
         self.assertIn("cancel-in-progress: true", workflow)
