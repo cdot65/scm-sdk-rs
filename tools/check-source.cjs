@@ -46,7 +46,7 @@ async function run() {
   try {
     const status = await new Promise((resolve, reject) => {
       child = spawn('/usr/bin/python3.10', ['-I', '-S', '-B',
-        path.join(root, 'tools/current_source.py'), '--inputs-dir', '/data/inputs'], {
+        path.join(root, 'tools/current_source.py'), '--inputs-dir', '/inputs'], {
         cwd: root, env: environment(home, process.execPath), stdio: 'inherit', detached: true,
       });
       timer = setTimeout(terminate, 240000);

@@ -4,7 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import tempfile
 import unittest
+from unittest import mock
 
 import current_source
 from ci_product_assertions import CiProductTests, PublicationFixtureTests
@@ -43,6 +45,27 @@ class CurrentCiContractTests(unittest.TestCase):
         self.assertIn("node-version: 22.23.2", workflow)
         self.assertEqual(re.findall(r"@([a-f0-9]{40})", workflow), [current_source.SHARED])
         self.assertEqual(workflow, current_source.workflow_text(digest))
+
+    def test_project_input_argument_matches_qualified_mount_and_package_file_layout(self):
+        # This is the fixed public ordinary-pool interface, not an alternate
+        # discovery path or fallback to the old custom source-worker layout.
+        wrapper = (ROOT / "tools/check-source.cjs").read_text()
+        match = re.search(r"'--inputs-dir',\s*'([^']+)'", wrapper)
+        self.assertIsNotNone(match)
+        self.assertEqual(match.group(1), "/inputs")
+        with tempfile.TemporaryDirectory(prefix="sdk-input-mount-contract-") as temporary:
+            base = Path(temporary).resolve()
+            supplied = base / "inputs"
+            payload = b"public synthetic input-layout fixture"
+            file = supplied / "fixture-package" / "source.tar.gz"
+            file.parent.mkdir(parents=True)
+            file.write_bytes(payload)
+            fixture = {"package": "fixture-package", "file": "source.tar.gz",
+                       "size": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
+            with mock.patch.object(current_source, "manifests", return_value={"fixture.json": fixture}):
+                self.assertEqual(current_source.approved_inputs(ROOT, supplied), {"fixture.json": file})
+                with self.assertRaises(FileNotFoundError):
+                    current_source.approved_inputs(ROOT, base / "data" / "inputs")
 
     def test_all_original_ci_methods_are_classified_and_original_source_is_exact(self):
         coverage = json.loads((ROOT / "docs/current-source-coverage.json").read_text())

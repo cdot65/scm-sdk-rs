@@ -16,8 +16,11 @@ HOME, controlled PATH and no inherited credentials or import/config injection.
 `tools/current_source.py` verifies four exact preloaded input manifests and bytes:
 frozen TypeScript source, the original-lock npm capsule, Python3.14.7 Linux AMD64
 and the notice-preserving uv0.13.1 capsule. It accepts no network or old-owner
-fallback. Required inputs live under `/data/inputs/<package>/<file>`, supplied by
+fallback. Required inputs live under `/inputs/<package>/<file>`, supplied by
 the trusted init reader; that reader credential is not supplied to project code.
+The qualified Pod mounts that same input volume read-only at `/inputs` in the
+workload. The Node caller passes exactly that directory to the loader; it does
+not create an alias or search an alternate path.
 
 The loader validates bounded regular-file archives, all paths, member coverage and
 confined symlink targets before extraction into its owned temporary runtime tree.
