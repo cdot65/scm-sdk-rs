@@ -21,3 +21,11 @@ with that tested archive; only the VCS commit metadata may differ. Publication i
 established by the subsequently verified registry checksum and downloaded bytes,
 not by this candidate receipt. Unexecuted platforms and live contracts remain
 outside this local scope.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk0.2.6.
+The downloaded archive is byte-identical to the accepted final package, SHA256
+`382715ffd429bf4c4b02364131c6bd183775d29e127cc2f3049c56043ee203e6`. The annotated Goshawks tag `v0.2.6` binds source
+`2adbac8763de42e1d8facc97fe98e2d5c3321501`. Only VCS commit metadata differs
+from the pre-merge tested package; all other packaged files are identical.

@@ -1,0 +1,27 @@
+{
+  "version": "0.2.6",
+  "source_commit": "2adbac8763de42e1d8facc97fe98e2d5c3321501",
+  "sha256": "382715ffd429bf4c4b02364131c6bd183775d29e127cc2f3049c56043ee203e6",
+  "bytes": 1066396,
+  "archive": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-release-402_1ljd/scm-sdk-0.2.6-final-382715ffd429bf4c4b02364131c6bd183775d29e127cc2f3049c56043ee203e6.crate",
+  "tested_source_commit": "f5aabc0d9516fc06fd0c4f83321a68d1560c373d",
+  "changed_since_qualified_package": [
+    ".cargo_vcs_info.json"
+  ],
+  "package_contents_match_qualified_checks": true,
+  "published": true,
+  "registry": "crates.io",
+  "published_at": "2026-11-13T16:53:34.436272Z",
+  "registry_checksum": "382715ffd429bf4c4b02364131c6bd183775d29e127cc2f3049c56043ee203e6",
+  "downloaded_bytes_identical": true,
+  "cargo_publish_exit_code": 0,
+  "limitations": [
+    "Local macOS ARM64 checks only; other platforms, fleet and live contracts remain outside this scope.",
+    "No protected private-material scan was executed or historical acceptance relabeled."
+  ],
+  "annotated_tag": "v0.2.6",
+  "remote_tag_refs": {
+    "refs/tags/v0.2.6": "84fdbbafce98904ba1a1ae9a43950556ccce48af",
+    "refs/tags/v0.2.6^{}": "2adbac8763de42e1d8facc97fe98e2d5c3321501"
+  }
+}
