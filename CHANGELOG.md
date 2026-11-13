@@ -17,9 +17,9 @@
   [native checks](docs/GATEWAY_DIAGNOSTICS_NATIVE_CHECKS.md) for the executed
   synthetic macOS ARM64 scope and remaining platform/service limitations.
 
-This entry describes the release candidate until its registry artifact and
-immutable source binding are verified. Historical publication and phase receipts
-retain their original scope.
+The [registry verification](docs/releases/0.2.6/registry.json) binds the published
+archive to the merged source and annotated Goshawks tag. Historical publication
+and phase receipts retain their original scope.
 
 ## 0.2.5 — Portkey MCP tags (8e5da0e)
 
