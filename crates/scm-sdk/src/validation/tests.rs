@@ -2,6 +2,9 @@ use super::*;
 use serde_json::json;
 use std::time::Duration;
 
+#[cfg(feature = "gateway")]
+mod diagnostics;
+
 #[test]
 fn ordered_contract_alternatives_share_work_and_preserve_source_order() {
     let registry = registry().unwrap();
@@ -283,13 +286,7 @@ fn both_finite_json_bindings_charge_recursive_work() {
         let value = json!({"nested":[1,2,{"field":[null,true,"value"]}]});
         for mode in [Mode::Request, Mode::Response] {
             let defaults = ValidationLimits::default();
-            let mut core = Context {
-                registry,
-                mode,
-                work: 0,
-                copied: 0,
-                limits: &defaults,
-            };
+            let mut core = Context::new(registry, &defaults, mode);
             core.walk(
                 child(&registry.graph.nodes[schema], "inner").unwrap(),
                 Some(&value),
@@ -516,13 +513,7 @@ fn schema_wrappers_do_not_consume_json_depth() {
     };
     // This is an optional integer inside a default, a schema wrapper chain;
     // the JSON input is a scalar and has depth zero.
-    let mut context = Context {
-        registry,
-        mode: Mode::Request,
-        work: 0,
-        copied: 0,
-        limits: &limits,
-    };
+    let mut context = Context::new(registry, &limits, Mode::Request);
     assert_eq!(context.walk("s009825", None, 0).unwrap(), Some(json!(0)));
     // Objects at the depth boundary can omit optional fields without creating
     // a fictitious extra level of JSON nesting.

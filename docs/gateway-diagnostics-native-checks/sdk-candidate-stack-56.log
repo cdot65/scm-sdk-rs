@@ -1,0 +1,5 @@
+
+running 1 test
+test validation::tests::diagnostics::candidate_default_stack_sixty_four_levels_probe ... 
+thread 'validation::tests::diagnostics::candidate_default_stack_sixty_four_levels_probe' (25920010) has overflowed its stack
+fatal runtime error: stack overflow, aborting

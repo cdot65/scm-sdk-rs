@@ -1,0 +1,3 @@
+    Blocking waiting for file lock on package cache
+    Checking scm-sdk v0.2.5 (/private/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/scm-sdk-rs/crates/scm-sdk)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.88s
