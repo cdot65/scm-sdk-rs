@@ -3,7 +3,11 @@
 use std::{backtrace::Backtrace, fmt, sync::Arc, time::Duration};
 use zeroize::Zeroizing;
 
+mod diagnostic;
 mod problem;
+pub use diagnostic::{
+    DiagnosticPathSegment, DiagnosticReason, DiagnosticStage, JsonKind, ValidationDiagnostic,
+};
 pub(crate) use problem::body_retry_after;
 pub use problem::{ErrorMetadata, ErrorType, FailureKind, ProblemDetails, ProblemFieldError};
 
@@ -58,6 +62,7 @@ struct ErrorDetails {
     problem: Option<ProblemDetails>,
     failure_kind: Option<FailureKind>,
     backtrace: Option<Arc<Backtrace>>,
+    diagnostic: Option<ValidationDiagnostic>,
 }
 
 impl Error {
@@ -95,6 +100,7 @@ impl Error {
             problem: metadata.problem,
             failure_kind: metadata.failure_kind,
             backtrace: None,
+            diagnostic: None,
         }));
         Ok(error)
     }
@@ -180,6 +186,44 @@ impl Error {
     }
     pub fn kind(&self) -> ErrorKind {
         self.kind
+    }
+    /// Explicit access to bounded, value-free contract failure metadata.
+    pub fn diagnostic(&self) -> Option<&ValidationDiagnostic> {
+        self.details
+            .as_ref()
+            .and_then(|details| details.diagnostic.as_ref())
+    }
+    pub(crate) fn with_diagnostic(mut self, diagnostic: ValidationDiagnostic) -> Self {
+        self.details_mut().diagnostic = Some(diagnostic);
+        self
+    }
+    #[cfg(any(feature = "models", test))]
+    pub(crate) fn with_diagnostic_stage(mut self, stage: DiagnosticStage) -> Self {
+        self.details_mut()
+            .diagnostic
+            .get_or_insert_with(|| ValidationDiagnostic::at_stage(stage))
+            .set_stage(stage);
+        self
+    }
+    pub(crate) fn at_diagnostic_field(mut self, field: &str) -> Self {
+        if self.diagnostic().is_some() {
+            self.details_mut()
+                .diagnostic
+                .as_mut()
+                .unwrap()
+                .prepend_field(field);
+        }
+        self
+    }
+    pub(crate) fn at_diagnostic_segment(mut self, segment: DiagnosticPathSegment) -> Self {
+        if self.diagnostic().is_some() {
+            self.details_mut()
+                .diagnostic
+                .as_mut()
+                .unwrap()
+                .prepend(segment);
+        }
+        self
     }
     pub fn status(&self) -> Option<u16> {
         self.status

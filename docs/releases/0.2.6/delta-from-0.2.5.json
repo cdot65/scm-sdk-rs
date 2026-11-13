@@ -1,0 +1,23 @@
+{
+  "from_version": "0.2.5",
+  "to_version": "0.2.6",
+  "previous_archive_sha256": "b9adfee994481f8d58545dbfc609d708420746a60f524b7059e91efd1702229d",
+  "changed": [
+    ".cargo_vcs_info.json",
+    "Cargo.lock",
+    "Cargo.toml",
+    "Cargo.toml.orig",
+    "README.md",
+    "src/engine.rs",
+    "src/engine/tests.rs",
+    "src/error.rs",
+    "src/models/support.rs",
+    "src/validation.rs",
+    "src/validation/tests.rs"
+  ],
+  "added": [
+    "src/error/diagnostic.rs",
+    "src/validation/tests/diagnostics.rs"
+  ],
+  "removed": []
+}

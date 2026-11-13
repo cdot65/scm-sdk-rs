@@ -334,6 +334,50 @@ async fn empty_json_success_hydrates_an_object_and_optional_json_preserves_absen
 
 #[cfg(feature = "management")]
 #[tokio::test]
+async fn contract_diagnostics_distinguish_decode_stages_without_losing_remote_outcome() {
+    use crate::error::DiagnosticStage;
+
+    for (body, stage) in [
+        (
+            b"SYNTHETIC-PRIVATE-RESPONSE".as_slice(),
+            DiagnosticStage::ResponseJson,
+        ),
+        (b"[]".as_slice(), DiagnosticStage::ResponseValidation),
+        (b"{}".as_slice(), DiagnosticStage::ResponseModel),
+    ] {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            "x-request-id",
+            HeaderValue::from_static("synthetic-diagnostic"),
+        );
+        let transport = Scripted::new(vec![Reply::Http(
+            StatusCode::CREATED,
+            headers,
+            Bytes::copy_from_slice(body),
+        )]);
+        // PolicyLatencySchema accepts {}, while bool deliberately cannot decode
+        // its normalized object. This isolates the final model stage.
+        let error = client(transport.clone())
+            .send_contract::<bool>(
+                RawRequest::new(Method::POST, "/synthetic").named("test.diagnostic"),
+                "PolicyLatencySchema",
+                None,
+            )
+            .await
+            .unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Decode);
+        assert_eq!(error.diagnostic().unwrap().stage(), stage);
+        assert_eq!(error.status(), Some(201));
+        assert_eq!(error.request_id(), Some("synthetic-diagnostic"));
+        assert_eq!(error.operation(), Some("test.diagnostic"));
+        assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
+        assert_eq!(transport.count(), 1);
+        assert!(!format!("{error:?} {error}").contains("SYNTHETIC-PRIVATE-RESPONSE"));
+    }
+}
+
+#[cfg(feature = "management")]
+#[tokio::test]
 async fn typed_empty_response_hydration_and_decode_metadata_follow_the_named_contract() {
     let mut headers = HeaderMap::new();
     headers.insert("x-request-id", HeaderValue::from_static("typed-123"));
@@ -2530,4 +2574,93 @@ async fn buffered_alternative_contracts_use_the_operation_response_default_polic
         }
         assert_eq!(actual, expected);
     }
+}
+
+#[cfg(feature = "management")]
+#[tokio::test]
+async fn contract_limit_diagnostics_preserve_sent_response_metadata() {
+    use crate::error::DiagnosticStage;
+    let mut headers = HeaderMap::new();
+    headers.insert("x-request-id", HeaderValue::from_static("synthetic-limit"));
+    let transport = Scripted::new(vec![Reply::Http(
+        StatusCode::CREATED,
+        headers,
+        Bytes::from_static(b"{}"),
+    )]);
+    let client = Client::builder(endpoint())
+        .transport(transport.clone())
+        .validation_limits(crate::validation::ValidationLimits {
+            max_work: 1,
+            ..Default::default()
+        })
+        .build()
+        .unwrap();
+    let error = client
+        .send_contract::<serde_json::Value>(
+            RawRequest::new(Method::POST, "/synthetic").named("test.contract_limit"),
+            "PolicyLatencySchema",
+            None,
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Limit);
+    let diagnostic = error.diagnostic().unwrap();
+    assert_eq!(diagnostic.stage(), DiagnosticStage::ResponseValidation);
+    assert!(diagnostic.path().is_empty());
+    assert!(diagnostic.reason().is_none());
+    assert_eq!(error.status(), Some(201));
+    assert_eq!(error.request_id(), Some("synthetic-limit"));
+    assert_eq!(error.operation(), Some("test.contract_limit"));
+    assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
+    assert_eq!(transport.count(), 1);
+}
+
+#[cfg(feature = "management")]
+#[tokio::test]
+async fn contract_response_validation_keeps_the_known_field_path() {
+    use crate::error::{DiagnosticPathSegment, DiagnosticStage};
+    let transport = Scripted::new(vec![Reply::Http(
+        StatusCode::OK,
+        HeaderMap::new(),
+        Bytes::from_static(br#"{"max-inline-latency":false}"#),
+    )]);
+    let error = client(transport.clone())
+        .send_contract::<serde_json::Value>(
+            RawRequest::new(Method::GET, "/synthetic").named("test.field"),
+            "PolicyLatencySchema",
+            None,
+        )
+        .await
+        .unwrap_err();
+    let diagnostic = error.diagnostic().unwrap();
+    assert_eq!(diagnostic.stage(), DiagnosticStage::ResponseValidation);
+    assert_eq!(
+        diagnostic.path(),
+        [DiagnosticPathSegment::Field("max-inline-latency".into())]
+    );
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    assert_eq!(error.status(), Some(200));
+    assert_eq!(transport.count(), 1);
+}
+
+#[cfg(feature = "management")]
+#[test]
+fn response_contract_remapping_carries_only_value_free_diagnostics() {
+    use crate::error::{DiagnosticStage, FailureKind};
+    let original = Error::new(ErrorKind::Validation)
+        .with_status(418)
+        .with_operation("synthetic.validator")
+        .with_outcome(RemoteOutcome::Rejected)
+        .with_failure_kind(FailureKind::Network)
+        .with_diagnostic_stage(DiagnosticStage::RequestValidation);
+    let mapped = contract_response_failure(original);
+    assert_eq!(mapped.kind(), ErrorKind::Decode);
+    assert_eq!(
+        mapped.diagnostic().unwrap().stage(),
+        DiagnosticStage::ResponseValidation
+    );
+    assert!(mapped.status().is_none());
+    assert!(mapped.operation().is_none());
+    assert_eq!(mapped.remote_outcome(), RemoteOutcome::NotSent);
+    assert!(mapped.failure_kind().is_none());
 }

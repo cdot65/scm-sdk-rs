@@ -1,7 +1,8 @@
 # Release boundaries
 
-Source version and package identity remain `scm-sdk` 0.2.5. This independent source
-history does not publish a release. Preserve existing version lines, original
+The source reset retained `scm-sdk` 0.2.5 and did not publish a release. The owner
+has now requested a separate 0.2.6 diagnostics release followed by CLI adoption.
+The current candidate uses that new version. Preserve original
 source/tag/registry receipts and historical GitHub history/releases. The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 

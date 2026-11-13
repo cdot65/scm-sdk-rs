@@ -6,6 +6,13 @@ The native validator interprets a compact, pinned schema graph as data. It does 
 
 `parse_array` and `parse_array_with_limits` validate anonymous array contracts against a named element schema. The entire array shares one input preflight and one validation/copy budget, including all rows and union alternatives.
 
+Validation errors can expose the first decisive, value-free issue through
+`Error::diagnostic()`: schema-owned field paths, array indices, safe map-member
+placeholders, reason and JSON kinds. This annotates the existing interpreter;
+it does not introduce a second validator or relax the request/response contract.
+See [contract diagnostics](ERRORS.md#contract-diagnostics) for stages, bounds and
+formatting rules.
+
 ## Request and response policy
 
 Requests preserve the source's strict, strip, passthrough, and catchall behavior. Required fields, nullable fields, missing defaults, source ordering of effects, cross-field checks, and six output transforms are implemented natively. Present optional nonnull fields reject null. Patch fields distinguish omission, null, and replacement. Request validation belongs before authentication and network work.

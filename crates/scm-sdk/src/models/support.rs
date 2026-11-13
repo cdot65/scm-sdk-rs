@@ -123,11 +123,17 @@ pub fn parse<T: serde::de::DeserializeOwned>(
     value: serde_json::Value,
     mode: crate::validation::Mode,
 ) -> crate::Result<T> {
-    let value = crate::json_decode::ensure_supported(value)
-        .map_err(|_| crate::Error::new(crate::ErrorKind::Validation))?;
+    let value = crate::json_decode::ensure_supported(value).map_err(|_| {
+        crate::Error::new(crate::ErrorKind::Validation)
+            .with_diagnostic_stage(mode.diagnostic_stage())
+    })?;
     let value = crate::validation::parse(schema, value, mode)?;
-    crate::json_decode::from_value(value)
-        .map_err(|_| crate::Error::new(crate::ErrorKind::Validation))
+    crate::json_decode::from_value(value).map_err(|_| {
+        crate::Error::new(crate::ErrorKind::Validation).with_diagnostic_stage(match mode {
+            crate::validation::Mode::Request => crate::error::DiagnosticStage::RequestValidation,
+            _ => crate::error::DiagnosticStage::ResponseModel,
+        })
+    })
 }
 
 /// Convert a typed model within the standalone validator's default byte bound.
