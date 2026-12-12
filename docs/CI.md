@@ -61,6 +61,28 @@ GitHub distribution remain disabled. Ordinary same-repository and fork jobs
 receive no production, signing, deployment, publisher or registered needle values.
 
 
+## Current product readset
+
+The first product change after the source reset (the December 2026
+specification adoption) changed Rust and contract inputs, so the original
+migration readset no longer describes the source. `docs/current-source-policy.json`
+and `docs/evidence-reuse.json` are kept byte-identical as historical records and
+are still hash-checked.
+
+`python3 tools/current_source.py --static` now compares the checkout with
+`docs/current-source-readset.json`, which is pinned by `CURRENT_READSET_SHA` in
+that tool. It still refuses any changed, added or missing file under `crates/`
+and `contracts/`. It recomputes from the two documents whether the 48 original
+Linux Rust results can be reused and reports `rust_original_results_reusable`.
+For this source the answer is false: the results remain a record of the selected
+original source only.
+
+`python3 tools/current_readset.py` is the only writer of the readset and never
+runs in CI. After a reviewed product change, run it and copy the printed digest
+into `CURRENT_READSET_SHA`. The affected local checks for the current change are
+summarized in `docs/evidence/spec-adoption-2026-12/local-verification.json`. They
+are not fleet, package, release, private-material or live-service acceptance.
+
 ## Initial supervised manual adoption
 
 This workflow retains the existing declared job name `contracts-and-package` for

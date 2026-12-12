@@ -34,7 +34,8 @@
     "Current-source replacements and retained semantic readsets require independent scope review; original116 command outcomes are not new execution",
     "Legacy private, live, phase and publication bindings stay separate and unadmitted",
     "SDK-specific Linux Python/uv/offline input integration and actual new wrapper contexts remain pending; the qualified common Node profile is not this complete SDK proof",
-    "Additional native platforms, protected/private authorization and consumer/release gates require their own affected evidence"
+    "Additional native platforms, protected/private authorization and consumer/release gates require their own affected evidence",
+    "December 2026 specification adoption: changed Rust and contract source needs fleet qualification; 70 adopted operations and the Red Team and Gateway workspace selection have no live acceptance; no version or release has been cut"
   ],
   "source_selection": {
     "selected_source_commit": "a15321caec5155360eff506cfe99a1c58fc1d51e",
@@ -46,7 +47,10 @@
     "record": "docs/evidence-reuse.json",
     "original_linux_rust_contexts": 48,
     "new_execution": false,
-    "new_fleet_qualification": false
+    "new_fleet_qualification": false,
+    "reusable_for_current_source": false,
+    "invalidated_by": "docs/current-source-readset.json",
+    "note": "The December 2026 specification adoption changed Rust inputs. The original 48 results remain a record of the selected original source only. Local affected checks are summarized in docs/evidence/spec-adoption-2026-12/local-verification.json and are not fleet, package, release or live acceptance."
   },
   "tooling_install": {
     "status": "actual_preloaded_capsule_offline_entrypoint_passed",

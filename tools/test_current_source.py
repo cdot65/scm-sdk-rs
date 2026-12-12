@@ -547,7 +547,15 @@ if(e.PATH!=='/approved/bin:/usr/bin:/bin'||e.SCM_SDK_PROJECT_NODE!=='/approved/b
         self.assertEqual(result.returncode, 0, result.stdout)
         event = json.loads(result.stdout)
         self.assertEqual(event["status"], "static_source_consistency_passed")
-        self.assertEqual(event["details"]["rust_readset_files"], 181)
+        # The December 2026 specification adoption changed Rust inputs, so the
+        # original 48 Rust results stay recorded but are no longer reusable.
+        details = event["details"]
+        self.assertEqual(details["rust_original_results_retained"], 48)
+        self.assertIs(details["rust_original_results_reusable"], False)
+        self.assertGreater(details["rust_inputs_changed"], 0)
+        self.assertGreater(details["rust_inputs_added"], 0)
+        self.assertEqual(details["rust_inputs_removed"], 0)
+        self.assertEqual(details["rust_readset_files"], 181 + details["rust_inputs_added"])
         self.assertEqual(event["private_admission"], "not_performed")
         self.assertEqual(event["package_acceptance"], "not_performed")
         self.assertEqual(event["fleet_admission"], "external_operator_gate")
@@ -568,6 +576,33 @@ if(e.PATH!=='/approved/bin:/usr/bin:/bin'||e.SCM_SDK_PROJECT_NODE!=='/approved/b
             path.write_bytes(original)
         self.assertFalse((copy_root / "target").exists())
         self.assertFalse((copy_root / ".local").exists())
+
+    def test_readset_document_cannot_claim_reuse_or_drift_from_its_pin(self):
+        copy_root = self.root / "readset"
+        shutil.copytree(ROOT, copy_root, ignore=shutil.ignore_patterns('.git', '.local', '.fleet', 'node_modules', '__pycache__', 'target'))
+        readset = copy_root / "docs/current-source-readset.json"
+        original = readset.read_bytes()
+
+        def refused():
+            result = subprocess.run([sys.executable, "-I", "-S", "-B", str(copy_root / "tools/current_source.py"), "--static"],
+                                    capture_output=True, env=self.env, timeout=30)
+            return result.returncode == 2 and json.loads(result.stdout)["status"] == "current_source_checks_refused"
+        document = json.loads(original)
+        document["rust_evidence_reuse"]["status"] = "retained_unchanged_inputs"
+        readset.write_bytes(json.dumps(document).encode())
+        self.assertTrue(refused(), "an edited readset must not pass its pin")
+        # Even a re-pinned document cannot assert reuse the two readsets contradict.
+        tool = copy_root / "tools/current_source.py"
+        source = tool.read_text()
+        import hashlib
+        digest = hashlib.sha256((json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode()).hexdigest()
+        tool.write_text(source.replace(checks.CURRENT_READSET_SHA, digest))
+        self.assertTrue(refused(), "reuse status is recomputed, never trusted")
+        tool.write_text(source)
+        readset.write_bytes(original)
+        # A file added under a protected tree is refused as well.
+        (copy_root / "crates/scm-sdk/src/unreviewed.rs").write_text("// unreviewed\n")
+        self.assertTrue(refused())
 
     def test_unknown_cli_option_refuses(self):
         result = subprocess.run([sys.executable, "-I", "-S", "-B", str(ROOT / "tools/current_source.py"), "--network-fallback"],

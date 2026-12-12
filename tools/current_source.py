@@ -58,6 +58,9 @@ FROZEN_POLICY_SHA = {
     "protected_path_sets": "fb0f1b53d8b241f8f10b6eddcc63f5f53dcc0b24ae9ede96d17c0eb0a3820ccb",
 }
 ORIGINAL_RUST_EVIDENCE_SHA = "276fc79bb7761d08a75ac610da5df1731455a457e37d74250a8f032afccbf413"
+# The reviewed product source. tools/current_readset.py writes the document; a
+# product change must regenerate it and re-pin this digest deliberately.
+CURRENT_READSET_SHA = "98c0544ae491b48d92734d0c53330df5e8c4c80bcd2344ff66d894e178e70df8"
 ACTIVE = None
 
 
@@ -308,22 +311,50 @@ def static_checks(root):
     require(policy["kind"] == "migration_evidence_reuse_conditions_not_privileged_authority", "reuse_policy_kind")
     require(all(sha(canonical(policy[key])) == digest for key, digest in FROZEN_POLICY_SHA.items()),
             "reuse_policy_changed")
-    for section in ("rust_readset", "retained_product_readset"):
-        seen = set()
-        for row in policy[section]:
-            path = name(row["path"])
-            require(path not in seen and re.fullmatch(r"[a-f0-9]{64}", row["sha256"]), "readset_record")
-            seen.add(path)
-            require(sha(regular(root / path, MAX_FILE)) == row["sha256"], "reuse_inputs_changed")
     require(len(policy["rust_readset"]) == 181, "rust_reuse_inventory")
-    additions = {"contracts/inputs/uv-linux-amd64.json", "contracts/inputs/python-linux-amd64.json"}
-    for prefix, expected in policy["protected_path_sets"].items():
+    # The original migration policy is a frozen historical record. The current
+    # readset supersedes it after a reviewed product change and states whether
+    # the original Rust evidence can still be reused.
+    readset = decode(regular(root / "docs/current-source-readset.json", 4 * 1024 * 1024))
+    require(sha(canonical(readset)) == CURRENT_READSET_SHA, "current_readset_changed")
+    require(readset["kind"] == "current_product_readset_not_privileged_authority"
+            and readset["supersedes"]["policy_sections_sha256"] == FROZEN_POLICY_SHA, "current_readset_binding")
+    current = {}
+    for section in ("rust_readset", "retained_product_readset"):
+        current[section] = {}
+        for row in readset[section]:
+            path = name(row["path"])
+            require(path not in current[section] and re.fullmatch(r"[a-f0-9]{64}", row["sha256"]), "readset_record")
+            current[section][path] = row["sha256"]
+            require(sha(regular(root / path, MAX_FILE)) == row["sha256"], "product_inputs_changed")
+    for prefix, expected in readset["protected_path_sets"].items():
+        require(prefix in policy["protected_path_sets"], "protected_prefix_changed")
         actual = set()
         for path in (root / prefix).rglob("*"):
             require(not path.is_symlink(), "protected_tree_symlink")
             if path.is_file():
                 actual.add(path.relative_to(root).as_posix())
-        require(actual == set(expected) | (additions if prefix == "contracts/" else set()), "reuse_pathset_changed")
+        require(actual == set(expected), "product_pathset_changed")
+    require(set(readset["protected_path_sets"]) == set(policy["protected_path_sets"]), "protected_prefix_changed")
+    # Every protected file is hash-bound: no crate file may sit outside the Rust
+    # readset, and no crate or contract file outside the retained readset.
+    protected = {prefix: set(paths) for prefix, paths in readset["protected_path_sets"].items()}
+    require({path for path in current["rust_readset"] if path.startswith("crates/")} == protected["crates/"]
+            and protected["crates/"] | protected["contracts/"] <= set(current["retained_product_readset"]),
+            "readset_incomplete")
+    # Reuse of the original Rust results is recomputed here, never read from the
+    # document: it holds only while every original Rust input is byte-identical.
+    before = {row["path"]: row["sha256"] for row in policy["rust_readset"]}
+    changed = sum(1 for path, digest in before.items() if path in current["rust_readset"]
+                  and current["rust_readset"][path] != digest)
+    added = len(set(current["rust_readset"]) - set(before))
+    removed = len(set(before) - set(current["rust_readset"]))
+    reusable = not (changed or added or removed)
+    reuse_record = readset["rust_evidence_reuse"]
+    require((reuse_record["changed_rust_inputs"], reuse_record["added_rust_inputs"],
+             reuse_record["removed_rust_inputs"]) == (changed, added, removed)
+            and reuse_record["status"] == ("retained_unchanged_inputs" if reusable else "invalidated_by_product_change"),
+            "rust_reuse_status_mismatch")
     original = regular(root / "docs/ci-source/test_ci.py.original", 1024 * 1024)
     require(sha(original) == policy["historical_ci_source_sha256"], "historical_ci_source_changed")
     coverage = decode(regular(root / "docs/current-source-coverage.json", 1024 * 1024))
@@ -343,8 +374,10 @@ def static_checks(root):
     expected = workflow_text(sha(regular(root / "tools/check-source.cjs", 1024 * 1024)))
     require((root / ".forgejo/workflows/ci.yml").read_text() == expected, "current_workflow_binding")
     require(sorted(p.name for p in (root / ".forgejo/workflows").iterdir()) == ["ci.yml"], "unexpected_active_workflow")
-    return {"rust_original_results_retained": 48, "rust_readset_files": 181,
-            "retained_product_readset_files": len(policy["retained_product_readset"]), "assertions_accounted": 116,
+    return {"rust_original_results_retained": 48, "rust_original_results_reusable": reusable,
+            "rust_inputs_changed": changed, "rust_inputs_added": added, "rust_inputs_removed": removed,
+            "rust_readset_files": len(current["rust_readset"]),
+            "retained_product_readset_files": len(current["retained_product_readset"]), "assertions_accounted": 116,
             "historical_ci_methods_accounted": len(coverage["original_ci_suite"]["methods"])}
 
 
