@@ -36,14 +36,29 @@ crate::redaction::redacted_debug!(
 );
 #[derive(Clone, Debug)]
 pub struct RedTeamCustomAttackReportsClient {
-    pub(super) client: Client,
+    pub(super) client: super::common::Scoped,
 }
 impl RedTeamCustomAttackReportsClient {
     pub fn new(client: Client) -> Result<Self> {
         client.require_auth(AuthKind::OAuth)?;
         Ok(Self {
-            client: client.with_tsg_header(false)?,
+            client: super::common::Scoped::new(client.with_tsg_header(false)?),
         })
+    }
+    /// Select the workspace for this client's requests.
+    ///
+    /// The identifier is sent as `x-workspace-id` on every operation that
+    /// declares it. Without a selection the service uses the caller's default
+    /// workspace. A caller without access receives 403 with a
+    /// [`WorkspaceScopeError`](super::WorkspaceScopeError) body.
+    pub fn with_workspace(&self, workspace_id: &str) -> Result<Self> {
+        Ok(Self {
+            client: self.client.with_workspace(workspace_id)?,
+        })
+    }
+    /// The selected workspace, if any.
+    pub fn workspace_id(&self) -> Option<&str> {
+        self.client.workspace()
     }
     pub async fn get_report(
         &self,

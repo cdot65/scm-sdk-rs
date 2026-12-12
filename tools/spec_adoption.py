@@ -87,6 +87,27 @@ SOURCES = {
     },
 }
 
+# Red Team keeps its 0.93.0 / 0.86.0 / 1.0.0 generation pins. The 5c22b41
+# documents differ from them only by the workspace scope reviewed here.
+WORKSPACE_HEADER = "x-workspace-id"
+RED_TEAM_SCOPE = ROOT / PAN / "red-team-workspace-scope.json"
+RED_TEAM = {
+    "data": ("openapi-specs/prisma-airs-redteam/data-plane/dp-openapi.yaml",
+             "openapi-specs/prisma-airs-redteam/data-plane/dp-openapi.yaml", 47),
+    "management": ("openapi-specs/prisma-airs-redteam/management/mp-openapi.yaml",
+                   "openapi-specs/prisma-airs-redteam/management/mp-openapi.yaml", 42),
+    "broker": ("openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
+               "openapi-specs/prisma-airs-redteam/network-broker/AIRS-Red-Teaming-Network-Broker.yaml", 5),
+}
+# Reviewed differences other than the workspace scope itself.
+RED_TEAM_RESIDUAL = {
+    "broker": [
+        {"pointer": "/paths/~1v1~1channels~1{channelId}/get/responses/404",
+         "disposition": "Added error response; the shared error boundary already reports HTTP 404."},
+        {"pointer": "/info/license", "disposition": "MIT license declaration added upstream."},
+    ],
+}
+
 # Typed views added to frozen response models: (frozen root, source, upstream schema, fields).
 RESPONSE_PROJECTIONS = (
     ("ScanBaseResponseSchema", "model-security-dp", "ScanBaseResponseSchema",
@@ -157,6 +178,126 @@ def typed_view(nodes):
             else:
                 mapping[sid] = enums[0]
     return remap(nodes, mapping)
+
+
+def structural(value):
+    """Drop documentation so only wire-relevant structure is compared."""
+    if isinstance(value, list):
+        return [structural(item) for item in value]
+    if isinstance(value, dict):
+        return {key: structural(item) for key, item in value.items()
+                if key not in ("description", "summary", "title", "example", "examples", "tags")
+                and not (key == "parameters" and item == [])}
+    return value
+
+
+def red_team_scope():
+    """Prove the 5c22b41 Red Team documents add only the reviewed workspace scope."""
+    import red_team_dataplane as helper
+    pin = json.loads((ROOT / PAN / "source.json").read_text())
+    active = {row["upstreamPath"]: row for row in
+              json.loads((ROOT / "contracts/airs-active-sources.json").read_text())["sources"]}
+    bindings = {}
+    for row in json.loads((ROOT / "contracts/airs-operations.json").read_text())["operations"]:
+        bindings[(row["source"], row["method"], row["path"])] = row["nativeBindings"]
+    planes, scoped, plain = {}, set(), set()
+    for plane, (current_path, base_path, count) in RED_TEAM.items():
+        row = pin["files"][current_path]
+        data = (ROOT / row["path"]).read_bytes()
+        if sha(data) != row["sha256"]:
+            raise ValueError("Vendored Red Team specification differs from its pin: " + current_path)
+        current = vo.read_yaml(ROOT, ROOT / row["path"])
+        base_row = active[base_path]
+        base_file = ROOT / base_row["activeSpecificationPath"]
+        if sha(base_file.read_bytes()) != base_row["activeSpecificationSha256"]:
+            raise ValueError("Red Team generation pin changed: " + base_path)
+        base = vo.read_yaml(ROOT, base_file)
+        if current["info"]["version"] != base["info"]["version"]:
+            raise ValueError("Red Team API version changed; a full re-pin is required: " + plane)
+        reduced = copy.deepcopy(current)
+        # The broker already declared a generic 403; the data and management
+        # planes gain a typed WorkspaceScopeError body.
+        typed_refusal = plane != "broker"
+        error = reduced["components"]["schemas"].pop("WorkspaceScopeError", None)
+        if (error is not None) != typed_refusal or (typed_refusal and structural(error) != {
+                "type": "object", "required": ["code", "message"], "properties": {
+                    "code": {"type": "string", "enum": ["missing_scope_header", "missing_scope_access"]},
+                    "message": {"type": "string"}}}):
+            raise ValueError("WorkspaceScopeError differs from the reviewed shape: " + plane)
+        rows = []
+        for method, path, op, _ in vo.operations(reduced):
+            headers = [p for p in op.get("parameters", []) if p.get("in") == "header"]
+            declared = bool(headers)
+            if headers:
+                if [structural(p) for p in headers] != [{"in": "header", "name": WORKSPACE_HEADER, "required": False,
+                                                         "schema": {"type": "string"}}]:
+                    raise ValueError("Unreviewed header parameter: " + path)
+                op["parameters"] = [p for p in op["parameters"] if p.get("in") != "header"]
+                if not op["parameters"]:
+                    del op["parameters"]
+                refused = op["responses"].pop("403", None) if typed_refusal else {}
+                if typed_refusal and (refused is None or structural(refused) != {"content": {"application/json": {
+                        "schema": {"$ref": "#/components/schemas/WorkspaceScopeError"}}}}):
+                    raise ValueError("Scoped operation lacks the reviewed 403 response: " + path)
+            elif typed_refusal and "403" in op["responses"]:
+                raise ValueError("Unscoped operation gained a 403 response: " + path)
+            native = bindings[(base_path, method, path)]
+            for binding in native:
+                (scoped if declared else plain).add((binding["class"], binding["method"], binding["source"]))
+            rows.append({"operationId": op["operationId"], "method": method, "path": path,
+                         "workspaceHeader": declared, "typedRefusal": declared and typed_refusal,
+                         "nativeBindings": native})
+        if len(rows) != count:
+            raise ValueError("Red Team operation recount differs: " + plane)
+        residual = RED_TEAM_RESIDUAL.get(plane, [])
+        for item in residual:
+            parts = [part.replace("~1", "/").replace("~0", "~") for part in item["pointer"].split("/")[1:]]
+            holder = reduced
+            for part in parts[:-1]:
+                holder = holder[part]
+            if parts[-1] not in holder:
+                raise ValueError("Reviewed residual difference is absent: " + item["pointer"])
+            del holder[parts[-1]]
+        for section in ("paths", "components", "servers", "security", "openapi"):
+            if structural(reduced.get(section)) != structural(base.get(section)):
+                raise ValueError(f"Red Team {plane} {section} differs beyond the reviewed workspace scope")
+        planes[plane] = {"upstreamPath": current_path, "path": row["path"], "sha256": row["sha256"],
+                         "generationPin": base_row["activeSpecificationPath"],
+                         "generationPinSha256": base_row["activeSpecificationSha256"],
+                         "apiVersion": str(current["info"]["version"]), "operationCount": len(rows),
+                         "scopedOperations": sum(r["workspaceHeader"] for r in rows),
+                         "residualDifferences": residual, "operations": rows}
+    if scoped & plain:
+        raise ValueError("A native method serves both scoped and unscoped operations")
+    # Every other public request method targets an endpoint outside these documents.
+    directory = ROOT / "crates/scm-sdk/src/airs/red_team"
+    methods = []
+    for file in sorted(directory.glob("*.rs")):
+        text = file.read_text()
+        for cls in re.findall(r"(?m)^impl (\w+) \{", text):
+            for member in re.findall(r"(?m)^    pub async fn (\w+)", helper.client_impl(text, cls)):
+                key = (cls, member, "crates/scm-sdk/src/airs/red_team/" + file.name)
+                body = helper.native_method(text, cls, member)
+                sends = re.search(r"\.send_\w+\(", body) is not None
+                unscoped = ".plain()" in body or "client: Client" in text.split("impl " + cls)[0].rsplit("pub struct " + cls, 1)[-1]
+                expected = "scoped" if key in scoped else "plain"
+                if sends and (expected == "plain") != unscoped:
+                    raise ValueError(f"Workspace scope of {cls}.{member} differs from the pinned specification")
+                methods.append({"class": cls, "method": member, "source": key[2],
+                                "scope": expected if sends else "delegates",
+                                "specified": key in scoped or key in plain})
+    missing = (scoped | plain) - {(m["class"], m["method"], m["source"]) for m in methods}
+    if missing:
+        raise ValueError("Bound native method is missing: " + str(sorted(missing)))
+    return {"schemaVersion": 1, "repository": pin["repository"], "commit": pin["commit"], "header": WORKSPACE_HEADER,
+            "policy": "The header is sent only when the caller selects a workspace, and only on operations whose pinned specification declares it.",
+            "errorSchema": {"name": "WorkspaceScopeError", "status": 403, "codes": ["missing_scope_header", "missing_scope_access"],
+                            "native": "scm_sdk::airs::red_team::WorkspaceScopeError"},
+            "counts": {"operations": sum(p["operationCount"] for p in planes.values()),
+                       "scopedOperations": sum(p["scopedOperations"] for p in planes.values()),
+                       "scopedNativeMethods": len(scoped), "plainNativeMethods": sum(m["scope"] == "plain" for m in methods)},
+            "planes": planes, "nativeMethods": methods,
+            "liveAcceptance": "Not established; no tenant was exercised."}
 
 
 def pinned(config):
@@ -490,6 +631,12 @@ def main():
         for path, value in overlay.contracts().items():
             if json.loads(path.read_text()) != value:
                 raise ValueError("Runtime query contract is stale: " + str(path.relative_to(ROOT)))
+    scope = json.dumps(red_team_scope(), indent=2, ensure_ascii=False) + "\n"
+    if args.check:
+        if RED_TEAM_SCOPE.read_text() != scope:
+            raise ValueError("Red Team workspace scope ledger is stale")
+    else:
+        RED_TEAM_SCOPE.write_text(scope)
     counts = {name: {"operations": row["operationCount"], "new": row["newOperations"], "implemented": row["implemented"]}
               for name, row in overlay.operations().items()}
     if args.require_complete and any(row["implemented"] != row["operations"] for row in counts.values()):

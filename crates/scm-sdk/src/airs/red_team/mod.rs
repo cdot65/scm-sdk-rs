@@ -29,7 +29,7 @@ mod targets;
 #[cfg(feature = "red-team")]
 pub use adapters::*;
 #[cfg(feature = "red-team")]
-pub use common::RedTeamListOptions;
+pub use common::{RedTeamListOptions, WorkspaceScopeError};
 #[cfg(feature = "red-team")]
 pub use custom_attack_reports::*;
 #[cfg(feature = "red-team")]

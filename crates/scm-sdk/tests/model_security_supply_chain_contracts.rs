@@ -49,17 +49,7 @@ fn wire_value<T: Serialize>(value: Result<T>) -> Result<Value> {
     value.map(|value| serde_json::to_value(value).unwrap())
 }
 fn expect(wire: &Wire, base: &str, method: Method, path: &str, reply: Value) {
-    wire.push(Expected {
-        base: base.into(),
-        method,
-        path: path.into(),
-        query: Default::default(),
-        body: None,
-        content_type: None,
-        headers: Vec::new(),
-        status: 200,
-        reply: Some(reply),
-    });
+    wire.push(Expected::new(base, method, path, reply));
 }
 
 async fn call(client: &ModelSecurityClient, case: &Value) -> Result<Value> {
@@ -334,20 +324,11 @@ async fn offset_walks_stop_on_reported_totals_and_ignore_capped_counts() {
     let page = |total: u64, capped: bool| json!({"scans":[scan.clone(), scan.clone()],"pagination":{"total_items":total},"count_capped":capped});
     let (client, wire, _) = clients();
     for (skip, reply) in [(0, page(4, false)), (2, page(4, false))] {
-        let mut expected = Expected {
-            base: DATA.into(),
-            method: Method::GET,
-            path: "/v1/artifact-scans".into(),
-            query: Default::default(),
-            body: None,
-            content_type: None,
-            headers: Vec::new(),
-            status: 200,
-            reply: Some(reply),
-        };
-        expected.query.insert("limit".into(), vec!["2".into()]);
-        expected.query.insert("skip".into(), vec![skip.to_string()]);
-        wire.push(expected);
+        wire.push(
+            Expected::new(DATA, Method::GET, "/v1/artifact-scans", reply)
+                .query("limit", &["2"])
+                .query("skip", &[&skip.to_string()]),
+        );
     }
     let mut options = ArtifactScanListOptions::default();
     options.limit = Some(2);
@@ -366,20 +347,11 @@ async fn offset_walks_stop_on_reported_totals_and_ignore_capped_counts() {
             json!({"scans":[],"pagination":{"total_items":2},"count_capped":true}),
         ),
     ] {
-        let mut expected = Expected {
-            base: DATA.into(),
-            method: Method::GET,
-            path: "/v1/artifact-scans".into(),
-            query: Default::default(),
-            body: None,
-            content_type: None,
-            headers: Vec::new(),
-            status: 200,
-            reply: Some(reply),
-        };
-        expected.query.insert("limit".into(), vec!["2".into()]);
-        expected.query.insert("skip".into(), vec![skip.to_string()]);
-        wire.push(expected);
+        wire.push(
+            Expected::new(DATA, Method::GET, "/v1/artifact-scans", reply)
+                .query("limit", &["2"])
+                .query("skip", &[&skip.to_string()]),
+        );
     }
     let all = client
         .artifact_scans()
@@ -567,17 +539,11 @@ async fn custom_rule_create_sends_artifact_type_and_list_filters_reach_the_wire(
     let (client, wire, token) = clients();
     let custom = json!({"uuid":ID,"tsg_id":"123456789","name":"custom","description":"description","compatible_sources":["LOCAL"],"violation_message":"violation","remediation_message":null,"is_archived":false,"created_by":null,"updated_by":null,"artifact_type":"SKILL"});
     let body = json!({"name":"custom","compatible_sources":["LOCAL"],"condition":{"type":"label","key":"env","operator":"exists"},"violation_message":"violation","artifact_type":"SKILL"});
-    wire.push(Expected {
-        base: MANAGEMENT.into(),
-        method: Method::POST,
-        path: "/v1/custom-rules".into(),
-        query: Default::default(),
-        body: Some(body.clone()),
-        content_type: None,
-        headers: Vec::new(),
-        status: 201,
-        reply: Some(custom.clone()),
-    });
+    wire.push(
+        Expected::new(MANAGEMENT, Method::POST, "/v1/custom-rules", custom.clone())
+            .body(body.clone())
+            .status(201),
+    );
     let request: CustomRuleCreateRequest = serde_json::from_value(body).unwrap();
     assert!(matches!(
         &request.artifact_type,
@@ -623,29 +589,14 @@ async fn custom_rule_create_sends_artifact_type_and_list_filters_reach_the_wire(
             json!({"pagination":{"total_items":0},"custom_rules":[]}),
         ),
     ] {
-        let mut expected = Expected {
-            base: base.into(),
-            method: Method::GET,
-            path: path.into(),
-            query: Default::default(),
-            body: None,
-            content_type: None,
-            headers: Vec::new(),
-            status: 200,
-            reply: Some(reply),
-        };
-        if key == "scans" {
-            expected.query.insert("model_uuid".into(), vec![ID.into()]);
-            expected.query.insert(
-                "supply_chain_security_group_uuid".into(),
-                vec![OTHER.into()],
-            );
-        } else {
+        let expected = Expected::new(base, Method::GET, path, reply);
+        wire.push(if key == "scans" {
             expected
-                .query
-                .insert("artifact_type".into(), vec!["SKILL".into()]);
-        }
-        wire.push(expected);
+                .query("model_uuid", &[ID])
+                .query("supply_chain_security_group_uuid", &[OTHER])
+        } else {
+            expected.query("artifact_type", &["SKILL"])
+        });
     }
     let mut scans = ModelSecurityScanListOptions::default();
     scans.model_uuid = Some(ID.into());

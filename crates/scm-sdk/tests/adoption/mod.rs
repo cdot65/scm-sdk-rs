@@ -43,10 +43,48 @@ pub struct Expected {
     pub body: Option<Value>,
     pub content_type: Option<String>,
     pub headers: Vec<(String, String)>,
+    /// Header names that must not be present.
+    pub absent: Vec<String>,
     pub status: u16,
     pub reply: Option<Value>,
 }
 impl Expected {
+    /// A bodyless request with an HTTP 200 JSON reply.
+    pub fn new(base: &str, method: Method, path: &str, reply: Value) -> Self {
+        Self {
+            base: base.to_owned(),
+            method,
+            path: path.to_owned(),
+            query: BTreeMap::new(),
+            body: None,
+            content_type: None,
+            headers: Vec::new(),
+            absent: Vec::new(),
+            status: 200,
+            reply: Some(reply),
+        }
+    }
+    pub fn query(mut self, key: &str, values: &[&str]) -> Self {
+        self.query
+            .insert(key.into(), values.iter().map(|v| (*v).to_owned()).collect());
+        self
+    }
+    pub fn body(mut self, body: Value) -> Self {
+        self.body = Some(body);
+        self
+    }
+    pub fn status(mut self, status: u16) -> Self {
+        self.status = status;
+        self
+    }
+    pub fn header(mut self, name: &str, value: &str) -> Self {
+        self.headers.push((name.into(), value.into()));
+        self
+    }
+    pub fn without_header(mut self, name: &str) -> Self {
+        self.absent.push(name.into());
+        self
+    }
     /// The request and reply of one fixture case under a plane base URL.
     pub fn from_case(base: &str, case: &Value) -> Self {
         Self {
@@ -75,6 +113,7 @@ impl Expected {
                 .and(case["contentType"].as_str())
                 .map(str::to_owned),
             headers: Vec::new(),
+            absent: Vec::new(),
             status: case["status"].as_u64().unwrap() as u16,
             reply: case.get("responseBody").cloned(),
         }
@@ -127,6 +166,12 @@ impl Transport for Wire {
             assert!(headers["authorization"].is_sensitive());
             for (name, value) in &expected.headers {
                 assert_eq!(headers[name.as_str()], value.as_str(), "header {name}");
+            }
+            for name in &expected.absent {
+                assert!(
+                    !headers.contains_key(name.as_str()),
+                    "unexpected header {name}"
+                );
             }
             match expected.body {
                 Some(body) => {

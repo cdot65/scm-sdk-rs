@@ -1,6 +1,200 @@
 use super::models::RedTeamPagination;
-use crate::{Error, ErrorKind, Result, data::Patch, pagination::Page};
+use crate::{
+    Client, Error, ErrorKind, RawRequest, RequestOptions, Result, data::Patch, pagination::Page,
+};
+use bytes::Bytes;
+use serde::{Serialize, de::DeserializeOwned};
+use std::sync::Arc;
 pub(super) const MAX_SAFE_INTEGER: u64 = 9_007_199_254_740_991;
+const WORKSPACE_HEADER: &str = "x-workspace-id";
+
+/// Why the service refused a workspace-scoped request with HTTP 403.
+///
+/// Upstream returns `{ "code": ..., "message": ... }`. The SDK keeps only the
+/// allowlisted code; service message text is never retained.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum WorkspaceScopeError {
+    /// No workspace was selected and the caller has no usable default workspace.
+    MissingScopeHeader,
+    /// The caller cannot access the selected workspace.
+    MissingScopeAccess,
+}
+impl WorkspaceScopeError {
+    /// The upstream `code` value.
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::MissingScopeHeader => "missing_scope_header",
+            Self::MissingScopeAccess => "missing_scope_access",
+        }
+    }
+    /// Classify an error returned by a Red Team request, if it is a scope refusal.
+    pub fn from_error(error: &Error) -> Option<Self> {
+        if error.status() != Some(403) {
+            return None;
+        }
+        match error.service_code()? {
+            "missing_scope_header" => Some(Self::MissingScopeHeader),
+            "missing_scope_access" => Some(Self::MissingScopeAccess),
+            _ => None,
+        }
+    }
+}
+
+/// One plane client plus the caller's optional workspace selection.
+///
+/// The pinned specifications declare the optional `x-workspace-id` header on 88
+/// of their 94 operations. Sends through this wrapper carry the selected
+/// workspace; a method whose operation does not declare the header sends
+/// through [`Scoped::plain`] instead. With no selection nothing is added and
+/// the service uses the caller's default workspace.
+#[derive(Clone)]
+pub(super) struct Scoped {
+    client: Client,
+    workspace: Option<Arc<str>>,
+}
+impl std::ops::Deref for Scoped {
+    type Target = Client;
+    fn deref(&self) -> &Client {
+        &self.client
+    }
+}
+impl std::fmt::Debug for Scoped {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Scoped")
+            .field("client", &self.client)
+            .field("workspace_selected", &self.workspace.is_some())
+            .finish()
+    }
+}
+impl Scoped {
+    pub(super) fn new(client: Client) -> Self {
+        Self {
+            client,
+            workspace: None,
+        }
+    }
+    /// The same workspace selection on another plane of the same identity.
+    pub(super) fn on(&self, client: Client) -> Self {
+        Self {
+            client,
+            workspace: self.workspace.clone(),
+        }
+    }
+    /// Select a workspace. The identifier is an opaque visible-ASCII token.
+    pub(super) fn with_workspace(&self, workspace_id: &str) -> Result<Self> {
+        if workspace_id.is_empty()
+            || workspace_id.len() > 256
+            || !workspace_id.bytes().all(|byte| byte.is_ascii_graphic())
+        {
+            return Err(Error::new(ErrorKind::Validation));
+        }
+        Ok(Self {
+            client: self.client.clone(),
+            workspace: Some(workspace_id.into()),
+        })
+    }
+    pub(super) fn without_workspace(&self) -> Self {
+        Self::new(self.client.clone())
+    }
+    pub(super) fn workspace(&self) -> Option<&str> {
+        self.workspace.as_deref()
+    }
+    /// The client for operations that do not declare a workspace scope.
+    pub(super) fn plain(&self) -> &Client {
+        &self.client
+    }
+    fn scope(&self, request: RawRequest) -> Result<RawRequest> {
+        match &self.workspace {
+            Some(workspace) => request.header(WORKSPACE_HEADER, workspace),
+            None => Ok(request),
+        }
+    }
+    pub(super) async fn send_contract<R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client
+            .send_contract(self.scope(request)?, schema, options)
+            .await
+    }
+    pub(super) async fn send_optional_contract<R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<Option<R>> {
+        self.client
+            .send_optional_contract(self.scope(request)?, schema, options)
+            .await
+    }
+    pub(super) async fn send_model<T: Serialize, R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        body: &T,
+        request_schema: &str,
+        response_schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client
+            .send_model(
+                self.scope(request)?,
+                body,
+                request_schema,
+                response_schema,
+                options,
+            )
+            .await
+    }
+    pub(super) async fn send_model_optional<T: Serialize, R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        body: &T,
+        request_schema: &str,
+        response_schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<Option<R>> {
+        self.client
+            .send_model_optional(
+                self.scope(request)?,
+                body,
+                request_schema,
+                response_schema,
+                options,
+            )
+            .await
+    }
+    pub(super) async fn send_json<R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client.send_json(self.scope(request)?, options).await
+    }
+    pub(super) async fn send_bytes(
+        &self,
+        request: RawRequest,
+        options: Option<&RequestOptions>,
+    ) -> Result<Bytes> {
+        self.client.send_bytes(self.scope(request)?, options).await
+    }
+    pub(super) async fn send_text(
+        &self,
+        request: RawRequest,
+        options: Option<&RequestOptions>,
+    ) -> Result<String> {
+        self.client.send_text(self.scope(request)?, options).await
+    }
+    pub(super) async fn send_empty(
+        &self,
+        request: RawRequest,
+        options: Option<&RequestOptions>,
+    ) -> Result<()> {
+        self.client.send_empty(self.scope(request)?, options).await
+    }
+}
 
 /// Validate declared query values and reject unsupported filters before auth.
 pub(super) fn current_query(

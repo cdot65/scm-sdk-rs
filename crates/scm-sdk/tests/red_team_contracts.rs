@@ -36,6 +36,7 @@ struct Expected {
     delay: Duration,
     raw_reply: Option<Bytes>,
     operation: Option<String>,
+    workspace: Option<String>,
 }
 #[derive(Default)]
 struct Wire {
@@ -63,7 +64,11 @@ impl Wire {
             delay: Duration::ZERO,
             raw_reply: None,
             operation: None,
+            workspace: None,
         });
+    }
+    fn workspace(&self, value: &str) {
+        self.expected.lock().unwrap().back_mut().unwrap().workspace = Some(value.into());
     }
     fn simple(&self, method: Method, base: &str, path: &str, body: Option<Value>, reply: Value) {
         self.push(method, base, path, BTreeMap::new(), body, reply);
@@ -118,7 +123,7 @@ impl Transport for Wire {
                 .map(http::HeaderName::as_str)
                 .collect();
             names.sort_unstable();
-            let names_expected = if expected.body.is_some() {
+            let mut names_expected = if expected.body.is_some() {
                 vec![
                     "authorization",
                     "content-type",
@@ -128,6 +133,12 @@ impl Transport for Wire {
             } else {
                 vec!["authorization", "service-name", "user-agent"]
             };
+            // The workspace header appears only when this request expects it.
+            if let Some(workspace) = &expected.workspace {
+                names_expected.push("x-workspace-id");
+                assert_eq!(request.headers()["x-workspace-id"], workspace.as_str());
+                assert!(request.headers()["x-workspace-id"].is_sensitive());
+            }
             assert_eq!(names, names_expected);
             assert_eq!(request.headers().len(), names_expected.len());
             assert_eq!(
@@ -2059,6 +2070,49 @@ async fn all_47_vendor_operations_match_independent_wire_contracts_under_both_re
         wire.done();
     }
     assert_eq!(ids.len(), 47);
+}
+
+// Workspace scope per operation, derived from the pinned 5c22b41 documents.
+const WORKSPACE_SCOPE: &str =
+    include_str!("../../../contracts/vendor/pan-dev/5c22b41/red-team-workspace-scope.json");
+#[tokio::test]
+async fn workspace_header_is_sent_on_exactly_the_43_data_operations_that_declare_it() {
+    let scope: Value = serde_json::from_str(WORKSPACE_SCOPE).unwrap();
+    let declares: std::collections::BTreeMap<String, bool> = scope["planes"]["data"]["operations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| {
+            (
+                row["operationId"].as_str().unwrap().to_owned(),
+                row["workspaceHeader"].as_bool().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(declares.len(), 47);
+    assert_eq!(declares.values().filter(|declared| **declared).count(), 43);
+    let (client, wire, _) = clients(false);
+    let scoped = client.with_workspace("workspace-a").unwrap();
+    assert_eq!(scoped.workspace_id(), Some("workspace-a"));
+    assert_eq!(client.workspace_id(), None);
+    let cases = vendor_cases();
+    for case in &cases {
+        arm_vendor(&wire, case);
+        if declares[case["operationId"].as_str().unwrap()] {
+            wire.workspace("workspace-a");
+        }
+        call_vendor(&scoped, case, None)
+            .await
+            .unwrap_or_else(|e| panic!("{}: {e:?}", case["name"]));
+    }
+    // Returning to the default workspace restores the unscoped wire exactly.
+    let unscoped = scoped.without_workspace();
+    for case in &cases {
+        arm_vendor(&wire, case);
+        call_vendor(&unscoped, case, None).await.unwrap();
+    }
+    assert_eq!(wire.count(), cases.len() * 2);
+    wire.done();
 }
 
 const NEW_VENDOR_CALLS: &[(&str, &str)] = &[
