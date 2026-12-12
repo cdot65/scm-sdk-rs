@@ -22,7 +22,7 @@ use std::{
 };
 
 pub const PAN_DEV_WIRE: &str =
-    include_str!("../../../../contracts/vendor/pan-dev/5c22b41/wire-fixtures.json");
+    include_str!("../../../../contracts/spec-adoption/2026-12/wire-fixtures.json");
 
 /// Every fixture case of one pinned source.
 pub fn cases(corpus: &str, source: &str) -> Vec<Value> {
@@ -177,7 +177,10 @@ impl Transport for Wire {
             }
             assert_eq!(query, expected.query, "query of {}", expected.path);
             let headers = request.headers();
-            assert!(headers["authorization"].is_sensitive());
+            // OAuth planes send a bearer token; the runtime plane sends its own key header.
+            if let Some(authorization) = headers.get("authorization") {
+                assert!(authorization.is_sensitive());
+            }
             for (name, value) in &expected.headers {
                 assert_eq!(headers[name.as_str()], value.as_str(), "header {name}");
             }

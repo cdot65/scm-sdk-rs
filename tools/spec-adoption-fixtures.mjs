@@ -54,6 +54,11 @@ function sample(spec, input, mode, key, trail = []) {
   if (key && key in FIELD && (s.type === 'string' || !s.type)) return FIELD[key];
   if ('const' in s) return s.const;
   if (s.enum) return s.enum.find(value => value !== null) ?? null;
+  if (s.properties && s.anyOf && s.anyOf.every(branch => Object.keys(branch).join() === 'required')) {
+    // "At least one of": satisfy the first alternative.
+    const {anyOf, ...object} = s;
+    return sample(spec, {...object, required: [...(s.required ?? []), ...anyOf[0].required]}, mode, key, trail);
+  }
   const branches = s.anyOf || s.oneOf;
   if (branches) {
     const nullable = branches.some(branch => branch.type === 'null');
@@ -113,6 +118,23 @@ function sample(spec, input, mode, key, trail = []) {
   return mode === 'minimal' ? {} : {preserved: true};
 }
 
+// OpenAPI 3.0 `nullable` is not JSON Schema. Rewrite it so the independent
+// validator sees the same contract: the value, or null.
+function withoutNullable(node) {
+  if (Array.isArray(node)) return node.map(withoutNullable);
+  if (!node || typeof node !== 'object') return node;
+  const copy = Object.fromEntries(Object.entries(node).map(([key, value]) => [key, withoutNullable(value)]));
+  if (copy.nullable !== true) {
+    delete copy.nullable;
+    return copy;
+  }
+  delete copy.nullable;
+  if (Array.isArray(copy.enum) && !copy.enum.includes(null)) copy.enum = [...copy.enum, null];
+  const {description, title, ...rest} = copy;
+  return {...(description === undefined ? {} : {description}), ...(title === undefined ? {} : {title}),
+    anyOf: [rest, {type: 'null'}]};
+}
+
 function parameter(spec, value) {
   return value.$ref ? spec.components.parameters[value.$ref.split('/').at(-1)] : value;
 }
@@ -121,12 +143,12 @@ function wire(value) {
   return Array.isArray(value) ? value.map(String) : [String(value)];
 }
 
-const ledgerPath = new URL('contracts/vendor/pan-dev/5c22b41/adoption.json', root);
+const ledgerPath = new URL('contracts/spec-adoption/2026-12/adoption.json', root);
 const ledger = JSON.parse(fs.readFileSync(ledgerPath));
 const cases = [];
 const counts = {};
 for (const [source, operations] of Object.entries(ledger.operations)) {
-  const spec = yaml.load(fs.readFileSync(new URL(operations.source, root), 'utf8'));
+  const spec = withoutNullable(yaml.load(fs.readFileSync(new URL(operations.source, root), 'utf8')));
   const ajv = new Ajv2020({strict: false, allErrors: true, validateSchema: false});
   formats(ajv);
   const validate = (schema, value, label) => {
@@ -222,7 +244,7 @@ const pins = Object.fromEntries(Object.entries(ledger.operations).map(([source, 
 const text = JSON.stringify({schemaVersion: 1, sourceSha256: pins,
   source: 'Pinned upstream OpenAPI documents and independent AJV 2020; the adoption ledger supplies native call names only',
   cases}, null, 2) + '\n';
-const target = new URL('contracts/vendor/pan-dev/5c22b41/wire-fixtures.json', root);
+const target = new URL('contracts/spec-adoption/2026-12/wire-fixtures.json', root);
 if (process.argv.includes('--check')) {
   if (fs.readFileSync(target, 'utf8') !== text) throw Error('Independent wire fixture drift');
 } else fs.writeFileSync(target, text);

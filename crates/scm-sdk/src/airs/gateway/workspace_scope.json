@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "parameter": "workspace_id",
+  "plane": "control",
+  "officialOperationsDeclaring": {
+    "admin": 2,
+    "admin-in-path": 1,
+    "control": 80
+  },
+  "boundRoutes": 43,
+  "boundRoutesDeclaring": 43,
+  "routes": [
+    {
+      "method": "DELETE",
+      "path": "/configs/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/guardrails/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/mcp-servers/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/mcp-servers/{}/connections",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/policies/rate-limits/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/policies/usage-limits/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/providers/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/configs",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/configs/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/configs/{}/versions",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/guardrails/{}/mcp-servers",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/{}/capabilities",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/{}/connections",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/mcp-servers/{}/user-access",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/policies/rate-limits",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/policies/rate-limits/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/policies/usage-limits",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/policies/usage-limits/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/policies/usage-limits/{}/entities",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/providers",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "GET",
+      "path": "/providers/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/configs",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/guardrails",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/mcp-servers",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/mcp-servers/{}/test",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/policies/rate-limits",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/policies/usage-limits",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "POST",
+      "path": "/providers",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/configs/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/{}/mcp-servers",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/guardrails/{}/mcp-servers/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/{}/capabilities",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/mcp-servers/{}/user-access",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/policies/rate-limits/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/policies/usage-limits/{}",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/policies/usage-limits/{}/entities/{}/reset",
+      "workspaceId": true,
+      "required": true
+    },
+    {
+      "method": "PUT",
+      "path": "/providers/{}",
+      "workspaceId": true,
+      "required": true
+    }
+  ]
+}

@@ -16,6 +16,7 @@ identities are never modified:
 `--check` verifies the pins, the generated ledgers and the runtime graph.
 """
 import argparse
+import collections
 import copy
 import json
 import re
@@ -28,9 +29,10 @@ TYPESCRIPT = ROOT / "contracts/typescript.json"
 MODELS = ROOT / "crates/scm-sdk/src/models"
 PAN = "contracts/vendor/pan-dev/5c22b41"
 PAN_COMMIT = "5c22b415694b1375880dff5d25b33be15ace5265"
-CLONE_PREFIX = "adopted:5c22b41:"
-CLONE_ID = "s_pan5c22_fz_"
-LEDGER = ROOT / PAN / "adoption.json"
+CLONE_PREFIX = "adopted:2026-12:"
+CLONE_ID = "s_adopt2612_"
+ADOPTION = "contracts/spec-adoption/2026-12"
+LEDGER = ROOT / ADOPTION / "adoption.json"
 
 MS_DATA = "airs/model_security"
 SOURCES = {
@@ -144,7 +146,7 @@ DLP_PATCH_REQUESTS = {
 # Red Team keeps its 0.93.0 / 0.86.0 / 1.0.0 generation pins. The 5c22b41
 # documents differ from them only by the workspace scope reviewed here.
 WORKSPACE_HEADER = "x-workspace-id"
-RED_TEAM_SCOPE = ROOT / PAN / "red-team-workspace-scope.json"
+RED_TEAM_SCOPE = ROOT / "contracts/spec-adoption/2026-12/red-team-workspace-scope.json"
 RED_TEAM = {
     "data": ("openapi-specs/prisma-airs-redteam/data-plane/dp-openapi.yaml",
              "openapi-specs/prisma-airs-redteam/data-plane/dp-openapi.yaml", 47),
@@ -231,6 +233,40 @@ SOURCES.update({
     },
 })
 
+GW = "contracts/vendor/panw-ai-gateway/22c32c3"
+GATEWAY = "crates/scm-sdk/src/airs/gateway"
+SOURCES["ai-gateway"] = {
+    "pin": GW, "file": "openapi.yaml",
+    "prefix": "vendor:ai-gateway:22c32c3:", "ident": "s_gw22c32_",
+    "module": "gateway_official", "family": "gateway", "namespace": "airs::gateway",
+    "title": "official Prisma AIRS AI Gateway", "openapi": "3.0.0", "version": "3.0.0", "operations": 207,
+    "components": "reachable", "nullish": True, "contract": GATEWAY + "/official_contract.json", "client": GATEWAY,
+    # The other 195 operations keep the bindings recorded in
+    # contracts/native-gateway-bindings.json and the Portkey vendor ledgers.
+    "scope": "adopted_only",
+    # Named schemas compiled for typed integration configuration models.
+    "extra_components": ["OpenAIConfiguration", "AnthropicConfiguration"],
+    # Single members projected onto frozen models; their parents stay uncompiled.
+    "projection_fields": [("CreateIntegrationRequest", "tags"), ("UpdateIntegrationRequest", "tags")],
+    # Upstream publishes these without an operationId; the name is SDK-assigned
+    # and only the query contract is used.
+    "query_only": {"GET /integrations": "listIntegrations"},
+    "new": {
+        "GET /egress-allowlist": ("egress_allowlist", "AIGatewayEgressAllowlistClient", "list"),
+        "POST /egress-allowlist": ("egress_allowlist", "AIGatewayEgressAllowlistClient", "create"),
+        "GET /egress-allowlist/{egressAllowlistId}": ("egress_allowlist", "AIGatewayEgressAllowlistClient", "get"),
+        "PUT /egress-allowlist/{egressAllowlistId}": ("egress_allowlist", "AIGatewayEgressAllowlistClient", "update"),
+        "DELETE /egress-allowlist/{egressAllowlistId}": ("egress_allowlist", "AIGatewayEgressAllowlistClient", "delete"),
+        "POST /messages": ("runtime_messages", "RuntimeClient", "create_message"),
+        "POST /messages/count_tokens": ("runtime_messages", "RuntimeClient", "count_message_tokens"),
+        "POST /decisions": ("runtime_messages", "RuntimeClient", "create_decisions"),
+        "GET /workspaces": ("workspace_service", "WorkspaceServiceClient", "list"),
+        "POST /workspaces": ("workspace_service", "WorkspaceServiceClient", "create"),
+        "GET /workspaces/{id}": ("workspace_service", "WorkspaceServiceClient", "get"),
+        "PUT /workspaces/{id}": ("workspace_service", "WorkspaceServiceClient", "update"),
+    },
+}
+
 # Typed views added to frozen response models: (frozen root, source, upstream schema, fields).
 RESPONSE_PROJECTIONS = (
     ("ScanBaseResponseSchema", "model-security-dp", "ScanBaseResponseSchema",
@@ -245,6 +281,8 @@ RESPONSE_PROJECTIONS = (
 # Request fields added to strict frozen request roots through a versioned clone.
 REQUEST_PROJECTIONS = (
     ("CustomRuleCreateRequestSchema", "model-security-mgmt", "CustomRuleCreateRequestSchema", ("artifact_type",)),
+    ("GatewayIntegrationCreateRequestSchema", "ai-gateway", "CreateIntegrationRequest", ("tags",)),
+    ("GatewayIntegrationUpdateRequestSchema", "ai-gateway", "UpdateIntegrationRequest", ("tags",)),
 )
 # Fields the frozen response root requires but the current specification no longer
 # does. Requests keep the frozen requirement; a response may omit the field, and
@@ -253,6 +291,16 @@ RESPONSE_PRESENCE_WAIVERS = (
     ("ModelSecurityRuleResponseSchema", "model-security-mgmt", "ModelSecurityRuleResponseSchema",
      ("editable_fields", "constant_values", "default_values")),
 )
+# Frozen refinements whose clones reuse the original's reviewed binding
+# (`nonempty_object` on the integration update request).
+CLONED_SEMANTICS = {"s006366"}
+
+
+def semantic_aliases():
+    """Cloned semantic nodes and the frozen originals whose bindings they reuse."""
+    return {CLONE_ID + sid: sid for sid in sorted(CLONED_SEMANTICS)}
+
+
 # Frozen closed discriminated unions that must not fail a whole response when the
 # service adds a variant: (frozen union root, response roots that validate through it).
 # Request validation keeps using the closed frozen roots.
@@ -429,6 +477,53 @@ def red_team_scope():
             "liveAcceptance": "Not established; no tenant was exercised."}
 
 
+GATEWAY_SCOPE = ROOT / "crates/scm-sdk/src/airs/gateway/workspace_scope.json"
+GATEWAY_PLANES = {"https://api.apps.paloaltonetworks.com/ai_gw/v2": "control",
+                  "https://api.apps.paloaltonetworks.com/ai_gw/admin/v2": "admin",
+                  "https://api.apps.paloaltonetworks.com/ai_gw": "admin-in-path",
+                  "https://api.sase.paloaltonetworks.com/airs/workspace/v1": "workspace"}
+
+
+def gateway_workspace_scope(source):
+    """Which existing control-plane routes take the `workspace_id` query.
+
+    The official document declares the parameter on 83 operations, 80 of them on
+    the control plane, where it is required. Every control-plane route the SDK
+    already binds is listed with that fact, so a client can add the caller's
+    selected workspace exactly where upstream declares the parameter. Admin
+    routes declare it only as an optional list filter, which their own options
+    carry.
+    """
+    def shape(path):
+        return re.sub(r"\{[^}]*\}", "{}", path)
+    official, declaring = {}, collections.Counter()
+    for method, path, op, inherited in source.ops:
+        servers = op.get("servers") or source.spec["paths"][path].get("servers")
+        plane = GATEWAY_PLANES[servers[0]["url"]] if servers else "gateway"
+        declared = [vo.parameter(source.spec, value) for value in list(inherited) + op.get("parameters", [])]
+        scoped = [p for p in declared if p["in"] == "query" and p["name"] == "workspace_id"]
+        if scoped:
+            declaring[plane] += 1
+        if plane != "control":
+            continue
+        key = (method, shape(path))
+        if key in official:
+            raise ValueError("Official control-plane routes collide: " + str(key))
+        official[key] = {"declared": bool(scoped), "required": bool(scoped and scoped[0].get("required"))}
+    routes = {}
+    for row in json.loads((ROOT / "contracts/native-gateway-bindings.json").read_text())["operations"]:
+        key = (row["method"], shape(row["route"]))
+        if row["plane"] not in ("gateway_data", "gateway_data_or_admin") or key not in official:
+            continue
+        routes[key] = {"method": row["method"], "path": key[1], "workspaceId": official[key]["declared"],
+                       "required": official[key]["required"]}
+    rows = [routes[key] for key in sorted(routes)]
+    return {"schemaVersion": 1, "parameter": "workspace_id", "plane": "control",
+            "officialOperationsDeclaring": dict(sorted(declaring.items())),
+            "boundRoutes": len(rows), "boundRoutesDeclaring": sum(row["workspaceId"] for row in rows),
+            "routes": rows}
+
+
 def pinned(config):
     """Return the parsed document after proving the committed bytes are the reviewed pin."""
     pin = json.loads((ROOT / config["pin"] / "source.json").read_text())
@@ -490,14 +585,50 @@ class Source:
                 roots, meta = vo.compile_operation(self.compiler, self.spec, self.prefix, method, path, op, inherited)
                 self.roots.update(roots)
                 self.meta[op["operationId"]] = meta
+        for component in config.get("extra_components", ()):
+            self.compiler.component(component)
+        self.query_only = {}
+        for method, path, op, inherited in self.ops:
+            assigned = config.get("query_only", {}).get(method + " " + path)
+            if assigned is None:
+                continue
+            if "operationId" in op or assigned in self.meta:
+                raise ValueError("SDK-assigned operation name is no longer needed or collides: " + assigned)
+            declared = [vo.parameter(self.spec, value) for value in list(inherited) + op.get("parameters", [])]
+            query = {p["name"]: p["schema"] for p in declared if p["in"] == "query"}
+            root = self.prefix + assigned + ":query"
+            self.roots[root] = self.compiler.compile(
+                {"type": "object", "properties": query, "additionalProperties": False,
+                 "required": [p["name"] for p in declared if p["in"] == "query" and p.get("required")]},
+                "#/operations/" + assigned + "/query")
+            self.query_only[assigned] = {"method": method, "path": path, "querySchema": root,
+                                         "queryKinds": {key: vo.scalar_kind(self.spec, value) for key, value in query.items()}}
+        # One member of an otherwise uncompiled schema, as an optional view.
+        self.projected = {}
+        for component, field in config.get("projection_fields", ()):
+            declared = schemas[component]
+            pointer = f"#/components/schemas/{component}/properties/{field}"
+            self.projected[(component, field)] = self.compiler.compile(declared["properties"][field], pointer)
         self.compiler.verify()
         self.components = {component: self.compiler.ident("#/components/schemas/" + component) for component in schemas
                            if self.compiler.ident("#/components/schemas/" + component) in self.compiler.nodes}
         self.roots.update({self.prefix + component: sid for component, sid in self.components.items()})
+        # Inline object bodies and responses get a typed model named after their operation.
+        self.inline = {}
+        for operation, meta in self.meta.items():
+            for part, suffix in (("requestSchema", "Request"), ("responseSchema", "Response")):
+                sid = self.roots.get(meta[part]) if meta[part] else None
+                if sid and sid not in self.components.values() and self.compiler.nodes[sid]["kind"] == "ZodObject":
+                    name = operation[:1].upper() + operation[1:] + suffix
+                    if name in self.components or name in self.inline:
+                        raise ValueError("Inline model name collides: " + name)
+                    self.inline[name] = sid
         self.generator = None
         self.model_nodes = typed_view(self.compiler.nodes)
 
     def property_schema(self, component, field):
+        if (component, field) in self.projected:
+            return self.projected[(component, field)]
         node = self.compiler.nodes[self.components[component]]
         if node["kind"] != "ZodObject" or field not in node["properties"]:
             raise ValueError(f"Upstream schema {component} does not declare {field}")
@@ -508,7 +639,7 @@ class Source:
         inventory = {"schemas": {"definitions": self.model_nodes, "roots": []}, "exports": [
             {"name": component, "kind": "schema", "schema": {"$ref": sid},
              "classification": {"namespace": self.config["namespace"]}}
-            for component, sid in self.components.items()]}
+            for component, sid in {**self.components, **self.inline}.items()]}
         self.generator = generator_class(inventory)
         text = self.generator.generate(self.config["family"])[MODELS / "generated.rs"]
         for old, new in ((",JsonObject", ""), ("frozen schema", "vendor schema"),
@@ -531,7 +662,7 @@ class Overlay:
         if len(set(idents)) != len(idents) or any(a != b and a.startswith(b) for a in idents for b in idents):
             raise ValueError("Vendor schema identity namespaces overlap")
         # Frozen nodes whose validation must change, with their complete ancestors.
-        changed = {self.frozen[name] for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
+        changed = {self.target(name) for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
         for name, _ in RESPONSE_OPEN_UNIONS:
             union = self.baseline[self.frozen[name]]
             if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
@@ -543,13 +674,17 @@ class Overlay:
             if expanded == closure:
                 break
             closure = expanded
-        if any(self.baseline[sid]["kind"] in ("ZodDefault", "ZodEffects") for sid in closure):
-            raise ValueError("Cloned frozen closure needs a reviewed semantic alias")
+        # A cloned refinement keeps its original's reviewed semantic binding.
+        self.semantic = {CLONE_ID + sid: sid for sid in sorted(closure)
+                         if self.baseline[sid]["kind"] in ("ZodDefault", "ZodEffects")}
+        if set(self.semantic.values()) - CLONED_SEMANTICS:
+            raise ValueError("Cloned frozen closure needs a reviewed semantic alias: "
+                             + str(sorted(set(self.semantic.values()) - CLONED_SEMANTICS)))
         self.mapping = {sid: CLONE_ID + sid for sid in sorted(closure)}
         self.clone_roots = {CLONE_PREFIX + name: self.mapping[sid] for name, sid in self.frozen.items() if sid in closure}
         self.clone_nodes = {}
         for name, source, upstream, fields in RESPONSE_PRESENCE_WAIVERS:
-            frozen, current = self.baseline[self.frozen[name]], self.sources[source].spec["components"]["schemas"][upstream]
+            frozen, current = self.baseline[self.target(name)], self.sources[source].spec["components"]["schemas"][upstream]
             for field in fields:
                 if frozen["properties"][field].get("inputPresence") != "rejects" or field in current.get("required", []):
                     raise ValueError(f"Presence waiver is not justified by the pinned specification: {name}.{field}")
@@ -558,9 +693,18 @@ class Overlay:
                                              "responseOnly": True}
         for name, source, upstream, fields in REQUEST_PROJECTIONS + RESPONSE_PROJECTIONS:
             for field in fields:
-                if field in self.baseline[self.frozen[name]]["properties"]:
+                if field in self.baseline[self.target(name)]["properties"]:
                     raise ValueError(f"Frozen schema already declares {name}.{field}")
                 self.sources[source].property_schema(upstream, field)
+
+    def target(self, name):
+        """The object node of a frozen root, behind any refinement or presence wrapper."""
+        sid = self.frozen[name]
+        while self.baseline[sid]["kind"] in ("ZodEffects", "ZodDefault", "ZodOptional", "ZodNullable"):
+            sid = self.baseline[sid]["inner"]["$ref"]
+        if self.baseline[sid]["kind"] != "ZodObject":
+            raise ValueError("Frozen root is not an object: " + name)
+        return sid
 
     # -- validation graph -------------------------------------------------
     def nodes(self):
@@ -601,12 +745,12 @@ class Overlay:
             result["nodes"][clone] = remap(graph["nodes"][sid], self.mapping)
         result["nodes"].update(copy.deepcopy(self.clone_nodes))
         for name, _, _, fields in RESPONSE_PRESENCE_WAIVERS:
-            properties = result["nodes"][self.mapping[self.frozen[name]]]["properties"]
+            properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
                 wrapper = CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
                 properties[field] = {**properties[field], "schema": {"$ref": wrapper}, "inputPresence": "accepts"}
         for name, source, upstream, fields in REQUEST_PROJECTIONS:
-            properties = result["nodes"][self.mapping[self.frozen[name]]]["properties"]
+            properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
                 child, wrapper = self.optional(self.sources[source].property_schema(upstream, field), result["nodes"])
                 if wrapper is not None:
@@ -640,7 +784,7 @@ class Overlay:
         additions = []
         for kind, rows in (("response", RESPONSE_PROJECTIONS), ("request", REQUEST_PROJECTIONS)):
             for name, source, upstream, fields in rows:
-                sid = self.frozen[name]
+                sid = self.target(name)
                 generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
                 for field in fields:
                     child, wrapper = self.optional(self.sources[source].property_schema(upstream, field), generator.nodes)
@@ -650,7 +794,7 @@ class Overlay:
                     additions.append({"frozenSchema": sid, "frozenRoot": name, "field": field, "kind": kind,
                                       "source": source, "upstreamSchema": upstream})
         for name, _, _, fields in RESPONSE_PRESENCE_WAIVERS:
-            sid = self.frozen[name]
+            sid = self.target(name)
             generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
             for field in fields:
                 generator.nodes[sid]["properties"][field]["responsePresenceWaiver"] = True
@@ -685,7 +829,9 @@ class Overlay:
             existing = self.existing_bindings(source)
             rows = []
             for method, path, op, _ in source.ops:
-                key, operation = method + " " + path, op["operationId"]
+                key, operation = method + " " + path, op.get("operationId")
+                if key not in source.config["new"] and source.config.get("scope") == "adopted_only":
+                    continue
                 meta = source.meta.get(operation, {})
                 row = {"operationId": operation, "method": method, "path": path,
                        "deprecated": bool(op.get("deprecated")),
@@ -721,7 +867,7 @@ class Overlay:
                     raise ValueError(f"Upstream operation has no reviewed disposition: {name} {key}")
                 rows.append(row)
             result[name] = {"source": source.row["path"], "sourceSha256": source.row["sha256"],
-                            "operationCount": len(rows),
+                            "upstreamOperationCount": len(source.ops), "operationCount": len(rows),
                             "newOperations": sum(row["binding"] == "vendor" for row in rows),
                             "implemented": sum(row["implemented"] for row in rows), "operations": rows}
         return result
@@ -731,9 +877,13 @@ class Overlay:
         result = {}
         for source in self.sources.values():
             new = {op["operationId"] for method, path, op, _ in source.ops if method + " " + path in source.config["new"]}
+            if not new:
+                continue
             result[ROOT / source.config["contract"]] = {
                 operation: {"queryKinds": meta["queryKinds"], "querySchema": meta["querySchema"]}
-                for operation, meta in sorted(source.meta.items()) if operation in new and meta["queryKinds"]}
+                for operation, meta in sorted({**source.meta, **source.query_only}.items())
+                if (operation in new or operation in source.query_only) and meta["queryKinds"]}
+        result[GATEWAY_SCOPE] = gateway_workspace_scope(self.sources["ai-gateway"])
         return result
 
     def ledger(self):

@@ -18430,7 +18430,7 @@ impl CustomRuleCreateRequest {
     pub fn builder() -> CustomRuleCreateRequestBuilder {
         CustomRuleCreateRequestBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s_pan5c22_fz_s009696";
+    pub const SCHEMA: &'static str = "s_adopt2612_s009696";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -27098,7 +27098,7 @@ impl DataProfileResponse {
     pub fn builder() -> DataProfileResponseBuilder {
         DataProfileResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s_pan5c22_fz_s008557";
+    pub const SCHEMA: &'static str = "s_adopt2612_s008557";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -115607,35 +115607,84 @@ impl fmt::Debug for GatewayIntegrationConfigurations {
 }
 
 /// Native typed contract for frozen schema `s006351`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct GatewayIntegrationCreateRequest {
-    #[serde(rename = "organisation_id")]
     pub organisation_id: String,
-    #[serde(rename = "workspace_id", default)]
     pub workspace_id: Optional<String>,
-    #[serde(rename = "ai_provider_id")]
     pub ai_provider_id: String,
-    #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "slug")]
     pub slug: String,
-    #[serde(rename = "description", default)]
     pub description: Optional<String>,
-    #[serde(rename = "configurations", default)]
     pub configurations: Optional<GatewayIntegrationCreateRequestConfigurations>,
-    #[serde(rename = "key", default)]
     pub key: Optional<String>,
-    #[serde(rename = "secret_mappings", default)]
     pub secret_mappings: Optional<Vec<GatewaySecretMapping>>,
-    #[serde(rename = "create_default_provider", default)]
     pub create_default_provider: Optional<bool>,
-    #[serde(rename = "default_provider_slug", default)]
     pub default_provider_slug: Optional<String>,
-    #[serde(rename = "pricing_adjustments", default)]
     pub pricing_adjustments: Patch<GatewayIntegrationCreateRequestPricingAdjustments>,
-    #[serde(flatten)]
+    pub tags: Patch<TypedMap<String>>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for GatewayIntegrationCreateRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut tags: Patch<TypedMap<String>> = Default::default();
+        if let Some(value) = raw.remove("tags") {
+            match crate::json_decode::from_value::<Patch<TypedMap<String>>>(value.clone()) {
+                Ok(value) => tags = value,
+                Err(_) => {
+                    raw.insert("tags".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "organisation_id")]
+            organisation_id: String,
+            #[serde(rename = "workspace_id", default)]
+            workspace_id: Optional<String>,
+            #[serde(rename = "ai_provider_id")]
+            ai_provider_id: String,
+            #[serde(rename = "name")]
+            name: String,
+            #[serde(rename = "slug")]
+            slug: String,
+            #[serde(rename = "description", default)]
+            description: Optional<String>,
+            #[serde(rename = "configurations", default)]
+            configurations: Optional<GatewayIntegrationCreateRequestConfigurations>,
+            #[serde(rename = "key", default)]
+            key: Optional<String>,
+            #[serde(rename = "secret_mappings", default)]
+            secret_mappings: Optional<Vec<GatewaySecretMapping>>,
+            #[serde(rename = "create_default_provider", default)]
+            create_default_provider: Optional<bool>,
+            #[serde(rename = "default_provider_slug", default)]
+            default_provider_slug: Optional<String>,
+            #[serde(rename = "pricing_adjustments", default)]
+            pricing_adjustments: Patch<GatewayIntegrationCreateRequestPricingAdjustments>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            organisation_id: baseline.organisation_id,
+            workspace_id: baseline.workspace_id,
+            ai_provider_id: baseline.ai_provider_id,
+            name: baseline.name,
+            slug: baseline.slug,
+            description: baseline.description,
+            configurations: baseline.configurations,
+            key: baseline.key,
+            secret_mappings: baseline.secret_mappings,
+            create_default_provider: baseline.create_default_provider,
+            default_provider_slug: baseline.default_provider_slug,
+            pricing_adjustments: baseline.pricing_adjustments,
+            tags,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for GatewayIntegrationCreateRequest {
     fn serialize<S: serde::Serializer>(
@@ -115694,7 +115743,13 @@ impl Serialize for GatewayIntegrationCreateRequest {
         if !self.pricing_adjustments.is_unset() {
             map.serialize_entry("pricing_adjustments", &self.pricing_adjustments)?;
         }
+        if !self.tags.is_unset() {
+            map.serialize_entry("tags", &self.tags)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "tags" && !self.tags.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -115704,7 +115759,7 @@ impl GatewayIntegrationCreateRequest {
     pub fn builder() -> GatewayIntegrationCreateRequestBuilder {
         GatewayIntegrationCreateRequestBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s006351";
+    pub const SCHEMA: &'static str = "s_adopt2612_s006351";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -115723,6 +115778,7 @@ pub struct GatewayIntegrationCreateRequestBuilder {
     create_default_provider: Optional<bool>,
     default_provider_slug: Optional<String>,
     pricing_adjustments: Patch<GatewayIntegrationCreateRequestPricingAdjustments>,
+    tags: Patch<TypedMap<String>>,
     extensions: Extensions<JsonValue>,
 }
 impl GatewayIntegrationCreateRequestBuilder {
@@ -115780,6 +115836,10 @@ impl GatewayIntegrationCreateRequestBuilder {
         self.pricing_adjustments = value;
         self
     }
+    pub fn tags(mut self, value: Patch<TypedMap<String>>) -> Self {
+        self.tags = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -115806,6 +115866,7 @@ impl GatewayIntegrationCreateRequestBuilder {
             create_default_provider: self.create_default_provider,
             default_provider_slug: self.default_provider_slug,
             pricing_adjustments: self.pricing_adjustments,
+            tags: self.tags,
             extensions: self.extensions,
         })
     }
@@ -116960,23 +117021,60 @@ impl fmt::Debug for GatewayIntegrationPricingAdjustments {
 }
 
 /// Native typed contract for frozen schema `s006366`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct GatewayIntegrationUpdateRequest {
-    #[serde(rename = "name", default)]
     pub name: Optional<String>,
-    #[serde(rename = "description", default)]
     pub description: Optional<String>,
-    #[serde(rename = "configurations", default)]
     pub configurations: Optional<GatewayIntegrationUpdateRequestConfigurations>,
-    #[serde(rename = "key", default)]
     pub key: Optional<String>,
-    #[serde(rename = "secret_mappings", default)]
     pub secret_mappings: Optional<Vec<GatewaySecretMapping>>,
-    #[serde(rename = "pricing_adjustments", default)]
     pub pricing_adjustments: Patch<GatewayIntegrationCreateRequestPricingAdjustments>,
-    #[serde(flatten)]
+    pub tags: Patch<TypedMap<String>>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for GatewayIntegrationUpdateRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut tags: Patch<TypedMap<String>> = Default::default();
+        if let Some(value) = raw.remove("tags") {
+            match crate::json_decode::from_value::<Patch<TypedMap<String>>>(value.clone()) {
+                Ok(value) => tags = value,
+                Err(_) => {
+                    raw.insert("tags".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "name", default)]
+            name: Optional<String>,
+            #[serde(rename = "description", default)]
+            description: Optional<String>,
+            #[serde(rename = "configurations", default)]
+            configurations: Optional<GatewayIntegrationUpdateRequestConfigurations>,
+            #[serde(rename = "key", default)]
+            key: Optional<String>,
+            #[serde(rename = "secret_mappings", default)]
+            secret_mappings: Optional<Vec<GatewaySecretMapping>>,
+            #[serde(rename = "pricing_adjustments", default)]
+            pricing_adjustments: Patch<GatewayIntegrationCreateRequestPricingAdjustments>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            name: baseline.name,
+            description: baseline.description,
+            configurations: baseline.configurations,
+            key: baseline.key,
+            secret_mappings: baseline.secret_mappings,
+            pricing_adjustments: baseline.pricing_adjustments,
+            tags,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for GatewayIntegrationUpdateRequest {
     fn serialize<S: serde::Serializer>(
@@ -117019,7 +117117,13 @@ impl Serialize for GatewayIntegrationUpdateRequest {
         if !self.pricing_adjustments.is_unset() {
             map.serialize_entry("pricing_adjustments", &self.pricing_adjustments)?;
         }
+        if !self.tags.is_unset() {
+            map.serialize_entry("tags", &self.tags)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "tags" && !self.tags.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -117029,7 +117133,7 @@ impl GatewayIntegrationUpdateRequest {
     pub fn builder() -> GatewayIntegrationUpdateRequestBuilder {
         GatewayIntegrationUpdateRequestBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s006366";
+    pub const SCHEMA: &'static str = "s_adopt2612_s006366";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -117042,6 +117146,7 @@ pub struct GatewayIntegrationUpdateRequestBuilder {
     key: Optional<String>,
     secret_mappings: Optional<Vec<GatewaySecretMapping>>,
     pricing_adjustments: Patch<GatewayIntegrationCreateRequestPricingAdjustments>,
+    tags: Patch<TypedMap<String>>,
     extensions: Extensions<JsonValue>,
 }
 impl GatewayIntegrationUpdateRequestBuilder {
@@ -117075,6 +117180,10 @@ impl GatewayIntegrationUpdateRequestBuilder {
         self.pricing_adjustments = value;
         self
     }
+    pub fn tags(mut self, value: Patch<TypedMap<String>>) -> Self {
+        self.tags = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -117087,6 +117196,7 @@ impl GatewayIntegrationUpdateRequestBuilder {
             key: self.key,
             secret_mappings: self.secret_mappings,
             pricing_adjustments: self.pricing_adjustments,
+            tags: self.tags,
             extensions: self.extensions,
         })
     }
@@ -156791,7 +156901,7 @@ impl ModelSecurityRuleResponse {
     pub fn builder() -> ModelSecurityRuleResponseBuilder {
         ModelSecurityRuleResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s_pan5c22_fz_s010183";
+    pub const SCHEMA: &'static str = "s_adopt2612_s010183";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -158881,7 +158991,7 @@ impl PageDataProfileResponse {
     pub fn builder() -> PageDataProfileResponseBuilder {
         PageDataProfileResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s_pan5c22_fz_s008595";
+    pub const SCHEMA: &'static str = "s_adopt2612_s008595";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }

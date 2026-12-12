@@ -8,7 +8,7 @@
     "tools/portkey-mcp-tags.mjs": "c576a569cacdd67c4b5fb94261ea5102893b14520be3bcf3693606da798873c8",
     "contracts/vendor/portkey-mcp-tags/8e5da0e/contract.json": "05fbd232db231d88c5fed9975ec00de90c88be634116adfba9ab85375ee9ce68",
     "crates/scm-sdk/src/airs/gateway/mcp_integrations.rs": "5c371e2f73e0358d78e8806606181c597b08bd2c7dc835f8078241f4001132b5",
-    "crates/scm-sdk/src/airs/gateway/mcp_servers.rs": "a9c55767e9a258eafdc2d9d3958e37e338f84e9a32c3696e056f9ccd0340ac64",
+    "crates/scm-sdk/src/airs/gateway/mcp_servers.rs": "0557758b74e61b97f2fc0d89d4efa965b5cbaab695d848672209ba6be1d2d2bd",
     "crates/scm-sdk/tests/portkey_mcp_tags_contracts.rs": "e10614a54aff1e7662d77d16daadb36326cca11faeac2ce1c553ac0f45075fac",
     "crates/scm-sdk/tests/portkey_mcp_tags_models.rs": "74ae131f3b5c252b58928dbce667d75b92c446a82e774bbc4885622b1cf1c005"
   },

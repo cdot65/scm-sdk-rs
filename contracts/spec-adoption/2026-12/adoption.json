@@ -44,17 +44,29 @@
       "modelModule": "crates/scm-sdk/src/models/dlp_api_v1.rs",
       "compiledNodes": 570,
       "namedSchemas": 19
+    },
+    "ai-gateway": {
+      "repository": "https://github.com/PaloAltoNetworks/openapi",
+      "commit": "22c32c31246fc6c6e92d4b467f65e4450af73f62",
+      "path": "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
+      "sha256": "7ec17b413096044976069f55ebc6bfa2fcffa369e0a9964fcada974b9b384cfe",
+      "apiVersion": "3.0.0",
+      "rootPrefix": "vendor:ai-gateway:22c32c3:",
+      "modelModule": "crates/scm-sdk/src/models/gateway_official.rs",
+      "compiledNodes": 558,
+      "namedSchemas": 34
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "c5da0fda52943f322120d52dec3d3012eedbdda78713c65eabccca4937b6cdbe",
-    "tools/vendor_openapi.py": "fc3442d2b9ecc02468e043dbc1da052cdb62f7889d9165123ff46901db272cfb"
+    "tools/spec_adoption.py": "d25b3cc78b075e67474ee8fce8a4df3886c66632c41fb0680cfc0a543953c90a",
+    "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
   "operations": {
     "model-security-dp": {
       "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-model-security/dataplane/data-plane.yml",
       "sourceSha256": "a4420bf5fedbf6f4d3d1b397311da653ba590e3c47189aab1448b787e9df4921",
+      "upstreamOperationCount": 27,
       "operationCount": 27,
       "newOperations": 9,
       "implemented": 27,
@@ -565,6 +577,7 @@
     "model-security-mgmt": {
       "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-model-security/management/mgmt-plane.yml",
       "sourceSha256": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce",
+      "upstreamOperationCount": 35,
       "operationCount": 35,
       "newOperations": 12,
       "implemented": 35,
@@ -1220,6 +1233,7 @@
     "dlp-v2": {
       "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/dlp/dlp-api-spec-v2.yaml",
       "sourceSha256": "9382020efb603409baee6549b1ddeeabcbb023a09db2ef63a23b84ea034ce29a",
+      "upstreamOperationCount": 52,
       "operationCount": 52,
       "newOperations": 32,
       "implemented": 52,
@@ -2251,6 +2265,7 @@
     "dlp-v1": {
       "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/dlp/dlp-api-spec.yaml",
       "sourceSha256": "29d8650bdbd8c1e3f694efde992e28ce1416019eced8ef9772d425000fa240a6",
+      "upstreamOperationCount": 5,
       "operationCount": 5,
       "newOperations": 5,
       "implemented": 5,
@@ -2367,45 +2382,384 @@
           "liveAcceptance": "unverified"
         }
       ]
+    },
+    "ai-gateway": {
+      "source": "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
+      "sourceSha256": "7ec17b413096044976069f55ebc6bfa2fcffa369e0a9964fcada974b9b384cfe",
+      "upstreamOperationCount": 207,
+      "operationCount": 12,
+      "newOperations": 12,
+      "implemented": 12,
+      "operations": [
+        {
+          "operationId": "createDecisions",
+          "method": "POST",
+          "path": "/decisions",
+          "deprecated": false,
+          "headerParameters": [
+            {
+              "name": "x-portkey-trace-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-parent-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-name",
+              "required": false
+            },
+            {
+              "name": "x-portkey-metadata",
+              "required": false
+            }
+          ],
+          "binding": "vendor",
+          "nativeClass": "RuntimeClient",
+          "nativeMethod": "create_decisions",
+          "source": "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createDecisions:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createDecisions:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listEgressAllowlist",
+          "method": "GET",
+          "path": "/egress-allowlist",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": "vendor:ai-gateway:22c32c3:listEgressAllowlist:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:listEgressAllowlist:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createEgressAllowlistEntry",
+          "method": "POST",
+          "path": "/egress-allowlist",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createEgressAllowlistEntry:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getEgressAllowlistEntry",
+          "method": "GET",
+          "path": "/egress-allowlist/{egressAllowlistId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:getEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateEgressAllowlistEntry",
+          "method": "PUT",
+          "path": "/egress-allowlist/{egressAllowlistId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:updateEgressAllowlistEntry:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:updateEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteEgressAllowlistEntry",
+          "method": "DELETE",
+          "path": "/egress-allowlist/{egressAllowlistId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:deleteEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createMessage",
+          "method": "POST",
+          "path": "/messages",
+          "deprecated": false,
+          "headerParameters": [
+            {
+              "name": "x-portkey-trace-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-parent-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-name",
+              "required": false
+            },
+            {
+              "name": "x-portkey-metadata",
+              "required": false
+            }
+          ],
+          "binding": "vendor",
+          "nativeClass": "RuntimeClient",
+          "nativeMethod": "create_message",
+          "source": "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createMessage:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createMessage:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "countMessageTokens",
+          "method": "POST",
+          "path": "/messages/count_tokens",
+          "deprecated": false,
+          "headerParameters": [
+            {
+              "name": "x-portkey-trace-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-parent-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-name",
+              "required": false
+            },
+            {
+              "name": "x-portkey-metadata",
+              "required": false
+            }
+          ],
+          "binding": "vendor",
+          "nativeClass": "RuntimeClient",
+          "nativeMethod": "count_message_tokens",
+          "source": "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:countMessageTokens:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:countMessageTokens:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listWorkspaces",
+          "method": "GET",
+          "path": "/workspaces",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": "vendor:ai-gateway:22c32c3:listWorkspaces:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:listWorkspaces:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createWorkspace",
+          "method": "POST",
+          "path": "/workspaces",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createWorkspace:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createWorkspace:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getWorkspace",
+          "method": "GET",
+          "path": "/workspaces/{id}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:getWorkspace:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateWorkspace",
+          "method": "PUT",
+          "path": "/workspaces/{id}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:updateWorkspace:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:updateWorkspace:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        }
+      ]
     }
   },
   "frozenClones": {
-    "rootPrefix": "adopted:5c22b41:",
+    "rootPrefix": "adopted:2026-12:",
     "roots": {
-      "adopted:5c22b41:AdvancedDataProfileRequestSchema": "s_pan5c22_fz_s008540",
-      "adopted:5c22b41:CustomRuleCreateRequestSchema": "s_pan5c22_fz_s009696",
-      "adopted:5c22b41:DataProfilePatchRequestSchema": "s_pan5c22_fz_s008548",
-      "adopted:5c22b41:DataProfileResponseSchema": "s_pan5c22_fz_s008557",
-      "adopted:5c22b41:DetectionRuleSchema": "s_pan5c22_fz_s008539",
-      "adopted:5c22b41:ListModelSecurityRuleInstancesResponseSchema": "s_pan5c22_fz_s010258",
-      "adopted:5c22b41:ListModelSecurityRulesResponseSchema": "s_pan5c22_fz_s010203",
-      "adopted:5c22b41:ModelSecurityRuleInstanceResponseSchema": "s_pan5c22_fz_s010206",
-      "adopted:5c22b41:ModelSecurityRuleResponseSchema": "s_pan5c22_fz_s010183",
-      "adopted:5c22b41:PageDataProfileResponseSchema": "s_pan5c22_fz_s008595"
+      "adopted:2026-12:AdvancedDataProfileRequestSchema": "s_adopt2612_s008540",
+      "adopted:2026-12:CustomRuleCreateRequestSchema": "s_adopt2612_s009696",
+      "adopted:2026-12:DataProfilePatchRequestSchema": "s_adopt2612_s008548",
+      "adopted:2026-12:DataProfileResponseSchema": "s_adopt2612_s008557",
+      "adopted:2026-12:DetectionRuleSchema": "s_adopt2612_s008539",
+      "adopted:2026-12:GatewayIntegrationCreateRequestSchema": "s_adopt2612_s006351",
+      "adopted:2026-12:GatewayIntegrationUpdateRequestSchema": "s_adopt2612_s006366",
+      "adopted:2026-12:ListModelSecurityRuleInstancesResponseSchema": "s_adopt2612_s010258",
+      "adopted:2026-12:ListModelSecurityRulesResponseSchema": "s_adopt2612_s010203",
+      "adopted:2026-12:ModelSecurityRuleInstanceResponseSchema": "s_adopt2612_s010206",
+      "adopted:2026-12:ModelSecurityRuleResponseSchema": "s_adopt2612_s010183",
+      "adopted:2026-12:PageDataProfileResponseSchema": "s_adopt2612_s008595"
     },
     "nodes": {
-      "s008539": "s_pan5c22_fz_s008539",
-      "s008540": "s_pan5c22_fz_s008540",
-      "s008543": "s_pan5c22_fz_s008543",
-      "s008548": "s_pan5c22_fz_s008548",
-      "s008554": "s_pan5c22_fz_s008554",
-      "s008555": "s_pan5c22_fz_s008555",
-      "s008556": "s_pan5c22_fz_s008556",
-      "s008557": "s_pan5c22_fz_s008557",
-      "s008590": "s_pan5c22_fz_s008590",
-      "s008591": "s_pan5c22_fz_s008591",
-      "s008592": "s_pan5c22_fz_s008592",
-      "s008595": "s_pan5c22_fz_s008595",
-      "s008597": "s_pan5c22_fz_s008597",
-      "s009696": "s_pan5c22_fz_s009696",
-      "s010183": "s_pan5c22_fz_s010183",
-      "s010203": "s_pan5c22_fz_s010203",
-      "s010205": "s_pan5c22_fz_s010205",
-      "s010206": "s_pan5c22_fz_s010206",
-      "s010241": "s_pan5c22_fz_s010241",
-      "s010242": "s_pan5c22_fz_s010242",
-      "s010258": "s_pan5c22_fz_s010258",
-      "s010260": "s_pan5c22_fz_s010260"
+      "s006351": "s_adopt2612_s006351",
+      "s006366": "s_adopt2612_s006366",
+      "s006367": "s_adopt2612_s006367",
+      "s008539": "s_adopt2612_s008539",
+      "s008540": "s_adopt2612_s008540",
+      "s008543": "s_adopt2612_s008543",
+      "s008548": "s_adopt2612_s008548",
+      "s008554": "s_adopt2612_s008554",
+      "s008555": "s_adopt2612_s008555",
+      "s008556": "s_adopt2612_s008556",
+      "s008557": "s_adopt2612_s008557",
+      "s008590": "s_adopt2612_s008590",
+      "s008591": "s_adopt2612_s008591",
+      "s008592": "s_adopt2612_s008592",
+      "s008595": "s_adopt2612_s008595",
+      "s008597": "s_adopt2612_s008597",
+      "s009696": "s_adopt2612_s009696",
+      "s010183": "s_adopt2612_s010183",
+      "s010203": "s_adopt2612_s010203",
+      "s010205": "s_adopt2612_s010205",
+      "s010206": "s_adopt2612_s010206",
+      "s010241": "s_adopt2612_s010241",
+      "s010242": "s_adopt2612_s010242",
+      "s010258": "s_adopt2612_s010258",
+      "s010260": "s_adopt2612_s010260"
     },
     "requestProjections": [
       {
@@ -2414,6 +2768,22 @@
         "upstreamSchema": "CustomRuleCreateRequestSchema",
         "fields": [
           "artifact_type"
+        ]
+      },
+      {
+        "frozenRoot": "GatewayIntegrationCreateRequestSchema",
+        "source": "ai-gateway",
+        "upstreamSchema": "CreateIntegrationRequest",
+        "fields": [
+          "tags"
+        ]
+      },
+      {
+        "frozenRoot": "GatewayIntegrationUpdateRequestSchema",
+        "source": "ai-gateway",
+        "upstreamSchema": "UpdateIntegrationRequest",
+        "fields": [
+          "tags"
         ]
       }
     ],
@@ -2527,6 +2897,22 @@
       "kind": "request",
       "source": "model-security-mgmt",
       "upstreamSchema": "CustomRuleCreateRequestSchema"
+    },
+    {
+      "frozenSchema": "s006351",
+      "frozenRoot": "GatewayIntegrationCreateRequestSchema",
+      "field": "tags",
+      "kind": "request",
+      "source": "ai-gateway",
+      "upstreamSchema": "CreateIntegrationRequest"
+    },
+    {
+      "frozenSchema": "s006367",
+      "frozenRoot": "GatewayIntegrationUpdateRequestSchema",
+      "field": "tags",
+      "kind": "request",
+      "source": "ai-gateway",
+      "upstreamSchema": "UpdateIntegrationRequest"
     }
   ],
   "reviewedLowerings": {
@@ -2629,6 +3015,30 @@
       "replacements": [],
       "patchRequests": {},
       "unenforcedConstraints": []
+    },
+    "ai-gateway": {
+      "orderedOneOf": [],
+      "replacements": [],
+      "patchRequests": {},
+      "unenforcedConstraints": [
+        {
+          "pointer": "#/components/schemas/UpdateEgressAllowlistRequest",
+          "keyword": "anyOfRequired",
+          "value": [
+            [
+              "domain"
+            ],
+            [
+              "description"
+            ]
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/UpdateEgressAllowlistRequest",
+          "keyword": "minProperties",
+          "value": 1
+        }
+      ]
     }
   },
   "compatibility": {

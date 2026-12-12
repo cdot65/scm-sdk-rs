@@ -10,6 +10,8 @@ pub mod dlp_api_v1;
 /// Current Enterprise DLP API v2 model contracts.
 pub mod dlp_api_v2;
 pub mod gateway;
+/// Current official Prisma AIRS AI Gateway model contracts.
+pub mod gateway_official;
 pub mod iam;
 pub mod management;
 pub mod model_security;

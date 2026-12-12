@@ -3,6 +3,171 @@ use crate::{Client, Error, ErrorKind, RequestOptions, Result, validation::Native
 use serde::Serialize;
 use serde_json::Value;
 
+/// A control-plane client plus the caller's optional workspace selection.
+///
+/// The official specification requires a `workspace_id` query parameter on the
+/// control-plane operations listed in `workspace_scope.json`. Sends through this
+/// wrapper add the selected workspace to those routes when the request does not
+/// already carry one. With no selection the request is sent unchanged.
+#[derive(Clone)]
+pub(super) struct Scoped {
+    client: Client,
+    workspace: Option<WorkspaceId>,
+}
+/// A selected workspace identifier. Ordinary formatting conceals it.
+#[derive(Clone)]
+pub(super) struct WorkspaceId(std::sync::Arc<str>);
+impl WorkspaceId {
+    pub(super) fn new(value: &str) -> Result<Self> {
+        uuid(value)?;
+        Ok(Self(value.into()))
+    }
+    pub(super) fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+impl std::fmt::Debug for WorkspaceId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("WorkspaceId([REDACTED])")
+    }
+}
+impl std::ops::Deref for Scoped {
+    type Target = Client;
+    fn deref(&self) -> &Client {
+        &self.client
+    }
+}
+impl std::fmt::Debug for Scoped {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Scoped")
+            .field("client", &self.client)
+            .field("workspace_selected", &self.workspace.is_some())
+            .finish()
+    }
+}
+/// Whether the pinned specification declares `workspace_id` on this bound route.
+fn workspace_scoped(method: &http::Method, path: &str, segments: &[String]) -> bool {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct Route {
+        method: String,
+        path: String,
+        workspace_id: bool,
+    }
+    #[derive(serde::Deserialize)]
+    struct Table {
+        routes: Vec<Route>,
+    }
+    static TABLE: std::sync::OnceLock<Vec<Route>> = std::sync::OnceLock::new();
+    let routes = TABLE.get_or_init(|| {
+        serde_json::from_str::<Table>(include_str!("workspace_scope.json"))
+            .map(|table| table.routes)
+            .unwrap_or_default()
+    });
+    let concrete: Vec<&str> = path
+        .split('/')
+        .filter(|part| !part.is_empty())
+        .chain(segments.iter().map(String::as_str))
+        .collect();
+    // Prefer the route with the most literal segments, as a router would.
+    routes
+        .iter()
+        .filter(|route| route.method == method.as_str())
+        .filter_map(|route| {
+            let template: Vec<&str> = route
+                .path
+                .split('/')
+                .filter(|part| !part.is_empty())
+                .collect();
+            if template.len() != concrete.len() {
+                return None;
+            }
+            let mut literals = 0;
+            for (expected, actual) in template.iter().zip(&concrete) {
+                if *expected == "{}" {
+                    continue;
+                }
+                if expected != actual {
+                    return None;
+                }
+                literals += 1;
+            }
+            Some((literals, route.workspace_id))
+        })
+        .max_by_key(|(literals, _)| *literals)
+        .is_some_and(|(_, scoped)| scoped)
+}
+impl Scoped {
+    pub(super) fn new(client: Client) -> Self {
+        Self {
+            client,
+            workspace: None,
+        }
+    }
+    pub(super) fn with_workspace(client: Client, workspace: Option<WorkspaceId>) -> Self {
+        Self { client, workspace }
+    }
+    fn scope(&self, request: crate::RawRequest) -> crate::RawRequest {
+        let Some(workspace) = &self.workspace else {
+            return request;
+        };
+        let (method, path, segments) = request.route();
+        if request.has_query("workspace_id") || !workspace_scoped(method, path, segments) {
+            return request;
+        }
+        request.query([("workspace_id".to_owned(), workspace.as_str().to_owned())])
+    }
+    pub(super) async fn send_contract<R: serde::de::DeserializeOwned>(
+        &self,
+        request: crate::RawRequest,
+        schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client
+            .send_contract(self.scope(request), schema, options)
+            .await
+    }
+    pub(super) async fn send_model<T: Serialize, R: serde::de::DeserializeOwned>(
+        &self,
+        request: crate::RawRequest,
+        body: &T,
+        request_schema: &str,
+        response_schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client
+            .send_model(
+                self.scope(request),
+                body,
+                request_schema,
+                response_schema,
+                options,
+            )
+            .await
+    }
+    pub(super) async fn send_empty(
+        &self,
+        request: crate::RawRequest,
+        options: Option<&RequestOptions>,
+    ) -> Result<()> {
+        self.client.send_empty(self.scope(request), options).await
+    }
+}
+
+/// Validate a query against its pinned official operation contract before auth.
+pub(super) fn official_query(
+    operation: &str,
+    query: Vec<(String, String)>,
+) -> Result<Vec<(String, String)>> {
+    static CONTRACTS: crate::vendor_contract::Contracts = std::sync::OnceLock::new();
+    crate::vendor_contract::checked_query(
+        &CONTRACTS,
+        include_str!("official_contract.json"),
+        operation,
+        query,
+    )
+}
+
 pub(super) fn invalid() -> Error {
     Error::new(ErrorKind::Validation)
 }

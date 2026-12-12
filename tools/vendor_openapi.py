@@ -173,6 +173,12 @@ class Compiler:
                 return self.node(pointer, enum)
             inner = self.node(pointer + "/vocabulary", enum)
             return self.node(pointer, {"kind": "ZodNullable", "inner": {"$ref": inner}})
+        if "properties" in s and all(set(branch) == {"required"} for branch in s.get("anyOf", [{}])):
+            # `anyOf: [{required: [a]}, {required: [b]}]` on an object means "at
+            # least one of". The members stay optional; the rule is recorded.
+            self.record(pointer, "anyOfRequired", [branch["required"] for branch in s["anyOf"]])
+            s = {key: value for key, value in s.items() if key != "anyOf"}
+            return self._object(s, pointer)
         if "anyOf" in s or "oneOf" in s:
             return self._union(s, keys, pointer)
         typ = s.get("type")
@@ -316,11 +322,46 @@ class Compiler:
                     raise ValueError("Discriminator mapping and literal differ: " + pointer)
             node.update(kind="ZodDiscriminatedUnion", discriminator=d["propertyName"],
                         discriminatorMapping=mapping, preserveUnknownResponse=True)
-        elif key == "oneOf" and sum(self.nodes[v["$ref"]]["kind"] != "ZodNull" for v in variants) > 1:
+        elif key == "oneOf" and len(present) > 1 and not self._exclusive(present):
             if pointer not in self.ordered_one_of:
                 raise ValueError("oneOf without a discriminator needs a reviewed ordering: " + pointer)
             self.used_one_of.add(pointer)
         return self.node(pointer, node)
+
+    def _wire_type(self, sid):
+        node = self.nodes[sid]
+        while node["kind"] in ("ZodOptional", "ZodNullable", "ZodLazy"):
+            # A lazy branch points at a schema that is still being compiled.
+            node = self.nodes.get((node.get("inner") or node.get("target"))["$ref"], {"kind": None})
+        return {"ZodString": "string", "ZodEnum": "string", "ZodNumber": "number", "ZodBoolean": "boolean",
+                "ZodArray": "array", "ZodObject": "object", "ZodRecord": "object"}.get(node["kind"]), node
+
+    def _exclusive(self, variants):
+        """Whether at most one variant can accept a value, so order cannot matter.
+
+        True when every variant has a different JSON type, or when every variant
+        is an object that requires one shared member with a distinct single value.
+        """
+        kinds = [self._wire_type(sid) for sid in variants]
+        types = [kind for kind, _ in kinds]
+        if None not in types and len(set(types)) == len(types):
+            return True
+        if any(node["kind"] != "ZodObject" for _, node in kinds):
+            return False
+        shared = set.intersection(*(set(node["properties"]) for _, node in kinds))
+        for name in sorted(shared):
+            tags = []
+            for _, node in kinds:
+                tag = self.nodes[node["properties"][name]["schema"]["$ref"]]
+                value = (tag.get("value") if tag["kind"] == "ZodLiteral"
+                         else tag["values"][0] if tag["kind"] == "ZodEnum" and len(tag["values"]) == 1 else None)
+                if not isinstance(value, str):
+                    break
+                tags.append(value)
+            else:
+                if len(set(tags)) == len(tags):
+                    return True
+        return False
 
     def _object(self, s, pointer):
         keys = meaningful(s)

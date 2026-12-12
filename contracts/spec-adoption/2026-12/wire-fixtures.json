@@ -4,7 +4,8 @@
     "model-security-dp": "a4420bf5fedbf6f4d3d1b397311da653ba590e3c47189aab1448b787e9df4921",
     "model-security-mgmt": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce",
     "dlp-v2": "9382020efb603409baee6549b1ddeeabcbb023a09db2ef63a23b84ea034ce29a",
-    "dlp-v1": "29d8650bdbd8c1e3f694efde992e28ce1416019eced8ef9772d425000fa240a6"
+    "dlp-v1": "29d8650bdbd8c1e3f694efde992e28ce1416019eced8ef9772d425000fa240a6",
+    "ai-gateway": "7ec17b413096044976069f55ebc6bfa2fcffa369e0a9964fcada974b9b384cfe"
   },
   "source": "Pinned upstream OpenAPI documents and independent AJV 2020; the adoption ledger supplies native call names only",
   "cases": [
@@ -4949,6 +4950,717 @@
       "queryWire": {},
       "status": 200,
       "responseBody": {}
+    },
+    {
+      "name": "createDecisions__full",
+      "source": "ai-gateway",
+      "operationId": "createDecisions",
+      "call": {
+        "className": "RuntimeClient",
+        "member": "create_decisions"
+      },
+      "method": "POST",
+      "path": "/decisions",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "model": "example",
+        "state": "example",
+        "questions": {
+          "example": {
+            "type": "noul",
+            "instructions": "example",
+            "criteria": {}
+          }
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "model": "example",
+        "answers": {
+          "example": {
+            "type": "noul",
+            "noul": 0
+          }
+        },
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "provider": "example"
+      }
+    },
+    {
+      "name": "createDecisions__minimal",
+      "source": "ai-gateway",
+      "operationId": "createDecisions",
+      "call": {
+        "className": "RuntimeClient",
+        "member": "create_decisions"
+      },
+      "method": "POST",
+      "path": "/decisions",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "model": "example",
+        "state": "example",
+        "questions": {}
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "model": "example",
+        "answers": {}
+      }
+    },
+    {
+      "name": "listEgressAllowlist__full",
+      "source": "ai-gateway",
+      "operationId": "listEgressAllowlist",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/egress-allowlist",
+      "pathParameters": {},
+      "query": {
+        "search": "example",
+        "current_page": 0,
+        "page_size": 1
+      },
+      "queryWire": {
+        "search": [
+          "example"
+        ],
+        "current_page": [
+          "0"
+        ],
+        "page_size": [
+          "1"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "object": "list",
+        "total": 0,
+        "data": [
+          {
+            "id": "550e8400-e29b-41d4-a716-000000000007",
+            "organisation_id": "550e8400-e29b-41d4-a716-000000000007",
+            "domain": "example",
+            "description": "example",
+            "status": "active",
+            "created_by": "550e8400-e29b-41d4-a716-000000000007",
+            "created_at": "2026-12-12T00:00:00Z",
+            "last_updated_at": "2026-12-12T00:00:00Z",
+            "object": "egress-allowlist"
+          }
+        ]
+      }
+    },
+    {
+      "name": "listEgressAllowlist__minimal",
+      "source": "ai-gateway",
+      "operationId": "listEgressAllowlist",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/egress-allowlist",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "createEgressAllowlistEntry__full",
+      "source": "ai-gateway",
+      "operationId": "createEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/egress-allowlist",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "domain": "example",
+        "description": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "domain": "example",
+        "object": "egress-allowlist"
+      }
+    },
+    {
+      "name": "createEgressAllowlistEntry__minimal",
+      "source": "ai-gateway",
+      "operationId": "createEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/egress-allowlist",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "domain": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "getEgressAllowlistEntry__full",
+      "source": "ai-gateway",
+      "operationId": "getEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/egress-allowlist/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "egressAllowlistId": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "organisation_id": "550e8400-e29b-41d4-a716-000000000007",
+        "domain": "example",
+        "description": "example",
+        "status": "active",
+        "created_by": "550e8400-e29b-41d4-a716-000000000007",
+        "created_at": "2026-12-12T00:00:00Z",
+        "last_updated_at": "2026-12-12T00:00:00Z",
+        "object": "egress-allowlist"
+      }
+    },
+    {
+      "name": "getEgressAllowlistEntry__minimal",
+      "source": "ai-gateway",
+      "operationId": "getEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/egress-allowlist/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "egressAllowlistId": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "updateEgressAllowlistEntry__full",
+      "source": "ai-gateway",
+      "operationId": "updateEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "update"
+      },
+      "method": "PUT",
+      "path": "/egress-allowlist/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "egressAllowlistId": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "domain": "example",
+        "description": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "updateEgressAllowlistEntry__minimal",
+      "source": "ai-gateway",
+      "operationId": "updateEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "update"
+      },
+      "method": "PUT",
+      "path": "/egress-allowlist/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "egressAllowlistId": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "domain": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "deleteEgressAllowlistEntry__full",
+      "source": "ai-gateway",
+      "operationId": "deleteEgressAllowlistEntry",
+      "call": {
+        "className": "AIGatewayEgressAllowlistClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/egress-allowlist/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "egressAllowlistId": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "createMessage__full",
+      "source": "ai-gateway",
+      "operationId": "createMessage",
+      "call": {
+        "className": "RuntimeClient",
+        "member": "create_message"
+      },
+      "method": "POST",
+      "path": "/messages",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "model": "example",
+        "messages": [
+          {
+            "role": "user",
+            "content": "example"
+          }
+        ],
+        "max_tokens": 0,
+        "system": "example",
+        "stream": false,
+        "temperature": 0,
+        "top_p": 0,
+        "top_k": 0,
+        "stop_sequences": [
+          "example"
+        ],
+        "tools": [
+          {
+            "name": "example",
+            "description": "example",
+            "input_schema": {},
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "auto",
+          "name": "example"
+        },
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 0
+        },
+        "metadata": {
+          "user_id": "example"
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "example",
+        "type": "message",
+        "role": "assistant",
+        "model": "example",
+        "content": [
+          {
+            "type": "text",
+            "text": "example"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": "example",
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0
+        }
+      }
+    },
+    {
+      "name": "createMessage__minimal",
+      "source": "ai-gateway",
+      "operationId": "createMessage",
+      "call": {
+        "className": "RuntimeClient",
+        "member": "create_message"
+      },
+      "method": "POST",
+      "path": "/messages",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "model": "example",
+        "messages": [],
+        "max_tokens": 0
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "countMessageTokens__full",
+      "source": "ai-gateway",
+      "operationId": "countMessageTokens",
+      "call": {
+        "className": "RuntimeClient",
+        "member": "count_message_tokens"
+      },
+      "method": "POST",
+      "path": "/messages/count_tokens",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "model": "example",
+        "messages": [
+          {
+            "role": "user",
+            "content": "example"
+          }
+        ],
+        "system": "example",
+        "tools": [
+          {
+            "name": "example",
+            "description": "example",
+            "input_schema": {},
+            "cache_control": {
+              "type": "ephemeral"
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "auto",
+          "name": "example"
+        },
+        "thinking": {
+          "type": "enabled",
+          "budget_tokens": 0
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "input_tokens": 0
+      }
+    },
+    {
+      "name": "countMessageTokens__minimal",
+      "source": "ai-gateway",
+      "operationId": "countMessageTokens",
+      "call": {
+        "className": "RuntimeClient",
+        "member": "count_message_tokens"
+      },
+      "method": "POST",
+      "path": "/messages/count_tokens",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "model": "example",
+        "messages": []
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "listWorkspaces__full",
+      "source": "ai-gateway",
+      "operationId": "listWorkspaces",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/workspaces",
+      "pathParameters": {},
+      "query": {
+        "limit": 1,
+        "offset": 0,
+        "name": "example",
+        "exact_name": "example"
+      },
+      "queryWire": {
+        "limit": [
+          "1"
+        ],
+        "offset": [
+          "0"
+        ],
+        "name": [
+          "example"
+        ],
+        "exact_name": [
+          "example"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "workspaces": [
+          {
+            "id": "550e8400-e29b-41d4-a716-000000000007",
+            "name": "example",
+            "description": "example",
+            "scope_name": "example",
+            "is_default": false,
+            "status": "pending",
+            "tsg_id": "example",
+            "created_at": "2026-12-12T00:00:00Z",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "created_by": "example"
+          }
+        ],
+        "total_count": 0,
+        "limit": 0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "listWorkspaces__minimal",
+      "source": "ai-gateway",
+      "operationId": "listWorkspaces",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/workspaces",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "workspaces": [],
+        "total_count": 0,
+        "limit": 0,
+        "offset": 0
+      }
+    },
+    {
+      "name": "createWorkspace__full",
+      "source": "ai-gateway",
+      "operationId": "createWorkspace",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/workspaces",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "name": "example",
+        "description": "example",
+        "scope_name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "description": "example",
+        "scope_name": "example",
+        "is_default": false,
+        "status": "pending",
+        "tsg_id": "example",
+        "created_at": "2026-12-12T00:00:00Z",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "created_by": "example"
+      }
+    },
+    {
+      "name": "createWorkspace__minimal",
+      "source": "ai-gateway",
+      "operationId": "createWorkspace",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/workspaces",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "name": "example",
+        "scope_name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "description": null,
+        "scope_name": "example",
+        "is_default": false,
+        "status": "pending",
+        "tsg_id": "example",
+        "created_at": "2026-12-12T00:00:00Z",
+        "updated_at": null,
+        "created_by": "example"
+      }
+    },
+    {
+      "name": "getWorkspace__full",
+      "source": "ai-gateway",
+      "operationId": "getWorkspace",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/workspaces/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "id": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "description": "example",
+        "scope_name": "example",
+        "is_default": false,
+        "status": "pending",
+        "tsg_id": "example",
+        "created_at": "2026-12-12T00:00:00Z",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "created_by": "example"
+      }
+    },
+    {
+      "name": "getWorkspace__minimal",
+      "source": "ai-gateway",
+      "operationId": "getWorkspace",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/workspaces/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "id": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "description": null,
+        "scope_name": "example",
+        "is_default": false,
+        "status": "pending",
+        "tsg_id": "example",
+        "created_at": "2026-12-12T00:00:00Z",
+        "updated_at": null,
+        "created_by": "example"
+      }
+    },
+    {
+      "name": "updateWorkspace__full",
+      "source": "ai-gateway",
+      "operationId": "updateWorkspace",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "update"
+      },
+      "method": "PUT",
+      "path": "/workspaces/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "id": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "name": "example",
+        "description": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "description": "example",
+        "scope_name": "example",
+        "is_default": false,
+        "status": "pending",
+        "tsg_id": "example",
+        "created_at": "2026-12-12T00:00:00Z",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "created_by": "example"
+      }
+    },
+    {
+      "name": "updateWorkspace__minimal",
+      "source": "ai-gateway",
+      "operationId": "updateWorkspace",
+      "call": {
+        "className": "WorkspaceServiceClient",
+        "member": "update"
+      },
+      "method": "PUT",
+      "path": "/workspaces/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "id": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "name": "example",
+        "description": null
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "description": null,
+        "scope_name": "example",
+        "is_default": false,
+        "status": "pending",
+        "tsg_id": "example",
+        "created_at": "2026-12-12T00:00:00Z",
+        "updated_at": null,
+        "created_by": "example"
+      }
     }
   ]
 }

@@ -4,12 +4,12 @@ use crate::{Client, RawRequest, RequestOptions, Result};
 use http::Method;
 #[derive(Clone, Debug)]
 pub struct AIGatewayConfigsClient {
-    pub(super) client: Client,
+    pub(super) client: common::Scoped,
 }
 impl AIGatewayConfigsClient {
     pub fn new(client: Client) -> Result<Self> {
         Ok(Self {
-            client: common::oauth(client)?,
+            client: common::Scoped::new(common::oauth(client)?),
         })
     }
     pub fn client(&self) -> &Client {

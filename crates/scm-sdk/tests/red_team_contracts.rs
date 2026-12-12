@@ -2074,7 +2074,7 @@ async fn all_47_vendor_operations_match_independent_wire_contracts_under_both_re
 
 // Workspace scope per operation, derived from the pinned 5c22b41 documents.
 const WORKSPACE_SCOPE: &str =
-    include_str!("../../../contracts/vendor/pan-dev/5c22b41/red-team-workspace-scope.json");
+    include_str!("../../../contracts/spec-adoption/2026-12/red-team-workspace-scope.json");
 #[tokio::test]
 async fn workspace_header_is_sent_on_exactly_the_43_data_operations_that_declare_it() {
     let scope: Value = serde_json::from_str(WORKSPACE_SCOPE).unwrap();

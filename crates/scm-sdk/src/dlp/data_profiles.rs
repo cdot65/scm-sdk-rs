@@ -28,7 +28,7 @@ impl DataProfilesClient {
                 RawRequest::read(PATH)
                     .query(query)
                     .named("dlp.data_profiles.list"),
-                "adopted:5c22b41:PageDataProfileResponseSchema",
+                "adopted:2026-12:PageDataProfileResponseSchema",
                 options,
             )
             .await
@@ -43,7 +43,7 @@ impl DataProfilesClient {
                 RawRequest::new(Method::POST, PATH).named("dlp.data_profiles.create"),
                 body,
                 "AdvancedDataProfileRequestSchema",
-                "adopted:5c22b41:DataProfileResponseSchema",
+                "adopted:2026-12:DataProfileResponseSchema",
                 options,
             )
             .await
@@ -58,7 +58,7 @@ impl DataProfilesClient {
                 RawRequest::read(PATH)
                     .segment(id)?
                     .named("dlp.data_profiles.get"),
-                "adopted:5c22b41:DataProfileResponseSchema",
+                "adopted:2026-12:DataProfileResponseSchema",
                 options,
             )
             .await
@@ -76,7 +76,7 @@ impl DataProfilesClient {
                     .named("dlp.data_profiles.replace"),
                 body,
                 "AdvancedDataProfileRequestSchema",
-                "adopted:5c22b41:DataProfileResponseSchema",
+                "adopted:2026-12:DataProfileResponseSchema",
                 options,
             )
             .await
@@ -95,7 +95,7 @@ impl DataProfilesClient {
                     .named("dlp.data_profiles.patch"),
                 body,
                 "DataProfilePatchRequestSchema",
-                "adopted:5c22b41:DataProfileResponseSchema",
+                "adopted:2026-12:DataProfileResponseSchema",
                 options,
             )
             .await

@@ -86,6 +86,8 @@ pub(crate) struct Pairs {
     values: Vec<(String, String)>,
     bytes: usize,
 }
+// Which helpers are used depends on the enabled product features.
+#[allow(dead_code)]
 impl Pairs {
     pub(crate) fn new() -> Self {
         Self {

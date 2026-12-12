@@ -4,13 +4,13 @@ use http::Method;
 
 #[derive(Clone, Debug)]
 pub struct AIGatewayGuardrailsClient {
-    pub(super) client: Client,
+    pub(super) client: common::Scoped,
     pub(super) admin: Option<Client>,
 }
 impl AIGatewayGuardrailsClient {
     pub fn new(client: Client) -> Result<Self> {
         Ok(Self {
-            client: common::oauth(client)?,
+            client: common::Scoped::new(common::oauth(client)?),
             admin: None,
         })
     }

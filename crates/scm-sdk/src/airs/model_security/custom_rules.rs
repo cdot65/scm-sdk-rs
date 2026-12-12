@@ -89,7 +89,7 @@ impl ModelSecurityCustomRulesClient {
                 RawRequest::new(Method::POST, "/v1/custom-rules")
                     .named("airs.model_security.custom_rules.create"),
                 body,
-                "adopted:5c22b41:CustomRuleCreateRequestSchema",
+                "adopted:2026-12:CustomRuleCreateRequestSchema",
                 "CustomRuleResponseSchema",
                 options,
             )

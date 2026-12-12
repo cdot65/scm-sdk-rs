@@ -206,7 +206,13 @@ fn examples(binding: &str) -> (Value, Value) {
 #[test]
 fn all_semantic_bindings_are_exercised() {
     let registry = registry().unwrap();
-    assert_eq!(registry.semantics.len(), 71);
+    assert_eq!(registry.semantics.len(), 72);
+    // The cloned integration update refinement (official gateway tags) keeps its
+    // reviewed binding: an empty update is still rejected.
+    let refinement = registry.semantics.get("s_adopt2612_s006366").unwrap();
+    assert_eq!(refinement.binding, "nonempty_object");
+    assert!(parse("s_adopt2612_s006366", json!({"tags": null}), Mode::Request).is_ok());
+    assert!(parse("s_adopt2612_s006366", json!({}), Mode::Request).is_err());
     // The cloned Portkey MCP integration update refinement keeps its reviewed binding.
     let refinement = registry.semantics.get("s_pk8e5_s006433").unwrap();
     assert_eq!(refinement.binding, "nonempty_object");
