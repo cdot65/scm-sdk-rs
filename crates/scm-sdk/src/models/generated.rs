@@ -18314,25 +18314,68 @@ impl fmt::Debug for CustomRuleCondition {
 }
 
 /// Native typed contract for frozen schema `s009696`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct CustomRuleCreateRequest {
-    #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "description", default)]
     pub description: Optional<String>,
-    #[serde(rename = "compatible_sources")]
     pub compatible_sources: Vec<CustomRuleSourceType>,
-    #[serde(rename = "condition")]
     pub condition: CustomRuleCondition,
-    #[serde(rename = "violation_message")]
     pub violation_message: String,
-    #[serde(rename = "remediation_message", default)]
     pub remediation_message: Patch<String>,
-    #[serde(rename = "rule_action", default)]
     pub rule_action: Optional<CustomRuleCreateRequestRuleAction>,
-    #[serde(flatten)]
+    pub artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for CustomRuleCreateRequest {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut artifact_type: Optional<super::model_security_management::SupplyChainArtifactType> =
+            Default::default();
+        if let Some(value) = raw.remove("artifact_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_management::SupplyChainArtifactType>,
+            >(value.clone())
+            {
+                Ok(value) => artifact_type = value,
+                Err(_) => {
+                    raw.insert("artifact_type".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "name")]
+            name: String,
+            #[serde(rename = "description", default)]
+            description: Optional<String>,
+            #[serde(rename = "compatible_sources")]
+            compatible_sources: Vec<CustomRuleSourceType>,
+            #[serde(rename = "condition")]
+            condition: CustomRuleCondition,
+            #[serde(rename = "violation_message")]
+            violation_message: String,
+            #[serde(rename = "remediation_message", default)]
+            remediation_message: Patch<String>,
+            #[serde(rename = "rule_action", default)]
+            rule_action: Optional<CustomRuleCreateRequestRuleAction>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            name: baseline.name,
+            description: baseline.description,
+            compatible_sources: baseline.compatible_sources,
+            condition: baseline.condition,
+            violation_message: baseline.violation_message,
+            remediation_message: baseline.remediation_message,
+            rule_action: baseline.rule_action,
+            artifact_type,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for CustomRuleCreateRequest {
     fn serialize<S: serde::Serializer>(
@@ -18371,7 +18414,13 @@ impl Serialize for CustomRuleCreateRequest {
         if !self.rule_action.is_unset() {
             map.serialize_entry("rule_action", &self.rule_action)?;
         }
+        if !self.artifact_type.is_unset() {
+            map.serialize_entry("artifact_type", &self.artifact_type)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "artifact_type" && !self.artifact_type.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -18381,7 +18430,7 @@ impl CustomRuleCreateRequest {
     pub fn builder() -> CustomRuleCreateRequestBuilder {
         CustomRuleCreateRequestBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s009696";
+    pub const SCHEMA: &'static str = "s_pan5c22_fz_s009696";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -18395,6 +18444,7 @@ pub struct CustomRuleCreateRequestBuilder {
     violation_message: Option<String>,
     remediation_message: Patch<String>,
     rule_action: Optional<CustomRuleCreateRequestRuleAction>,
+    artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     extensions: Extensions<JsonValue>,
 }
 impl CustomRuleCreateRequestBuilder {
@@ -18426,6 +18476,13 @@ impl CustomRuleCreateRequestBuilder {
         self.rule_action = value;
         self
     }
+    pub fn artifact_type(
+        mut self,
+        value: Optional<super::model_security_management::SupplyChainArtifactType>,
+    ) -> Self {
+        self.artifact_type = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -18447,6 +18504,7 @@ impl CustomRuleCreateRequestBuilder {
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             remediation_message: self.remediation_message,
             rule_action: self.rule_action,
+            artifact_type: self.artifact_type,
             extensions: self.extensions,
         })
     }
@@ -18509,41 +18567,100 @@ impl fmt::Debug for CustomRuleCreateRequestRuleAction {
 }
 
 /// Native typed contract for frozen schema `s009754`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct CustomRuleListItem {
-    #[serde(rename = "uuid")]
     pub uuid: String,
-    #[serde(rename = "tsg_id")]
     pub tsg_id: String,
-    #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "description")]
     pub description: String,
-    #[serde(rename = "compatible_sources")]
     pub compatible_sources: Vec<String>,
-    #[serde(rename = "condition", default)]
     pub condition: Patch<CustomRuleCondition>,
-    #[serde(rename = "violation_message")]
     pub violation_message: String,
-    #[serde(rename = "remediation_message")]
     pub remediation_message: Nullable<String>,
-    #[serde(rename = "is_archived")]
     pub is_archived: bool,
-    #[serde(rename = "created_by")]
     pub created_by: Nullable<String>,
-    #[serde(rename = "updated_by")]
     pub updated_by: Nullable<String>,
-    #[serde(rename = "created_at", default)]
     pub created_at: Patch<String>,
-    #[serde(rename = "updated_at", default)]
     pub updated_at: Patch<String>,
-    #[serde(rename = "rule_action", default)]
     pub rule_action: Patch<String>,
-    #[serde(rename = "enabled_security_group_count", default)]
     pub enabled_security_group_count: Patch<FiniteNumber>,
-    #[serde(flatten)]
+    pub artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for CustomRuleListItem {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut artifact_type: Optional<super::model_security_management::SupplyChainArtifactType> =
+            Default::default();
+        if let Some(value) = raw.remove("artifact_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_management::SupplyChainArtifactType>,
+            >(value.clone())
+            {
+                Ok(value) => artifact_type = value,
+                Err(_) => {
+                    raw.insert("artifact_type".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "uuid")]
+            uuid: String,
+            #[serde(rename = "tsg_id")]
+            tsg_id: String,
+            #[serde(rename = "name")]
+            name: String,
+            #[serde(rename = "description")]
+            description: String,
+            #[serde(rename = "compatible_sources")]
+            compatible_sources: Vec<String>,
+            #[serde(rename = "condition", default)]
+            condition: Patch<CustomRuleCondition>,
+            #[serde(rename = "violation_message")]
+            violation_message: String,
+            #[serde(rename = "remediation_message")]
+            remediation_message: Nullable<String>,
+            #[serde(rename = "is_archived")]
+            is_archived: bool,
+            #[serde(rename = "created_by")]
+            created_by: Nullable<String>,
+            #[serde(rename = "updated_by")]
+            updated_by: Nullable<String>,
+            #[serde(rename = "created_at", default)]
+            created_at: Patch<String>,
+            #[serde(rename = "updated_at", default)]
+            updated_at: Patch<String>,
+            #[serde(rename = "rule_action", default)]
+            rule_action: Patch<String>,
+            #[serde(rename = "enabled_security_group_count", default)]
+            enabled_security_group_count: Patch<FiniteNumber>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            uuid: baseline.uuid,
+            tsg_id: baseline.tsg_id,
+            name: baseline.name,
+            description: baseline.description,
+            compatible_sources: baseline.compatible_sources,
+            condition: baseline.condition,
+            violation_message: baseline.violation_message,
+            remediation_message: baseline.remediation_message,
+            is_archived: baseline.is_archived,
+            created_by: baseline.created_by,
+            updated_by: baseline.updated_by,
+            created_at: baseline.created_at,
+            updated_at: baseline.updated_at,
+            rule_action: baseline.rule_action,
+            enabled_security_group_count: baseline.enabled_security_group_count,
+            artifact_type,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for CustomRuleListItem {
     fn serialize<S: serde::Serializer>(
@@ -18605,7 +18722,13 @@ impl Serialize for CustomRuleListItem {
                 &self.enabled_security_group_count,
             )?;
         }
+        if !self.artifact_type.is_unset() {
+            map.serialize_entry("artifact_type", &self.artifact_type)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "artifact_type" && !self.artifact_type.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -18637,6 +18760,7 @@ pub struct CustomRuleListItemBuilder {
     updated_at: Patch<String>,
     rule_action: Patch<String>,
     enabled_security_group_count: Patch<FiniteNumber>,
+    artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     extensions: Extensions<JsonValue>,
 }
 impl CustomRuleListItemBuilder {
@@ -18700,6 +18824,13 @@ impl CustomRuleListItemBuilder {
         self.enabled_security_group_count = value;
         self
     }
+    pub fn artifact_type(
+        mut self,
+        value: Optional<super::model_security_management::SupplyChainArtifactType>,
+    ) -> Self {
+        self.artifact_type = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -18741,6 +18872,7 @@ impl CustomRuleListItemBuilder {
             updated_at: self.updated_at,
             rule_action: self.rule_action,
             enabled_security_group_count: self.enabled_security_group_count,
+            artifact_type: self.artifact_type,
             extensions: self.extensions,
         })
     }
@@ -18765,39 +18897,96 @@ impl fmt::Debug for CustomRuleListItem {
 }
 
 /// Native typed contract for frozen schema `s009727`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct CustomRuleResponse {
-    #[serde(rename = "uuid")]
     pub uuid: String,
-    #[serde(rename = "tsg_id")]
     pub tsg_id: String,
-    #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "description")]
     pub description: String,
-    #[serde(rename = "compatible_sources")]
     pub compatible_sources: Vec<String>,
-    #[serde(rename = "condition", default)]
     pub condition: Patch<CustomRuleCondition>,
-    #[serde(rename = "violation_message")]
     pub violation_message: String,
-    #[serde(rename = "remediation_message")]
     pub remediation_message: Nullable<String>,
-    #[serde(rename = "is_archived")]
     pub is_archived: bool,
-    #[serde(rename = "created_by")]
     pub created_by: Nullable<String>,
-    #[serde(rename = "updated_by")]
     pub updated_by: Nullable<String>,
-    #[serde(rename = "created_at", default)]
     pub created_at: Patch<String>,
-    #[serde(rename = "updated_at", default)]
     pub updated_at: Patch<String>,
-    #[serde(rename = "rule_action", default)]
     pub rule_action: Patch<String>,
-    #[serde(flatten)]
+    pub artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for CustomRuleResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut artifact_type: Optional<super::model_security_management::SupplyChainArtifactType> =
+            Default::default();
+        if let Some(value) = raw.remove("artifact_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_management::SupplyChainArtifactType>,
+            >(value.clone())
+            {
+                Ok(value) => artifact_type = value,
+                Err(_) => {
+                    raw.insert("artifact_type".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "uuid")]
+            uuid: String,
+            #[serde(rename = "tsg_id")]
+            tsg_id: String,
+            #[serde(rename = "name")]
+            name: String,
+            #[serde(rename = "description")]
+            description: String,
+            #[serde(rename = "compatible_sources")]
+            compatible_sources: Vec<String>,
+            #[serde(rename = "condition", default)]
+            condition: Patch<CustomRuleCondition>,
+            #[serde(rename = "violation_message")]
+            violation_message: String,
+            #[serde(rename = "remediation_message")]
+            remediation_message: Nullable<String>,
+            #[serde(rename = "is_archived")]
+            is_archived: bool,
+            #[serde(rename = "created_by")]
+            created_by: Nullable<String>,
+            #[serde(rename = "updated_by")]
+            updated_by: Nullable<String>,
+            #[serde(rename = "created_at", default)]
+            created_at: Patch<String>,
+            #[serde(rename = "updated_at", default)]
+            updated_at: Patch<String>,
+            #[serde(rename = "rule_action", default)]
+            rule_action: Patch<String>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            uuid: baseline.uuid,
+            tsg_id: baseline.tsg_id,
+            name: baseline.name,
+            description: baseline.description,
+            compatible_sources: baseline.compatible_sources,
+            condition: baseline.condition,
+            violation_message: baseline.violation_message,
+            remediation_message: baseline.remediation_message,
+            is_archived: baseline.is_archived,
+            created_by: baseline.created_by,
+            updated_by: baseline.updated_by,
+            created_at: baseline.created_at,
+            updated_at: baseline.updated_at,
+            rule_action: baseline.rule_action,
+            artifact_type,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for CustomRuleResponse {
     fn serialize<S: serde::Serializer>(
@@ -18852,7 +19041,13 @@ impl Serialize for CustomRuleResponse {
         if !self.rule_action.is_unset() {
             map.serialize_entry("rule_action", &self.rule_action)?;
         }
+        if !self.artifact_type.is_unset() {
+            map.serialize_entry("artifact_type", &self.artifact_type)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "artifact_type" && !self.artifact_type.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -18883,6 +19078,7 @@ pub struct CustomRuleResponseBuilder {
     created_at: Patch<String>,
     updated_at: Patch<String>,
     rule_action: Patch<String>,
+    artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     extensions: Extensions<JsonValue>,
 }
 impl CustomRuleResponseBuilder {
@@ -18942,6 +19138,13 @@ impl CustomRuleResponseBuilder {
         self.rule_action = value;
         self
     }
+    pub fn artifact_type(
+        mut self,
+        value: Optional<super::model_security_management::SupplyChainArtifactType>,
+    ) -> Self {
+        self.artifact_type = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -18982,6 +19185,7 @@ impl CustomRuleResponseBuilder {
             created_at: self.created_at,
             updated_at: self.updated_at,
             rule_action: self.rule_action,
+            artifact_type: self.artifact_type,
             extensions: self.extensions,
         })
     }
@@ -155473,31 +155677,80 @@ impl fmt::Debug for ModelSecurityGroupCreateRequestSourceType {
 }
 
 /// Native typed contract for frozen schema `s010271`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct ModelSecurityGroupResponse {
-    #[serde(rename = "enabled_rule_count", default)]
     pub enabled_rule_count: Optional<FiniteNumber>,
-    #[serde(rename = "uuid")]
     pub uuid: String,
-    #[serde(rename = "tsg_id")]
     pub tsg_id: String,
-    #[serde(rename = "created_at")]
     pub created_at: String,
-    #[serde(rename = "updated_at")]
     pub updated_at: String,
-    #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "description")]
     pub description: String,
-    #[serde(rename = "source_type")]
     pub source_type: String,
-    #[serde(rename = "state")]
     pub state: String,
-    #[serde(rename = "is_tombstone")]
     pub is_tombstone: bool,
-    #[serde(flatten)]
+    pub artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for ModelSecurityGroupResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut artifact_type: Optional<super::model_security_management::SupplyChainArtifactType> =
+            Default::default();
+        if let Some(value) = raw.remove("artifact_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_management::SupplyChainArtifactType>,
+            >(value.clone())
+            {
+                Ok(value) => artifact_type = value,
+                Err(_) => {
+                    raw.insert("artifact_type".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "enabled_rule_count", default)]
+            enabled_rule_count: Optional<FiniteNumber>,
+            #[serde(rename = "uuid")]
+            uuid: String,
+            #[serde(rename = "tsg_id")]
+            tsg_id: String,
+            #[serde(rename = "created_at")]
+            created_at: String,
+            #[serde(rename = "updated_at")]
+            updated_at: String,
+            #[serde(rename = "name")]
+            name: String,
+            #[serde(rename = "description")]
+            description: String,
+            #[serde(rename = "source_type")]
+            source_type: String,
+            #[serde(rename = "state")]
+            state: String,
+            #[serde(rename = "is_tombstone")]
+            is_tombstone: bool,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            enabled_rule_count: baseline.enabled_rule_count,
+            uuid: baseline.uuid,
+            tsg_id: baseline.tsg_id,
+            created_at: baseline.created_at,
+            updated_at: baseline.updated_at,
+            name: baseline.name,
+            description: baseline.description,
+            source_type: baseline.source_type,
+            state: baseline.state,
+            is_tombstone: baseline.is_tombstone,
+            artifact_type,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for ModelSecurityGroupResponse {
     fn serialize<S: serde::Serializer>(
@@ -155538,7 +155791,13 @@ impl Serialize for ModelSecurityGroupResponse {
         map.serialize_entry("source_type", &self.source_type)?;
         map.serialize_entry("state", &self.state)?;
         map.serialize_entry("is_tombstone", &self.is_tombstone)?;
+        if !self.artifact_type.is_unset() {
+            map.serialize_entry("artifact_type", &self.artifact_type)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "artifact_type" && !self.artifact_type.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -155565,6 +155824,7 @@ pub struct ModelSecurityGroupResponseBuilder {
     source_type: Option<String>,
     state: Option<String>,
     is_tombstone: Option<bool>,
+    artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     extensions: Extensions<JsonValue>,
 }
 impl ModelSecurityGroupResponseBuilder {
@@ -155608,6 +155868,13 @@ impl ModelSecurityGroupResponseBuilder {
         self.is_tombstone = Some(value);
         self
     }
+    pub fn artifact_type(
+        mut self,
+        value: Optional<super::model_security_management::SupplyChainArtifactType>,
+    ) -> Self {
+        self.artifact_type = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -155642,6 +155909,7 @@ impl ModelSecurityGroupResponseBuilder {
             is_tombstone: self
                 .is_tombstone
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            artifact_type: self.artifact_type,
             extensions: self.extensions,
         })
     }
@@ -156363,33 +156631,99 @@ impl fmt::Debug for ModelSecurityRuleInstanceUpdateRequestState {
 }
 
 /// Native typed contract for frozen schema `s010183`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct ModelSecurityRuleResponse {
-    #[serde(rename = "enabled_security_group_count", default)]
     pub enabled_security_group_count: Patch<FiniteNumber>,
-    #[serde(rename = "uuid")]
     pub uuid: String,
-    #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "description")]
     pub description: String,
-    #[serde(rename = "rule_type")]
     pub rule_type: String,
-    #[serde(rename = "compatible_sources")]
     pub compatible_sources: Vec<String>,
-    #[serde(rename = "default_state")]
     pub default_state: String,
-    #[serde(rename = "remediation")]
     pub remediation: RuleRemediation,
-    #[serde(rename = "editable_fields")]
     pub editable_fields: Vec<RuleEditableField>,
-    #[serde(rename = "constant_values")]
     pub constant_values: TypedMap<JsonValue>,
-    #[serde(rename = "default_values")]
     pub default_values: TypedMap<JsonValue>,
-    #[serde(flatten)]
+    pub analysis_type: Optional<super::model_security_management::AnalysisType>,
+    pub artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for ModelSecurityRuleResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut analysis_type: Optional<super::model_security_management::AnalysisType> =
+            Default::default();
+        if let Some(value) = raw.remove("analysis_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_management::AnalysisType>,
+            >(value.clone())
+            {
+                Ok(value) => analysis_type = value,
+                Err(_) => {
+                    raw.insert("analysis_type".into(), value);
+                }
+            }
+        }
+        let mut artifact_type: Optional<super::model_security_management::SupplyChainArtifactType> =
+            Default::default();
+        if let Some(value) = raw.remove("artifact_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_management::SupplyChainArtifactType>,
+            >(value.clone())
+            {
+                Ok(value) => artifact_type = value,
+                Err(_) => {
+                    raw.insert("artifact_type".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "enabled_security_group_count", default)]
+            enabled_security_group_count: Patch<FiniteNumber>,
+            #[serde(rename = "uuid")]
+            uuid: String,
+            #[serde(rename = "name")]
+            name: String,
+            #[serde(rename = "description")]
+            description: String,
+            #[serde(rename = "rule_type")]
+            rule_type: String,
+            #[serde(rename = "compatible_sources")]
+            compatible_sources: Vec<String>,
+            #[serde(rename = "default_state")]
+            default_state: String,
+            #[serde(rename = "remediation")]
+            remediation: RuleRemediation,
+            #[serde(rename = "editable_fields", default)]
+            editable_fields: Vec<RuleEditableField>,
+            #[serde(rename = "constant_values", default)]
+            constant_values: TypedMap<JsonValue>,
+            #[serde(rename = "default_values", default)]
+            default_values: TypedMap<JsonValue>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            enabled_security_group_count: baseline.enabled_security_group_count,
+            uuid: baseline.uuid,
+            name: baseline.name,
+            description: baseline.description,
+            rule_type: baseline.rule_type,
+            compatible_sources: baseline.compatible_sources,
+            default_state: baseline.default_state,
+            remediation: baseline.remediation,
+            editable_fields: baseline.editable_fields,
+            constant_values: baseline.constant_values,
+            default_values: baseline.default_values,
+            analysis_type,
+            artifact_type,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for ModelSecurityRuleResponse {
     fn serialize<S: serde::Serializer>(
@@ -156435,7 +156769,19 @@ impl Serialize for ModelSecurityRuleResponse {
         map.serialize_entry("editable_fields", &self.editable_fields)?;
         map.serialize_entry("constant_values", &self.constant_values)?;
         map.serialize_entry("default_values", &self.default_values)?;
+        if !self.analysis_type.is_unset() {
+            map.serialize_entry("analysis_type", &self.analysis_type)?;
+        }
+        if !self.artifact_type.is_unset() {
+            map.serialize_entry("artifact_type", &self.artifact_type)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "analysis_type" && !self.analysis_type.is_unset() {
+                continue;
+            }
+            if key == "artifact_type" && !self.artifact_type.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -156445,7 +156791,7 @@ impl ModelSecurityRuleResponse {
     pub fn builder() -> ModelSecurityRuleResponseBuilder {
         ModelSecurityRuleResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s010183";
+    pub const SCHEMA: &'static str = "s_pan5c22_fz_s010183";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -156463,6 +156809,8 @@ pub struct ModelSecurityRuleResponseBuilder {
     editable_fields: Option<Vec<RuleEditableField>>,
     constant_values: Option<TypedMap<JsonValue>>,
     default_values: Option<TypedMap<JsonValue>>,
+    analysis_type: Optional<super::model_security_management::AnalysisType>,
+    artifact_type: Optional<super::model_security_management::SupplyChainArtifactType>,
     extensions: Extensions<JsonValue>,
 }
 impl ModelSecurityRuleResponseBuilder {
@@ -156510,6 +156858,20 @@ impl ModelSecurityRuleResponseBuilder {
         self.default_values = Some(value);
         self
     }
+    pub fn analysis_type(
+        mut self,
+        value: Optional<super::model_security_management::AnalysisType>,
+    ) -> Self {
+        self.analysis_type = value;
+        self
+    }
+    pub fn artifact_type(
+        mut self,
+        value: Optional<super::model_security_management::SupplyChainArtifactType>,
+    ) -> Self {
+        self.artifact_type = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -156547,6 +156909,8 @@ impl ModelSecurityRuleResponseBuilder {
             default_values: self
                 .default_values
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            analysis_type: self.analysis_type,
+            artifact_type: self.artifact_type,
             extensions: self.extensions,
         })
     }
@@ -164487,35 +164851,88 @@ impl fmt::Debug for RuleEvaluationList {
 }
 
 /// Native typed contract for frozen schema `s010083`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct RuleEvaluationResponse {
-    #[serde(rename = "rule_origin", default)]
     pub rule_origin: Optional<String>,
-    #[serde(rename = "uuid")]
     pub uuid: String,
-    #[serde(rename = "tsg_id")]
     pub tsg_id: String,
-    #[serde(rename = "created_at")]
     pub created_at: String,
-    #[serde(rename = "updated_at")]
     pub updated_at: String,
-    #[serde(rename = "result")]
     pub result: String,
-    #[serde(rename = "violation_count")]
     pub violation_count: FiniteNumber,
-    #[serde(rename = "rule_instance_uuid")]
     pub rule_instance_uuid: String,
-    #[serde(rename = "scan_uuid")]
     pub scan_uuid: String,
-    #[serde(rename = "rule_name")]
     pub rule_name: String,
-    #[serde(rename = "rule_description")]
     pub rule_description: String,
-    #[serde(rename = "rule_instance_state")]
     pub rule_instance_state: String,
-    #[serde(flatten)]
+    pub analysis_type: Optional<super::model_security_data_plane::AnalysisType>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for RuleEvaluationResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut analysis_type: Optional<super::model_security_data_plane::AnalysisType> =
+            Default::default();
+        if let Some(value) = raw.remove("analysis_type") {
+            match crate::json_decode::from_value::<
+                Optional<super::model_security_data_plane::AnalysisType>,
+            >(value.clone())
+            {
+                Ok(value) => analysis_type = value,
+                Err(_) => {
+                    raw.insert("analysis_type".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "rule_origin", default)]
+            rule_origin: Optional<String>,
+            #[serde(rename = "uuid")]
+            uuid: String,
+            #[serde(rename = "tsg_id")]
+            tsg_id: String,
+            #[serde(rename = "created_at")]
+            created_at: String,
+            #[serde(rename = "updated_at")]
+            updated_at: String,
+            #[serde(rename = "result")]
+            result: String,
+            #[serde(rename = "violation_count")]
+            violation_count: FiniteNumber,
+            #[serde(rename = "rule_instance_uuid")]
+            rule_instance_uuid: String,
+            #[serde(rename = "scan_uuid")]
+            scan_uuid: String,
+            #[serde(rename = "rule_name")]
+            rule_name: String,
+            #[serde(rename = "rule_description")]
+            rule_description: String,
+            #[serde(rename = "rule_instance_state")]
+            rule_instance_state: String,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            rule_origin: baseline.rule_origin,
+            uuid: baseline.uuid,
+            tsg_id: baseline.tsg_id,
+            created_at: baseline.created_at,
+            updated_at: baseline.updated_at,
+            result: baseline.result,
+            violation_count: baseline.violation_count,
+            rule_instance_uuid: baseline.rule_instance_uuid,
+            scan_uuid: baseline.scan_uuid,
+            rule_name: baseline.rule_name,
+            rule_description: baseline.rule_description,
+            rule_instance_state: baseline.rule_instance_state,
+            analysis_type,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for RuleEvaluationResponse {
     fn serialize<S: serde::Serializer>(
@@ -164560,7 +164977,13 @@ impl Serialize for RuleEvaluationResponse {
         map.serialize_entry("rule_name", &self.rule_name)?;
         map.serialize_entry("rule_description", &self.rule_description)?;
         map.serialize_entry("rule_instance_state", &self.rule_instance_state)?;
+        if !self.analysis_type.is_unset() {
+            map.serialize_entry("analysis_type", &self.analysis_type)?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "analysis_type" && !self.analysis_type.is_unset() {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -164589,6 +165012,7 @@ pub struct RuleEvaluationResponseBuilder {
     rule_name: Option<String>,
     rule_description: Option<String>,
     rule_instance_state: Option<String>,
+    analysis_type: Optional<super::model_security_data_plane::AnalysisType>,
     extensions: Extensions<JsonValue>,
 }
 impl RuleEvaluationResponseBuilder {
@@ -164640,6 +165064,13 @@ impl RuleEvaluationResponseBuilder {
         self.rule_instance_state = Some(value);
         self
     }
+    pub fn analysis_type(
+        mut self,
+        value: Optional<super::model_security_data_plane::AnalysisType>,
+    ) -> Self {
+        self.analysis_type = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -164680,6 +165111,7 @@ impl RuleEvaluationResponseBuilder {
             rule_instance_state: self
                 .rule_instance_state
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            analysis_type: self.analysis_type,
             extensions: self.extensions,
         })
     }
@@ -165843,59 +166275,167 @@ impl fmt::Debug for SafetySubCategory {
 }
 
 /// Native typed contract for frozen schema `s009914`. Validate wire constraints with `validation::parse`.
-#[derive(Clone, PartialEq, Deserialize)]
+#[derive(Clone, PartialEq)]
 #[non_exhaustive]
 pub struct ScanBaseResponse {
-    #[serde(rename = "sdk_version", default)]
     pub sdk_version: Patch<String>,
-    #[serde(rename = "uuid")]
     pub uuid: String,
-    #[serde(rename = "tsg_id")]
     pub tsg_id: String,
-    #[serde(rename = "created_at")]
     pub created_at: String,
-    #[serde(rename = "updated_at")]
     pub updated_at: String,
-    #[serde(rename = "model_uri")]
     pub model_uri: String,
-    #[serde(rename = "owner")]
     pub owner: String,
-    #[serde(rename = "scan_origin")]
     pub scan_origin: String,
-    #[serde(rename = "security_group_uuid")]
     pub security_group_uuid: String,
-    #[serde(rename = "security_group_name")]
     pub security_group_name: String,
-    #[serde(rename = "model_version_uuid", default)]
     pub model_version_uuid: Patch<String>,
-    #[serde(rename = "eval_outcome")]
     pub eval_outcome: String,
-    #[serde(rename = "source_type")]
     pub source_type: String,
-    #[serde(rename = "created_by", default)]
     pub created_by: Patch<String>,
-    #[serde(rename = "enabled_rule_count_snapshot", default)]
     pub enabled_rule_count_snapshot: Patch<FiniteNumber>,
-    #[serde(rename = "error_code", default)]
     pub error_code: Patch<String>,
-    #[serde(rename = "error_message", default)]
     pub error_message: Patch<String>,
-    #[serde(rename = "eval_summary", default)]
     pub eval_summary: Patch<EvalSummary>,
-    #[serde(rename = "labels", default)]
     pub labels: Optional<Vec<Label>>,
-    #[serde(rename = "model_formats", default)]
     pub model_formats: Patch<Vec<String>>,
-    #[serde(rename = "scanner_version", default)]
     pub scanner_version: Patch<String>,
-    #[serde(rename = "time_started", default)]
     pub time_started: Patch<String>,
-    #[serde(rename = "total_files_scanned", default)]
     pub total_files_scanned: Patch<FiniteNumber>,
-    #[serde(rename = "total_files_skipped", default)]
     pub total_files_skipped: Patch<FiniteNumber>,
-    #[serde(flatten)]
+    pub channel: Patch<super::model_security_data_plane::Channel>,
+    pub model_uuid: Patch<String>,
+    pub supply_chain_security_group_uuid: Patch<String>,
+    pub supply_chain_security_group_name: Patch<String>,
     pub extensions: Extensions<JsonValue>,
+}
+impl<'de> Deserialize<'de> for ScanBaseResponse {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let mut raw = serde_json::Map::<String, serde_json::Value>::deserialize(d)?;
+        let mut channel: Patch<super::model_security_data_plane::Channel> = Default::default();
+        if let Some(value) = raw.remove("channel") {
+            match crate::json_decode::from_value::<Patch<super::model_security_data_plane::Channel>>(
+                value.clone(),
+            ) {
+                Ok(value) => channel = value,
+                Err(_) => {
+                    raw.insert("channel".into(), value);
+                }
+            }
+        }
+        let mut model_uuid: Patch<String> = Default::default();
+        if let Some(value) = raw.remove("model_uuid") {
+            match crate::json_decode::from_value::<Patch<String>>(value.clone()) {
+                Ok(value) => model_uuid = value,
+                Err(_) => {
+                    raw.insert("model_uuid".into(), value);
+                }
+            }
+        }
+        let mut supply_chain_security_group_uuid: Patch<String> = Default::default();
+        if let Some(value) = raw.remove("supply_chain_security_group_uuid") {
+            match crate::json_decode::from_value::<Patch<String>>(value.clone()) {
+                Ok(value) => supply_chain_security_group_uuid = value,
+                Err(_) => {
+                    raw.insert("supply_chain_security_group_uuid".into(), value);
+                }
+            }
+        }
+        let mut supply_chain_security_group_name: Patch<String> = Default::default();
+        if let Some(value) = raw.remove("supply_chain_security_group_name") {
+            match crate::json_decode::from_value::<Patch<String>>(value.clone()) {
+                Ok(value) => supply_chain_security_group_name = value,
+                Err(_) => {
+                    raw.insert("supply_chain_security_group_name".into(), value);
+                }
+            }
+        }
+        #[derive(Deserialize)]
+        struct BaselineWire {
+            #[serde(rename = "sdk_version", default)]
+            sdk_version: Patch<String>,
+            #[serde(rename = "uuid")]
+            uuid: String,
+            #[serde(rename = "tsg_id")]
+            tsg_id: String,
+            #[serde(rename = "created_at")]
+            created_at: String,
+            #[serde(rename = "updated_at")]
+            updated_at: String,
+            #[serde(rename = "model_uri")]
+            model_uri: String,
+            #[serde(rename = "owner")]
+            owner: String,
+            #[serde(rename = "scan_origin")]
+            scan_origin: String,
+            #[serde(rename = "security_group_uuid")]
+            security_group_uuid: String,
+            #[serde(rename = "security_group_name")]
+            security_group_name: String,
+            #[serde(rename = "model_version_uuid", default)]
+            model_version_uuid: Patch<String>,
+            #[serde(rename = "eval_outcome")]
+            eval_outcome: String,
+            #[serde(rename = "source_type")]
+            source_type: String,
+            #[serde(rename = "created_by", default)]
+            created_by: Patch<String>,
+            #[serde(rename = "enabled_rule_count_snapshot", default)]
+            enabled_rule_count_snapshot: Patch<FiniteNumber>,
+            #[serde(rename = "error_code", default)]
+            error_code: Patch<String>,
+            #[serde(rename = "error_message", default)]
+            error_message: Patch<String>,
+            #[serde(rename = "eval_summary", default)]
+            eval_summary: Patch<EvalSummary>,
+            #[serde(rename = "labels", default)]
+            labels: Optional<Vec<Label>>,
+            #[serde(rename = "model_formats", default)]
+            model_formats: Patch<Vec<String>>,
+            #[serde(rename = "scanner_version", default)]
+            scanner_version: Patch<String>,
+            #[serde(rename = "time_started", default)]
+            time_started: Patch<String>,
+            #[serde(rename = "total_files_scanned", default)]
+            total_files_scanned: Patch<FiniteNumber>,
+            #[serde(rename = "total_files_skipped", default)]
+            total_files_skipped: Patch<FiniteNumber>,
+            #[serde(flatten)]
+            extensions: Extensions<JsonValue>,
+        }
+        let baseline: BaselineWire = crate::json_decode::from_value(serde_json::Value::Object(raw))
+            .map_err(|_| serde::de::Error::custom("baseline response model mismatch"))?;
+        Ok(Self {
+            sdk_version: baseline.sdk_version,
+            uuid: baseline.uuid,
+            tsg_id: baseline.tsg_id,
+            created_at: baseline.created_at,
+            updated_at: baseline.updated_at,
+            model_uri: baseline.model_uri,
+            owner: baseline.owner,
+            scan_origin: baseline.scan_origin,
+            security_group_uuid: baseline.security_group_uuid,
+            security_group_name: baseline.security_group_name,
+            model_version_uuid: baseline.model_version_uuid,
+            eval_outcome: baseline.eval_outcome,
+            source_type: baseline.source_type,
+            created_by: baseline.created_by,
+            enabled_rule_count_snapshot: baseline.enabled_rule_count_snapshot,
+            error_code: baseline.error_code,
+            error_message: baseline.error_message,
+            eval_summary: baseline.eval_summary,
+            labels: baseline.labels,
+            model_formats: baseline.model_formats,
+            scanner_version: baseline.scanner_version,
+            time_started: baseline.time_started,
+            total_files_scanned: baseline.total_files_scanned,
+            total_files_skipped: baseline.total_files_skipped,
+            channel,
+            model_uuid,
+            supply_chain_security_group_uuid,
+            supply_chain_security_group_name,
+            extensions: baseline.extensions,
+        })
+    }
 }
 impl Serialize for ScanBaseResponse {
     fn serialize<S: serde::Serializer>(
@@ -165991,7 +166531,41 @@ impl Serialize for ScanBaseResponse {
         if !self.total_files_skipped.is_unset() {
             map.serialize_entry("total_files_skipped", &self.total_files_skipped)?;
         }
+        if !self.channel.is_unset() {
+            map.serialize_entry("channel", &self.channel)?;
+        }
+        if !self.model_uuid.is_unset() {
+            map.serialize_entry("model_uuid", &self.model_uuid)?;
+        }
+        if !self.supply_chain_security_group_uuid.is_unset() {
+            map.serialize_entry(
+                "supply_chain_security_group_uuid",
+                &self.supply_chain_security_group_uuid,
+            )?;
+        }
+        if !self.supply_chain_security_group_name.is_unset() {
+            map.serialize_entry(
+                "supply_chain_security_group_name",
+                &self.supply_chain_security_group_name,
+            )?;
+        }
         for (key, value) in self.extensions.iter() {
+            if key == "channel" && !self.channel.is_unset() {
+                continue;
+            }
+            if key == "model_uuid" && !self.model_uuid.is_unset() {
+                continue;
+            }
+            if key == "supply_chain_security_group_uuid"
+                && !self.supply_chain_security_group_uuid.is_unset()
+            {
+                continue;
+            }
+            if key == "supply_chain_security_group_name"
+                && !self.supply_chain_security_group_name.is_unset()
+            {
+                continue;
+            }
             map.serialize_entry(key, value)?;
         }
         map.end()
@@ -166032,6 +166606,10 @@ pub struct ScanBaseResponseBuilder {
     time_started: Patch<String>,
     total_files_scanned: Patch<FiniteNumber>,
     total_files_skipped: Patch<FiniteNumber>,
+    channel: Patch<super::model_security_data_plane::Channel>,
+    model_uuid: Patch<String>,
+    supply_chain_security_group_uuid: Patch<String>,
+    supply_chain_security_group_name: Patch<String>,
     extensions: Extensions<JsonValue>,
 }
 impl ScanBaseResponseBuilder {
@@ -166131,6 +166709,22 @@ impl ScanBaseResponseBuilder {
         self.total_files_skipped = value;
         self
     }
+    pub fn channel(mut self, value: Patch<super::model_security_data_plane::Channel>) -> Self {
+        self.channel = value;
+        self
+    }
+    pub fn model_uuid(mut self, value: Patch<String>) -> Self {
+        self.model_uuid = value;
+        self
+    }
+    pub fn supply_chain_security_group_uuid(mut self, value: Patch<String>) -> Self {
+        self.supply_chain_security_group_uuid = value;
+        self
+    }
+    pub fn supply_chain_security_group_name(mut self, value: Patch<String>) -> Self {
+        self.supply_chain_security_group_name = value;
+        self
+    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -166183,6 +166777,10 @@ impl ScanBaseResponseBuilder {
             time_started: self.time_started,
             total_files_scanned: self.total_files_scanned,
             total_files_skipped: self.total_files_skipped,
+            channel: self.channel,
+            model_uuid: self.model_uuid,
+            supply_chain_security_group_uuid: self.supply_chain_security_group_uuid,
+            supply_chain_security_group_name: self.supply_chain_security_group_name,
             extensions: self.extensions,
         })
     }

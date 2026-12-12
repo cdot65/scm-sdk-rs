@@ -270,7 +270,7 @@ impl ModelSecurityRulesClient {
                 RawRequest::read("/v1/security-rules")
                     .named("airs.model_security.rules.list")
                     .query(query.query()?),
-                "ListModelSecurityRulesResponseSchema",
+                "adopted:5c22b41:ListModelSecurityRulesResponseSchema",
                 options,
             )
             .await
@@ -331,7 +331,7 @@ impl ModelSecurityRulesClient {
                 RawRequest::read("/v1/security-rules")
                     .segment(id)?
                     .named("airs.model_security.rules.get"),
-                "ModelSecurityRuleResponseSchema",
+                "adopted:5c22b41:ModelSecurityRuleResponseSchema",
                 options,
             )
             .await

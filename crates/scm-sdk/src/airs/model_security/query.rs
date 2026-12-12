@@ -74,6 +74,10 @@ pub struct ModelSecurityScanListOptions {
     pub start_time: Option<String>,
     pub end_time: Option<String>,
     pub labels_query: Option<String>,
+    /// Only scans of this model.
+    pub model_uuid: Option<String>,
+    /// Only scans evaluated by this supply chain security group.
+    pub supply_chain_security_group_uuid: Option<String>,
 }
 impl ModelSecurityScanListOptions {
     pub(super) fn query(&self) -> Result<Vec<(String, String)>> {
@@ -92,6 +96,11 @@ impl ModelSecurityScanListOptions {
         query.string("start_time", self.start_time.as_deref())?;
         query.string("end_time", self.end_time.as_deref())?;
         query.string("labels_query", self.labels_query.as_deref())?;
+        query.string("model_uuid", self.model_uuid.as_deref())?;
+        query.string(
+            "supply_chain_security_group_uuid",
+            self.supply_chain_security_group_uuid.as_deref(),
+        )?;
         Ok(query.finish())
     }
 }
@@ -288,6 +297,8 @@ pub struct ModelSecurityRuleListOptions {
     pub source_type: Option<String>,
     pub search_query: Option<String>,
     pub generation: Option<u64>,
+    /// Only rules for this artifact type, for example `MODEL` or `SKILL`.
+    pub artifact_type: Option<String>,
 }
 impl ModelSecurityRuleListOptions {
     pub(super) fn query(&self) -> Result<Vec<(String, String)>> {
@@ -298,6 +309,7 @@ impl ModelSecurityRuleListOptions {
         query.string("source_type", self.source_type.as_deref())?;
         query.string("search_query", self.search_query.as_deref())?;
         query.number("generation", self.generation)?;
+        query.string("artifact_type", self.artifact_type.as_deref())?;
         Ok(query.finish())
     }
 }
@@ -312,6 +324,8 @@ pub struct CustomRuleListOptions {
     pub search_query: Option<String>,
     pub source_types: Option<Vec<String>>,
     pub generation: Option<u64>,
+    /// Only rules for this artifact type, for example `MODEL` or `SKILL`.
+    pub artifact_type: Option<String>,
 }
 impl CustomRuleListOptions {
     pub(super) fn query(&self) -> Result<Vec<(String, String)>> {
@@ -338,6 +352,7 @@ impl CustomRuleListOptions {
         query.string("search_query", self.search_query.as_deref())?;
         query.array("source_types", self.source_types.as_deref())?;
         query.number("generation", self.generation)?;
+        query.string("artifact_type", self.artifact_type.as_deref())?;
         Ok(query.finish())
     }
 }
@@ -392,6 +407,10 @@ pub struct ModelSecurityScanListAllOptions {
     pub end_time: Option<String>,
     pub labels_query: Option<String>,
     pub collect: CollectOptions,
+    /// Only scans of this model.
+    pub model_uuid: Option<String>,
+    /// Only scans evaluated by this supply chain security group.
+    pub supply_chain_security_group_uuid: Option<String>,
 }
 impl ModelSecurityScanListAllOptions {
     pub(super) fn page(&self, skip: u64, limit: u32) -> ModelSecurityScanListOptions {
@@ -410,6 +429,8 @@ impl ModelSecurityScanListAllOptions {
             start_time: self.start_time.clone(),
             end_time: self.end_time.clone(),
             labels_query: self.labels_query.clone(),
+            model_uuid: self.model_uuid.clone(),
+            supply_chain_security_group_uuid: self.supply_chain_security_group_uuid.clone(),
         }
     }
 }
@@ -518,6 +539,8 @@ pub struct ModelSecurityRuleListAllOptions {
     pub search_query: Option<String>,
     pub generation: Option<u64>,
     pub collect: CollectOptions,
+    /// Only rules for this artifact type, for example `MODEL` or `SKILL`.
+    pub artifact_type: Option<String>,
 }
 impl ModelSecurityRuleListAllOptions {
     pub(super) fn page(&self, skip: u64, limit: u32) -> ModelSecurityRuleListOptions {
@@ -528,6 +551,7 @@ impl ModelSecurityRuleListAllOptions {
             source_type: self.source_type.clone(),
             search_query: self.search_query.clone(),
             generation: self.generation,
+            artifact_type: self.artifact_type.clone(),
         }
     }
 }
@@ -541,6 +565,8 @@ pub struct CustomRuleListAllOptions {
     pub search_query: Option<String>,
     pub source_types: Option<Vec<String>>,
     pub collect: CollectOptions,
+    /// Only rules for this artifact type, for example `MODEL` or `SKILL`.
+    pub artifact_type: Option<String>,
 }
 impl CustomRuleListAllOptions {
     pub(super) fn page(&self, skip: u64, limit: u32) -> CustomRuleListOptions {
@@ -553,6 +579,7 @@ impl CustomRuleListAllOptions {
             search_query: self.search_query.clone(),
             source_types: self.source_types.clone(),
             generation: None,
+            artifact_type: self.artifact_type.clone(),
         }
     }
 }

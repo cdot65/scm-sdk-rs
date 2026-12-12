@@ -614,6 +614,41 @@ fn response_length_relaxation_keeps_malformed_bounds_fail_closed() {
 }
 
 #[test]
+fn request_only_number_bounds_bind_requests_and_never_reject_responses() {
+    let bounds = [
+        json!({"kind":"min","value":1,"inclusive":true,"requestOnly":true}),
+        json!({"kind":"max","value":100,"inclusive":true,"requestOnly":true}),
+    ];
+    for value in [0.0, 101.0] {
+        assert!(check_number(value, &bounds, Mode::Request).is_err());
+        for mode in [Mode::Response, Mode::ResponseWithoutDefaults] {
+            check_number(value, &bounds, mode).unwrap();
+        }
+    }
+    for mode in [Mode::Request, Mode::Response, Mode::ResponseWithoutDefaults] {
+        check_number(50.0, &bounds, mode).unwrap();
+        // Integer-ness and unmarked bounds keep binding every mode.
+        assert!(check_number(1.5, &[json!({"kind":"int"})], mode).is_err());
+        assert!(
+            check_number(
+                0.0,
+                &[json!({"kind":"min","value":1,"inclusive":true})],
+                mode
+            )
+            .is_err()
+        );
+        // Malformed bound metadata stays fail closed even when the bound is skipped.
+        for value in [None, Some(json!("1")), Some(Value::Null)] {
+            let mut check = json!({"kind":"max","inclusive":true,"requestOnly":true});
+            if let Some(value) = value {
+                check["value"] = value;
+            }
+            assert!(check_number(1.0, &[check], mode).is_err());
+        }
+    }
+}
+
+#[test]
 fn response_format_relaxation_keeps_malformed_regex_metadata_fail_closed() {
     for mode in [Mode::Request, Mode::Response, Mode::ResponseWithoutDefaults] {
         for regex in [

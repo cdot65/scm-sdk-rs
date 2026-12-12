@@ -151,7 +151,7 @@
     },
     {
       "path": "tools/generate_models.py",
-      "sha256": "0890f0c22b903d8b93d9975a3dc9f3beed05c6819b299bd582485dab63823689"
+      "sha256": "95ee8c40187a3a8168495f60c168edb4612f46fb304586515dd0daed031d68f7"
     },
     {
       "path": "contracts/vendor/red-team-management/0.86.0/mp-openapi.yaml",
@@ -163,15 +163,15 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "eb76df2418411fab469effbb2410884b82fb0de69c85b18a4e625ebc6b8cd2d2"
+      "sha256": "0888179cd3cb1ccb4e55951efd52e05458ced8f39f558629b1817c741b436625"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
-      "sha256": "16802b7dd881f9881893bee6b3e4c5097ad04d927fdbdf50f4e874a6475ccef6"
+      "sha256": "bfbcb82a7322dd39573b2c1faffbd5086d961185256f92db95132e541b8e0d58"
     },
     {
       "path": "crates/scm-sdk/src/models/generated.rs",
-      "sha256": "c2468bf1583297b84978c65efb08380b1e45243a9fa312dddc648c3988b9bcc9"
+      "sha256": "bd08ed70b07dd331220e5eda2ebd84592bfa6e13809cb11f9192f46711ee95b6"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team_management.rs",

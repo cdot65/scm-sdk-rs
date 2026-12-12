@@ -9,6 +9,10 @@ pub mod gateway;
 pub mod iam;
 pub mod management;
 pub mod model_security;
+/// Current Model Security data plane model contracts.
+pub mod model_security_data_plane;
+/// Current Model Security management plane model contracts.
+pub mod model_security_management;
 pub mod red_team;
 /// Current vendor dataplane model contracts.
 pub mod red_team_data_plane;

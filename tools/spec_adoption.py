@@ -1,0 +1,501 @@
+#!/usr/bin/env python3
+"""Adopt the reviewed December 2026 upstream specifications.
+
+Sources are the pinned pan.dev snapshot 5c22b41 (Model Security data and
+management planes, Red Team workspace scope, DLP) and the official AI Gateway
+specification 22c32c3. Frozen TypeScript 0.34.0 roots, their fixtures and their
+identities are never modified:
+
+- new operations validate against namespaced `vendor:<source>:<pin>:` roots
+  compiled by tools/vendor_openapi.py and return generated vendor models;
+- existing models gain optional typed views of fields that were previously
+  preserved only as unknown JSON;
+- the few frozen contracts that must change are cloned under `adopted:<pin>:`
+  roots, exactly as the Portkey MCP tags overlay does.
+
+`--check` verifies the pins, the generated ledgers and the runtime graph.
+"""
+import argparse
+import copy
+import json
+import re
+from pathlib import Path
+
+import vendor_openapi as vo
+
+ROOT = Path(__file__).resolve().parents[1]
+TYPESCRIPT = ROOT / "contracts/typescript.json"
+MODELS = ROOT / "crates/scm-sdk/src/models"
+PAN = "contracts/vendor/pan-dev/5c22b41"
+PAN_COMMIT = "5c22b415694b1375880dff5d25b33be15ace5265"
+CLONE_PREFIX = "adopted:5c22b41:"
+CLONE_ID = "s_pan5c22_fz_"
+LEDGER = ROOT / PAN / "adoption.json"
+
+MS_DATA = "airs/model_security"
+SOURCES = {
+    "model-security-dp": {
+        "pin": PAN, "file": "openapi-specs/prisma-airs-model-security/dataplane/data-plane.yml",
+        "prefix": "vendor:model-security-dp:5c22b41:", "ident": "s_pan5c22_msd_",
+        "module": "model_security_data_plane", "family": "model_security", "namespace": "airs::model_security",
+        "title": "Model Security data plane", "openapi": "3.1.0", "version": "0.1.0", "operations": 27,
+        "components": "all", "contract": "crates/scm-sdk/src/airs/model_security/data_contract.json",
+        "client": "crates/scm-sdk/src/airs/model_security",
+        "new": {
+            "GET /v1/artifact-scans": ("artifact_scans", "ModelSecurityArtifactScansClient", "list"),
+            "POST /v1/artifact-scans": ("artifact_scans", "ModelSecurityArtifactScansClient", "create"),
+            "POST /v1/artifact-scans/lookup": ("artifact_scans", "ModelSecurityArtifactScansClient", "lookup"),
+            "POST /v1/artifact-scans/upload-url": ("artifact_scans", "ModelSecurityArtifactScansClient", "create_upload_url"),
+            "GET /v1/artifact-scans/{scan_uuid}": ("artifact_scans", "ModelSecurityArtifactScansClient", "get"),
+            "GET /v1/artifact-scans/{scan_uuid}/evaluations": ("artifact_scans", "ModelSecurityArtifactScansClient", "list_evaluations"),
+            "GET /v1/artifact-scans/{scan_uuid}/rule-violations": ("artifact_scans", "ModelSecurityArtifactScansClient", "list_violations"),
+            "GET /v1/artifacts": ("artifacts", "ModelSecurityArtifactsClient", "list"),
+            "GET /v1/artifacts/{uuid}": ("artifacts", "ModelSecurityArtifactsClient", "get"),
+        },
+    },
+    "model-security-mgmt": {
+        "pin": PAN, "file": "openapi-specs/prisma-airs-model-security/management/mgmt-plane.yml",
+        "prefix": "vendor:model-security-mgmt:5c22b41:", "ident": "s_pan5c22_msm_",
+        "module": "model_security_management", "family": "model_security", "namespace": "airs::model_security",
+        "title": "Model Security management plane", "openapi": "3.1.0", "version": "0.1.0", "operations": 35,
+        "components": "all", "contract": "crates/scm-sdk/src/airs/model_security/management_contract.json",
+        "client": "crates/scm-sdk/src/airs/model_security",
+        # Each branch is a closed object with a distinct required member, so the
+        # first match is the only match; the recursive group stays last.
+        "ordered_one_of": [
+            "#/components/schemas/ConditionGroup-Input/properties/conditions/items",
+            "#/components/schemas/ConditionGroup-Output/properties/conditions/items",
+            "#/components/schemas/CustomRuleCreateRequestSchema/properties/condition",
+            "#/components/schemas/CustomRuleListItemSchema/properties/condition/anyOf/0",
+            "#/components/schemas/CustomRuleResponseSchema/properties/condition/anyOf/0",
+            "#/components/schemas/CustomRuleUpdateRequestSchema/properties/condition/anyOf/0",
+        ],
+        "new": {
+            "GET /v1/supply-chain-security-groups": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "list"),
+            "POST /v1/supply-chain-security-groups": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "create"),
+            "GET /v1/supply-chain-security-groups/{scsg_uuid}": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "get"),
+            "PATCH /v1/supply-chain-security-groups/{scsg_uuid}": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "update"),
+            "DELETE /v1/supply-chain-security-groups/{scsg_uuid}": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "delete"),
+            "GET /v1/supply-chain-security-groups/{scsg_uuid}/rule-instances": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "list_rule_instances"),
+            "PATCH /v1/supply-chain-security-groups/{scsg_uuid}/rule-instances": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "update_rule_instances"),
+            "GET /v1/supply-chain-security-groups/{scsg_uuid}/rule-instances/{rule_instance_uuid}": ("supply_chain_groups", "ModelSecuritySupplyChainGroupsClient", "get_rule_instance"),
+            "GET /v1/artifact-overrides": ("artifact_overrides", "ModelSecurityArtifactOverridesClient", "list"),
+            "POST /v1/artifact-overrides": ("artifact_overrides", "ModelSecurityArtifactOverridesClient", "create"),
+            "GET /v1/artifact-overrides/{override_uuid}": ("artifact_overrides", "ModelSecurityArtifactOverridesClient", "get"),
+            "DELETE /v1/artifact-overrides/{override_uuid}": ("artifact_overrides", "ModelSecurityArtifactOverridesClient", "delete"),
+        },
+    },
+}
+
+# Typed views added to frozen response models: (frozen root, source, upstream schema, fields).
+RESPONSE_PROJECTIONS = (
+    ("ScanBaseResponseSchema", "model-security-dp", "ScanBaseResponseSchema",
+     ("channel", "model_uuid", "supply_chain_security_group_uuid", "supply_chain_security_group_name")),
+    ("RuleEvaluationResponseSchema", "model-security-dp", "RuleEvaluationResponseSchema", ("analysis_type",)),
+    ("CustomRuleListItemSchema", "model-security-mgmt", "CustomRuleListItemSchema", ("artifact_type",)),
+    ("CustomRuleResponseSchema", "model-security-mgmt", "CustomRuleResponseSchema", ("artifact_type",)),
+    ("ModelSecurityGroupResponseSchema", "model-security-mgmt", "ModelSecurityGroupResponseSchema", ("artifact_type",)),
+    ("ModelSecurityRuleResponseSchema", "model-security-mgmt", "ModelSecurityRuleResponseSchema",
+     ("analysis_type", "artifact_type")),
+)
+# Request fields added to strict frozen request roots through a versioned clone.
+REQUEST_PROJECTIONS = (
+    ("CustomRuleCreateRequestSchema", "model-security-mgmt", "CustomRuleCreateRequestSchema", ("artifact_type",)),
+)
+# Fields the frozen response root requires but the current specification no longer
+# does. Requests keep the frozen requirement; a response may omit the field, and
+# the unchanged public field type then holds its empty value.
+RESPONSE_PRESENCE_WAIVERS = (
+    ("ModelSecurityRuleResponseSchema", "model-security-mgmt", "ModelSecurityRuleResponseSchema",
+     ("editable_fields", "constant_values", "default_values")),
+)
+
+
+def sha(data):
+    return vo.sha(data)
+
+
+def references(value):
+    if isinstance(value, dict):
+        if "$ref" in value:
+            yield value["$ref"]
+        for child in value.values():
+            yield from references(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from references(child)
+
+
+def remap(value, mapping):
+    if isinstance(value, dict):
+        return {key: mapping.get(child, child) if key == "$ref" else remap(child, mapping)
+                for key, child in value.items()}
+    if isinstance(value, list):
+        return [remap(child, mapping) for child in value]
+    return value
+
+
+def typed_view(nodes):
+    """Model-only view of the compiled graph.
+
+    Upstream writes an open vocabulary as `Enum | string`. Validation keeps that
+    union, so a request may carry any string. The typed model uses the named open
+    enum itself, whose `Unknown(String)` variant holds every other value.
+    """
+    nodes = copy.deepcopy(nodes)
+    mapping = {}
+    for sid, node in nodes.items():
+        if node["kind"] != "ZodUnion":
+            continue
+        kinds = [(variant["$ref"], nodes[variant["$ref"]]) for variant in node["variants"]]
+        enums = [ref for ref, child in kinds if child["kind"] == "ZodEnum"]
+        strings = [ref for ref, child in kinds if child["kind"] == "ZodString" and not child["checks"]]
+        nulls = [ref for ref, child in kinds if child["kind"] == "ZodNull"]
+        if len(enums) == 1 and len(strings) == 1 and len(enums) + len(strings) + len(nulls) == len(kinds):
+            if nulls:
+                nodes[sid] = {"kind": "ZodNullable", "inner": {"$ref": enums[0]}}
+            else:
+                mapping[sid] = enums[0]
+    return remap(nodes, mapping)
+
+
+def pinned(config):
+    """Return the parsed document after proving the committed bytes are the reviewed pin."""
+    pin = json.loads((ROOT / config["pin"] / "source.json").read_text())
+    row = pin["files"][config["file"]]
+    source = ROOT / row["path"]
+    data = source.read_bytes()
+    if source.is_symlink() or sha(data) != row["sha256"] or len(data) != row["bytes"]:
+        raise ValueError("Vendored specification differs from its reviewed pin: " + row["path"])
+    if pin.get("licensePath"):
+        notice = ROOT / pin["licensePath"]
+        if notice.is_symlink() or sha(notice.read_bytes()) != pin["licenseSha256"]:
+            raise ValueError("Vendored license notice is missing or changed: " + pin["licensePath"])
+    elif not pin.get("authorization"):
+        raise ValueError("A source without a license needs a recorded owner authorization")
+    spec = vo.read_yaml(ROOT, source)
+    if spec["openapi"] != config["openapi"] or str(spec["info"]["version"]) != config["version"]:
+        raise ValueError("Unexpected specification version: " + row["path"])
+    return pin, row, spec
+
+
+class Source:
+    def __init__(self, name, config):
+        self.name, self.config = name, config
+        self.pin, self.row, self.spec = pinned(config)
+        self.prefix = config["prefix"]
+        self.ops = vo.operations(self.spec)
+        if len(self.ops) != config["operations"]:
+            raise ValueError(f"Operation recount differs from the reviewed pin: {name} {len(self.ops)}")
+        keys = {method + " " + path for method, path, _, _ in self.ops}
+        if set(config["new"]) - keys:
+            raise ValueError("Reviewed operation is absent upstream: " + str(sorted(set(config["new"]) - keys)))
+        self.compiler = vo.Compiler(
+            self.spec, config["ident"], nullish_optional=config.get("nullish", False),
+            replacements=config.get("replacements"), ordered_one_of=config.get("ordered_one_of", ()),
+            presence_waivers=config.get("waivers", ()))
+        self.roots, self.meta = {}, {}
+        schemas = self.spec.get("components", {}).get("schemas", {})
+        if config["components"] == "all":
+            for component in schemas:
+                self.compiler.component(component)
+        for method, path, op, inherited in self.ops:
+            if config["components"] == "all" or method + " " + path in config["new"]:
+                roots, meta = vo.compile_operation(self.compiler, self.spec, self.prefix, method, path, op, inherited)
+                self.roots.update(roots)
+                self.meta[op["operationId"]] = meta
+        self.compiler.verify()
+        self.components = {component: self.compiler.ident("#/components/schemas/" + component) for component in schemas
+                           if self.compiler.ident("#/components/schemas/" + component) in self.compiler.nodes}
+        self.roots.update({self.prefix + component: sid for component, sid in self.components.items()})
+        self.generator = None
+        self.model_nodes = typed_view(self.compiler.nodes)
+
+    def property_schema(self, component, field):
+        node = self.compiler.nodes[self.components[component]]
+        if node["kind"] != "ZodObject" or field not in node["properties"]:
+            raise ValueError(f"Upstream schema {component} does not declare {field}")
+        return node["properties"][field]["schema"]["$ref"]
+
+    def model_source(self, generator_class):
+        """Typed models for every named upstream schema this source compiled."""
+        inventory = {"schemas": {"definitions": self.model_nodes, "roots": []}, "exports": [
+            {"name": component, "kind": "schema", "schema": {"$ref": sid},
+             "classification": {"namespace": self.config["namespace"]}}
+            for component, sid in self.components.items()]}
+        self.generator = generator_class(inventory)
+        text = self.generator.generate(self.config["family"])[MODELS / "generated.rs"]
+        for old, new in ((",JsonObject", ""), ("frozen schema", "vendor schema"),
+                         ("//! Generated native models. Regenerate with tools/generate_models.py.",
+                          f"//! Generated from the pinned {self.config['title']} specification "
+                          f"({self.pin['repository'].rsplit('/', 1)[-1]} {self.pin['commit'][:7]}).\n"
+                          "//! Regenerate with tools/generate_models.py; see package NOTICE.")):
+            text = text.replace(old, new)
+        return text
+
+
+class Overlay:
+    def __init__(self):
+        inventory = json.loads(TYPESCRIPT.read_text())
+        self.baseline = inventory["schemas"]["definitions"]
+        self.frozen = {entry["name"]: entry["schema"]["$ref"] for entry in inventory["exports"] if entry["kind"] == "schema"}
+        self.sources = {name: Source(name, config) for name, config in SOURCES.items()}
+        idents = [config["ident"] for config in SOURCES.values()] + [CLONE_ID]
+        if len(set(idents)) != len(idents) or any(a != b and a.startswith(b) for a in idents for b in idents):
+            raise ValueError("Vendor schema identity namespaces overlap")
+        # Frozen nodes whose validation must change, with their complete ancestors.
+        changed = {self.frozen[name] for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
+        closure = set(changed)
+        while True:
+            expanded = closure | {sid for sid, node in self.baseline.items() if closure.intersection(references(node))}
+            if expanded == closure:
+                break
+            closure = expanded
+        if any(self.baseline[sid]["kind"] in ("ZodDefault", "ZodEffects") for sid in closure):
+            raise ValueError("Cloned frozen closure needs a reviewed semantic alias")
+        self.mapping = {sid: CLONE_ID + sid for sid in sorted(closure)}
+        self.clone_roots = {CLONE_PREFIX + name: self.mapping[sid] for name, sid in self.frozen.items() if sid in closure}
+        self.clone_nodes = {}
+        for name, source, upstream, fields in RESPONSE_PRESENCE_WAIVERS:
+            frozen, current = self.baseline[self.frozen[name]], self.sources[source].spec["components"]["schemas"][upstream]
+            for field in fields:
+                if frozen["properties"][field].get("inputPresence") != "rejects" or field in current.get("required", []):
+                    raise ValueError(f"Presence waiver is not justified by the pinned specification: {name}.{field}")
+                wrapper = CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
+                self.clone_nodes[wrapper] = {"kind": "ZodOptional", "inner": dict(frozen["properties"][field]["schema"]),
+                                             "responseOnly": True}
+        for name, source, upstream, fields in REQUEST_PROJECTIONS + RESPONSE_PROJECTIONS:
+            for field in fields:
+                if field in self.baseline[self.frozen[name]]["properties"]:
+                    raise ValueError(f"Frozen schema already declares {name}.{field}")
+                self.sources[source].property_schema(upstream, field)
+
+    # -- validation graph -------------------------------------------------
+    def nodes(self):
+        merged = {}
+        for source in self.sources.values():
+            if set(merged) & set(source.compiler.nodes):
+                raise ValueError("Vendor schema identities collide")
+            merged.update(source.compiler.nodes)
+        return merged
+
+    def roots(self):
+        merged = dict(self.clone_roots)
+        for source in self.sources.values():
+            if set(merged) & set(source.roots):
+                raise ValueError("Vendor root names collide")
+            merged.update(source.roots)
+        return merged
+
+    def optional(self, sid, nodes):
+        """An optional view of a compiled property schema; reuse it when already optional."""
+        if nodes[sid]["kind"] == "ZodOptional" and not nodes[sid].get("responseOnly"):
+            return sid, None
+        wrapper = CLONE_ID + "opt_" + sha(sid.encode())[:16]
+        return wrapper, {"kind": "ZodOptional", "inner": {"$ref": sid}}
+
+    def extend_graph(self, graph):
+        result = copy.deepcopy(graph)
+        additions, roots = self.nodes(), self.roots()
+        if set(additions) & set(result["nodes"]) or set(roots) & set(result["roots"]):
+            raise ValueError("Adoption and existing graph namespaces collide")
+        for name, sid in self.frozen.items():
+            if sid in self.mapping and graph["roots"].get(name) != sid:
+                raise ValueError("Frozen root identity changed: " + name)
+        result["nodes"].update(additions)
+        for sid, clone in self.mapping.items():
+            if clone in result["nodes"]:
+                raise ValueError("Frozen clone identity collision")
+            result["nodes"][clone] = remap(graph["nodes"][sid], self.mapping)
+        result["nodes"].update(copy.deepcopy(self.clone_nodes))
+        for name, _, _, fields in RESPONSE_PRESENCE_WAIVERS:
+            properties = result["nodes"][self.mapping[self.frozen[name]]]["properties"]
+            for field in fields:
+                wrapper = CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
+                properties[field] = {**properties[field], "schema": {"$ref": wrapper}, "inputPresence": "accepts"}
+        for name, source, upstream, fields in REQUEST_PROJECTIONS:
+            properties = result["nodes"][self.mapping[self.frozen[name]]]["properties"]
+            for field in fields:
+                child, wrapper = self.optional(self.sources[source].property_schema(upstream, field), result["nodes"])
+                if wrapper is not None:
+                    result["nodes"][child] = wrapper
+                properties[field] = {"schema": {"$ref": child}, "inputPresence": "accepts", "inputNull": "rejects"}
+        result["roots"].update(roots)
+        if any(result["nodes"][sid] != node for sid, node in graph["nodes"].items()):
+            raise ValueError("Adoption changed a historical node")
+        return result
+
+    # -- typed models -----------------------------------------------------
+    def model_outputs(self, generator_class):
+        return {MODELS / (source.config["module"] + ".rs"): source.model_source(generator_class)
+                for source in self.sources.values()}
+
+    def augment_models(self, generator):
+        """Add typed views to frozen models without touching frozen validation."""
+        vendor = {}
+        for source in self.sources.values():
+            vendor.update(source.model_nodes)
+        if set(vendor) & set(generator.nodes):
+            raise ValueError("Adoption model node identity collision")
+        generator.nodes.update(copy.deepcopy(vendor))
+        for source in self.sources.values():
+            if source.generator is None:
+                raise ValueError("Vendor models must be generated before frozen models are augmented")
+            generator.external_types.update({sid: f"super::{source.config['module']}::{name}"
+                                             for sid, name in source.generator.names.items()})
+        additions = []
+        for kind, rows in (("response", RESPONSE_PROJECTIONS), ("request", REQUEST_PROJECTIONS)):
+            for name, source, upstream, fields in rows:
+                sid = self.frozen[name]
+                generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
+                for field in fields:
+                    child, wrapper = self.optional(self.sources[source].property_schema(upstream, field), generator.nodes)
+                    if wrapper is not None:
+                        generator.nodes[child] = wrapper
+                    generator.nodes[sid]["properties"][field] = {"schema": {"$ref": child}, "vendorProjection": True}
+                    additions.append({"frozenSchema": sid, "frozenRoot": name, "field": field, "kind": kind,
+                                      "source": source, "upstreamSchema": upstream})
+        for name, _, _, fields in RESPONSE_PRESENCE_WAIVERS:
+            sid = self.frozen[name]
+            generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
+            for field in fields:
+                generator.nodes[sid]["properties"][field]["responsePresenceWaiver"] = True
+        # Typed models validate against their versioned clone, so `parse` and
+        # `build_validated` accept exactly what the clients accept.
+        for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS:
+            sid = self.frozen[name]
+            if sid in generator.schema_overrides:
+                raise ValueError("Schema override collision: " + sid)
+            generator.schema_overrides[sid] = self.mapping[sid]
+        self.additions = additions
+        return additions
+
+    def module_declarations(self):
+        return "".join(f"/// Current {source.config['title']} model contracts.\npub mod {source.config['module']};\n"
+                       for source in self.sources.values())
+
+    # -- ledgers ----------------------------------------------------------
+    def existing_bindings(self, source):
+        rows = json.loads((ROOT / "contracts/airs-operations.json").read_text())["operations"]
+        return {(row["method"], row["path"]): row["nativeBindings"] for row in rows
+                if row["source"] == source.config["file"]}
+
+    def operations(self):
+        import red_team_dataplane as helper
+        result = {}
+        for name, source in self.sources.items():
+            existing = self.existing_bindings(source)
+            rows = []
+            for method, path, op, _ in source.ops:
+                key, operation = method + " " + path, op["operationId"]
+                meta = source.meta.get(operation, {})
+                row = {"operationId": operation, "method": method, "path": path,
+                       "deprecated": bool(op.get("deprecated")),
+                       "headerParameters": meta.get("headerParameters", [])}
+                if key in source.config["new"]:
+                    module, cls, member = source.config["new"][key]
+                    path_rs = f"{source.config['client']}/{module}.rs"
+                    file = ROOT / path_rs
+                    body = helper.native_method(file.read_text(), cls, member) if file.is_file() else ""
+                    wanted = [part for part, key in (("query", "requiredQuery"), ("body", "requestSchema"), ("response", "responseSchema"))
+                              if (part == "query" and meta["queryKinds"]) or (part != "query" and meta[key])]
+                    # A method that uses a pinned root must name its own operation.
+                    bound = bool(body) and (not wanted or f'"{operation}"' in body)
+                    row.update(binding="vendor", nativeClass=cls, nativeMethod=member, source=path_rs,
+                               implemented=bound, querySchema=meta["querySchema"] if meta["queryKinds"] else None,
+                               requestSchema=meta["requestSchema"], requestContentType=meta["requestContentType"],
+                               responseSchema=meta["responseSchema"], successStatus=meta["successStatus"],
+                               schemaParts=wanted, liveAcceptance="unverified")
+                elif (method, path) in existing:
+                    row.update(binding="frozen", nativeBindings=existing[(method, path)], implemented=True,
+                               liveAcceptance="unverified")
+                else:
+                    raise ValueError(f"Upstream operation has no reviewed disposition: {name} {key}")
+                rows.append(row)
+            result[name] = {"source": source.row["path"], "sourceSha256": source.row["sha256"],
+                            "operationCount": len(rows),
+                            "newOperations": sum(row["binding"] == "vendor" for row in rows),
+                            "implemented": sum(row["implemented"] for row in rows), "operations": rows}
+        return result
+
+    def contracts(self):
+        """Runtime query contracts for operations bound to vendor roots."""
+        result = {}
+        for source in self.sources.values():
+            new = {op["operationId"] for method, path, op, _ in source.ops if method + " " + path in source.config["new"]}
+            result[ROOT / source.config["contract"]] = {
+                operation: {"queryKinds": meta["queryKinds"], "querySchema": meta["querySchema"]}
+                for operation, meta in sorted(source.meta.items()) if operation in new and meta["queryKinds"]}
+        return result
+
+    def ledger(self):
+        operations = self.operations()
+        return {
+            "schemaVersion": 1,
+            "pins": {name: {"repository": source.pin["repository"], "commit": source.pin["commit"],
+                            "path": source.row["path"], "sha256": source.row["sha256"],
+                            "apiVersion": source.config["version"], "rootPrefix": source.prefix,
+                            "modelModule": "crates/scm-sdk/src/models/" + source.config["module"] + ".rs",
+                            "compiledNodes": len(source.compiler.nodes), "namedSchemas": len(source.components)}
+                     for name, source in self.sources.items()},
+            "generator": {"tools/spec_adoption.py": sha(Path(__file__).read_bytes()),
+                          "tools/vendor_openapi.py": sha((ROOT / "tools/vendor_openapi.py").read_bytes())},
+            "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
+            "operations": operations,
+            "frozenClones": {"rootPrefix": CLONE_PREFIX, "roots": self.clone_roots, "nodes": self.mapping,
+                             "requestProjections": [{"frozenRoot": name, "source": source, "upstreamSchema": upstream, "fields": list(fields)}
+                                                    for name, source, upstream, fields in REQUEST_PROJECTIONS],
+                             "responsePresenceWaivers": [{"frozenRoot": name, "source": source, "upstreamSchema": upstream, "fields": list(fields)}
+                                                         for name, source, upstream, fields in RESPONSE_PRESENCE_WAIVERS]},
+            "modelAdditions": getattr(self, "additions", None),
+            "reviewedLowerings": {name: {
+                "orderedOneOf": sorted(source.compiler.used_one_of),
+                "replacements": sorted(source.compiler.used_replacements),
+                "unenforcedConstraints": sorted(source.compiler.unenforced, key=lambda row: (row["pointer"], row["keyword"])),
+            } for name, source in self.sources.items()},
+            "compatibility": {
+                "historicalRoots": "Frozen roots, nodes and fixtures are byte-identical and keep 0.34.0 acceptance.",
+                "requests": "Vendor request and query roots reject undeclared members and out-of-vocabulary values before authentication.",
+                "responses": "Responses keep the shared tolerant policy: unknown fields and enum values are preserved; string formats, lengths and numeric bounds are not enforced on service data.",
+                "liveAcceptance": "Not established by generated contracts or local fixtures.",
+            },
+        }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--require-complete", action="store_true")
+    args = parser.parse_args()
+    overlay = Overlay()
+    if args.check:
+        from generate_models import Generator
+        for source in overlay.sources.values():
+            source.model_source(Generator)
+        graph = json.loads((ROOT / "crates/scm-sdk/src/validation/schema_graph.json").read_text())
+        historical = copy.deepcopy(graph)
+        for sid in set(overlay.nodes()) | set(overlay.mapping.values()) | set(overlay.clone_nodes):
+            historical["nodes"].pop(sid, None)
+        for sid in [sid for sid in historical["nodes"] if sid.startswith(CLONE_ID)]:
+            historical["nodes"].pop(sid)
+        for name in overlay.roots():
+            historical["roots"].pop(name, None)
+        if overlay.extend_graph(historical) != graph:
+            raise ValueError("Adoption runtime graph differs")
+        committed = json.loads(LEDGER.read_text())
+        current = overlay.ledger()
+        current["modelAdditions"] = committed["modelAdditions"]
+        if committed != current:
+            raise ValueError("Adoption ledger is stale; regenerate with tools/generate_models.py")
+        for path, value in overlay.contracts().items():
+            if json.loads(path.read_text()) != value:
+                raise ValueError("Runtime query contract is stale: " + str(path.relative_to(ROOT)))
+    counts = {name: {"operations": row["operationCount"], "new": row["newOperations"], "implemented": row["implemented"]}
+              for name, row in overlay.operations().items()}
+    if args.require_complete and any(row["implemented"] != row["operations"] for row in counts.values()):
+        raise ValueError("Adopted operations require implemented native methods: " + json.dumps(counts))
+    print(json.dumps({"checked": args.check, "sources": counts}))
+
+
+if __name__ == "__main__":
+    main()

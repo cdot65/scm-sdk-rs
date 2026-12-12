@@ -1,12 +1,12 @@
 //! Native model contracts and their reachable dependencies; client availability is recorded separately.
 pub use super::generated::{
     BatchAssignCustomRuleRequest, BatchAssignCustomRuleRequestBuilder,
-    BatchAssignCustomRuleResponse, BatchAssignCustomRuleResponseBuilder, ConditionGroup,
-    ConditionGroupBuilder, ConditionGroupOperator, CursorPagination, CursorPaginationBuilder,
-    CustomRuleAssignment, CustomRuleAssignmentBuilder, CustomRuleAssignmentResult,
-    CustomRuleAssignmentResultBuilder, CustomRuleCondition, CustomRuleCreateRequest,
-    CustomRuleCreateRequestBuilder, CustomRuleCreateRequestRuleAction, CustomRuleListItem,
-    CustomRuleListItemBuilder, CustomRuleResponse, CustomRuleResponseBuilder,
+    BatchAssignCustomRuleResponse, BatchAssignCustomRuleResponseBuilder, Channel, ChannelBuilder,
+    ConditionGroup, ConditionGroupBuilder, ConditionGroupOperator, CursorPagination,
+    CursorPaginationBuilder, CustomRuleAssignment, CustomRuleAssignmentBuilder,
+    CustomRuleAssignmentResult, CustomRuleAssignmentResultBuilder, CustomRuleCondition,
+    CustomRuleCreateRequest, CustomRuleCreateRequestBuilder, CustomRuleCreateRequestRuleAction,
+    CustomRuleListItem, CustomRuleListItemBuilder, CustomRuleResponse, CustomRuleResponseBuilder,
     CustomRuleSecurityGroup, CustomRuleSecurityGroupBuilder, CustomRuleSourceType, CustomRuleState,
     CustomRuleUpdateRequest, CustomRuleUpdateRequestBuilder, CustomRuleUpdateRequestRuleAction,
     ErrorCodes, EvalOutcome, EvalSummary, EvalSummaryBuilder, FileList, FileListBuilder,

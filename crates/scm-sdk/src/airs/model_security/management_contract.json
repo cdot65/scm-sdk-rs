@@ -1,0 +1,38 @@
+{
+  "list_artifact_overrides_v1_artifact_overrides_get": {
+    "queryKinds": {
+      "limit": "integer",
+      "skip": "integer",
+      "sort_field": "string",
+      "sort_dir": "string",
+      "artifact_type": "string",
+      "artifact_name": "string",
+      "fingerprint": "string",
+      "trusted_by": "string",
+      "q": "string"
+    },
+    "querySchema": "vendor:model-security-mgmt:5c22b41:list_artifact_overrides_v1_artifact_overrides_get:query"
+  },
+  "list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get": {
+    "queryKinds": {
+      "limit": "integer",
+      "skip": "integer",
+      "artifact_type": "string",
+      "security_rule_uuid": "string",
+      "state": "string",
+      "is_custom": "boolean"
+    },
+    "querySchema": "vendor:model-security-mgmt:5c22b41:list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get:query"
+  },
+  "list_supply_chain_security_groups_v1_supply_chain_security_groups_get": {
+    "queryKinds": {
+      "skip": "integer",
+      "limit": "integer",
+      "sort_field": "string",
+      "sort_dir": "string",
+      "search_query": "string",
+      "source_types": "array:string"
+    },
+    "querySchema": "vendor:model-security-mgmt:5c22b41:list_supply_chain_security_groups_v1_supply_chain_security_groups_get:query"
+  }
+}

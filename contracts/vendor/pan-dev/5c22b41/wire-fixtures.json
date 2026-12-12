@@ -1,0 +1,1756 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": {
+    "model-security-dp": "a4420bf5fedbf6f4d3d1b397311da653ba590e3c47189aab1448b787e9df4921",
+    "model-security-mgmt": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce"
+  },
+  "source": "Pinned upstream OpenAPI documents and independent AJV 2020; the adoption ledger supplies native call names only",
+  "cases": [
+    {
+      "name": "list_artifact_scans_v1_artifact_scans_get__full",
+      "source": "model-security-dp",
+      "operationId": "list_artifact_scans_v1_artifact_scans_get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans",
+      "pathParameters": {},
+      "query": {
+        "sort_field": "name",
+        "sort_order": "asc",
+        "limit": 1,
+        "skip": 0,
+        "parent_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "statuses": [
+          "CLASSIFYING"
+        ],
+        "artifact_types": [
+          "SKILL"
+        ],
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "search_query": "example",
+        "start_time": "2026-12-12T00:00:00Z",
+        "end_time": "2026-12-12T00:00:00Z"
+      },
+      "queryWire": {
+        "sort_field": [
+          "name"
+        ],
+        "sort_order": [
+          "asc"
+        ],
+        "limit": [
+          "1"
+        ],
+        "skip": [
+          "0"
+        ],
+        "parent_uuid": [
+          "550e8400-e29b-41d4-a716-000000000007"
+        ],
+        "statuses": [
+          "CLASSIFYING"
+        ],
+        "artifact_types": [
+          "SKILL"
+        ],
+        "fingerprint": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "search_query": [
+          "example"
+        ],
+        "start_time": [
+          "2026-12-12T00:00:00Z"
+        ],
+        "end_time": [
+          "2026-12-12T00:00:00Z"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "count_capped": false,
+        "pagination": {
+          "total_items": 0
+        },
+        "scans": [
+          {
+            "artifact_type": "SKILL",
+            "artifact_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_version_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "batch_summary": {
+              "allowed": 0,
+              "blocked": 0,
+              "completed": 0,
+              "failed": 0,
+              "total": 0
+            },
+            "channel": "UI",
+            "created_at": "2026-12-12T00:00:00Z",
+            "duration_seconds": 0,
+            "error_message": "example",
+            "eval_outcome": "PENDING",
+            "eval_summary": {
+              "override_applied": false,
+              "rules_failed": 0,
+              "rules_passed": 0,
+              "total_rules": 0
+            },
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "name": "example",
+            "parent_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "scsg_name": "example",
+            "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "source_type": "LOCAL",
+            "status": "CLASSIFYING",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "uri": "example",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_artifact_scans_v1_artifact_scans_get__minimal",
+      "source": "model-security-dp",
+      "operationId": "list_artifact_scans_v1_artifact_scans_get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "pagination": {},
+        "scans": []
+      }
+    },
+    {
+      "name": "create_artifact_scan_v1_artifact_scans_post__full",
+      "source": "model-security-dp",
+      "operationId": "create_artifact_scan_v1_artifact_scans_post",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-scans",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "artifact_type": "SKILL",
+        "channel": "UI",
+        "name": "example",
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "upload": {
+          "checksum_crc32c": "AAAAAA==",
+          "scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+          "uri": "example"
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "artifact_type": "SKILL",
+        "artifact_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "artifact_version_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "batch_summary": {
+          "allowed": 0,
+          "blocked": 0,
+          "completed": 0,
+          "failed": 0,
+          "total": 0
+        },
+        "channel": "UI",
+        "created_at": "2026-12-12T00:00:00Z",
+        "duration_seconds": 0,
+        "error_message": "example",
+        "eval_outcome": "PENDING",
+        "eval_summary": {
+          "override_applied": false,
+          "rules_failed": 0,
+          "rules_passed": 0,
+          "total_rules": 0
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "example",
+        "parent_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "scsg_name": "example",
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "source_type": "LOCAL",
+        "status": "CLASSIFYING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uri": "example",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "create_artifact_scan_v1_artifact_scans_post__minimal",
+      "source": "model-security-dp",
+      "operationId": "create_artifact_scan_v1_artifact_scans_post",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-scans",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "name": "example",
+        "upload": {
+          "checksum_crc32c": "AAAAAA==",
+          "scan_uuid": "550e8400-e29b-41d4-a716-000000000007"
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "channel": "UI",
+        "created_at": "2026-12-12T00:00:00Z",
+        "name": "example",
+        "source_type": "LOCAL",
+        "status": "CLASSIFYING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "lookup_artifact_scan_v1_artifact_scans_lookup_post__full",
+      "source": "model-security-dp",
+      "operationId": "lookup_artifact_scan_v1_artifact_scans_lookup_post",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "lookup"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-scans/lookup",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "channel": "UI",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "artifact_type": "SKILL",
+        "artifact_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "artifact_version_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "batch_summary": {
+          "allowed": 0,
+          "blocked": 0,
+          "completed": 0,
+          "failed": 0,
+          "total": 0
+        },
+        "channel": "UI",
+        "created_at": "2026-12-12T00:00:00Z",
+        "duration_seconds": 0,
+        "error_message": "example",
+        "eval_outcome": "PENDING",
+        "eval_summary": {
+          "override_applied": false,
+          "rules_failed": 0,
+          "rules_passed": 0,
+          "total_rules": 0
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "example",
+        "parent_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "scsg_name": "example",
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "source_type": "LOCAL",
+        "status": "CLASSIFYING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uri": "example",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "lookup_artifact_scan_v1_artifact_scans_lookup_post__minimal",
+      "source": "model-security-dp",
+      "operationId": "lookup_artifact_scan_v1_artifact_scans_lookup_post",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "lookup"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-scans/lookup",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "channel": "UI",
+        "created_at": "2026-12-12T00:00:00Z",
+        "name": "example",
+        "source_type": "LOCAL",
+        "status": "CLASSIFYING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "create_upload_url_v1_artifact_scans_upload_url_post__full",
+      "source": "model-security-dp",
+      "operationId": "create_upload_url_v1_artifact_scans_upload_url_post",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "create_upload_url"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-scans/upload-url",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "upload_expires_at": "2026-12-12T00:00:00Z",
+        "upload_headers": {
+          "example": "example"
+        },
+        "upload_url": "example"
+      }
+    },
+    {
+      "name": "create_upload_url_v1_artifact_scans_upload_url_post__minimal",
+      "source": "model-security-dp",
+      "operationId": "create_upload_url_v1_artifact_scans_upload_url_post",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "create_upload_url"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-scans/upload-url",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "upload_expires_at": "2026-12-12T00:00:00Z",
+        "upload_headers": {},
+        "upload_url": "example"
+      }
+    },
+    {
+      "name": "get_artifact_scan_v1_artifact_scans__scan_uuid__get__full",
+      "source": "model-security-dp",
+      "operationId": "get_artifact_scan_v1_artifact_scans__scan_uuid__get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "artifact_type": "SKILL",
+        "artifact_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "artifact_version_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "batch_summary": {
+          "allowed": 0,
+          "blocked": 0,
+          "completed": 0,
+          "failed": 0,
+          "total": 0
+        },
+        "channel": "UI",
+        "created_at": "2026-12-12T00:00:00Z",
+        "duration_seconds": 0,
+        "error_message": "example",
+        "eval_outcome": "PENDING",
+        "eval_summary": {
+          "override_applied": false,
+          "rules_failed": 0,
+          "rules_passed": 0,
+          "total_rules": 0
+        },
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "example",
+        "parent_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "scsg_name": "example",
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "source_type": "LOCAL",
+        "status": "CLASSIFYING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uri": "example",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "get_artifact_scan_v1_artifact_scans__scan_uuid__get__minimal",
+      "source": "model-security-dp",
+      "operationId": "get_artifact_scan_v1_artifact_scans__scan_uuid__get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "channel": "UI",
+        "created_at": "2026-12-12T00:00:00Z",
+        "name": "example",
+        "source_type": "LOCAL",
+        "status": "CLASSIFYING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get__full",
+      "source": "model-security-dp",
+      "operationId": "list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "list_evaluations"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans/550e8400-e29b-41d4-a716-000000000001/evaluations",
+      "pathParameters": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {
+        "limit": 1,
+        "skip": 0,
+        "sort_field": "created_at",
+        "sort_order": "asc",
+        "result": "PASSED",
+        "rule_instance_uuid": "550e8400-e29b-41d4-a716-000000000007"
+      },
+      "queryWire": {
+        "limit": [
+          "1"
+        ],
+        "skip": [
+          "0"
+        ],
+        "sort_field": [
+          "created_at"
+        ],
+        "sort_order": [
+          "asc"
+        ],
+        "result": [
+          "PASSED"
+        ],
+        "rule_instance_uuid": [
+          "550e8400-e29b-41d4-a716-000000000007"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "evaluations": [
+          {
+            "analysis_type": "static",
+            "created_at": "2026-12-12T00:00:00Z",
+            "result": "PASSED",
+            "rule_description": "example",
+            "rule_instance_state": "DISABLED",
+            "rule_instance_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "rule_name": "example",
+            "rule_origin": "PANW_MANAGED",
+            "scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "violation_count": 0
+          }
+        ],
+        "pagination": {
+          "total_items": 0
+        }
+      }
+    },
+    {
+      "name": "list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get__minimal",
+      "source": "model-security-dp",
+      "operationId": "list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "list_evaluations"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans/550e8400-e29b-41d4-a716-000000000001/evaluations",
+      "pathParameters": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "evaluations": [],
+        "pagination": {}
+      }
+    },
+    {
+      "name": "list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get__full",
+      "source": "model-security-dp",
+      "operationId": "list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "list_violations"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans/550e8400-e29b-41d4-a716-000000000001/rule-violations",
+      "pathParameters": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {
+        "limit": 1,
+        "skip": 0
+      },
+      "queryWire": {
+        "limit": [
+          "1"
+        ],
+        "skip": [
+          "0"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "pagination": {
+          "total_items": 0
+        },
+        "violations": [
+          {
+            "created_at": "2026-12-12T00:00:00Z",
+            "description": "example",
+            "file": "example",
+            "hash": "example",
+            "insights_url": "example",
+            "module": "example",
+            "operator": "example",
+            "remediation": {
+              "steps": [
+                "example"
+              ],
+              "url": "example"
+            },
+            "rule_description": "example",
+            "rule_instance_state": "DISABLED",
+            "rule_instance_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "rule_name": "example",
+            "rule_origin": "PANW_MANAGED",
+            "threat": "PAIT-ARV-100",
+            "threat_description": "example",
+            "threat_kb_url": "example",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get__minimal",
+      "source": "model-security-dp",
+      "operationId": "list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get",
+      "call": {
+        "className": "ModelSecurityArtifactScansClient",
+        "member": "list_violations"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-scans/550e8400-e29b-41d4-a716-000000000001/rule-violations",
+      "pathParameters": {
+        "scan_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "pagination": {},
+        "violations": []
+      }
+    },
+    {
+      "name": "list_artifacts_v1_artifacts_get__full",
+      "source": "model-security-dp",
+      "operationId": "list_artifacts_v1_artifacts_get",
+      "call": {
+        "className": "ModelSecurityArtifactsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/artifacts",
+      "pathParameters": {},
+      "query": {
+        "artifact_type": "SKILL",
+        "search_query": "example",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "latest_version_outcomes": [
+          "ALLOWED"
+        ],
+        "latest_version_source_types": [
+          "LOCAL"
+        ],
+        "latest_version_channels": [
+          "UI"
+        ],
+        "sort_field": "created_at",
+        "sort_order": "asc",
+        "limit": 1,
+        "skip": 0,
+        "start_time": "2026-12-12T00:00:00Z",
+        "end_time": "2026-12-12T00:00:00Z"
+      },
+      "queryWire": {
+        "artifact_type": [
+          "SKILL"
+        ],
+        "search_query": [
+          "example"
+        ],
+        "fingerprint": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "latest_version_outcomes": [
+          "ALLOWED"
+        ],
+        "latest_version_source_types": [
+          "LOCAL"
+        ],
+        "latest_version_channels": [
+          "UI"
+        ],
+        "sort_field": [
+          "created_at"
+        ],
+        "sort_order": [
+          "asc"
+        ],
+        "limit": [
+          "1"
+        ],
+        "skip": [
+          "0"
+        ],
+        "start_time": [
+          "2026-12-12T00:00:00Z"
+        ],
+        "end_time": [
+          "2026-12-12T00:00:00Z"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "artifacts": [
+          {
+            "created_at": "2026-12-12T00:00:00Z",
+            "latest_version_channels": [
+              "UI"
+            ],
+            "latest_version_fingerprint": "example",
+            "latest_version_outcome": "PENDING",
+            "latest_version_revision": "example",
+            "latest_version_scan_time": "2026-12-12T00:00:00Z",
+            "latest_version_source_types": [
+              "LOCAL"
+            ],
+            "latest_version_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "name": "example",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007"
+          }
+        ],
+        "count_capped": false,
+        "pagination": {
+          "total_items": 0
+        }
+      }
+    },
+    {
+      "name": "list_artifacts_v1_artifacts_get__minimal",
+      "source": "model-security-dp",
+      "operationId": "list_artifacts_v1_artifacts_get",
+      "call": {
+        "className": "ModelSecurityArtifactsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/artifacts",
+      "pathParameters": {},
+      "query": {
+        "artifact_type": "SKILL"
+      },
+      "queryWire": {
+        "artifact_type": [
+          "SKILL"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "artifacts": [],
+        "pagination": {}
+      }
+    },
+    {
+      "name": "get_artifact_v1_artifacts__uuid__get__full",
+      "source": "model-security-dp",
+      "operationId": "get_artifact_v1_artifacts__uuid__get",
+      "call": {
+        "className": "ModelSecurityArtifactsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/artifacts/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "latest_version_channels": [
+          "UI"
+        ],
+        "latest_version_fingerprint": "example",
+        "latest_version_outcome": "PENDING",
+        "latest_version_revision": "example",
+        "latest_version_scan_time": "2026-12-12T00:00:00Z",
+        "latest_version_source_types": [
+          "LOCAL"
+        ],
+        "latest_version_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "name": "example",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "get_artifact_v1_artifacts__uuid__get__minimal",
+      "source": "model-security-dp",
+      "operationId": "get_artifact_v1_artifacts__uuid__get",
+      "call": {
+        "className": "ModelSecurityArtifactsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/artifacts/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "name": "example",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "list_artifact_overrides_v1_artifact_overrides_get__full",
+      "source": "model-security-mgmt",
+      "operationId": "list_artifact_overrides_v1_artifact_overrides_get",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-overrides",
+      "pathParameters": {},
+      "query": {
+        "limit": 1,
+        "skip": 0,
+        "sort_field": "artifact_name",
+        "sort_dir": "asc",
+        "artifact_type": "MODEL",
+        "artifact_name": "example",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trusted_by": "example",
+        "q": "example"
+      },
+      "queryWire": {
+        "limit": [
+          "1"
+        ],
+        "skip": [
+          "0"
+        ],
+        "sort_field": [
+          "artifact_name"
+        ],
+        "sort_dir": [
+          "asc"
+        ],
+        "artifact_type": [
+          "MODEL"
+        ],
+        "artifact_name": [
+          "example"
+        ],
+        "fingerprint": [
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        ],
+        "trusted_by": [
+          "example"
+        ],
+        "q": [
+          "example"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "artifact_overrides": [
+          {
+            "artifact_name": "example",
+            "artifact_type": "SKILL",
+            "created_at": "2026-12-12T00:00:00Z",
+            "created_by": "550e8400-e29b-41d4-a716-000000000007",
+            "decision": "ALLOW",
+            "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "original_scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "reason": "example",
+            "trusted_by": "example",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "version": 0
+          }
+        ],
+        "pagination": {
+          "total_items": 0
+        }
+      }
+    },
+    {
+      "name": "list_artifact_overrides_v1_artifact_overrides_get__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "list_artifact_overrides_v1_artifact_overrides_get",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-overrides",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "artifact_overrides": [],
+        "pagination": {}
+      }
+    },
+    {
+      "name": "create_artifact_override_v1_artifact_overrides_post__full",
+      "source": "model-security-mgmt",
+      "operationId": "create_artifact_override_v1_artifact_overrides_post",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-overrides",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "artifact_name": "example",
+        "artifact_type": "SKILL",
+        "decision": "ALLOW",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "original_scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "reason": "example",
+        "trusted_by": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "artifact_name": "example",
+        "artifact_type": "SKILL",
+        "created_at": "2026-12-12T00:00:00Z",
+        "created_by": "550e8400-e29b-41d4-a716-000000000007",
+        "decision": "ALLOW",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "original_scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "reason": "example",
+        "trusted_by": "example",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "create_artifact_override_v1_artifact_overrides_post__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "create_artifact_override_v1_artifact_overrides_post",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v1/artifact-overrides",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "artifact_name": "example",
+        "artifact_type": "SKILL",
+        "decision": "ALLOW",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "trusted_by": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "artifact_name": "example",
+        "artifact_type": "SKILL",
+        "created_at": "2026-12-12T00:00:00Z",
+        "created_by": "550e8400-e29b-41d4-a716-000000000007",
+        "decision": "ALLOW",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "original_scan_uuid": null,
+        "reason": null,
+        "trusted_by": "example",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "get_artifact_override_v1_artifact_overrides__override_uuid__get__full",
+      "source": "model-security-mgmt",
+      "operationId": "get_artifact_override_v1_artifact_overrides__override_uuid__get",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-overrides/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "override_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "artifact_name": "example",
+        "artifact_type": "SKILL",
+        "created_at": "2026-12-12T00:00:00Z",
+        "created_by": "550e8400-e29b-41d4-a716-000000000007",
+        "decision": "ALLOW",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "original_scan_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "reason": "example",
+        "trusted_by": "example",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "get_artifact_override_v1_artifact_overrides__override_uuid__get__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "get_artifact_override_v1_artifact_overrides__override_uuid__get",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/artifact-overrides/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "override_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "artifact_name": "example",
+        "artifact_type": "SKILL",
+        "created_at": "2026-12-12T00:00:00Z",
+        "created_by": "550e8400-e29b-41d4-a716-000000000007",
+        "decision": "ALLOW",
+        "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "original_scan_uuid": null,
+        "reason": null,
+        "trusted_by": "example",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "delete_artifact_override_v1_artifact_overrides__override_uuid__delete__full",
+      "source": "model-security-mgmt",
+      "operationId": "delete_artifact_override_v1_artifact_overrides__override_uuid__delete",
+      "call": {
+        "className": "ModelSecurityArtifactOverridesClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v1/artifact-overrides/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "override_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 204
+    },
+    {
+      "name": "list_supply_chain_security_groups_v1_supply_chain_security_groups_get__full",
+      "source": "model-security-mgmt",
+      "operationId": "list_supply_chain_security_groups_v1_supply_chain_security_groups_get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups",
+      "pathParameters": {},
+      "query": {
+        "skip": 0,
+        "limit": 1,
+        "sort_field": "created_at",
+        "sort_dir": "asc",
+        "search_query": "example",
+        "source_types": [
+          "LOCAL"
+        ]
+      },
+      "queryWire": {
+        "skip": [
+          "0"
+        ],
+        "limit": [
+          "1"
+        ],
+        "sort_field": [
+          "created_at"
+        ],
+        "sort_dir": [
+          "asc"
+        ],
+        "search_query": [
+          "example"
+        ],
+        "source_types": [
+          "LOCAL"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "pagination": {
+          "total_items": 0
+        },
+        "supply_chain_security_groups": [
+          {
+            "artifact_sg_count": 0,
+            "created_at": "2026-12-12T00:00:00Z",
+            "description": "example",
+            "enabled_model_rule_count": 0,
+            "enabled_skill_rule_count": 0,
+            "is_tombstone": false,
+            "model_source_types": [
+              "LOCAL"
+            ],
+            "name": "example",
+            "state": "PENDING",
+            "total_model_rule_count": 0,
+            "total_skill_rule_count": 0,
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "version": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_supply_chain_security_groups_v1_supply_chain_security_groups_get__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "list_supply_chain_security_groups_v1_supply_chain_security_groups_get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "pagination": {},
+        "supply_chain_security_groups": []
+      }
+    },
+    {
+      "name": "create_supply_chain_security_group_v1_supply_chain_security_groups_post__full",
+      "source": "model-security-mgmt",
+      "operationId": "create_supply_chain_security_group_v1_supply_chain_security_groups_post",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v1/supply-chain-security-groups",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "description": "example",
+        "model_security_groups": [
+          {
+            "rule_configurations": {
+              "example": {
+                "field_values": {},
+                "state": "DISABLED"
+              }
+            },
+            "source_type": "LOCAL"
+          }
+        ],
+        "name": "example",
+        "skill_security_groups": [
+          {
+            "rule_configurations": {
+              "example": {
+                "field_values": {},
+                "state": "DISABLED"
+              }
+            },
+            "source_type": "LOCAL"
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "description": "example",
+        "is_tombstone": false,
+        "model_security_groups": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "enabled_rule_count": 0,
+            "source_type": "LOCAL",
+            "state": "PENDING",
+            "version": 0
+          }
+        ],
+        "name": "example",
+        "skill_security_groups": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "enabled_rule_count": 0,
+            "source_type": "LOCAL",
+            "state": "PENDING",
+            "version": 0
+          }
+        ],
+        "state": "PENDING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "create_supply_chain_security_group_v1_supply_chain_security_groups_post__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "create_supply_chain_security_group_v1_supply_chain_security_groups_post",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v1/supply-chain-security-groups",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "description": "example",
+        "is_tombstone": false,
+        "name": "example",
+        "state": "PENDING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "get_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__get__full",
+      "source": "model-security-mgmt",
+      "operationId": "get_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "description": "example",
+        "is_tombstone": false,
+        "model_security_groups": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "enabled_rule_count": 0,
+            "source_type": "LOCAL",
+            "state": "PENDING",
+            "version": 0
+          }
+        ],
+        "name": "example",
+        "skill_security_groups": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "enabled_rule_count": 0,
+            "source_type": "LOCAL",
+            "state": "PENDING",
+            "version": 0
+          }
+        ],
+        "state": "PENDING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "get_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__get__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "get_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "description": "example",
+        "is_tombstone": false,
+        "name": "example",
+        "state": "PENDING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch__full",
+      "source": "model-security-mgmt",
+      "operationId": "patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "description": "example",
+        "name": "example",
+        "operations": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "operation": "CREATE",
+            "payload": {
+              "rule_configurations": {
+                "example": {
+                  "field_values": {},
+                  "state": "DISABLED"
+                }
+              },
+              "source_type": "LOCAL"
+            }
+          }
+        ]
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "description": "example",
+        "is_tombstone": false,
+        "model_security_groups": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "enabled_rule_count": 0,
+            "source_type": "LOCAL",
+            "state": "PENDING",
+            "version": 0
+          }
+        ],
+        "name": "example",
+        "skill_security_groups": [
+          {
+            "artifact_sg_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "artifact_type": "MODEL",
+            "enabled_rule_count": 0,
+            "source_type": "LOCAL",
+            "state": "PENDING",
+            "version": 0
+          }
+        ],
+        "state": "PENDING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "update"
+      },
+      "method": "PATCH",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {},
+      "contentType": "application/json",
+      "responseBody": {
+        "created_at": "2026-12-12T00:00:00Z",
+        "description": "example",
+        "is_tombstone": false,
+        "name": "example",
+        "state": "PENDING",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "version": 0
+      }
+    },
+    {
+      "name": "delete_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__delete__full",
+      "source": "model-security-mgmt",
+      "operationId": "delete_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__delete",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 204
+    },
+    {
+      "name": "list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get__full",
+      "source": "model-security-mgmt",
+      "operationId": "list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "list_rule_instances"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001/rule-instances",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {
+        "limit": 0,
+        "skip": 0,
+        "artifact_type": "MODEL",
+        "security_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "state": "DISABLED",
+        "is_custom": false
+      },
+      "queryWire": {
+        "limit": [
+          "0"
+        ],
+        "skip": [
+          "0"
+        ],
+        "artifact_type": [
+          "MODEL"
+        ],
+        "security_rule_uuid": [
+          "550e8400-e29b-41d4-a716-000000000007"
+        ],
+        "state": [
+          "DISABLED"
+        ],
+        "is_custom": [
+          "false"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "pagination": {
+          "total_items": 0
+        },
+        "rule_instances": [
+          {
+            "artifact_type": "MODEL",
+            "created_at": "2026-12-12T00:00:00Z",
+            "created_by": "550e8400-e29b-41d4-a716-000000000007",
+            "custom_rule": {
+              "description": "example",
+              "name": "example",
+              "uuid": "550e8400-e29b-41d4-a716-000000000007"
+            },
+            "custom_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "field_values": {},
+            "rule": {
+              "analysis_type": "static",
+              "artifact_type": "MODEL",
+              "compatible_sources": [
+                "LOCAL"
+              ],
+              "constant_values": {},
+              "default_state": "DISABLED",
+              "default_values": {},
+              "description": "example",
+              "editable_fields": [
+                {
+                  "attribute_name": "example",
+                  "description": "example",
+                  "display_name": "example",
+                  "display_type": "SELECT",
+                  "dropdown_values": [
+                    {
+                      "label": "example",
+                      "value": "example"
+                    }
+                  ],
+                  "type": "example"
+                }
+              ],
+              "name": "example",
+              "remediation": {
+                "description": "example",
+                "steps": [
+                  "example"
+                ],
+                "url": "example"
+              },
+              "rule_type": "METADATA",
+              "uuid": "550e8400-e29b-41d4-a716-000000000007"
+            },
+            "security_group_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "security_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "state": "DISABLED",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "updated_by": "550e8400-e29b-41d4-a716-000000000007",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "list_rule_instances"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001/rule-instances",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "pagination": {},
+        "rule_instances": []
+      }
+    },
+    {
+      "name": "bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch__full",
+      "source": "model-security-mgmt",
+      "operationId": "bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "update_rule_instances"
+      },
+      "method": "PATCH",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001/rule-instances",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "rule_instances": {
+          "550e8400-e29b-41d4-a716-000000000009": {
+            "field_values": {},
+            "state": "DISABLED"
+          }
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "rule_instances": [
+          {
+            "artifact_type": "MODEL",
+            "created_at": "2026-12-12T00:00:00Z",
+            "created_by": "550e8400-e29b-41d4-a716-000000000007",
+            "custom_rule": {
+              "description": "example",
+              "name": "example",
+              "uuid": "550e8400-e29b-41d4-a716-000000000007"
+            },
+            "custom_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "field_values": {},
+            "rule": {
+              "analysis_type": "static",
+              "artifact_type": "MODEL",
+              "compatible_sources": [
+                "LOCAL"
+              ],
+              "constant_values": {},
+              "default_state": "DISABLED",
+              "default_values": {},
+              "description": "example",
+              "editable_fields": [
+                {
+                  "attribute_name": "example",
+                  "description": "example",
+                  "display_name": "example",
+                  "display_type": "SELECT",
+                  "dropdown_values": [
+                    {
+                      "label": "example",
+                      "value": "example"
+                    }
+                  ],
+                  "type": "example"
+                }
+              ],
+              "name": "example",
+              "remediation": {
+                "description": "example",
+                "steps": [
+                  "example"
+                ],
+                "url": "example"
+              },
+              "rule_type": "METADATA",
+              "uuid": "550e8400-e29b-41d4-a716-000000000007"
+            },
+            "security_group_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "security_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+            "state": "DISABLED",
+            "tsg_id": "example",
+            "updated_at": "2026-12-12T00:00:00Z",
+            "updated_by": "550e8400-e29b-41d4-a716-000000000007",
+            "uuid": "550e8400-e29b-41d4-a716-000000000007"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "update_rule_instances"
+      },
+      "method": "PATCH",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001/rule-instances",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "rule_instances": {}
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "rule_instances": []
+      }
+    },
+    {
+      "name": "get_scsg_rule_instance_v1_supply_chain_security_groups__scsg_uuid__rule_instances__rule_instance_uuid__get__full",
+      "source": "model-security-mgmt",
+      "operationId": "get_scsg_rule_instance_v1_supply_chain_security_groups__scsg_uuid__rule_instances__rule_instance_uuid__get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "get_rule_instance"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001/rule-instances/550e8400-e29b-41d4-a716-000000000002",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001",
+        "rule_instance_uuid": "550e8400-e29b-41d4-a716-000000000002"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "artifact_type": "MODEL",
+        "created_at": "2026-12-12T00:00:00Z",
+        "created_by": "550e8400-e29b-41d4-a716-000000000007",
+        "custom_rule": {
+          "description": "example",
+          "name": "example",
+          "uuid": "550e8400-e29b-41d4-a716-000000000007"
+        },
+        "custom_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "field_values": {},
+        "rule": {
+          "analysis_type": "static",
+          "artifact_type": "MODEL",
+          "compatible_sources": [
+            "LOCAL"
+          ],
+          "constant_values": {},
+          "default_state": "DISABLED",
+          "default_values": {},
+          "description": "example",
+          "editable_fields": [
+            {
+              "attribute_name": "example",
+              "description": "example",
+              "display_name": "example",
+              "display_type": "SELECT",
+              "dropdown_values": [
+                {
+                  "label": "example",
+                  "value": "example"
+                }
+              ],
+              "type": "example"
+            }
+          ],
+          "name": "example",
+          "remediation": {
+            "description": "example",
+            "steps": [
+              "example"
+            ],
+            "url": "example"
+          },
+          "rule_type": "METADATA",
+          "uuid": "550e8400-e29b-41d4-a716-000000000007"
+        },
+        "security_group_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "security_rule_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "state": "DISABLED",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "updated_by": "550e8400-e29b-41d4-a716-000000000007",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    },
+    {
+      "name": "get_scsg_rule_instance_v1_supply_chain_security_groups__scsg_uuid__rule_instances__rule_instance_uuid__get__minimal",
+      "source": "model-security-mgmt",
+      "operationId": "get_scsg_rule_instance_v1_supply_chain_security_groups__scsg_uuid__rule_instances__rule_instance_uuid__get",
+      "call": {
+        "className": "ModelSecuritySupplyChainGroupsClient",
+        "member": "get_rule_instance"
+      },
+      "method": "GET",
+      "path": "/v1/supply-chain-security-groups/550e8400-e29b-41d4-a716-000000000001/rule-instances/550e8400-e29b-41d4-a716-000000000002",
+      "pathParameters": {
+        "scsg_uuid": "550e8400-e29b-41d4-a716-000000000001",
+        "rule_instance_uuid": "550e8400-e29b-41d4-a716-000000000002"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "artifact_type": "MODEL",
+        "created_at": "2026-12-12T00:00:00Z",
+        "security_group_uuid": "550e8400-e29b-41d4-a716-000000000007",
+        "state": "DISABLED",
+        "tsg_id": "example",
+        "updated_at": "2026-12-12T00:00:00Z",
+        "uuid": "550e8400-e29b-41d4-a716-000000000007"
+      }
+    }
+  ]
+}
