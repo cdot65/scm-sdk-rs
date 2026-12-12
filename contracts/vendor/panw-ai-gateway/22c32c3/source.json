@@ -19,7 +19,8 @@
   "authorization": {
     "grantedBy": "Repository owner, on behalf of the Palo Alto Networks product this SDK represents",
     "date": "2026-12-12",
-    "statement": "The owner directed that this SDK uses this official specification. This supersedes the earlier excluded-pending-license disposition recorded for commit 2931d49 in contracts/sources/PROVENANCE.md."
+    "statement": "The owner directed that this SDK uses this official specification. For new work this supersedes the excluded-pending-license disposition recorded for commit 2931d49 in contracts/sources/PROVENANCE.md, which remains the frozen baseline's historical record.",
+    "record": "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md"
   },
   "yamlParser": {
     "package": "js-yaml",

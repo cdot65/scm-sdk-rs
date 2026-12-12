@@ -2091,6 +2091,21 @@
         "-v"
       ],
       "disposition": "focused_changed_boundary_check_not_full_admission"
+    },
+    {
+      "id": "destination-spec_adoption",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_spec_adoption.py",
+        "-v"
+      ],
+      "disposition": "focused_changed_boundary_check_not_full_admission"
     }
   ],
   "preserved_rust_matrix_outcomes": "docs/evidence-reuse.json",

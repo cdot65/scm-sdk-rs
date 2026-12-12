@@ -65,7 +65,7 @@ The watched paths are all at the repository root:
 
 ## Adoption of pan.dev 5c22b41 and PaloAltoNetworks/openapi 22c32c3 (2026-12-12)
 
-- pan.dev `5c22b41` (2026-12-11): **review required**, 297 classified changes (255 additive, 33 annotation, 9 breaking by classification). The receipt is `docs/checks/airs-drift/5c22b415694b1375880dff5d25b33be15ace5265.json`. The two AIRS runtime specifications are byte-identical to the pin.
+- pan.dev `5c22b41` (2026-12-11): **review required**, 297 classified changes (255 additive, 33 annotation, 9 breaking by classification). The receipt, written by `airs_drift.py compare` and stored outside `docs/checks` (which this reset history does not carry), is `docs/evidence/spec-adoption-2026-12/airs-drift-5c22b415694b1375880dff5d25b33be15ace5265.json`. The two AIRS runtime specifications are byte-identical to the pin.
 - The changes are adopted by `tools/spec_adoption.py`; see [the adoption plan](spec-adoption-2026-12-plan.md). The adoption ledger is `contracts/spec-adoption/2026-12/adoption.json`.
 - The `airs_drift.py` baseline stays at `582e305`. It is the last complete audit, and its Red Team generation pins are still the sources of generated Red Team models. A later compare against that baseline therefore reports these adopted changes again; treat `5c22b41` as the adopted level when reading it.
 - `openapi-specs/dlp` is not watched by `airs_drift.py`. Its two specifications are pinned in `contracts/vendor/pan-dev/5c22b41/source.json`; compare their hashes when checking for DLP drift.

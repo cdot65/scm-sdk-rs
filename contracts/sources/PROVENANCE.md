@@ -77,21 +77,6 @@ Offline gates verify the retained evidence and exclusion policy; they do not
 repeat those requests or refresh the repository's license status. A future
 license grant requires a reviewed update to this distribution decision.
 
-### Owner authorization, 2026-12-12
-
-On 2026-12-12 the repository owner, who represents the product at Palo Alto
-Networks, directed that this SDK uses the official specification. The later
-revision `22c32c31246fc6c6e92d4b467f65e4450af73f62` is therefore vendored at
-`contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml` and used for
-generation. Its `source.json` records the authorization, the file identity and
-the fact that the upstream repository still publishes no license file and no
-`info.license`. The recorded authorization is the basis for redistribution; no
-license is asserted on upstream's behalf.
-
-The manifest entry and exclusion evidence above describe revision `2931d49`
-as observed for the frozen TypeScript baseline. They are historical records and
-are not rewritten. `tools/verify-contracts.py` keeps verifying them.
-
 `python3 tools/verify-contracts.py` verifies the bundled corpus offline.
 `--baseline .local/typescript` additionally checks an extracted source tree.
 `--fetch-excluded` verifies official Gateway bytes directly from the recorded

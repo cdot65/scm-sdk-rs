@@ -33,7 +33,7 @@ and byte count of every file. The pan.dev snapshot carries the repository's MIT
 license. The gateway snapshot records the owner authorization instead.
 
 The official `airs_drift.py` receipt for pan.dev `5c22b41` is
-`docs/checks/airs-drift/5c22b415694b1375880dff5d25b33be15ace5265.json`:
+`docs/evidence/spec-adoption-2026-12/airs-drift-5c22b415694b1375880dff5d25b33be15ace5265.json`:
 297 classified changes. The AIRS runtime management and scan specifications are
 byte-identical to the previous pin and need no change.
 
@@ -117,7 +117,7 @@ Local only, on Linux x86-64:
   `red_team_workspace_contracts`, `dlp_adoption_contracts`,
   `gateway_official_contracts`, and one added test in `red_team_contracts`.
 - The project Rust check set (`scripts/check-rust.py`); results are summarized
-  in `docs/checks/spec-adoption-2026-12/local-verification.json`.
+  in `docs/evidence/spec-adoption-2026-12/local-verification.json`.
 
 The static source check now compares the checkout with
 `docs/current-source-readset.json`. Because Rust inputs changed, the 48

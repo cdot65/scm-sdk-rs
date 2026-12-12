@@ -114,7 +114,7 @@ The remaining upstream changes in this range are recorded but not imported:
 
 ## Official specification (PaloAltoNetworks/openapi 22c32c3)
 
-The official Prisma AIRS AI Gateway specification is vendored at `contracts/vendor/panw-ai-gateway/22c32c3`. That repository publishes no license; the owner authorization is recorded in its `source.json` and in `contracts/sources/PROVENANCE.md`. Adopted operations validate against `vendor:ai-gateway:22c32c3:` roots and use the models under `airs::gateway::models::official`.
+The official Prisma AIRS AI Gateway specification is vendored at `contracts/vendor/panw-ai-gateway/22c32c3`. That repository publishes no license; the owner authorization is recorded in its `source.json` and `PROVENANCE.md`. Adopted operations validate against `vendor:ai-gateway:22c32c3:` roots and use the models under `airs::gateway::models::official`.
 
 - **Egress allowlist (admin plane).** `AIGatewayClient::egress_allowlist()` returns `AIGatewayEgressAllowlistClient` with `list`, `create`, `get`, `update` and `delete` for `/egress-allowlist`. An update must change the domain or the description; a null description clears it.
 - **Workspace Service.** `AIGatewayClient::workspace_service(endpoint)` or `WorkspaceServiceClient::new(client)` reaches the separate Workspace Service (`/airs/workspace/v1` on `api.sase.paloaltonetworks.com` in production) with `list`, `create`, `get` and `update`. Its workspace shape differs from the gateway's own `workspaces()` client, which is unchanged. Creation is asynchronous: read the workspace again to observe `status`.
