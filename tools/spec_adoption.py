@@ -87,6 +87,60 @@ SOURCES = {
     },
 }
 
+DLP = "crates/scm-sdk/src/dlp"
+
+
+def _dlp(module, cls, *members):
+    return [{"class": cls, "method": member, "source": f"{DLP}/{module}.rs"} for member in members]
+
+
+def _family(path, module, cls, members):
+    """Existing Spring resource family: collection and item routes to native methods."""
+    table = {"list": ("GET", path), "create": ("POST", path), "get": ("GET", path + "/{resourceId}"),
+             "replace": ("PUT", path + "/{resourceId}"), "patch": ("PATCH", path + "/{resourceId}"),
+             "delete": ("DELETE", path + "/{resourceId}")}
+    return {" ".join(table[member]): _dlp(module, cls, member) for member in members}
+
+
+# The peripheral request union inherits from itself upstream (each branch is
+# `allOf: [PeripheralRequest, ...]`). The reviewed replacements flatten every
+# branch and tag it with the literal its description documents.
+def _peripheral(tag, required, properties):
+    text = {"type": "string"}
+    return {"type": "object", "required": ["type", "name", *required],
+            "properties": {"type": {"const": tag},
+                           "name": {"type": "string", "minLength": 1, "maxLength": 128},
+                           "description": text, **{name: text for name in properties}}}
+
+
+DLP_REPLACEMENTS = {
+    "#/components/schemas/UsbPeripheralRequest": (
+        "084f871667b7d1eca75cb0358b9d398e956aeba78fd925b9f6e53262139fc990",
+        _peripheral("usb", [], ["vendor_id", "product_id", "serial_number", "model_name", "manufacturer_name"])),
+    "#/components/schemas/PrinterPeripheralRequest": (
+        "6f9c5a2b55583ded36636b6dd0e63c0f2e3499765064e575aca9d07921c50ff2",
+        _peripheral("printer", ["printer_type"], ["printer_type", "printer_name", "ip_address", "vendor_id", "product_id",
+                                                  "serial_number", "model_name", "manufacturer_name"])),
+    "#/components/schemas/NetworkSharePeripheralRequest": (
+        "5d3c620032027027384ad4e2c4003415af2fc0fceb10fb45f93ffab0b0c73aad",
+        _peripheral("network_share", ["server_address"], ["server_address", "directory_path"])),
+    "#/components/schemas/PeripheralRequest": (
+        "c7e1e208eff44dccdd47f6f5ad6dc33ea8bb7d645d9dbbf09148c68bc6ac534b",
+        {"oneOf": [{"$ref": "#/components/schemas/UsbPeripheralRequest"},
+                   {"$ref": "#/components/schemas/PrinterPeripheralRequest"},
+                   {"$ref": "#/components/schemas/NetworkSharePeripheralRequest"}],
+         "discriminator": {"propertyName": "type", "mapping": {
+             "usb": "#/components/schemas/UsbPeripheralRequest",
+             "printer": "#/components/schemas/PrinterPeripheralRequest",
+             "network_share": "#/components/schemas/NetworkSharePeripheralRequest"}}}),
+}
+# springdoc renders `JsonNullable<T>` members as `{present, undefined}` objects.
+# On the wire each member is the value of the matching full request member.
+DLP_PATCH_REQUESTS = {
+    "EndpointPolicyPatchRequest": ("EndpointPolicyRequest", None),
+    "DocumentTypePatchRequest": ("DocumentTypeRequest", None),
+}
+
 # Red Team keeps its 0.93.0 / 0.86.0 / 1.0.0 generation pins. The 5c22b41
 # documents differ from them only by the workspace scope reviewed here.
 WORKSPACE_HEADER = "x-workspace-id"
@@ -107,6 +161,75 @@ RED_TEAM_RESIDUAL = {
         {"pointer": "/info/license", "disposition": "MIT license declaration added upstream."},
     ],
 }
+SOURCES.update({
+    "dlp-v2": {
+        "pin": PAN, "file": "openapi-specs/dlp/dlp-api-spec-v2.yaml",
+        "prefix": "vendor:dlp-v2:5c22b41:", "ident": "s_pan5c22_dl2_",
+        "module": "dlp_api_v2", "family": "dlp", "namespace": "dlp",
+        "title": "Enterprise DLP API v2", "openapi": "3.0.2", "version": "2.0.0", "operations": 52,
+        "components": "reachable", "nullish": True, "contract": DLP + "/v2_contract.json", "client": DLP,
+        "replacements": DLP_REPLACEMENTS, "patch_requests": DLP_PATCH_REQUESTS,
+        "existing": {
+            **_family("/v2/api/data-patterns", "data_patterns", "DataPatternsClient",
+                      ["list", "create", "get", "replace", "patch", "delete"]),
+            **_family("/v2/api/dictionaries", "dictionaries", "DictionariesClient",
+                      ["list", "create", "get", "replace", "patch", "delete"]),
+            **_family("/v2/api/data-profiles", "data_profiles", "DataProfilesClient",
+                      ["list", "create", "get", "replace", "patch"]),
+            **_family("/v2/api/data-filtering-profiles", "filtering_profiles", "DataFilteringProfilesClient",
+                      ["list", "get", "replace"]),
+        },
+        "new": {
+            "GET /v2/api/peripherals": ("peripherals", "PeripheralsClient", "list"),
+            "POST /v2/api/peripherals": ("peripherals", "PeripheralsClient", "create"),
+            "GET /v2/api/peripherals/{resourceId}": ("peripherals", "PeripheralsClient", "get"),
+            "PUT /v2/api/peripherals/{resourceId}": ("peripherals", "PeripheralsClient", "replace"),
+            "DELETE /v2/api/peripherals/{resourceId}": ("peripherals", "PeripheralsClient", "delete"),
+            "GET /v2/api/ocr": ("ocr", "OcrEnablementClient", "get"),
+            "PUT /v2/api/ocr": ("ocr", "OcrEnablementClient", "update"),
+            "GET /v2/api/endpoint-policies": ("endpoint_policies", "EndpointPoliciesClient", "list"),
+            "POST /v2/api/endpoint-policies": ("endpoint_policies", "EndpointPoliciesClient", "create"),
+            "GET /v2/api/endpoint-policies/{resourceId}": ("endpoint_policies", "EndpointPoliciesClient", "get"),
+            "PUT /v2/api/endpoint-policies/{resourceId}": ("endpoint_policies", "EndpointPoliciesClient", "replace"),
+            "PATCH /v2/api/endpoint-policies/{resourceId}": ("endpoint_policies", "EndpointPoliciesClient", "patch"),
+            "DELETE /v2/api/endpoint-policies/{resourceId}": ("endpoint_policies", "EndpointPoliciesClient", "delete"),
+            "GET /v2/api/document-types": ("document_types", "DocumentTypesClient", "list"),
+            "POST /v2/api/document-types": ("document_types", "DocumentTypesClient", "create"),
+            "GET /v2/api/document-types/{resourceId}": ("document_types", "DocumentTypesClient", "get"),
+            "PUT /v2/api/document-types/{resourceId}": ("document_types", "DocumentTypesClient", "replace"),
+            "PATCH /v2/api/document-types/{resourceId}": ("document_types", "DocumentTypesClient", "patch"),
+            "DELETE /v2/api/document-types/{resourceId}": ("document_types", "DocumentTypesClient", "delete"),
+            "GET /v2/api/edm-datasets": ("edm_datasets", "EdmDatasetsClient", "list"),
+            "GET /v2/api/edm-datasets/{resourceId}": ("edm_datasets", "EdmDatasetsClient", "get"),
+            "DELETE /v2/api/edm-datasets/{resourceId}": ("edm_datasets", "EdmDatasetsClient", "delete"),
+            "GET /v1/public/report/{reportId}": ("reports", "ReportsClient", "get"),
+            # Upstream tags these nine as "Incidents API (Deprecated)".
+            "GET /v2/api/incidents": ("legacy_incidents", "LegacyIncidentsClient", "list"),
+            "GET /v2/api/incidents/{incidentID}": ("legacy_incidents", "LegacyIncidentsClient", "get"),
+            "PUT /v1/api/incidents/{incidentID}/assignee": ("legacy_incidents", "LegacyIncidentsClient", "set_assignee"),
+            "PUT /v1/api/incidents/{incidentID}/notes": ("legacy_incidents", "LegacyIncidentsClient", "set_notes"),
+            "DELETE /v1/api/incidents/{incidentID}/notes": ("legacy_incidents", "LegacyIncidentsClient", "delete_notes"),
+            "PUT /v1/api/incidents/{incidentID}/resolution-status": ("legacy_incidents", "LegacyIncidentsClient", "set_resolution_status"),
+            "GET /v1/api/incidents/assignee": ("legacy_incidents", "LegacyIncidentsClient", "list_assignees"),
+            "PUT /v1/api/incidents/assignee": ("legacy_incidents", "LegacyIncidentsClient", "save_assignee"),
+            "GET /v1/api/incidents/assignee/{assigneeId}": ("legacy_incidents", "LegacyIncidentsClient", "get_assignee"),
+        },
+    },
+    "dlp-v1": {
+        "pin": PAN, "file": "openapi-specs/dlp/dlp-api-spec.yaml",
+        "prefix": "vendor:dlp-v1:5c22b41:", "ident": "s_pan5c22_dl1_",
+        "module": "dlp_api_v1", "family": "dlp", "namespace": "dlp",
+        "title": "Enterprise DLP API v1 (incidents)", "openapi": "3.0.2", "version": "1.0.0", "operations": 5,
+        "components": "reachable", "nullish": True, "contract": DLP + "/v1_contract.json", "client": DLP,
+        "new": {
+            "POST /v4/api/incidents": ("incidents", "IncidentsClient", "query"),
+            "GET /v4/api/incidents": ("incidents", "IncidentsClient", "results"),
+            "POST /v4/api/incidents/download": ("incidents", "IncidentsClient", "export"),
+            "POST /v4/api/incidents/management": ("incidents", "IncidentsClient", "update"),
+            "GET /v4/api/incidents/{id}": ("incidents", "IncidentsClient", "get"),
+        },
+    },
+})
 
 # Typed views added to frozen response models: (frozen root, source, upstream schema, fields).
 RESPONSE_PROJECTIONS = (
@@ -129,6 +252,12 @@ REQUEST_PROJECTIONS = (
 RESPONSE_PRESENCE_WAIVERS = (
     ("ModelSecurityRuleResponseSchema", "model-security-mgmt", "ModelSecurityRuleResponseSchema",
      ("editable_fields", "constant_values", "default_values")),
+)
+# Frozen closed discriminated unions that must not fail a whole response when the
+# service adds a variant: (frozen union root, response roots that validate through it).
+# Request validation keeps using the closed frozen roots.
+RESPONSE_OPEN_UNIONS = (
+    ("DetectionRuleSchema", ("DataProfileResponseSchema", "PageDataProfileResponseSchema")),
 )
 
 
@@ -331,9 +460,25 @@ class Source:
         keys = {method + " " + path for method, path, _, _ in self.ops}
         if set(config["new"]) - keys:
             raise ValueError("Reviewed operation is absent upstream: " + str(sorted(set(config["new"]) - keys)))
+        replacements = dict(config.get("replacements") or {})
+        self.patch_requests = {}
+        for patch, (full, _) in (config.get("patch_requests") or {}).items():
+            declared = self.spec["components"]["schemas"]
+            members = declared[patch]["properties"]
+            for member in members.values():
+                wrapper = declared[member.get("$ref", "").rsplit("/", 1)[-1]] if "$ref" in member else {}
+                if set(wrapper.get("properties", {})) != {"present", "undefined"}:
+                    raise ValueError("Patch request member is not a JsonNullable wrapper: " + patch)
+            if set(members) - set(declared[full]["properties"]):
+                raise ValueError("Patch request member has no full-request counterpart: " + patch)
+            replacement = {"type": "object", "required": list(declared[patch].get("required", [])),
+                           "properties": {name: declared[full]["properties"][name] for name in members}}
+            replacements["#/components/schemas/" + patch] = (vo.digest(declared[patch]), replacement)
+            self.patch_requests[patch] = {"fullRequest": full, "upstreamSha256": vo.digest(declared[patch]),
+                                          "members": sorted(members)}
         self.compiler = vo.Compiler(
             self.spec, config["ident"], nullish_optional=config.get("nullish", False),
-            replacements=config.get("replacements"), ordered_one_of=config.get("ordered_one_of", ()),
+            replacements=replacements, ordered_one_of=config.get("ordered_one_of", ()),
             presence_waivers=config.get("waivers", ()))
         self.roots, self.meta = {}, {}
         schemas = self.spec.get("components", {}).get("schemas", {})
@@ -367,6 +512,7 @@ class Source:
         self.generator = generator_class(inventory)
         text = self.generator.generate(self.config["family"])[MODELS / "generated.rs"]
         for old, new in ((",JsonObject", ""), ("frozen schema", "vendor schema"),
+                         ("#![allow(clippy::large_enum_variant)]", "#![allow(clippy::large_enum_variant, unused_imports)]"),
                          ("//! Generated native models. Regenerate with tools/generate_models.py.",
                           f"//! Generated from the pinned {self.config['title']} specification "
                           f"({self.pin['repository'].rsplit('/', 1)[-1]} {self.pin['commit'][:7]}).\n"
@@ -386,6 +532,11 @@ class Overlay:
             raise ValueError("Vendor schema identity namespaces overlap")
         # Frozen nodes whose validation must change, with their complete ancestors.
         changed = {self.frozen[name] for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
+        for name, _ in RESPONSE_OPEN_UNIONS:
+            union = self.baseline[self.frozen[name]]
+            if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
+                raise ValueError("Open-union review no longer applies: " + name)
+            changed.add(self.frozen[name])
         closure = set(changed)
         while True:
             expanded = closure | {sid for sid, node in self.baseline.items() if closure.intersection(references(node))}
@@ -461,6 +612,8 @@ class Overlay:
                 if wrapper is not None:
                     result["nodes"][child] = wrapper
                 properties[field] = {"schema": {"$ref": child}, "inputPresence": "accepts", "inputNull": "rejects"}
+        for name, _ in RESPONSE_OPEN_UNIONS:
+            result["nodes"][self.mapping[self.frozen[name]]]["preserveUnknownResponse"] = True
         result["roots"].update(roots)
         if any(result["nodes"][sid] != node for sid, node in graph["nodes"].items()):
             raise ValueError("Adoption changed a historical node")
@@ -503,7 +656,9 @@ class Overlay:
                 generator.nodes[sid]["properties"][field]["responsePresenceWaiver"] = True
         # Typed models validate against their versioned clone, so `parse` and
         # `build_validated` accept exactly what the clients accept.
-        for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS:
+        overridden = [name for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS]
+        overridden += [name for _, responses in RESPONSE_OPEN_UNIONS for name in responses]
+        for name in overridden:
             sid = self.frozen[name]
             if sid in generator.schema_overrides:
                 raise ValueError("Schema override collision: " + sid)
@@ -517,6 +672,8 @@ class Overlay:
 
     # -- ledgers ----------------------------------------------------------
     def existing_bindings(self, source):
+        if "existing" in source.config:
+            return {tuple(key.split(" ", 1)): value for key, value in source.config["existing"].items()}
         rows = json.loads((ROOT / "contracts/airs-operations.json").read_text())["operations"]
         return {(row["method"], row["path"]): row["nativeBindings"] for row in rows
                 if row["source"] == source.config["file"]}
@@ -540,8 +697,18 @@ class Overlay:
                     body = helper.native_method(file.read_text(), cls, member) if file.is_file() else ""
                     wanted = [part for part, key in (("query", "requiredQuery"), ("body", "requestSchema"), ("response", "responseSchema"))
                               if (part == "query" and meta["queryKinds"]) or (part != "query" and meta[key])]
-                    # A method that uses a pinned root must name its own operation.
+                    # A method that uses a pinned root must name its own operation,
+                    # and every root it names must exist in the compiled graph.
                     bound = bool(body) and (not wanted or f'"{operation}"' in body)
+                    for used, part in re.findall(r'_root!\(\s*"([^"]+)",\s*"(query|body|response)"', body):
+                        if used + ":" + part not in {key.removeprefix(source.prefix) for key in source.roots}:
+                            raise ValueError(f"{cls}.{member} names a root that was not compiled: {used}:{part}")
+                    for used in re.findall(r'_root!\(\s*"([^"]+)"\s*\)', body):
+                        if source.prefix + used not in source.roots:
+                            raise ValueError(f"{cls}.{member} names a schema that was not compiled: {used}")
+                    for used in re.findall(r'_query\(\s*"([^"]+)"', body):
+                        if used not in source.meta or not source.meta[used]["queryKinds"]:
+                            raise ValueError(f"{cls}.{member} validates a query the operation does not declare: {used}")
                     row.update(binding="vendor", nativeClass=cls, nativeMethod=member, source=path_rs,
                                implemented=bound, querySchema=meta["querySchema"] if meta["queryKinds"] else None,
                                requestSchema=meta["requestSchema"], requestContentType=meta["requestContentType"],
@@ -587,11 +754,14 @@ class Overlay:
                              "requestProjections": [{"frozenRoot": name, "source": source, "upstreamSchema": upstream, "fields": list(fields)}
                                                     for name, source, upstream, fields in REQUEST_PROJECTIONS],
                              "responsePresenceWaivers": [{"frozenRoot": name, "source": source, "upstreamSchema": upstream, "fields": list(fields)}
-                                                         for name, source, upstream, fields in RESPONSE_PRESENCE_WAIVERS]},
+                                                         for name, source, upstream, fields in RESPONSE_PRESENCE_WAIVERS],
+                             "responseOpenUnions": [{"frozenRoot": name, "responseRoots": list(responses)}
+                                                    for name, responses in RESPONSE_OPEN_UNIONS]},
             "modelAdditions": getattr(self, "additions", None),
             "reviewedLowerings": {name: {
                 "orderedOneOf": sorted(source.compiler.used_one_of),
                 "replacements": sorted(source.compiler.used_replacements),
+                "patchRequests": source.patch_requests,
                 "unenforcedConstraints": sorted(source.compiler.unenforced, key=lambda row: (row["pointer"], row["keyword"])),
             } for name, source in self.sources.items()},
             "compatibility": {

@@ -1,6 +1,6 @@
 //! Generated from the pinned Model Security management plane specification (pan.dev 5c22b41).
 //! Regenerate with tools/generate_models.py; see package NOTICE.
-#![allow(clippy::large_enum_variant)]
+#![allow(clippy::large_enum_variant, unused_imports)]
 use super::support::*;
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};

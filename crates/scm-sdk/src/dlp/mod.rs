@@ -1,6 +1,27 @@
 //! Canonical DLP resources, authenticated with an explicit SCM OAuth client.
 pub mod models {
     pub use crate::models::dlp::*;
+    /// Exact current incident schemas (`/v4/api/incidents`).
+    pub use crate::models::dlp_api_v1 as api_v1;
+    /// Exact current schemas of the resource families added after the 0.34.0 baseline.
+    pub use crate::models::dlp_api_v2 as api_v2;
+}
+/// Root of one pinned v2 operation contract, or of one named v2 schema.
+#[cfg(feature = "dlp")]
+macro_rules! v2_root {
+    ($operation:literal, $part:literal) => {
+        concat!("vendor:dlp-v2:5c22b41:", $operation, ":", $part)
+    };
+    ($schema:literal) => {
+        concat!("vendor:dlp-v2:5c22b41:", $schema)
+    };
+}
+/// Root of one pinned v1 (incidents) operation contract.
+#[cfg(feature = "dlp")]
+macro_rules! v1_root {
+    ($operation:literal, $part:literal) => {
+        concat!("vendor:dlp-v1:5c22b41:", $operation, ":", $part)
+    };
 }
 #[cfg(feature = "dlp")]
 mod common;
@@ -11,11 +32,28 @@ mod data_profiles;
 #[cfg(feature = "dlp")]
 mod dictionaries;
 #[cfg(feature = "dlp")]
+mod document_types;
+#[cfg(feature = "dlp")]
+mod edm_datasets;
+#[cfg(feature = "dlp")]
+mod endpoint_policies;
+#[cfg(feature = "dlp")]
 mod filtering_profiles;
+#[cfg(feature = "dlp")]
+mod incidents;
+#[cfg(feature = "dlp")]
+mod legacy_incidents;
+#[cfg(feature = "dlp")]
+mod ocr;
+#[cfg(feature = "dlp")]
+mod peripherals;
+#[cfg(feature = "dlp")]
+mod reports;
 #[cfg(feature = "dlp")]
 pub use common::{
     DataFilteringProfileListParams, DataPatternListParams, DataProfileListParams,
-    DictionaryListParams, FilteringStatus, SpringListParams,
+    DictionaryListParams, DocumentTypeListParams, EdmDatasetListParams, EndpointPolicyListParams,
+    FilteringStatus, PeripheralListParams, SpringListParams,
 };
 #[cfg(feature = "dlp")]
 pub use data_patterns::DataPatternsClient;
@@ -24,7 +62,23 @@ pub use data_profiles::DataProfilesClient;
 #[cfg(feature = "dlp")]
 pub use dictionaries::{DictionariesClient, DictionaryUpload};
 #[cfg(feature = "dlp")]
+pub use document_types::{DocumentTypeUpload, DocumentTypesClient};
+#[cfg(feature = "dlp")]
+pub use edm_datasets::EdmDatasetsClient;
+#[cfg(feature = "dlp")]
+pub use endpoint_policies::EndpointPoliciesClient;
+#[cfg(feature = "dlp")]
 pub use filtering_profiles::DataFilteringProfilesClient;
+#[cfg(feature = "dlp")]
+pub use incidents::{IncidentResultsParams, IncidentsClient};
+#[cfg(feature = "dlp")]
+pub use legacy_incidents::{LegacyIncidentListParams, LegacyIncidentsClient};
+#[cfg(feature = "dlp")]
+pub use ocr::OcrEnablementClient;
+#[cfg(feature = "dlp")]
+pub use peripherals::PeripheralsClient;
+#[cfg(feature = "dlp")]
+pub use reports::ReportsClient;
 
 /// DLP facade using the caller's endpoint, OAuth identity and transport policy.
 #[cfg(feature = "dlp")]
@@ -77,6 +131,54 @@ impl DlpClient {
     /// Access data filtering profiles.
     pub fn data_filtering_profiles(&self) -> DataFilteringProfilesClient {
         DataFilteringProfilesClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access peripheral devices used by endpoint policies.
+    pub fn peripherals(&self) -> PeripheralsClient {
+        PeripheralsClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access OCR enablement per target service.
+    pub fn ocr(&self) -> OcrEnablementClient {
+        OcrEnablementClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access endpoint DLP policies.
+    pub fn endpoint_policies(&self) -> EndpointPoliciesClient {
+        EndpointPoliciesClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access document types, including explicit bounded file uploads.
+    pub fn document_types(&self) -> DocumentTypesClient {
+        DocumentTypesClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access exact data matching datasets.
+    pub fn edm_datasets(&self) -> EdmDatasetsClient {
+        EdmDatasetsClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access scan reports.
+    pub fn reports(&self) -> ReportsClient {
+        ReportsClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access incident inventory, detail, export and bulk update.
+    pub fn incidents(&self) -> IncidentsClient {
+        IncidentsClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access the incident routes upstream marks as deprecated.
+    pub fn legacy_incidents(&self) -> LegacyIncidentsClient {
+        LegacyIncidentsClient {
             client: self.client.clone(),
         }
     }

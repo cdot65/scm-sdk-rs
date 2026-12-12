@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "sourceSha256": {
     "model-security-dp": "a4420bf5fedbf6f4d3d1b397311da653ba590e3c47189aab1448b787e9df4921",
-    "model-security-mgmt": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce"
+    "model-security-mgmt": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce",
+    "dlp-v2": "9382020efb603409baee6549b1ddeeabcbb023a09db2ef63a23b84ea034ce29a",
+    "dlp-v1": "29d8650bdbd8c1e3f694efde992e28ce1416019eced8ef9772d425000fa240a6"
   },
   "source": "Pinned upstream OpenAPI documents and independent AJV 2020; the adoption ledger supplies native call names only",
   "cases": [
@@ -1751,6 +1753,3202 @@
         "updated_at": "2026-12-12T00:00:00Z",
         "uuid": "550e8400-e29b-41d4-a716-000000000007"
       }
+    },
+    {
+      "name": "getReport__full",
+      "source": "dlp-v2",
+      "operationId": "getReport",
+      "call": {
+        "className": "ReportsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/public/report/example",
+      "pathParameters": {
+        "reportId": "example"
+      },
+      "query": {
+        "fetchSnippets": false
+      },
+      "queryWire": {
+        "fetchSnippets": [
+          "false"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "data_pattern_rule_1_verdict": "MATCHED",
+        "data_pattern_rule_2_verdict": "MATCHED",
+        "data_profile_name": "example",
+        "file_name": "example",
+        "report_id": "example",
+        "scanContentRawReport": "example",
+        "tenant_id": "example"
+      }
+    },
+    {
+      "name": "getReport__minimal",
+      "source": "dlp-v2",
+      "operationId": "getReport",
+      "call": {
+        "className": "ReportsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v1/public/report/example",
+      "pathParameters": {
+        "reportId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "updateIncidentAssignee__full",
+      "source": "dlp-v2",
+      "operationId": "updateIncidentAssignee",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "set_assignee"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/example/assignee",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {
+        "region": "us"
+      },
+      "queryWire": {
+        "region": [
+          "us"
+        ]
+      },
+      "status": 200,
+      "body": "example",
+      "contentType": "application/json"
+    },
+    {
+      "name": "updateIncidentAssignee__minimal",
+      "source": "dlp-v2",
+      "operationId": "updateIncidentAssignee",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "set_assignee"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/example/assignee",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": "example",
+      "contentType": "application/json"
+    },
+    {
+      "name": "updateIncidentNotes__full",
+      "source": "dlp-v2",
+      "operationId": "updateIncidentNotes",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "set_notes"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/example/notes",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {
+        "region": "us"
+      },
+      "queryWire": {
+        "region": [
+          "us"
+        ]
+      },
+      "status": 200,
+      "body": "example",
+      "contentType": "application/json"
+    },
+    {
+      "name": "updateIncidentNotes__minimal",
+      "source": "dlp-v2",
+      "operationId": "updateIncidentNotes",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "set_notes"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/example/notes",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": "example",
+      "contentType": "application/json"
+    },
+    {
+      "name": "deleteIncidentNotes__full",
+      "source": "dlp-v2",
+      "operationId": "deleteIncidentNotes",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "delete_notes"
+      },
+      "method": "DELETE",
+      "path": "/v1/api/incidents/example/notes",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {
+        "region": "us"
+      },
+      "queryWire": {
+        "region": [
+          "us"
+        ]
+      },
+      "status": 200
+    },
+    {
+      "name": "deleteIncidentNotes__minimal",
+      "source": "dlp-v2",
+      "operationId": "deleteIncidentNotes",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "delete_notes"
+      },
+      "method": "DELETE",
+      "path": "/v1/api/incidents/example/notes",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200
+    },
+    {
+      "name": "updateIncidentResolutionStatus__full",
+      "source": "dlp-v2",
+      "operationId": "updateIncidentResolutionStatus",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "set_resolution_status"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/example/resolution-status",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {
+        "region": "us"
+      },
+      "queryWire": {
+        "region": [
+          "us"
+        ]
+      },
+      "status": 200,
+      "body": "example",
+      "contentType": "application/json"
+    },
+    {
+      "name": "updateIncidentResolutionStatus__minimal",
+      "source": "dlp-v2",
+      "operationId": "updateIncidentResolutionStatus",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "set_resolution_status"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/example/resolution-status",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": "example",
+      "contentType": "application/json"
+    },
+    {
+      "name": "getIncidentAssignees__full",
+      "source": "dlp-v2",
+      "operationId": "getIncidentAssignees",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "list_assignees"
+      },
+      "method": "GET",
+      "path": "/v1/api/incidents/assignee",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": [
+        {
+          "createdAt": "example",
+          "emailAddress": "example",
+          "firstName": "example",
+          "id": "550e8400-e29b-41d4-a716-000000000007",
+          "lastName": "example",
+          "status": "ACTIVE",
+          "tenantId": "example",
+          "updatedAt": "example"
+        }
+      ]
+    },
+    {
+      "name": "getIncidentAssignees__minimal",
+      "source": "dlp-v2",
+      "operationId": "getIncidentAssignees",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "list_assignees"
+      },
+      "method": "GET",
+      "path": "/v1/api/incidents/assignee",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": []
+    },
+    {
+      "name": "createOrUpdateIncidentAssignees__full",
+      "source": "dlp-v2",
+      "operationId": "createOrUpdateIncidentAssignees",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "save_assignee"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/assignee",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "emailAddress": "example",
+        "firstName": "example",
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "lastName": "example",
+        "status": "ACTIVE"
+      },
+      "contentType": "application/json"
+    },
+    {
+      "name": "createOrUpdateIncidentAssignees__minimal",
+      "source": "dlp-v2",
+      "operationId": "createOrUpdateIncidentAssignees",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "save_assignee"
+      },
+      "method": "PUT",
+      "path": "/v1/api/incidents/assignee",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "emailAddress": "example",
+        "firstName": "example",
+        "lastName": "example",
+        "status": "ACTIVE"
+      },
+      "contentType": "application/json"
+    },
+    {
+      "name": "getIncidentAssigneesById__full",
+      "source": "dlp-v2",
+      "operationId": "getIncidentAssigneesById",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "get_assignee"
+      },
+      "method": "GET",
+      "path": "/v1/api/incidents/assignee/example",
+      "pathParameters": {
+        "assigneeId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "createdAt": "example",
+        "emailAddress": "example",
+        "firstName": "example",
+        "id": "550e8400-e29b-41d4-a716-000000000007",
+        "lastName": "example",
+        "status": "ACTIVE",
+        "tenantId": "example",
+        "updatedAt": "example"
+      }
+    },
+    {
+      "name": "getIncidentAssigneesById__minimal",
+      "source": "dlp-v2",
+      "operationId": "getIncidentAssigneesById",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "get_assignee"
+      },
+      "method": "GET",
+      "path": "/v1/api/incidents/assignee/example",
+      "pathParameters": {
+        "assigneeId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "name": "getAllIncidentsV2__full",
+      "source": "dlp-v2",
+      "operationId": "getAllIncidentsV2",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/incidents",
+      "pathParameters": {},
+      "query": {
+        "ascending": false,
+        "channel": "ngfw",
+        "end_time": "2026-12-12T00:00:00Z",
+        "file_shas": "example",
+        "page_number": 0,
+        "page_size": 0,
+        "region": "us",
+        "report_ids": [
+          "example"
+        ],
+        "sort_by": "example",
+        "start_time": "2026-12-12T00:00:00Z",
+        "user_ids": [
+          "example"
+        ]
+      },
+      "queryWire": {
+        "ascending": [
+          "false"
+        ],
+        "channel": [
+          "ngfw"
+        ],
+        "end_time": [
+          "2026-12-12T00:00:00Z"
+        ],
+        "file_shas": [
+          "example"
+        ],
+        "page_number": [
+          "0"
+        ],
+        "page_size": [
+          "0"
+        ],
+        "region": [
+          "us"
+        ],
+        "report_ids": [
+          "example"
+        ],
+        "sort_by": [
+          "example"
+        ],
+        "start_time": [
+          "2026-12-12T00:00:00Z"
+        ],
+        "user_ids": [
+          "example"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "page": {
+          "number": 0,
+          "size": 0,
+          "total_elements": 0,
+          "total_pages": 0
+        },
+        "resources": [
+          {
+            "action": "alert",
+            "app_id": "example",
+            "app_name": "example",
+            "channel": "ngfw",
+            "data_profile_id": 0,
+            "data_profile_name": "example",
+            "file_name": "example",
+            "file_sha": "example",
+            "file_type": "example",
+            "incident_creation_time": "example",
+            "incident_id": "550e8400-e29b-41d4-a716-000000000007",
+            "report_id": "example",
+            "source": "example",
+            "tenant_id": "example",
+            "user": "example"
+          }
+        ]
+      }
+    },
+    {
+      "name": "getAllIncidentsV2__minimal",
+      "source": "dlp-v2",
+      "operationId": "getAllIncidentsV2",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/incidents",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "page": {}
+      }
+    },
+    {
+      "name": "getIncident__full",
+      "source": "dlp-v2",
+      "operationId": "getIncident",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/incidents/example",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {
+        "region": "us"
+      },
+      "queryWire": {
+        "region": [
+          "us"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "action": "alert",
+        "app_id": "example",
+        "app_name": "example",
+        "channel": "ngfw",
+        "data_profile_id": 0,
+        "data_profile_name": "example",
+        "file_name": "example",
+        "file_sha": "example",
+        "file_type": "example",
+        "incident_creation_time": "example",
+        "incident_id": "550e8400-e29b-41d4-a716-000000000007",
+        "report_id": "example",
+        "source": "example",
+        "tenant_id": "example",
+        "user": "example",
+        "incident_feedback_status": "example",
+        "incident_notes": "example",
+        "resolution_status": "example",
+        "assignee_id": "example",
+        "session_key": "example",
+        "snippets": "example",
+        "match_info": {
+          "detection_technique": "document_fingerprint",
+          "edm_columns": [
+            "example"
+          ],
+          "hcf": 0,
+          "lcf": 0,
+          "mcf": 0,
+          "name": "example",
+          "uhcf": 0,
+          "ulcf": 0,
+          "umcf": 0,
+          "version": 0
+        }
+      }
+    },
+    {
+      "name": "getIncident__minimal",
+      "source": "dlp-v2",
+      "operationId": "getIncident",
+      "call": {
+        "className": "LegacyIncidentsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/incidents/example",
+      "pathParameters": {
+        "incidentID": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "getPeripheral__full",
+      "source": "dlp-v2",
+      "operationId": "getPeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/peripherals/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "usb",
+        "version": 0,
+        "groups": [
+          "example"
+        ],
+        "printer_type": "example",
+        "vendor_id": "example",
+        "product_id": "example",
+        "model_name": "example",
+        "manufacturer_name": "example",
+        "serial_number": "example",
+        "printer_name": "example",
+        "ip_address": "example",
+        "server_address": "example",
+        "directory_path": "example",
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "getPeripheral__minimal",
+      "source": "dlp-v2",
+      "operationId": "getPeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/peripherals/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "updatePeripheral__full",
+      "source": "dlp-v2",
+      "operationId": "updatePeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "replace"
+      },
+      "method": "PUT",
+      "path": "/v2/api/peripherals/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "type": "usb",
+        "name": "example",
+        "description": "example",
+        "vendor_id": "example",
+        "product_id": "example",
+        "serial_number": "example",
+        "model_name": "example",
+        "manufacturer_name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "usb",
+        "version": 0,
+        "groups": [
+          "example"
+        ],
+        "printer_type": "example",
+        "vendor_id": "example",
+        "product_id": "example",
+        "model_name": "example",
+        "manufacturer_name": "example",
+        "serial_number": "example",
+        "printer_name": "example",
+        "ip_address": "example",
+        "server_address": "example",
+        "directory_path": "example",
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "updatePeripheral__minimal",
+      "source": "dlp-v2",
+      "operationId": "updatePeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "replace"
+      },
+      "method": "PUT",
+      "path": "/v2/api/peripherals/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "type": "usb",
+        "name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "deletePeripheral__full",
+      "source": "dlp-v2",
+      "operationId": "deletePeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v2/api/peripherals/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 204
+    },
+    {
+      "name": "getOcrEnablement__full",
+      "source": "dlp-v2",
+      "operationId": "getOcrEnablement",
+      "call": {
+        "className": "OcrEnablementClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/ocr",
+      "pathParameters": {},
+      "query": {
+        "target-service-name": "example"
+      },
+      "queryWire": {
+        "target-service-name": [
+          "example"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "ocr_enablement": "REQUESTED",
+        "ocr_enablement_banner": false,
+        "service_name": "gpcs",
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "getOcrEnablement__minimal",
+      "source": "dlp-v2",
+      "operationId": "getOcrEnablement",
+      "call": {
+        "className": "OcrEnablementClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/ocr",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "updateOcrEnablement__full",
+      "source": "dlp-v2",
+      "operationId": "updateOcrEnablement",
+      "call": {
+        "className": "OcrEnablementClient",
+        "member": "update"
+      },
+      "method": "PUT",
+      "path": "/v2/api/ocr",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 204,
+      "body": {
+        "ocr_enablement": "REQUESTED",
+        "target_service_name": "gpcs"
+      },
+      "contentType": "application/json"
+    },
+    {
+      "name": "getEndpointPolicy__full",
+      "source": "dlp-v2",
+      "operationId": "getEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "priority": 0,
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "getEndpointPolicy__minimal",
+      "source": "dlp-v2",
+      "operationId": "getEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "updateEndpointPolicy__full",
+      "source": "dlp-v2",
+      "operationId": "updateEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "replace"
+      },
+      "method": "PUT",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "name": "example",
+        "description": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "priority": 0
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "priority": 0,
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "updateEndpointPolicy__minimal",
+      "source": "dlp-v2",
+      "operationId": "updateEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "replace"
+      },
+      "method": "PUT",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "name": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "scope": {},
+        "response": {}
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "patchEndpointPolicy__full",
+      "source": "dlp-v2",
+      "operationId": "patchEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "patch"
+      },
+      "method": "PATCH",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "description": "example",
+        "enabled": false,
+        "name": "example",
+        "priority": 0,
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "severity": "informational",
+        "type": "endpoint_peripheral_control"
+      },
+      "contentType": "application/merge-patch+json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "priority": 0,
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "patchEndpointPolicy__minimal",
+      "source": "dlp-v2",
+      "operationId": "patchEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "patch"
+      },
+      "method": "PATCH",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "enabled": false,
+        "name": "example",
+        "response": {},
+        "scope": {},
+        "severity": "informational",
+        "type": "endpoint_peripheral_control"
+      },
+      "contentType": "application/merge-patch+json",
+      "responseBody": {}
+    },
+    {
+      "name": "deleteEndpointPolicy__full",
+      "source": "dlp-v2",
+      "operationId": "deleteEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v2/api/endpoint-policies/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 204
+    },
+    {
+      "name": "getDocumentType__full",
+      "source": "dlp-v2",
+      "operationId": "getDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "category": "example",
+        "type": "custom",
+        "detection_technique": "edm",
+        "detection_sub_technique": "dnn",
+        "status": "completed",
+        "metadata": {},
+        "license_type": "standard",
+        "version": 0,
+        "supported_confidence_levels": [
+          "low"
+        ],
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "getDocumentType__minimal",
+      "source": "dlp-v2",
+      "operationId": "getDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "updateDocumentType__full",
+      "source": "dlp-v2",
+      "operationId": "updateDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "replace"
+      },
+      "method": "PUT",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "name": "example",
+        "category": "Academic",
+        "description": "example",
+        "original_file_name": "example",
+        "l1_category_id": 0,
+        "l2_category_id": 0,
+        "detection_technique": "edm"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "category": "example",
+        "type": "custom",
+        "detection_technique": "edm",
+        "detection_sub_technique": "dnn",
+        "status": "completed",
+        "metadata": {},
+        "license_type": "standard",
+        "version": 0,
+        "supported_confidence_levels": [
+          "low"
+        ],
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "updateDocumentType__minimal",
+      "source": "dlp-v2",
+      "operationId": "updateDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "replace"
+      },
+      "method": "PUT",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "name": "example",
+        "category": "Academic",
+        "original_file_name": "example",
+        "detection_technique": "edm"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "patchDocumentType__full",
+      "source": "dlp-v2",
+      "operationId": "patchDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "patch"
+      },
+      "method": "PATCH",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "category": "Academic",
+        "description": "example",
+        "detection_technique": "edm",
+        "l1_category_id": 0,
+        "l2_category_id": 0,
+        "name": "example",
+        "original_file_name": "example"
+      },
+      "contentType": "application/merge-patch+json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "category": "example",
+        "type": "custom",
+        "detection_technique": "edm",
+        "detection_sub_technique": "dnn",
+        "status": "completed",
+        "metadata": {},
+        "license_type": "standard",
+        "version": 0,
+        "supported_confidence_levels": [
+          "low"
+        ],
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "patchDocumentType__minimal",
+      "source": "dlp-v2",
+      "operationId": "patchDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "patch"
+      },
+      "method": "PATCH",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "category": "Academic",
+        "detection_technique": "edm",
+        "name": "example",
+        "original_file_name": "example"
+      },
+      "contentType": "application/merge-patch+json",
+      "responseBody": {}
+    },
+    {
+      "name": "deleteDocumentType__full",
+      "source": "dlp-v2",
+      "operationId": "deleteDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v2/api/document-types/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 204
+    },
+    {
+      "name": "listPeripherals__full",
+      "source": "dlp-v2",
+      "operationId": "listPeripherals",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/peripherals",
+      "pathParameters": {},
+      "query": {
+        "page": 0,
+        "size": 1,
+        "sort": [
+          "example"
+        ],
+        "peripheral-type": "example",
+        "with-groups": false
+      },
+      "queryWire": {
+        "page": [
+          "0"
+        ],
+        "size": [
+          "1"
+        ],
+        "sort": [
+          "example"
+        ],
+        "peripheral-type": [
+          "example"
+        ],
+        "with-groups": [
+          "false"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "totalPages": 0,
+        "totalElements": 0,
+        "first": false,
+        "last": false,
+        "size": 0,
+        "content": [
+          {
+            "id": "example",
+            "name": "example",
+            "description": "example",
+            "type": "usb",
+            "version": 0,
+            "groups": [
+              "example"
+            ],
+            "printer_type": "example",
+            "vendor_id": "example",
+            "product_id": "example",
+            "model_name": "example",
+            "manufacturer_name": "example",
+            "serial_number": "example",
+            "printer_name": "example",
+            "ip_address": "example",
+            "server_address": "example",
+            "directory_path": "example",
+            "audit_metadata": {
+              "created_at": "2026-12-12T00:00:00Z",
+              "updated_at": "2026-12-12T00:00:00Z",
+              "created_by": "example",
+              "updated_by": "example"
+            }
+          }
+        ],
+        "number": 0,
+        "sort": {
+          "empty": false,
+          "sorted": false,
+          "unsorted": false
+        },
+        "numberOfElements": 0,
+        "pageable": {
+          "offset": 0,
+          "sort": {
+            "empty": false,
+            "sorted": false,
+            "unsorted": false
+          },
+          "paged": false,
+          "unpaged": false,
+          "pageNumber": 0,
+          "pageSize": 0
+        },
+        "empty": false
+      }
+    },
+    {
+      "name": "listPeripherals__minimal",
+      "source": "dlp-v2",
+      "operationId": "listPeripherals",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/peripherals",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "createPeripheral__full",
+      "source": "dlp-v2",
+      "operationId": "createPeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v2/api/peripherals",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "type": "usb",
+        "name": "example",
+        "description": "example",
+        "vendor_id": "example",
+        "product_id": "example",
+        "serial_number": "example",
+        "model_name": "example",
+        "manufacturer_name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "usb",
+        "version": 0,
+        "groups": [
+          "example"
+        ],
+        "printer_type": "example",
+        "vendor_id": "example",
+        "product_id": "example",
+        "model_name": "example",
+        "manufacturer_name": "example",
+        "serial_number": "example",
+        "printer_name": "example",
+        "ip_address": "example",
+        "server_address": "example",
+        "directory_path": "example",
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "createPeripheral__minimal",
+      "source": "dlp-v2",
+      "operationId": "createPeripheral",
+      "call": {
+        "className": "PeripheralsClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v2/api/peripherals",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "type": "usb",
+        "name": "example"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "listEndpointPolicies__full",
+      "source": "dlp-v2",
+      "operationId": "listEndpointPolicies",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/endpoint-policies",
+      "pathParameters": {},
+      "query": {
+        "page": 0,
+        "size": 1,
+        "sort": [
+          "example"
+        ],
+        "enabled": false
+      },
+      "queryWire": {
+        "page": [
+          "0"
+        ],
+        "size": [
+          "1"
+        ],
+        "sort": [
+          "example"
+        ],
+        "enabled": [
+          "false"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "totalPages": 0,
+        "totalElements": 0,
+        "first": false,
+        "last": false,
+        "size": 0,
+        "content": [
+          {
+            "id": "example",
+            "name": "example",
+            "description": "example",
+            "type": "endpoint_peripheral_control",
+            "severity": "informational",
+            "enabled": false,
+            "classifiers": {
+              "data_profile_id": 0,
+              "file_types": {
+                "any": false,
+                "in": [
+                  "example"
+                ]
+              }
+            },
+            "scope": {
+              "users": {
+                "any": false,
+                "in": {
+                  "ids": [
+                    {
+                      "unique_id": "example",
+                      "domain": "example",
+                      "principal_name": "example",
+                      "common_name": "example"
+                    }
+                  ],
+                  "groups": [
+                    {
+                      "unique_id": "example",
+                      "domain": "example",
+                      "distinguished_name": "example",
+                      "group_name": "example"
+                    }
+                  ]
+                },
+                "nin": {
+                  "ids": [
+                    {
+                      "unique_id": "example",
+                      "domain": "example",
+                      "principal_name": "example",
+                      "common_name": "example"
+                    }
+                  ],
+                  "groups": [
+                    {
+                      "unique_id": "example",
+                      "domain": "example",
+                      "distinguished_name": "example",
+                      "group_name": "example"
+                    }
+                  ]
+                }
+              },
+              "peripherals": {
+                "usbs": {
+                  "any": false,
+                  "none": false,
+                  "in": {
+                    "groups": [
+                      "example"
+                    ]
+                  },
+                  "nin": {
+                    "groups": [
+                      "example"
+                    ]
+                  }
+                },
+                "printers": {
+                  "any": false,
+                  "none": false,
+                  "in": {
+                    "groups": [
+                      "example"
+                    ]
+                  },
+                  "nin": {
+                    "groups": [
+                      "example"
+                    ]
+                  }
+                },
+                "network_shares": {
+                  "any": false,
+                  "none": false,
+                  "in": {
+                    "groups": [
+                      "example"
+                    ]
+                  },
+                  "nin": {
+                    "groups": [
+                      "example"
+                    ]
+                  }
+                }
+              }
+            },
+            "response": {
+              "action": "example",
+              "incident_assignee": "example",
+              "notification": [
+                "example"
+              ],
+              "is_end_user_coaching_enabled": false,
+              "euc_template_id": "example"
+            },
+            "priority": 0,
+            "audit_metadata": {
+              "created_at": "2026-12-12T00:00:00Z",
+              "updated_at": "2026-12-12T00:00:00Z",
+              "created_by": "example",
+              "updated_by": "example"
+            }
+          }
+        ],
+        "number": 0,
+        "sort": {
+          "empty": false,
+          "sorted": false,
+          "unsorted": false
+        },
+        "numberOfElements": 0,
+        "pageable": {
+          "offset": 0,
+          "sort": {
+            "empty": false,
+            "sorted": false,
+            "unsorted": false
+          },
+          "paged": false,
+          "unpaged": false,
+          "pageNumber": 0,
+          "pageSize": 0
+        },
+        "empty": false
+      }
+    },
+    {
+      "name": "listEndpointPolicies__minimal",
+      "source": "dlp-v2",
+      "operationId": "listEndpointPolicies",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/endpoint-policies",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "createEndpointPolicy__full",
+      "source": "dlp-v2",
+      "operationId": "createEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v2/api/endpoint-policies",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "name": "example",
+        "description": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "priority": 0
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "classifiers": {
+          "data_profile_id": 0,
+          "file_types": {
+            "any": false,
+            "in": [
+              "example"
+            ]
+          }
+        },
+        "scope": {
+          "users": {
+            "any": false,
+            "in": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            },
+            "nin": {
+              "ids": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "principal_name": "example",
+                  "common_name": "example"
+                }
+              ],
+              "groups": [
+                {
+                  "unique_id": "example",
+                  "domain": "example",
+                  "distinguished_name": "example",
+                  "group_name": "example"
+                }
+              ]
+            }
+          },
+          "peripherals": {
+            "usbs": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "printers": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            },
+            "network_shares": {
+              "any": false,
+              "none": false,
+              "in": {
+                "groups": [
+                  "example"
+                ]
+              },
+              "nin": {
+                "groups": [
+                  "example"
+                ]
+              }
+            }
+          }
+        },
+        "response": {
+          "action": "example",
+          "incident_assignee": "example",
+          "notification": [
+            "example"
+          ],
+          "is_end_user_coaching_enabled": false,
+          "euc_template_id": "example"
+        },
+        "priority": 0,
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "createEndpointPolicy__minimal",
+      "source": "dlp-v2",
+      "operationId": "createEndpointPolicy",
+      "call": {
+        "className": "EndpointPoliciesClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v2/api/endpoint-policies",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "body": {
+        "name": "example",
+        "type": "endpoint_peripheral_control",
+        "severity": "informational",
+        "enabled": false,
+        "scope": {},
+        "response": {}
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "listDocumentTypes__full",
+      "source": "dlp-v2",
+      "operationId": "listDocumentTypes",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/document-types",
+      "pathParameters": {},
+      "query": {
+        "page": 0,
+        "size": 1,
+        "sort": [
+          "example"
+        ]
+      },
+      "queryWire": {
+        "page": [
+          "0"
+        ],
+        "size": [
+          "1"
+        ],
+        "sort": [
+          "example"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "totalPages": 0,
+        "totalElements": 0,
+        "first": false,
+        "last": false,
+        "size": 0,
+        "content": [
+          {
+            "id": "example",
+            "name": "example",
+            "description": "example",
+            "category": "example",
+            "type": "custom",
+            "detection_technique": "edm",
+            "detection_sub_technique": "dnn",
+            "status": "completed",
+            "metadata": {},
+            "license_type": "standard",
+            "version": 0,
+            "supported_confidence_levels": [
+              "low"
+            ],
+            "audit_metadata": {
+              "created_at": "2026-12-12T00:00:00Z",
+              "updated_at": "2026-12-12T00:00:00Z",
+              "created_by": "example",
+              "updated_by": "example"
+            }
+          }
+        ],
+        "number": 0,
+        "sort": {
+          "empty": false,
+          "sorted": false,
+          "unsorted": false
+        },
+        "numberOfElements": 0,
+        "pageable": {
+          "offset": 0,
+          "sort": {
+            "empty": false,
+            "sorted": false,
+            "unsorted": false
+          },
+          "paged": false,
+          "unpaged": false,
+          "pageNumber": 0,
+          "pageSize": 0
+        },
+        "empty": false
+      }
+    },
+    {
+      "name": "listDocumentTypes__minimal",
+      "source": "dlp-v2",
+      "operationId": "listDocumentTypes",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/document-types",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "createDocumentType__full",
+      "source": "dlp-v2",
+      "operationId": "createDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v2/api/document-types",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "contentType": "multipart/form-data",
+      "multipart": {
+        "json": {
+          "name": "example",
+          "category": "Academic",
+          "description": "example",
+          "original_file_name": "example",
+          "l1_category_id": 0,
+          "l2_category_id": 0,
+          "detection_technique": "edm"
+        },
+        "fileParts": [
+          "file",
+          "positive",
+          "negative"
+        ]
+      },
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "description": "example",
+        "category": "example",
+        "type": "custom",
+        "detection_technique": "edm",
+        "detection_sub_technique": "dnn",
+        "status": "completed",
+        "metadata": {},
+        "license_type": "standard",
+        "version": 0,
+        "supported_confidence_levels": [
+          "low"
+        ],
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "createDocumentType__minimal",
+      "source": "dlp-v2",
+      "operationId": "createDocumentType",
+      "call": {
+        "className": "DocumentTypesClient",
+        "member": "create"
+      },
+      "method": "POST",
+      "path": "/v2/api/document-types",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 201,
+      "contentType": "multipart/form-data",
+      "multipart": {
+        "json": {
+          "name": "example",
+          "category": "Academic",
+          "original_file_name": "example",
+          "detection_technique": "edm"
+        },
+        "fileParts": []
+      },
+      "responseBody": {}
+    },
+    {
+      "name": "getEdmDataset__full",
+      "source": "dlp-v2",
+      "operationId": "getEdmDataset",
+      "call": {
+        "className": "EdmDatasetsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/edm-datasets/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {
+        "id": "example",
+        "name": "example",
+        "region_name": "example",
+        "tenant_id": "example",
+        "index_status": "failed",
+        "active_fields": [
+          {
+            "id": "example",
+            "name": "example",
+            "type": "example"
+          }
+        ],
+        "all_fields": [
+          {
+            "id": "example",
+            "name": "example",
+            "type": "example"
+          }
+        ],
+        "audit_metadata": {
+          "created_at": "2026-12-12T00:00:00Z",
+          "updated_at": "2026-12-12T00:00:00Z",
+          "created_by": "example",
+          "updated_by": "example"
+        }
+      }
+    },
+    {
+      "name": "getEdmDataset__minimal",
+      "source": "dlp-v2",
+      "operationId": "getEdmDataset",
+      "call": {
+        "className": "EdmDatasetsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v2/api/edm-datasets/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "deleteEdmDataset__full",
+      "source": "dlp-v2",
+      "operationId": "deleteEdmDataset",
+      "call": {
+        "className": "EdmDatasetsClient",
+        "member": "delete"
+      },
+      "method": "DELETE",
+      "path": "/v2/api/edm-datasets/example",
+      "pathParameters": {
+        "resourceId": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 204
+    },
+    {
+      "name": "listEdmDatasets__full",
+      "source": "dlp-v2",
+      "operationId": "listEdmDatasets",
+      "call": {
+        "className": "EdmDatasetsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/edm-datasets",
+      "pathParameters": {},
+      "query": {
+        "page": 0,
+        "size": 1,
+        "sort": [
+          "example"
+        ]
+      },
+      "queryWire": {
+        "page": [
+          "0"
+        ],
+        "size": [
+          "1"
+        ],
+        "sort": [
+          "example"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "totalPages": 0,
+        "totalElements": 0,
+        "first": false,
+        "last": false,
+        "size": 0,
+        "content": [
+          {
+            "id": "example",
+            "name": "example",
+            "region_name": "example",
+            "tenant_id": "example",
+            "index_status": "failed",
+            "active_fields": [
+              {
+                "id": "example",
+                "name": "example",
+                "type": "example"
+              }
+            ],
+            "all_fields": [
+              {
+                "id": "example",
+                "name": "example",
+                "type": "example"
+              }
+            ],
+            "audit_metadata": {
+              "created_at": "2026-12-12T00:00:00Z",
+              "updated_at": "2026-12-12T00:00:00Z",
+              "created_by": "example",
+              "updated_by": "example"
+            }
+          }
+        ],
+        "number": 0,
+        "sort": {
+          "empty": false,
+          "sorted": false,
+          "unsorted": false
+        },
+        "numberOfElements": 0,
+        "pageable": {
+          "offset": 0,
+          "sort": {
+            "empty": false,
+            "sorted": false,
+            "unsorted": false
+          },
+          "paged": false,
+          "unpaged": false,
+          "pageNumber": 0,
+          "pageSize": 0
+        },
+        "empty": false
+      }
+    },
+    {
+      "name": "listEdmDatasets__minimal",
+      "source": "dlp-v2",
+      "operationId": "listEdmDatasets",
+      "call": {
+        "className": "EdmDatasetsClient",
+        "member": "list"
+      },
+      "method": "GET",
+      "path": "/v2/api/edm-datasets",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "getIncidentInventoryTableResults__full",
+      "source": "dlp-v1",
+      "operationId": "getIncidentInventoryTableResults",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "results"
+      },
+      "method": "GET",
+      "path": "/v4/api/incidents",
+      "pathParameters": {},
+      "query": {
+        "token": "fixture-query-token",
+        "offset": "0",
+        "pageSize": "50",
+        "include_data_profiles": "true"
+      },
+      "queryWire": {
+        "token": [
+          "fixture-query-token"
+        ],
+        "offset": [
+          "0"
+        ],
+        "pageSize": [
+          "50"
+        ],
+        "include_data_profiles": [
+          "true"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "rows": [
+          {
+            "action": "example",
+            "asset_name": "example",
+            "assignee_email": "example",
+            "assignee_id": "example",
+            "assignee_name": "example",
+            "control_point": "example",
+            "created_date": 0,
+            "data_profile_id": "example",
+            "destination": "example",
+            "incident_id": "example",
+            "modified_date": 0,
+            "notes": "example",
+            "peripheral_name": "example",
+            "peripheral_type": "example",
+            "policy_type": "example",
+            "priority": 0,
+            "report_id": "example",
+            "resolved_by": "example",
+            "severity": "example",
+            "source": "example",
+            "source_region": "example",
+            "status": "example",
+            "sub_policy_type": "example",
+            "tag": "example",
+            "url_domain": "example"
+          }
+        ],
+        "status": "READY",
+        "status_description": "example",
+        "query_token": "example",
+        "total_rows": 0
+      }
+    },
+    {
+      "name": "getIncidentInventoryTableResults__minimal",
+      "source": "dlp-v1",
+      "operationId": "getIncidentInventoryTableResults",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "results"
+      },
+      "method": "GET",
+      "path": "/v4/api/incidents",
+      "pathParameters": {},
+      "query": {
+        "token": "fixture-query-token",
+        "offset": "0",
+        "pageSize": "50"
+      },
+      "queryWire": {
+        "token": [
+          "fixture-query-token"
+        ],
+        "offset": [
+          "0"
+        ],
+        "pageSize": [
+          "50"
+        ]
+      },
+      "status": 200,
+      "responseBody": {}
+    },
+    {
+      "name": "getIncidentInventory__full",
+      "source": "dlp-v1",
+      "operationId": "getIncidentInventory",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "query"
+      },
+      "method": "POST",
+      "path": "/v4/api/incidents",
+      "pathParameters": {},
+      "query": {
+        "include_data_profiles": "true"
+      },
+      "queryWire": {
+        "include_data_profiles": [
+          "true"
+        ]
+      },
+      "status": 200,
+      "body": {
+        "filter": "example",
+        "time_range": "HOUR_1",
+        "start_time": 0,
+        "end_time": 0,
+        "columns": [
+          "example"
+        ],
+        "sort_by": "example",
+        "sort_order": "example",
+        "page_size": 0,
+        "max_rows": 0
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "rows": [
+          {
+            "action": "example",
+            "asset_name": "example",
+            "assignee_email": "example",
+            "assignee_id": "example",
+            "assignee_name": "example",
+            "control_point": "example",
+            "created_date": 0,
+            "data_profile_id": "example",
+            "destination": "example",
+            "incident_id": "example",
+            "modified_date": 0,
+            "notes": "example",
+            "peripheral_name": "example",
+            "peripheral_type": "example",
+            "policy_type": "example",
+            "priority": 0,
+            "report_id": "example",
+            "resolved_by": "example",
+            "severity": "example",
+            "source": "example",
+            "source_region": "example",
+            "status": "example",
+            "sub_policy_type": "example",
+            "tag": "example",
+            "url_domain": "example"
+          }
+        ],
+        "status": "READY",
+        "status_description": "example",
+        "query_token": "example",
+        "total_rows": 0
+      }
+    },
+    {
+      "name": "getIncidentInventory__minimal",
+      "source": "dlp-v1",
+      "operationId": "getIncidentInventory",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "query"
+      },
+      "method": "POST",
+      "path": "/v4/api/incidents",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "time_range": "HOUR_1"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "exportIncidentsAndGetUrl__full",
+      "source": "dlp-v1",
+      "operationId": "exportIncidentsAndGetUrl",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "export"
+      },
+      "method": "POST",
+      "path": "/v4/api/incidents/download",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "filter": "example",
+        "time_range": "HOUR_1",
+        "start_time": 0,
+        "end_time": 0,
+        "columns": [
+          "example"
+        ],
+        "sort_by": "example",
+        "sort_order": "example",
+        "max_rows": 0,
+        "token": "fixture-query-token"
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "download_url": "example"
+      }
+    },
+    {
+      "name": "exportIncidentsAndGetUrl__minimal",
+      "source": "dlp-v1",
+      "operationId": "exportIncidentsAndGetUrl",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "export"
+      },
+      "method": "POST",
+      "path": "/v4/api/incidents/download",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "time_range": "HOUR_1"
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "updateIncidents__full",
+      "source": "dlp-v1",
+      "operationId": "updateIncidents",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "update"
+      },
+      "method": "POST",
+      "path": "/v4/api/incidents/management",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "incident_ids": [
+          "550e8400-e29b-41d4-a716-000000000007"
+        ],
+        "update_details": {
+          "notes": "example",
+          "assignee_id": "example",
+          "assignee_email": "example",
+          "assignee_display_name": "example",
+          "resolved_by": "example",
+          "resolution_status": "example",
+          "priority": 0,
+          "tag": "example"
+        }
+      },
+      "contentType": "application/json",
+      "responseBody": {
+        "success": 0,
+        "error": {
+          "id": "example",
+          "error_message": "example",
+          "error_code": "example"
+        }
+      }
+    },
+    {
+      "name": "updateIncidents__minimal",
+      "source": "dlp-v1",
+      "operationId": "updateIncidents",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "update"
+      },
+      "method": "POST",
+      "path": "/v4/api/incidents/management",
+      "pathParameters": {},
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "body": {
+        "incident_ids": [
+          "550e8400-e29b-41d4-a716-000000000007"
+        ],
+        "update_details": {}
+      },
+      "contentType": "application/json",
+      "responseBody": {}
+    },
+    {
+      "name": "getIncidentDetails__full",
+      "source": "dlp-v1",
+      "operationId": "getIncidentDetails",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v4/api/incidents/example",
+      "pathParameters": {
+        "id": "example"
+      },
+      "query": {
+        "includeSnippets": false
+      },
+      "queryWire": {
+        "includeSnippets": [
+          "false"
+        ]
+      },
+      "status": 200,
+      "responseBody": {
+        "rows": [
+          {
+            "id": "example",
+            "tsg_id": "example",
+            "control_point": "example",
+            "created_date": 0,
+            "modified_date": 0,
+            "status": "example",
+            "notes": "example",
+            "severity": "example",
+            "category": "example",
+            "direction": "example",
+            "report_id": "example",
+            "report_date": 0,
+            "resolved_by": "example",
+            "source": "example",
+            "destination": "example",
+            "url": "example",
+            "priority": 0,
+            "action": "example",
+            "asset_id": "example",
+            "asset_name": "example",
+            "asset_hash": "example",
+            "asset_size": "example",
+            "tag": "example",
+            "asset_risk": 0,
+            "assigned_to": "example",
+            "assignee_name": "example",
+            "assignee_email": "example",
+            "app_id": "example",
+            "app_type": "example",
+            "app_name": "example",
+            "app_instance_id": "example",
+            "app_tags": [
+              "example"
+            ],
+            "data_profiles": [
+              {
+                "id": "example",
+                "name": "example",
+                "version": "example"
+              }
+            ],
+            "data_patterns": [
+              {
+                "id": "example",
+                "name": "example",
+                "type": "example",
+                "technique": "example",
+                "language": "example",
+                "category_score": 0,
+                "high_confidence_frequency": 0,
+                "medium_confidence_frequency": 0,
+                "low_confidence_frequency": 0,
+                "sub_category_score": 0,
+                "total_detection_frequency": 0,
+                "total_strict_detection_frequency": 0,
+                "strict_detection_frequency": 0,
+                "detection_frequency": 0,
+                "weighted_frequency": 0,
+                "version": 0
+              }
+            ],
+            "peripheral_info": {
+              "group_id": "example",
+              "group_name": "example",
+              "id": "example",
+              "is_known": false,
+              "manufacturer_name": "example",
+              "name": "example",
+              "product_id": "example",
+              "product_name": "example",
+              "serial_number": "example",
+              "type": "example",
+              "vendor_id": "example"
+            },
+            "policy": {
+              "policy_id": "example",
+              "policy_type": "example",
+              "policy_version": "example"
+            },
+            "device_info": [
+              {
+                "id": "example",
+                "name": "example",
+                "ip": "example",
+                "serial_number": "example",
+                "loggedin_users": [
+                  "example"
+                ]
+              }
+            ],
+            "reason_for_action": "example",
+            "endpoint_os_info": {
+              "dlp_client_version": "example",
+              "gp_version": "example",
+              "os_type": "example",
+              "os_version": "example"
+            },
+            "user_id": "example",
+            "user_email": "example",
+            "user_name": "example",
+            "user_location": "example",
+            "user_department": "example",
+            "user_manager": "example",
+            "exposure": "example",
+            "exposure_details": {
+              "is_exposed_by_parent_folder": false,
+              "is_public_url": false,
+              "is_shared_url": false,
+              "is_sign_in_required": false,
+              "cloud_url": "example",
+              "public_url": "example"
+            },
+            "exception_rule_results": [
+              {
+                "id": "example",
+                "data_profile_id": "example",
+                "source_user": "example",
+                "source_group": "example",
+                "destination_app": "example",
+                "destination_url": "example",
+                "log_severity": "example",
+                "action": "example",
+                "version": 0
+              }
+            ]
+          }
+        ],
+        "status": "READY",
+        "status_description": "example",
+        "query_token": "example"
+      }
+    },
+    {
+      "name": "getIncidentDetails__minimal",
+      "source": "dlp-v1",
+      "operationId": "getIncidentDetails",
+      "call": {
+        "className": "IncidentsClient",
+        "member": "get"
+      },
+      "method": "GET",
+      "path": "/v4/api/incidents/example",
+      "pathParameters": {
+        "id": "example"
+      },
+      "query": {},
+      "queryWire": {},
+      "status": 200,
+      "responseBody": {}
     }
   ]
 }

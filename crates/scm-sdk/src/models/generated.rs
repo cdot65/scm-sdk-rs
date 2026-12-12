@@ -27098,7 +27098,7 @@ impl DataProfileResponse {
     pub fn builder() -> DataProfileResponseBuilder {
         DataProfileResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s008557";
+    pub const SCHEMA: &'static str = "s_pan5c22_fz_s008557";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -158881,7 +158881,7 @@ impl PageDataProfileResponse {
     pub fn builder() -> PageDataProfileResponseBuilder {
         PageDataProfileResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s008595";
+    pub const SCHEMA: &'static str = "s_pan5c22_fz_s008595";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }

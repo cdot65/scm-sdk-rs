@@ -167,11 +167,11 @@
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
-      "sha256": "bfbcb82a7322dd39573b2c1faffbd5086d961185256f92db95132e541b8e0d58"
+      "sha256": "65ff47f02f86cf80820a1e22597fb05bfd782da19ed13db14e1fd839f894bcc9"
     },
     {
       "path": "crates/scm-sdk/src/models/generated.rs",
-      "sha256": "bd08ed70b07dd331220e5eda2ebd84592bfa6e13809cb11f9192f46711ee95b6"
+      "sha256": "9e2a7971783a59b02997de3d1929d69f6409eb698637edcfec3a9a3a7f9bdaa6"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team_management.rs",

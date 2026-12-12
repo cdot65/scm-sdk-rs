@@ -42,6 +42,8 @@ pub struct Expected {
     pub query: BTreeMap<String, Vec<String>>,
     pub body: Option<Value>,
     pub content_type: Option<String>,
+    /// Expected `json` part and file part names of a multipart request.
+    pub multipart: Option<(Value, Vec<String>)>,
     pub headers: Vec<(String, String)>,
     /// Header names that must not be present.
     pub absent: Vec<String>,
@@ -58,6 +60,7 @@ impl Expected {
             query: BTreeMap::new(),
             body: None,
             content_type: None,
+            multipart: None,
             headers: Vec::new(),
             absent: Vec::new(),
             status: 200,
@@ -112,6 +115,17 @@ impl Expected {
                 .get("body")
                 .and(case["contentType"].as_str())
                 .map(str::to_owned),
+            multipart: case.get("multipart").map(|parts| {
+                (
+                    parts["json"].clone(),
+                    parts["fileParts"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|name| name.as_str().unwrap().to_owned())
+                        .collect(),
+                )
+            }),
             headers: Vec::new(),
             absent: Vec::new(),
             status: case["status"].as_u64().unwrap() as u16,
@@ -173,7 +187,26 @@ impl Transport for Wire {
                     "unexpected header {name}"
                 );
             }
+            if let Some((json, files)) = &expected.multipart {
+                let content_type = headers["content-type"].to_str().unwrap();
+                let boundary = content_type
+                    .strip_prefix("multipart/form-data; boundary=")
+                    .expect("multipart content type");
+                let parts = multipart_parts(request.body(), boundary);
+                let mut names: Vec<_> = parts.keys().cloned().collect();
+                names.sort();
+                let mut wanted: Vec<_> = files.iter().cloned().chain(["json".to_owned()]).collect();
+                wanted.sort();
+                assert_eq!(names, wanted, "multipart parts of {}", expected.path);
+                assert_eq!(
+                    serde_json::from_slice::<Value>(&parts["json"]).unwrap(),
+                    *json,
+                    "json part of {}",
+                    expected.path
+                );
+            }
             match expected.body {
+                None if expected.multipart.is_some() => {}
                 Some(body) => {
                     assert_eq!(
                         headers["content-type"],
@@ -204,6 +237,39 @@ impl Transport for Wire {
             ))
         })
     }
+}
+
+/// Part name to content of a `multipart/form-data` body.
+fn multipart_parts(body: &[u8], boundary: &str) -> BTreeMap<String, Vec<u8>> {
+    let delimiter = format!("--{boundary}");
+    let text = body;
+    let mut parts = BTreeMap::new();
+    let mut rest = text;
+    while let Some(start) = find(rest, delimiter.as_bytes()) {
+        rest = &rest[start + delimiter.len()..];
+        if rest.starts_with(b"--") {
+            break;
+        }
+        let end = find(rest, delimiter.as_bytes()).expect("closing boundary");
+        let part = &rest[..end];
+        let split = find(part, b"\r\n\r\n").expect("part headers");
+        let headers = String::from_utf8_lossy(&part[..split]).into_owned();
+        let name = headers
+            .split("name=\"")
+            .nth(1)
+            .and_then(|tail| tail.split('"').next())
+            .expect("part name")
+            .to_owned();
+        let content = &part[split + 4..];
+        let content = content.strip_suffix(b"\r\n").unwrap_or(content);
+        parts.insert(name, content.to_vec());
+    }
+    parts
+}
+fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack
+        .windows(needle.len())
+        .position(|window| window == needle)
 }
 
 /// A fixed OAuth token; `calls` proves a rejection happened before authentication.

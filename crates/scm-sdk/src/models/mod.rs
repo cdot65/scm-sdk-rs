@@ -5,6 +5,10 @@ pub use support::BinaryFile;
 pub use support::{Extensions, TypedMap};
 pub mod agentguard;
 pub mod dlp;
+/// Current Enterprise DLP API v1 (incidents) model contracts.
+pub mod dlp_api_v1;
+/// Current Enterprise DLP API v2 model contracts.
+pub mod dlp_api_v2;
 pub mod gateway;
 pub mod iam;
 pub mod management;

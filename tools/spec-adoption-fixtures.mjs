@@ -23,6 +23,11 @@ const BODY = {
 const FIELD = {
   fingerprint: 'a'.repeat(64),
   checksum_crc32c: 'AAAAAA==',
+  // The incident query API types these numeric and boolean values as strings.
+  token: 'fixture-query-token',
+  offset: '0',
+  pageSize: '50',
+  include_data_profiles: 'true',
 };
 // Upstream schemas AJV cannot evaluate because a branch inherits from the union
 // that contains it. Their specimens are checked against the concrete branch.
@@ -137,6 +142,16 @@ for (const [source, operations] of Object.entries(ledger.operations)) {
     const test = ajv.compile({...target, components: spec.components});
     if (!test(value)) throw Error(label + ': ' + JSON.stringify(test.errors).slice(0, 600));
   };
+  // springdoc publishes JSON Merge Patch members as `{present, undefined}` wrapper
+  // objects. The reviewed wire shape takes each member from the full request schema.
+  const patches = ledger.reviewedLowerings[source].patchRequests ?? {};
+  const patchSchema = schema => {
+    const name = schema?.$ref?.split('/').at(-1);
+    if (!(name in patches)) return schema;
+    const full = spec.components.schemas[patches[name].fullRequest];
+    return {type: 'object', required: spec.components.schemas[name].required ?? [],
+      properties: Object.fromEntries(patches[name].members.map(member => [member, full.properties[member]]))};
+  };
   const bound = new Map(operations.operations.filter(row => row.binding === 'vendor').map(row => [row.operationId, row]));
   for (const [path, item] of Object.entries(spec.paths)) for (const method of METHODS) {
     const op = item[method];
@@ -148,7 +163,7 @@ for (const [source, operations] of Object.entries(ledger.operations)) {
     const responseSchema = response.content?.['application/json']?.schema;
     const content = op.requestBody?.content ?? {};
     const jsonKind = ['application/json', 'application/merge-patch+json'].find(kind => kind in content);
-    const bodySchema = jsonKind ? content[jsonKind].schema : undefined;
+    const bodySchema = jsonKind ? patchSchema(content[jsonKind].schema) : undefined;
     for (const mode of ['full', 'minimal']) {
       const pathParameters = {}, query = {};
       let concrete = path, index = 0;
@@ -178,7 +193,15 @@ for (const [source, operations] of Object.entries(ledger.operations)) {
         validate(bodySchema, body, op.operationId + ' body ' + mode);
         row.body = body;
         row.contentType = jsonKind;
-      } else if (Object.keys(content).length) row.contentType = Object.keys(content)[0];
+      } else if (content['multipart/form-data']) {
+        // The JSON metadata part is sampled and validated; file parts are test bytes.
+        const parts = content['multipart/form-data'].schema;
+        const json = sample(spec, parts.properties.json, mode);
+        validate(parts.properties.json, json, op.operationId + ' json part ' + mode);
+        row.contentType = 'multipart/form-data';
+        row.multipart = {json, fileParts: mode === 'full'
+          ? Object.keys(parts.properties).filter(name => parts.properties[name].format === 'binary') : []};
+      } else if (Object.keys(content).length) throw Error('Unsampled request content: ' + op.operationId);
       if (responseSchema) {
         const body = sample(spec, responseSchema, mode);
         validate(responseSchema, body, op.operationId + ' response ' + mode);

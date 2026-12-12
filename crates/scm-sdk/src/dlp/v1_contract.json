@@ -1,0 +1,23 @@
+{
+  "getIncidentDetails": {
+    "queryKinds": {
+      "includeSnippets": "boolean"
+    },
+    "querySchema": "vendor:dlp-v1:5c22b41:getIncidentDetails:query"
+  },
+  "getIncidentInventory": {
+    "queryKinds": {
+      "include_data_profiles": "string"
+    },
+    "querySchema": "vendor:dlp-v1:5c22b41:getIncidentInventory:query"
+  },
+  "getIncidentInventoryTableResults": {
+    "queryKinds": {
+      "token": "string",
+      "offset": "string",
+      "pageSize": "string",
+      "include_data_profiles": "string"
+    },
+    "querySchema": "vendor:dlp-v1:5c22b41:getIncidentInventoryTableResults:query"
+  }
+}
