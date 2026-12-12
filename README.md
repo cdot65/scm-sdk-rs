@@ -38,6 +38,12 @@ It retains five experimental
 11 new calls, with a separately pinned vendor ledger. See the
 [migration notes](CHANGELOG.md) before adopting the stricter query contract.
 
+Unreleased source adds the [December 2026 specification adoption](docs/spec-adoption-2026-12-plan.md):
+Model Security supply chain scans, groups and overrides, Red Team and Gateway
+workspace selection, eight DLP families, and the official AI Gateway egress
+allowlist, Messages, Decisions and Workspace Service. See the [changelog](CHANGELOG.md).
+These contracts have no live acceptance yet.
+
 Directional profiles add `ContentTypeConfiguration` and
 `ContentTypeConfigurations`; see the [directional-profile guide](https://github.com/cdot65/scm-sdk-rs/blob/v0.2.4/docs/DIRECTIONAL_PROFILES.md).
 Create/update requests now reject invalid newly modeled settings before I/O;

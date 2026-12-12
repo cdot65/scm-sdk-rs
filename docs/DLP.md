@@ -68,3 +68,32 @@ Use `list_items(...).resume_from(saved_resume)` to refetch a saved page and skip
 - Mutations are never automatically replayed; uncertain outcomes are explicit.
 
 The per-operation mappings in `contracts/native-operation-mappings/dlp.json` record these adaptations. Hand-authored tests cover all 24 frozen methods, exact headers/routes/queries, multipart bytes, patch states, Spring stopping rules and caps/resume, invalid input before credentials, encoded identifiers, empty deletes, nullable replacements and uncertain mutation failures. Offline contract verification is separate from live acceptance.
+
+## Families added from the pinned DLP specifications (pan.dev 5c22b41)
+
+`openapi-specs/dlp/dlp-api-spec-v2.yaml` (2.0.0) and `dlp-api-spec.yaml` (1.0.0) are now pinned under `contracts/vendor/pan-dev/5c22b41`. The four original families above keep their frozen contracts. The 37 operations the SDK lacked validate against `vendor:dlp-v2:5c22b41:` and `vendor:dlp-v1:5c22b41:` roots and use the models under `dlp::models::api_v2` and `dlp::models::api_v1`.
+
+| Client (facade accessor) | Methods | Routes |
+| --- | --- | --- |
+| `PeripheralsClient` (`peripherals`) | `list`, `create`, `get`, `replace`, `delete` | `/v2/api/peripherals` |
+| `OcrEnablementClient` (`ocr`) | `get`, `update` | `/v2/api/ocr` |
+| `EndpointPoliciesClient` (`endpoint_policies`) | `list`, `create`, `get`, `replace`, `patch`, `delete` | `/v2/api/endpoint-policies` |
+| `DocumentTypesClient` (`document_types`) | `list`, `create` (multipart), `get`, `replace`, `patch`, `delete` | `/v2/api/document-types` |
+| `EdmDatasetsClient` (`edm_datasets`) | `list`, `get`, `delete` | `/v2/api/edm-datasets` |
+| `ReportsClient` (`reports`) | `get` | `/v1/public/report/{reportId}` |
+| `IncidentsClient` (`incidents`) | `query`, `results`, `export`, `update`, `get` | `/v4/api/incidents` |
+| `LegacyIncidentsClient` (`legacy_incidents`) | `list`, `get`, `set_assignee`, `set_notes`, `delete_notes`, `set_resolution_status`, `list_assignees`, `save_assignee`, `get_assignee` | `/v1/api/incidents`, `/v2/api/incidents` |
+
+The Spring-paged families also offer `list_pages`, `list_items` and `list_all` with the bounds described below.
+
+- **Incidents are asynchronous.** `query` submits a search and returns a `query_token` and status; `results` reads a page for that token. The SDK does not poll. `export` returns a `download_url` as data and never fetches it.
+- **`LegacyIncidentsClient`** covers the nine routes upstream publishes as "Incidents API (Deprecated)". Prefer `IncidentsClient` for new integrations.
+- **Document type creation** sends `multipart/form-data`: a validated `json` part and optional `file`, `positive` and `negative` parts through `DocumentTypeUpload`. The `file` part takes its filename from `original_file_name`.
+- **Peripheral requests** are a union tagged by `type` (`usb`, `printer`, `network_share`). Upstream declares each branch as inheriting from the union itself; the SDK uses a reviewed flattening pinned to the upstream text.
+- **Merge-patch requests** (`EndpointPolicyPatchRequest`, `DocumentTypePatchRequest`) use each member's real type. Upstream's generator publishes those members as `{present, undefined}` wrapper objects, which is not what the wire carries. The required members follow the upstream declaration.
+- **Responses accept `null` for optional members**, like the original DLP models, because the service serializes unset members as null.
+- `snippets` in reports and incident details are matched sensitive content; request them only when needed.
+
+A data profile response no longer fails when a detection rule carries an unfamiliar `rule_type`: the rule is preserved and decodes as `DetectionRule::Unknown`. Requests still reject an unfamiliar rule type before authentication.
+
+None of these contracts has been exercised against a live tenant.

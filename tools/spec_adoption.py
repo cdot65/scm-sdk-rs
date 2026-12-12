@@ -781,6 +781,7 @@ class Overlay:
                 raise ValueError("Vendor models must be generated before frozen models are augmented")
             generator.external_types.update({sid: f"super::{source.config['module']}::{name}"
                                              for sid, name in source.generator.names.items()})
+            generator.external_modules.add(source.config["module"])
         additions = []
         for kind, rows in (("response", RESPONSE_PROJECTIONS), ("request", REQUEST_PROJECTIONS)):
             for name, source, upstream, fields in rows:

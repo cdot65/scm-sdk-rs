@@ -59,6 +59,16 @@ This coverage is separate from the frozen 448-method TypeScript denominator.
 These new operations remain live-unverified; contract tests do not establish tenant
 permissions or successful service execution.
 
+## Workspace selection (pan.dev 5c22b41)
+
+The 5c22b41 Red Team documents add an optional `x-workspace-id` header and a 403 `WorkspaceScopeError` body to 88 of their 94 operations: 43 of 47 data, 40 of 42 management and all 5 broker operations. Their API versions are unchanged, so the 0.93.0, 0.86.0 and 1.0.0 generation pins stay in place. `tools/spec_adoption.py` proves the new documents differ from those pins only by this scope (plus one added broker 404) and records every operation and native method in `contracts/spec-adoption/2026-12/red-team-workspace-scope.json`.
+
+- `RedTeamClient::with_workspace(id)` returns a facade whose resource clients send the header. `without_workspace()` returns to the default; `workspace_id()` reports the selection. `RedTeamScansClient`, `RedTeamReportsClient`, `RedTeamCustomAttackReportsClient`, `RedTeamTargetsClient`, `RedTeamCustomAttacksClient`, `RedTeamAdaptersClient` and `RedTeamNetworkBrokerClient` offer the same methods when constructed standalone.
+- Without a selection no header is sent and the wire is byte-identical to 0.2.5. The service then uses the caller's default workspace.
+- The header is sent only on operations whose pinned specification declares it. It is never sent on `GET /v1/categories`, `GET /v1/scan/scan-metadata`, `POST /v1/metering/quota`, either `GET /v1/languages`, `GET /v1/adapters/config`, or the EULA, instance, quota-summary and target-template endpoints that the pinned documents do not describe.
+- The identifier is an opaque visible-ASCII token of at most 256 bytes, checked before any request. It is concealed in `Debug` output and marked sensitive on the wire.
+- `WorkspaceScopeError::from_error(&error)` classifies a 403 as `MissingScopeHeader` or `MissingScopeAccess` from the allowlisted `code`. The service's message text is not retained.
+
 ## Resource families
 
 | Accessor | Plane | Capabilities |

@@ -1,5 +1,54 @@
 # Changelog
 
+## Unreleased — December 2026 specification adoption
+
+Adopts pan.dev `5c22b41` and the official AI Gateway specification
+`PaloAltoNetworks/openapi` `22c32c3`. See `docs/spec-adoption-2026-12-plan.md`.
+The crate version is unchanged until a release is cut. No new operation has
+been exercised against a live tenant.
+
+### Fixed
+
+- Model Security: a security rule, rule list or rule instance no longer fails
+  to decode when `editable_fields`, `constant_values` or `default_values` is
+  absent. The field types are unchanged and an absent field decodes as empty.
+- DLP: a data profile response no longer fails when a detection rule has an
+  unfamiliar `rule_type`.
+- Responses are no longer rejected for a number outside a bound that the
+  pinned vendor specification declares for requests.
+
+### Added
+
+- Model Security: `ModelSecurityArtifactScansClient`,
+  `ModelSecurityArtifactsClient`, `ModelSecuritySupplyChainGroupsClient` and
+  `ModelSecurityArtifactOverridesClient` (21 operations), with models under
+  `models::data_plane` and `models::management`.
+- Model Security: typed `channel`, `model_uuid`, supply chain security group,
+  `analysis_type` and `artifact_type` fields on existing models;
+  `CustomRuleCreateRequest.artifact_type`; `model_uuid`,
+  `supply_chain_security_group_uuid` and `artifact_type` list filters.
+- Red Teaming: `with_workspace`, `without_workspace` and `workspace_id` on
+  `RedTeamClient` and seven resource clients, sending `x-workspace-id` on the
+  88 operations that declare it; `WorkspaceScopeError`.
+- DLP: `PeripheralsClient`, `OcrEnablementClient`, `EndpointPoliciesClient`,
+  `DocumentTypesClient`, `EdmDatasetsClient`, `ReportsClient`,
+  `IncidentsClient` and `LegacyIncidentsClient` (37 operations), with models
+  under `models::api_v2` and `models::api_v1`.
+- AI Gateway: `AIGatewayEgressAllowlistClient`, `WorkspaceServiceClient`,
+  `RuntimeClient::create_message`, `count_message_tokens` and
+  `create_decisions` (12 operations), with models under `models::official`.
+- AI Gateway: `AIGatewayClient::with_workspace`, which adds the required
+  `workspace_id` query to the 43 bound control-plane routes that declare it.
+- AI Gateway: `tags` on integration create and update requests,
+  `AIGatewayIntegrationsClient::list_with_options`, and
+  `redact_ai_gateway_official_secrets` with `AI_GATEWAY_OFFICIAL_SECRET_FIELDS`.
+
+### Unchanged
+
+- Default wire behaviour. Without a workspace selection, Red Team and Gateway
+  requests are byte-identical to 0.2.5.
+- Frozen 0.34.0 schema roots, fixtures, constants and helper outputs.
+
 ## 0.2.5 — Portkey MCP tags (8e5da0e)
 
 Publication and remote delivery require verified 0.2.5 registry, annotated-tag and

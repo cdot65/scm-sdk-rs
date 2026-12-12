@@ -274,6 +274,9 @@ class Generator:
         self.model_rows = []
         self.union_rows = []
         self.external_types = {}
+        # Vendor modules whose type paths must not be read as references to
+        # same-named frozen models when family re-exports are computed.
+        self.external_modules = set()
         # Root schemas receive stable public names before nested names are allocated.
         for name, entry in self.schemas.items():
             native = pascal(name.removesuffix("Schema"))
@@ -610,7 +613,8 @@ class Generator:
         visible_names=set(self.declarations)|set(self.aliases)
         for declaration in self.declarations.values():
             visible_names.update(re.findall(r"pub struct (\w+Builder)\b",declaration))
-        dependency_map={name:set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b",content))&visible_names for name,content in self.declarations.items()}
+        qualified=re.compile(r"super::(?:"+"|".join(sorted(self.external_modules))+r")::[A-Za-z0-9_]+") if self.external_modules else None
+        dependency_map={name:set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b",qualified.sub("",content) if qualified else content))&visible_names for name,content in self.declarations.items()}
         dependency_map.update({name:{target} for name,target in self.aliases.items()})
         for family in FAMILIES.values():
             module += f"pub mod {family};\n"

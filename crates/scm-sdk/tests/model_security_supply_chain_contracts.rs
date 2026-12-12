@@ -3,7 +3,7 @@
 #![cfg(feature = "model-security")]
 #[path = "adoption/mod.rs"]
 mod adoption;
-use adoption::{Expected, PAN_DEV_WIRE, Token, Wire, cases, flag, list, number, text};
+use adoption::{ADOPTION_WIRE, Expected, Token, Wire, cases, flag, list, number, text};
 use http::Method;
 use scm_sdk::{
     Client, Endpoint, ErrorKind, OriginPolicy, Result,
@@ -242,7 +242,7 @@ async fn all_21_adopted_operations_match_their_independent_wire_fixtures() {
         ("model-security-dp", DATA),
         ("model-security-mgmt", MANAGEMENT),
     ] {
-        for case in cases(PAN_DEV_WIRE, source) {
+        for case in cases(ADOPTION_WIRE, source) {
             let (client, wire, _) = clients();
             wire.push(Expected::from_case(base, &case));
             let actual = call(&client, &case)
@@ -316,7 +316,7 @@ async fn invalid_identifiers_queries_and_bodies_are_rejected_before_authenticati
 
 #[tokio::test]
 async fn offset_walks_stop_on_reported_totals_and_ignore_capped_counts() {
-    let scan = cases(PAN_DEV_WIRE, "model-security-dp")
+    let scan = cases(ADOPTION_WIRE, "model-security-dp")
         .into_iter()
         .find(|case| case["name"] == "get_artifact_scan_v1_artifact_scans__scan_uuid__get__minimal")
         .unwrap()["responseBody"]

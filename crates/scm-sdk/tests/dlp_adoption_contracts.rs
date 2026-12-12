@@ -3,7 +3,7 @@
 #![cfg(feature = "dlp")]
 #[path = "adoption/mod.rs"]
 mod adoption;
-use adoption::{Expected, PAN_DEV_WIRE, Token, Wire, cases, flag, list, number, text};
+use adoption::{ADOPTION_WIRE, Expected, Token, Wire, cases, flag, list, number, text};
 use bytes::Bytes;
 use http::Method;
 use scm_sdk::{
@@ -276,7 +276,7 @@ async fn call(client: &DlpClient, case: &Value) -> Result<Value> {
 async fn all_37_adopted_operations_match_their_independent_wire_fixtures() {
     let mut operations = std::collections::BTreeSet::new();
     for source in ["dlp-v2", "dlp-v1"] {
-        for case in cases(PAN_DEV_WIRE, source) {
+        for case in cases(ADOPTION_WIRE, source) {
             let (client, wire, _) = clients();
             wire.push(Expected::from_case(BASE, &case));
             let actual = call(&client, &case)
@@ -445,7 +445,7 @@ fn merge_patch_requests_use_real_member_types_not_the_published_wrappers() {
     let root = "vendor:dlp-v2:5c22b41:EndpointPolicyPatchRequest";
     let valid = json!({"name":"policy","type":"data_in_motion","severity":"high","enabled":true,
         "scope":{},"response":{},"description":null,"priority":null});
-    let sample: Value = serde_json::from_str::<Value>(PAN_DEV_WIRE).unwrap()["cases"]
+    let sample: Value = serde_json::from_str::<Value>(ADOPTION_WIRE).unwrap()["cases"]
         .as_array()
         .unwrap()
         .iter()
@@ -464,7 +464,30 @@ fn merge_patch_requests_use_real_member_types_not_the_published_wrappers() {
     let mut wrapped = valid;
     wrapped["name"] = json!({"present":true,"undefined":false});
     assert!(validation::parse(root, wrapped, Mode::Request).is_err());
-    let _ = api_v1::IncidentInventoryRequest::SCHEMA;
+}
+
+#[test]
+fn incident_models_validate_through_their_pinned_roots() {
+    // The typed model's own validator and the client's body root agree.
+    let request = json!({"time_range":"HOUR_24"});
+    api_v1::IncidentInventoryRequest::parse(request.clone(), Mode::Request).unwrap();
+    validation::parse(
+        "vendor:dlp-v1:5c22b41:getIncidentInventory:body",
+        request,
+        Mode::Request,
+    )
+    .unwrap();
+    for invalid in [json!({}), json!({"time_range":"since_forever"})] {
+        assert!(api_v1::IncidentInventoryRequest::parse(invalid.clone(), Mode::Request).is_err());
+        assert!(
+            validation::parse(
+                "vendor:dlp-v1:5c22b41:getIncidentInventory:body",
+                invalid,
+                Mode::Request
+            )
+            .is_err()
+        );
+    }
 }
 
 #[tokio::test]

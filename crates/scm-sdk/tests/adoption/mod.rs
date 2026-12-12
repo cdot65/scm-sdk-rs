@@ -21,7 +21,7 @@ use std::{
     time::Duration,
 };
 
-pub const PAN_DEV_WIRE: &str =
+pub const ADOPTION_WIRE: &str =
     include_str!("../../../../contracts/spec-adoption/2026-12/wire-fixtures.json");
 
 /// Every fixture case of one pinned source.

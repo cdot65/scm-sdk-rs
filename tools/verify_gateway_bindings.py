@@ -18,7 +18,18 @@ def _portkey_versioned_roots():
             if versioned.startswith(portkey_mcp_tags.PREFIX)}
 
 
+def _adoption_versioned_roots():
+    """Frozen gateway roots cloned by the 2026-12 specification adoption."""
+    import spec_adoption
+    return {spec_adoption.CLONE_PREFIX + name: name
+            for name, source, _, _ in spec_adoption.REQUEST_PROJECTIONS if source == "ai-gateway"}
+
+
 PORTKEY_VERSIONED = _portkey_versioned_roots()
+ADOPTION_VERSIONED = _adoption_versioned_roots()
+VERSIONED = {**PORTKEY_VERSIONED, **ADOPTION_VERSIONED}
+if len(VERSIONED) != len(PORTKEY_VERSIONED) + len(ADOPTION_VERSIONED):
+    raise ValueError("Versioned gateway root namespaces collide")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "contracts/native-gateway-bindings.json"
@@ -224,8 +235,8 @@ def validate_operation(operation, mapping, source, schema_inventory=None):
     # Reviewed Portkey 8e5da0e substitution: a versioned request/query root is a
     # clone of exactly one frozen root plus the pinned `tags` field. The overlay
     # verifies clone identity and ancestor closure before it is counted.
-    versioned = sorted(value for value in native_strings if value in PORTKEY_VERSIONED)
-    native_schemas |= {PORTKEY_VERSIONED[value] for value in versioned}
+    versioned = sorted(value for value in native_strings if value in VERSIONED)
+    native_schemas |= {VERSIONED[value] for value in versioned}
     missing = frozen_schemas - native_schemas
     extra = native_schemas - frozen_schemas
     decompositions = []
@@ -261,8 +272,9 @@ def validate_operation(operation, mapping, source, schema_inventory=None):
         "implementationSha256": digest(operation["implementationSource"]),
         "namedHelperProofs": helper_proofs,
         "schemaDecompositions": decompositions,
-        **({"versionedSchemaRoots": [{"versionedRoot": value, "frozenRoot": PORTKEY_VERSIONED[value],
-                                      "source": "contracts/portkey-mcp-tags-overlay.json"} for value in versioned]}
+        **({"versionedSchemaRoots": [{"versionedRoot": value, "frozenRoot": VERSIONED[value],
+                                      "source": "contracts/portkey-mcp-tags-overlay.json" if value in PORTKEY_VERSIONED
+                                      else "contracts/spec-adoption/2026-12/adoption.json"} for value in versioned]}
            if versioned else {}),
         "frozenSchemaRoots": sorted(frozen_schemas), "nativeSchemaRoots": sorted(native_schemas),
         "nativeMethods": native_methods, "nativeSource": mapping["source"], "nativeSourceSha256": digest(source),

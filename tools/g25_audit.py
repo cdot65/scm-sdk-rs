@@ -80,7 +80,7 @@ def audit():
         # Keep the historical 0.34.0 denominator; later versioned overlays
         # receive their own qualification rather than expanding frozen coverage.
         # Portkey MCP tags roots (versioned clones and the new list options) likewise.
-        if name.startswith(('vendor:', 'typescript:', 'portkey:')) or sid.startswith('s_pk8e5_'):continue
+        if name.startswith(('vendor:', 'typescript:', 'portkey:', 'adopted:')) or sid.startswith(('s_pk8e5_', 's_adopt2612_')):continue
         pending=[sid];seen=set();sites=[]
         while pending:
             current=pending.pop()

@@ -3,7 +3,7 @@
 #![cfg(feature = "gateway")]
 #[path = "adoption/mod.rs"]
 mod adoption;
-use adoption::{Expected, PAN_DEV_WIRE as WIRE, Token, Wire, cases, number, text};
+use adoption::{ADOPTION_WIRE as WIRE, Expected, Token, Wire, cases, number, text};
 use http::Method;
 use scm_sdk::{
     Client, Endpoint, ErrorKind, OriginPolicy, Result, Secret,

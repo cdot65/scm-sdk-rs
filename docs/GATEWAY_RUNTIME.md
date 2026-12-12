@@ -30,6 +30,12 @@ Requests use the exact frozen route literals and schema-specific query contracts
 
 JSON requests are normalized and validated before credentials or dispatch. Responses preserve additional fields and unfamiliar enum values under native response validation. Known literal mismatches and malformed known union branches are rejected. Error and model formatting conceals prompts, binary content, arbitrary response values and routing secrets. `download_file`, `get_batch_output` and `create_speech` return faithful `Bytes`; `delete_response` returns `()`.
 
+## Messages and decisions (official specification 22c32c3)
+
+`RuntimeClient::create_message` and `count_message_tokens` call the Anthropic-format `POST /messages` and `POST /messages/count_tokens`. `RuntimeClient::create_decisions` calls `POST /decisions`, which answers a map of typed questions about one state. Requests and responses use `airs::gateway::models::official` and validate against `vendor:ai-gateway:22c32c3:` roots. Routing and replay settings apply as for other runtime calls.
+
+The official specification documents only the JSON response of `/messages`, so `create_message` rejects `stream: true` before sending. No streaming variant is offered.
+
 ## Native multipart and audio formats
 
 Five operations accept real `BinaryFile` inputs: image edit, image variation, transcription, translation and file upload. Image edit has separate image and optional mask file slots, accounting for all six frozen Blob boundaries. JSON objects cannot manufacture a Blob. Typed builders expose `build()` for required-field construction; their operations perform complete mixed metadata/file validation under the same request budget. Prerelease review removed these five builders' JSON-only `build_validated` convenience, which could never validate a native file. JSON-capable builders retain it; a generator regression pins the exact exception.
