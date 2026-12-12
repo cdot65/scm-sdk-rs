@@ -63,9 +63,10 @@ receive no production, signing, deployment, publisher or registered needle value
 
 ## Current product readset
 
-The first product change after the source reset (the December 2026
-specification adoption) changed Rust and contract inputs, so the original
-migration readset no longer describes the source. `docs/current-source-policy.json`
+Product changes after the source reset (the 0.2.6 diagnostics release, then
+the December 2026 specification adoption) changed Rust and contract inputs, so
+the original migration readset no longer describes the source. From 0.2.6 until
+the adoption, the static check refused `main`. `docs/current-source-policy.json`
 and `docs/evidence-reuse.json` are kept byte-identical as historical records and
 are still hash-checked.
 

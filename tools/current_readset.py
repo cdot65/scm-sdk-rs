@@ -32,7 +32,8 @@ ADDED_TOOLS = (
 CHANGE = {
     "id": "spec-adoption-2026-12",
     "summary": "Adopt pan.dev 5c22b41 (Model Security, Red Team workspace scope, DLP) and the official "
-               "AI Gateway specification PaloAltoNetworks/openapi 22c32c3.",
+               "AI Gateway specification PaloAltoNetworks/openapi 22c32c3, on top of the 0.2.6 diagnostics "
+               "release, which had already changed Rust inputs without a readset.",
     "plan": "docs/spec-adoption-2026-12-plan.md",
     "affected_checks": "docs/evidence/spec-adoption-2026-12/local-verification.json",
 }

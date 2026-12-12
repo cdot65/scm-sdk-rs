@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "change": "spec-adoption-2026-12",
   "scope": "Local execution of scripts/check-rust.py on one Linux x86-64 development host. Not fleet qualification, package or release acceptance, private-material admission or live-service evidence.",
-  "recordedAt": "2026-12-12T23:19:39+00:00",
-  "rustInputsSha256": "ff74471de480901c83be446c5909621d7cafeb205eef747969ccbf2be79e5fc3",
+  "recordedAt": "2026-12-12T23:59:45+00:00",
+  "rustInputsSha256": "70eac189a4ce0408b5648ca8aa9de3ac84e6308aa46a2e619c70ef6e1c6b22ef",
   "toolchains": [
     "1.89.0",
     "1.99.0"
@@ -62,7 +62,7 @@
       "featureSet": "all",
       "passed": true,
       "hostTarget": "x86_64-unknown-linux-gnu",
-      "checkedAt": "2026-12-12T23:09:56.389543+00:00",
+      "checkedAt": "2026-12-12T23:50:08.691662+00:00",
       "commands": [
         {
           "argv": [
@@ -74,7 +74,7 @@
             "--check"
           ],
           "exitCode": 0,
-          "seconds": 1.083
+          "seconds": 1.084
         },
         {
           "argv": [
@@ -89,7 +89,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 36.921
+          "seconds": 30.716
         },
         {
           "argv": [
@@ -107,7 +107,7 @@
             "warnings"
           ],
           "exitCode": 0,
-          "seconds": 39.573
+          "seconds": 40.383
         },
         {
           "argv": [
@@ -121,7 +121,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 131.151
+          "seconds": 127.522
         },
         {
           "argv": [
@@ -136,7 +136,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 4.37
+          "seconds": 3.926
         },
         {
           "argv": [
@@ -151,7 +151,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 15.851
+          "seconds": 13.204
         }
       ]
     },
@@ -160,7 +160,7 @@
       "featureSet": "all",
       "passed": true,
       "hostTarget": "x86_64-unknown-linux-gnu",
-      "checkedAt": "2026-12-12T23:06:07.314944+00:00",
+      "checkedAt": "2026-12-12T23:46:31.719680+00:00",
       "commands": [
         {
           "argv": [
@@ -172,7 +172,7 @@
             "--check"
           ],
           "exitCode": 0,
-          "seconds": 1.01
+          "seconds": 1.082
         },
         {
           "argv": [
@@ -187,7 +187,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 11.262
+          "seconds": 30.851
         },
         {
           "argv": [
@@ -205,7 +205,7 @@
             "warnings"
           ],
           "exitCode": 0,
-          "seconds": 13.438
+          "seconds": 32.472
         },
         {
           "argv": [
@@ -219,7 +219,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 442.828
+          "seconds": 271.363
         },
         {
           "argv": [
@@ -234,7 +234,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 1.466
+          "seconds": 1.83
         },
         {
           "argv": [
@@ -249,7 +249,7 @@
             "--all-features"
           ],
           "exitCode": 0,
-          "seconds": 11.792
+          "seconds": 12.709
         }
       ]
     },
@@ -258,7 +258,7 @@
       "featureSet": "dlp",
       "passed": true,
       "hostTarget": "x86_64-unknown-linux-gnu",
-      "checkedAt": "2026-12-12T23:14:12.124765+00:00",
+      "checkedAt": "2026-12-12T23:54:27.185114+00:00",
       "commands": [
         {
           "argv": [
@@ -270,7 +270,7 @@
             "--check"
           ],
           "exitCode": 0,
-          "seconds": 1.019
+          "seconds": 1.045
         },
         {
           "argv": [
@@ -287,7 +287,7 @@
             "dlp"
           ],
           "exitCode": 0,
-          "seconds": 25.439
+          "seconds": 25.739
         },
         {
           "argv": [
@@ -307,7 +307,7 @@
             "warnings"
           ],
           "exitCode": 0,
-          "seconds": 27.123
+          "seconds": 27.276
         },
         {
           "argv": [
@@ -323,7 +323,7 @@
             "dlp"
           ],
           "exitCode": 0,
-          "seconds": 59.357
+          "seconds": 58.816
         },
         {
           "argv": [
@@ -340,7 +340,7 @@
             "dlp"
           ],
           "exitCode": 0,
-          "seconds": 0.243
+          "seconds": 0.252
         },
         {
           "argv": [
@@ -357,7 +357,7 @@
             "dlp"
           ],
           "exitCode": 0,
-          "seconds": 10.745
+          "seconds": 11.522
         }
       ]
     },
@@ -366,7 +366,7 @@
       "featureSet": "gateway",
       "passed": true,
       "hostTarget": "x86_64-unknown-linux-gnu",
-      "checkedAt": "2026-12-12T23:19:14.460052+00:00",
+      "checkedAt": "2026-12-12T23:59:29.820032+00:00",
       "commands": [
         {
           "argv": [
@@ -395,7 +395,7 @@
             "gateway"
           ],
           "exitCode": 0,
-          "seconds": 26.062
+          "seconds": 26.305
         },
         {
           "argv": [
@@ -415,7 +415,7 @@
             "warnings"
           ],
           "exitCode": 0,
-          "seconds": 27.867
+          "seconds": 28.214
         },
         {
           "argv": [
@@ -431,7 +431,7 @@
             "gateway"
           ],
           "exitCode": 0,
-          "seconds": 80.628
+          "seconds": 75.51
         },
         {
           "argv": [
@@ -448,7 +448,7 @@
             "gateway"
           ],
           "exitCode": 0,
-          "seconds": 0.334
+          "seconds": 0.293
         },
         {
           "argv": [
@@ -465,7 +465,7 @@
             "gateway"
           ],
           "exitCode": 0,
-          "seconds": 14.474
+          "seconds": 18.2
         }
       ]
     },
@@ -474,7 +474,7 @@
       "featureSet": "model-security",
       "passed": true,
       "hostTarget": "x86_64-unknown-linux-gnu",
-      "checkedAt": "2026-12-12T23:12:08.127817+00:00",
+      "checkedAt": "2026-12-12T23:52:22.425797+00:00",
       "commands": [
         {
           "argv": [
@@ -486,7 +486,7 @@
             "--check"
           ],
           "exitCode": 0,
-          "seconds": 1.07
+          "seconds": 1.165
         },
         {
           "argv": [
@@ -503,7 +503,7 @@
             "model-security"
           ],
           "exitCode": 0,
-          "seconds": 27.871
+          "seconds": 28.222
         },
         {
           "argv": [
@@ -523,7 +523,7 @@
             "warnings"
           ],
           "exitCode": 0,
-          "seconds": 29.662
+          "seconds": 30.07
         },
         {
           "argv": [
@@ -539,7 +539,7 @@
             "model-security"
           ],
           "exitCode": 0,
-          "seconds": 61.947
+          "seconds": 61.635
         },
         {
           "argv": [
@@ -556,7 +556,7 @@
             "model-security"
           ],
           "exitCode": 0,
-          "seconds": 0.268
+          "seconds": 0.269
         },
         {
           "argv": [
@@ -573,7 +573,7 @@
             "model-security"
           ],
           "exitCode": 0,
-          "seconds": 10.843
+          "seconds": 12.238
         }
       ]
     },
@@ -582,7 +582,7 @@
       "featureSet": "red-team",
       "passed": true,
       "hostTarget": "x86_64-unknown-linux-gnu",
-      "checkedAt": "2026-12-12T23:16:44.001265+00:00",
+      "checkedAt": "2026-12-12T23:57:00.173698+00:00",
       "commands": [
         {
           "argv": [
@@ -594,7 +594,7 @@
             "--check"
           ],
           "exitCode": 0,
-          "seconds": 1.012
+          "seconds": 1.028
         },
         {
           "argv": [
@@ -611,7 +611,7 @@
             "red-team"
           ],
           "exitCode": 0,
-          "seconds": 25.699
+          "seconds": 25.55
         },
         {
           "argv": [
@@ -631,7 +631,7 @@
             "warnings"
           ],
           "exitCode": 0,
-          "seconds": 27.224
+          "seconds": 27.432
         },
         {
           "argv": [
@@ -647,7 +647,7 @@
             "red-team"
           ],
           "exitCode": 0,
-          "seconds": 86.085
+          "seconds": 86.444
         },
         {
           "argv": [
@@ -664,7 +664,7 @@
             "red-team"
           ],
           "exitCode": 0,
-          "seconds": 0.722
+          "seconds": 0.662
         },
         {
           "argv": [
@@ -681,7 +681,7 @@
             "red-team"
           ],
           "exitCode": 0,
-          "seconds": 10.954
+          "seconds": 11.662
         },
         {
           "argv": [
@@ -700,7 +700,7 @@
             "red-team"
           ],
           "exitCode": 0,
-          "seconds": 0.109
+          "seconds": 0.108
         }
       ]
     }
