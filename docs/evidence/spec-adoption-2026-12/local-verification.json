@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "change": "spec-adoption-2026-12",
+  "scope": "Local execution of scripts/check-rust.py on one Linux x86-64 development host. Not fleet qualification, package or release acceptance, private-material admission or live-service evidence.",
+  "recordedAt": "2026-12-12T23:19:39+00:00",
+  "rustInputsSha256": "ff74471de480901c83be446c5909621d7cafeb205eef747969ccbf2be79e5fc3",
+  "toolchains": [
+    "1.89.0",
+    "1.99.0"
+  ],
+  "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings; product examples where the runner defines them",
+  "passed": 6,
+  "failed": 0,
+  "notRun": [
+    "1.89.0 agentguard",
+    "1.89.0 default",
+    "1.89.0 default-tracing",
+    "1.89.0 dlp",
+    "1.89.0 gateway",
+    "1.89.0 gateway-json-unification",
+    "1.89.0 iam",
+    "1.89.0 json-unification",
+    "1.89.0 management",
+    "1.89.0 minimal",
+    "1.89.0 model-security",
+    "1.89.0 models",
+    "1.89.0 native-probes",
+    "1.89.0 probe-base",
+    "1.89.0 realtime",
+    "1.89.0 realtime-tracing",
+    "1.89.0 red-team",
+    "1.89.0 red-team-json-unification",
+    "1.89.0 reqwest-transport",
+    "1.89.0 scan",
+    "1.89.0 tracing",
+    "1.89.0 ws-tracing",
+    "1.89.0 ws-transport",
+    "1.99.0 agentguard",
+    "1.99.0 default",
+    "1.99.0 default-tracing",
+    "1.99.0 gateway-json-unification",
+    "1.99.0 iam",
+    "1.99.0 json-unification",
+    "1.99.0 management",
+    "1.99.0 minimal",
+    "1.99.0 models",
+    "1.99.0 native-probes",
+    "1.99.0 probe-base",
+    "1.99.0 realtime",
+    "1.99.0 realtime-tracing",
+    "1.99.0 red-team-json-unification",
+    "1.99.0 reqwest-transport",
+    "1.99.0 scan",
+    "1.99.0 tracing",
+    "1.99.0 ws-tracing",
+    "1.99.0 ws-transport"
+  ],
+  "historicalMatrix": "The original source ran 24 feature sets on each of two toolchains (48 contexts). Feature sets listed under notRun were not executed for this change.",
+  "runs": [
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "all",
+      "passed": true,
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "checkedAt": "2026-12-12T23:09:56.389543+00:00",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "+1.89.0",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exitCode": 0,
+          "seconds": 1.083
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.89.0",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 36.921
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.89.0",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exitCode": 0,
+          "seconds": 39.573
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.89.0",
+            "test",
+            "--workspace",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 131.151
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.89.0",
+            "test",
+            "--workspace",
+            "--examples",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 4.37
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.89.0",
+            "doc",
+            "--workspace",
+            "--no-deps",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 15.851
+        }
+      ]
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "all",
+      "passed": true,
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "checkedAt": "2026-12-12T23:06:07.314944+00:00",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exitCode": 0,
+          "seconds": 1.01
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 11.262
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exitCode": 0,
+          "seconds": 13.438
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 442.828
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--examples",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 1.466
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "doc",
+            "--workspace",
+            "--no-deps",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--all-features"
+          ],
+          "exitCode": 0,
+          "seconds": 11.792
+        }
+      ]
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "dlp",
+      "passed": true,
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "checkedAt": "2026-12-12T23:14:12.124765+00:00",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exitCode": 0,
+          "seconds": 1.019
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "dlp"
+          ],
+          "exitCode": 0,
+          "seconds": 25.439
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "dlp",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exitCode": 0,
+          "seconds": 27.123
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "dlp"
+          ],
+          "exitCode": 0,
+          "seconds": 59.357
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--examples",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "dlp"
+          ],
+          "exitCode": 0,
+          "seconds": 0.243
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "doc",
+            "--workspace",
+            "--no-deps",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "dlp"
+          ],
+          "exitCode": 0,
+          "seconds": 10.745
+        }
+      ]
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "gateway",
+      "passed": true,
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "checkedAt": "2026-12-12T23:19:14.460052+00:00",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exitCode": 0,
+          "seconds": 1.022
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "gateway"
+          ],
+          "exitCode": 0,
+          "seconds": 26.062
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "gateway",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exitCode": 0,
+          "seconds": 27.867
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "gateway"
+          ],
+          "exitCode": 0,
+          "seconds": 80.628
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--examples",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "gateway"
+          ],
+          "exitCode": 0,
+          "seconds": 0.334
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "doc",
+            "--workspace",
+            "--no-deps",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "gateway"
+          ],
+          "exitCode": 0,
+          "seconds": 14.474
+        }
+      ]
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "model-security",
+      "passed": true,
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "checkedAt": "2026-12-12T23:12:08.127817+00:00",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exitCode": 0,
+          "seconds": 1.07
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "model-security"
+          ],
+          "exitCode": 0,
+          "seconds": 27.871
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "model-security",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exitCode": 0,
+          "seconds": 29.662
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "model-security"
+          ],
+          "exitCode": 0,
+          "seconds": 61.947
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--examples",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "model-security"
+          ],
+          "exitCode": 0,
+          "seconds": 0.268
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "doc",
+            "--workspace",
+            "--no-deps",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "model-security"
+          ],
+          "exitCode": 0,
+          "seconds": 10.843
+        }
+      ]
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "red-team",
+      "passed": true,
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "checkedAt": "2026-12-12T23:16:44.001265+00:00",
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exitCode": 0,
+          "seconds": 1.012
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "check",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "red-team"
+          ],
+          "exitCode": 0,
+          "seconds": 25.699
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "red-team",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exitCode": 0,
+          "seconds": 27.224
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "red-team"
+          ],
+          "exitCode": 0,
+          "seconds": 86.085
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "test",
+            "--workspace",
+            "--examples",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "red-team"
+          ],
+          "exitCode": 0,
+          "seconds": 0.722
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "doc",
+            "--workspace",
+            "--no-deps",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "red-team"
+          ],
+          "exitCode": 0,
+          "seconds": 10.954
+        },
+        {
+          "argv": [
+            "cargo",
+            "+1.99.0",
+            "run",
+            "--package",
+            "scm-sdk",
+            "--example",
+            "red_team_management",
+            "--locked",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--no-default-features",
+            "--features",
+            "red-team"
+          ],
+          "exitCode": 0,
+          "seconds": 0.109
+        }
+      ]
+    }
+  ],
+  "rawReceipts": "Complete stdout and stderr of every command are in .local/checks/spec-adoption/ on the host that ran them. They are not committed."
+}
