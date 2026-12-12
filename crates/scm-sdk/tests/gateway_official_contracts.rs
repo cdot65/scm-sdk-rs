@@ -211,7 +211,7 @@ async fn a_selected_workspace_reaches_exactly_the_control_plane_routes_that_decl
     assert_eq!(scoped.workspace_id(), Some(WORKSPACE));
     assert_eq!(h.gateway.workspace_id(), None);
     let with = |expected: Expected| expected.query("workspace_id", &[WORKSPACE]);
-    // Item routes that 0.2.5 could not scope.
+    // Item routes that 0.2.6 could not scope.
     h.wire.push(with(refused(
         CONTROL,
         Method::GET,
@@ -287,7 +287,7 @@ async fn a_selected_workspace_reaches_exactly_the_control_plane_routes_that_decl
         &format!("/egress-allowlist/{ID}"),
     ));
     scoped.egress_allowlist().get(ID, None).await.unwrap_err();
-    // Without a selection the wire is exactly what 0.2.5 sent.
+    // Without a selection the wire is exactly what 0.2.6 sent.
     h.wire
         .push(refused(CONTROL, Method::GET, &format!("/guardrails/{ID}")));
     h.gateway.guardrails().get(ID, None).await.unwrap_err();

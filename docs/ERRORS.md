@@ -10,6 +10,55 @@ boundary. A broken response body can retain HTTP 200 and still be a network
 failure. Validation, cancellation, and deadline categories remain independently
 available; a status does not by itself establish the failure's origin.
 
+## Contract diagnostics
+
+Import diagnostic types from `scm_sdk::error`; that module is their canonical
+public namespace. They are deliberately grouped with the error accessor rather
+than added as new crate-root aliases.
+
+`diagnostic()` explicitly exposes an optional `ValidationDiagnostic`. Its stage
+distinguishes `RequestValidation`, `ResponseJson`, `ResponseValidation` and
+`ResponseModel`. The first decisive issue can include a canonical embedded schema
+node, a structured path, a reason, and expected/received JSON kinds. The node ID
+from `schema()` is opaque and meaningful only within the exact embedded graph;
+it is not a stable public schema name or a cross-version matching key. Record
+the SDK/source identity alongside it when troubleshooting. Regenerating the graph
+can change these IDs.
+
+`reason()` and `expected()` are best-effort hints, not a complete explanation of
+the schema. Composite unions/intersections/pipelines may have no single expected
+kind; unmatched alternatives and refinements can therefore report `Constraint`
+with `expected() == None`. No allowed scalar values are retained to make that
+hint more specific. Missing and null are distinct. Accepted payloads and primary error kinds retain their existing
+policy; post-send decoding diagnostics preserve status, correlation and remote
+outcome. Stage coverage applies to native contract validation, buffered contract
+response decoding and typed contract-model parsing. JSON/model failures in those
+paths can provide a stage without a field issue. Raw/text/stream/WebSocket decode
+paths and refusals before a contract walk (including an empty alternative-schema
+list) may have no diagnostic; this is not a promise of stage metadata on every
+SDK error.
+
+Field segments come from the trusted embedded schema. Array indices are numeric;
+arbitrary record keys use `MapMember`, and unexpected fields identify their known
+containing object. Input key names and scalar values are never retained. Paths
+are capped at 64 segments, retaining the root prefix and omitting the leaf suffix
+when longer. Field names are capped at 128 bytes; an overlong trusted name becomes
+`MapMember`. `truncated()` signals either loss. Failed union/ordered alternatives
+run with diagnostic collection disabled and do not leak misleading branch paths.
+Each validation context has a separate fixed allowance of one final diagnostic,
+up to 64 trusted wrapper lookups and 64 path segments of at most 128 bytes each.
+This bounded metadata allowance does not change the existing acceptance work/copy
+budgets or charge speculative branches for metadata they discard. An exhausted
+validation budget still returns `Limit`; the buffered engine adds only the
+`ResponseValidation` stage to a post-send limit. The engine copies only the
+value-free diagnostic from the validator into a fresh error; it discards any
+other validator details. The buffered response then attaches its actual status,
+correlation, operation and remote outcome, preserving the existing transport
+metadata policy.
+Preflight/work-limit failures may have no field diagnostic. Ordinary error and
+diagnostic formatting remains redacted; applications choose how to render the
+explicit metadata getters.
+
 ## Problem details
 
 `problem()` returns optional `ProblemDetails` with `title()`, `detail()`,

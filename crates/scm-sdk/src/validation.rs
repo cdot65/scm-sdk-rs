@@ -19,6 +19,9 @@
 //! for the operation comparison and retained constraints. Schema expressions are
 //! data; no JavaScript runtime is involved.
 
+use crate::error::{
+    DiagnosticPathSegment, DiagnosticReason, DiagnosticStage, JsonKind, ValidationDiagnostic,
+};
 use crate::{Error, ErrorKind, Result, config::RequestOptions, transport::Transport};
 use serde::Deserialize;
 use serde_json::{Map, Value};
@@ -54,6 +57,13 @@ pub enum Mode {
     ResponseWithoutDefaults,
 }
 impl Mode {
+    pub(crate) fn diagnostic_stage(self) -> DiagnosticStage {
+        if self.is_response() {
+            DiagnosticStage::ResponseValidation
+        } else {
+            DiagnosticStage::RequestValidation
+        }
+    }
     /// Response modes preserve unknown fields and widen open vocabularies.
     fn is_response(self) -> bool {
         matches!(self, Self::Response | Self::ResponseWithoutDefaults)
@@ -204,22 +214,22 @@ pub fn parse_one_of_with_limits(
         return Err(invalid());
     }
     let registry = registry()?;
-    let mut context = Context {
-        registry,
-        limits,
-        mode,
-        work: 0,
-        copied: 0,
-    };
+    let mut context = Context::new(registry, limits, mode);
     for schema in schemas {
         let schema = sid(registry, schema)?;
-        match context.walk(schema, Some(&input), 0) {
+        match context.probe(schema, Some(&input), 0) {
             Ok(Some(value)) => return Ok(value),
             Err(error) if error.kind() == ErrorKind::Limit => return Err(error),
             _ => {}
         }
     }
-    Err(invalid())
+    Err(invalid().with_diagnostic(ValidationDiagnostic::issue(
+        mode.diagnostic_stage(),
+        None,
+        DiagnosticReason::Constraint,
+        None,
+        JsonKind::of(Some(&input)),
+    )))
 }
 
 /// Validate the five frozen multipart objects with actual native files in a
@@ -284,13 +294,7 @@ pub fn parse_multipart_with_limits(
             return Err(limit());
         }
     }
-    let mut context = Context {
-        registry,
-        limits,
-        mode: Mode::Request,
-        work: 0,
-        copied: 0,
-    };
+    let mut context = Context::new(registry, limits, Mode::Request);
     context.tick(0)?;
     let mut result = Map::new();
     for (key, property) in properties {
@@ -299,7 +303,10 @@ pub fn parse_multipart_with_limits(
             context.tick(1)?;
             continue;
         }
-        if let Some(value) = context.walk(child_schema, values.get(key), 1)? {
+        if let Some(value) = context
+            .walk(child_schema, values.get(key), 1)
+            .map_err(|error| error.at_diagnostic_field(key))?
+        {
             result.insert(context.copy_text(key)?, value);
         }
     }
@@ -315,12 +322,13 @@ pub fn parse_multipart_with_limits(
         }
         let value = if !catchall_never {
             context
-                .walk(catchall, Some(value), 1)?
+                .walk(catchall, Some(value), 1)
+                .map_err(|error| error.at_diagnostic_segment(DiagnosticPathSegment::MapMember))?
                 .ok_or_else(invalid)?
         } else if node["unknownFields"] == "passthrough" {
             context.clone_value(value, 1)?
         } else if node["unknownFields"] == "strict" {
-            return Err(invalid());
+            return Err(context.unexpected_field(schema, value));
         } else {
             continue;
         };
@@ -352,17 +360,16 @@ pub fn parse_array_with_limits(
     let registry = registry()?;
     let schema = sid(registry, schema)?;
     let values = input.as_array().ok_or_else(invalid)?;
-    let mut context = Context {
-        registry,
-        mode,
-        work: 0,
-        copied: 0,
-        limits,
-    };
+    let mut context = Context::new(registry, limits, mode);
     context.tick(0)?;
     let mut result = Vec::with_capacity(values.len());
-    for value in values {
-        result.push(context.walk(schema, Some(value), 1)?.ok_or_else(invalid)?);
+    for (index, value) in values.iter().enumerate() {
+        result.push(
+            context
+                .walk(schema, Some(value), 1)
+                .map_err(|error| error.at_diagnostic_segment(DiagnosticPathSegment::Index(index)))?
+                .ok_or_else(invalid)?,
+        );
     }
     Ok(Value::Array(result))
 }
@@ -389,13 +396,7 @@ pub fn parse_optional_with_limits(
     }
     let registry = registry()?;
     let schema = sid(registry, schema)?;
-    let mut context = Context {
-        registry,
-        mode,
-        work: 0,
-        copied: 0,
-        limits,
-    };
+    let mut context = Context::new(registry, limits, mode);
     let output = context.walk(schema, input.as_ref(), 0)?;
     Ok(if input.is_none() && !mode.inserts_defaults() {
         None
@@ -456,8 +457,37 @@ struct Context<'a> {
     mode: Mode,
     work: usize,
     copied: usize,
+    diagnostics_enabled: bool,
+    diagnostics_left: u8,
 }
-impl Context<'_> {
+impl<'a> Context<'a> {
+    fn new(registry: &'static Registry, limits: &'a ValidationLimits, mode: Mode) -> Self {
+        Self {
+            registry,
+            limits,
+            mode,
+            work: 0,
+            copied: 0,
+            diagnostics_enabled: true,
+            diagnostics_left: 1,
+        }
+    }
+
+    /// Alternatives are speculative. Their errors are discarded, so they must
+    /// neither construct metadata nor consume the single final diagnostic allowance.
+    fn probe(
+        &mut self,
+        schema: &str,
+        input: Option<&Value>,
+        depth: usize,
+    ) -> Result<Option<Value>> {
+        let enabled = self.diagnostics_enabled;
+        self.diagnostics_enabled = false;
+        let result = self.walk(schema, input, depth);
+        self.diagnostics_enabled = enabled;
+        result
+    }
+
     fn tick(&mut self, depth: usize) -> Result<()> {
         self.work = self.work.checked_add(1).ok_or_else(limit)?;
         if depth > self.limits.max_depth || self.work > self.limits.max_work {
@@ -516,8 +546,104 @@ impl Context<'_> {
         }
         Ok(())
     }
+    /// Shared by JSON objects and multipart metadata, so strict unknown-field
+    /// diagnostics obey the same budget and never retain the caller's key.
+    fn unexpected_field(&mut self, schema: &str, value: &Value) -> Error {
+        let mut error = invalid();
+        if self.diagnostics_enabled && self.diagnostics_left != 0 {
+            self.diagnostics_left -= 1;
+            error = error.with_diagnostic(ValidationDiagnostic::issue(
+                self.mode.diagnostic_stage(),
+                Some(schema),
+                DiagnosticReason::UnexpectedField,
+                None,
+                JsonKind::of(Some(value)),
+            ));
+        }
+        error
+    }
+
+    /// Annotate only a decisive failure, after the interpreter returns it. This
+    /// helper is not part of recursive descent and consumes no acceptance budget.
+    fn annotate_failure(&mut self, error: Error, schema: &str, input: Option<&Value>) -> Error {
+        if self.diagnostics_enabled
+            && self.diagnostics_left != 0
+            && error.kind() == ErrorKind::Validation
+            && error.diagnostic().is_none()
+        {
+            self.diagnostics_left -= 1;
+            error.with_diagnostic(self.diagnostic(schema, input))
+        } else {
+            error
+        }
+    }
+
+    /// Derive only kinds from the trusted graph; never inspect scalar contents or
+    /// copy an input key. This bounded fallback adds no second validation walk.
+    fn diagnostic(&self, schema: &str, input: Option<&Value>) -> ValidationDiagnostic {
+        let mut current = schema;
+        let mut expected = None;
+        for _ in 0..64 {
+            let Some(node) = self.registry.graph.nodes.get(current) else {
+                break;
+            };
+            let next = match node["kind"].as_str().unwrap_or_default() {
+                "ZodOptional" | "ZodNullable" | "ZodDefault" | "ZodEffects" => child(node, "inner"),
+                "ZodLazy" => child(node, "target"),
+                "ZodResponseCompatibility" => child(
+                    node,
+                    if self.mode.is_response() {
+                        "response"
+                    } else {
+                        "request"
+                    },
+                ),
+                kind => {
+                    expected = match kind {
+                        "ZodBoolean" => Some(JsonKind::Boolean),
+                        "ZodString" | "ZodEnum" => Some(JsonKind::String),
+                        "ZodNumber" => Some(JsonKind::Number),
+                        "ZodArray" => Some(JsonKind::Array),
+                        "ZodObject" | "ZodRecord" => Some(JsonKind::Object),
+                        "ZodNull" => Some(JsonKind::Null),
+                        "ZodLiteral" => Some(JsonKind::of(node.get("value"))),
+                        _ => None,
+                    };
+                    break;
+                }
+            };
+            let Ok(next) = next else { break };
+            current = next;
+        }
+        let received = JsonKind::of(input);
+        let reason = if input.is_none() {
+            DiagnosticReason::Required
+        } else if expected.is_some_and(|kind| kind != received) {
+            DiagnosticReason::WrongType
+        } else {
+            DiagnosticReason::Constraint
+        };
+        ValidationDiagnostic::issue(
+            self.mode.diagnostic_stage(),
+            self.registry
+                .graph
+                .nodes
+                .contains_key(schema)
+                .then_some(schema),
+            reason,
+            expected,
+            received,
+        )
+    }
+
+    /// Committing walk: propagate its errors. Callers that may recover from or
+    /// discard a failure MUST use `probe`, preserving the final-issue allowance.
+    /// Diagnostics attach at existing core/effect boundaries, without a second
+    /// recursive wrapper frame.
     fn walk(&mut self, schema: &str, input: Option<&Value>, depth: usize) -> Result<Option<Value>> {
         let registry = self.registry;
+        let diagnostic_schema = schema;
+        let diagnostic_input = input;
         let mut schema = schema;
         let mut input = input;
         let mut effects = Vec::new();
@@ -557,7 +683,11 @@ impl Context<'_> {
                     if !self.mode.is_response()
                         && node.get("responseOnly") == Some(&Value::Bool(true))
                     {
-                        return Err(invalid());
+                        return Err(self.annotate_failure(
+                            invalid(),
+                            diagnostic_schema,
+                            diagnostic_input,
+                        ));
                     }
                     terminal = Some(None);
                     reached_core = true;
@@ -607,7 +737,7 @@ impl Context<'_> {
                         .map(|value| self.clone_value(value, depth))
                         .transpose(),
                     "ZodNever" | "ZodDate" => Err(invalid()),
-                    "ZodObject" => self.object(node, input, depth),
+                    "ZodObject" => self.object(schema, node, input, depth),
                     "ZodArray" => {
                         let values = input.and_then(Value::as_array).ok_or_else(invalid)?;
                         for (key, exact) in [
@@ -630,9 +760,14 @@ impl Context<'_> {
                             }
                         }
                         let mut result = Vec::with_capacity(values.len());
-                        for value in values {
+                        for (index, value) in values.iter().enumerate() {
                             result.push(
-                                self.walk(child(node, "element")?, Some(value), depth + 1)?
+                                self.walk(child(node, "element")?, Some(value), depth + 1)
+                                    .map_err(|error| {
+                                        error.at_diagnostic_segment(DiagnosticPathSegment::Index(
+                                            index,
+                                        ))
+                                    })?
                                     .ok_or_else(invalid)?,
                             );
                         }
@@ -643,9 +778,15 @@ impl Context<'_> {
                         let mut result = Map::new();
                         for (key, value) in values {
                             let key_value = Value::String(self.copy_text(key)?);
-                            self.walk(child(node, "key")?, Some(&key_value), depth + 1)?;
+                            self.walk(child(node, "key")?, Some(&key_value), depth + 1)
+                                .map_err(|error| {
+                                    error.at_diagnostic_segment(DiagnosticPathSegment::MapMember)
+                                })?;
                             let normalized = self
-                                .walk(child(node, "value")?, Some(value), depth + 1)?
+                                .walk(child(node, "value")?, Some(value), depth + 1)
+                                .map_err(|error| {
+                                    error.at_diagnostic_segment(DiagnosticPathSegment::MapMember)
+                                })?
                                 .ok_or_else(invalid)?;
                             if self.mode.is_response()
                                 || node.get("preserveReservedKeys") == Some(&Value::Bool(true))
@@ -682,7 +823,7 @@ impl Context<'_> {
                                 .get("$ref")
                                 .and_then(Value::as_str)
                                 .ok_or_else(invalid)?;
-                            match self.walk(variant, input, depth) {
+                            match self.probe(variant, input, depth) {
                                 Ok(value) => return Ok(value),
                                 Err(error) if error.kind() == ErrorKind::Limit => {
                                     return Err(error);
@@ -715,7 +856,7 @@ impl Context<'_> {
                                         .get("$ref")
                                         .and_then(Value::as_str)
                                         .ok_or_else(invalid)?;
-                                    match self.walk(schema, input, depth) {
+                                    match self.probe(schema, input, depth) {
                                         Ok(value) if selected.is_none() => selected = Some(value),
                                         Ok(_) => return Err(invalid()),
                                         Err(error) if error.kind() == ErrorKind::Limit => {
@@ -818,26 +959,31 @@ impl Context<'_> {
                     }
                     _ => Err(invalid()),
                 }
-            })()?
+            })()
+            .map_err(|error| self.annotate_failure(error, diagnostic_schema, diagnostic_input))?
         };
-        for effect in effects.into_iter().rev() {
-            if matches!(
-                effect.binding.as_str(),
-                "finite_json" | "finite_json_object"
-            ) {
-                let value = result.as_ref().ok_or_else(invalid)?;
-                if effect.binding == "finite_json_object" && !value.is_object() {
-                    return Err(invalid());
+        (|| {
+            for effect in effects.into_iter().rev() {
+                if matches!(
+                    effect.binding.as_str(),
+                    "finite_json" | "finite_json_object"
+                ) {
+                    let value = result.as_ref().ok_or_else(invalid)?;
+                    if effect.binding == "finite_json_object" && !value.is_object() {
+                        return Err(invalid());
+                    }
+                    self.check_finite_json(value, depth)?;
+                } else {
+                    result = Some(apply(&effect.binding, result)?);
                 }
-                self.check_finite_json(value, depth)?;
-            } else {
-                result = Some(apply(&effect.binding, result)?);
             }
-        }
-        Ok(result)
+            Ok(result)
+        })()
+        .map_err(|error| self.annotate_failure(error, diagnostic_schema, diagnostic_input))
     }
     fn object(
         &mut self,
+        schema: &str,
         node: &Value,
         input: Option<&Value>,
         depth: usize,
@@ -853,7 +999,9 @@ impl Context<'_> {
             let present = values.get(key);
             // An absent property is still validated (including any default), so
             // acceptance never depends on whether defaults are materialized.
-            if let Some(value) = self.walk(schema, present, depth + 1)?
+            if let Some(value) = self
+                .walk(schema, present, depth + 1)
+                .map_err(|error| error.at_diagnostic_field(key))?
                 && (self.mode.is_response()
                     || node.get("preserveReservedKeys") == Some(&Value::Bool(true))
                     || key != "__proto__")
@@ -879,12 +1027,13 @@ impl Context<'_> {
                 continue;
             }
             let value = if !catchall_never {
-                self.walk(catchall, Some(value), depth + 1)?
+                self.walk(catchall, Some(value), depth + 1)
+                    .map_err(|error| error.at_diagnostic_segment(DiagnosticPathSegment::MapMember))?
                     .ok_or_else(invalid)?
             } else if self.mode.is_response() || node["unknownFields"] == "passthrough" {
                 self.clone_value(value, depth + 1)?
             } else if node["unknownFields"] == "strict" {
-                return Err(invalid());
+                return Err(self.unexpected_field(schema, value));
             } else {
                 continue;
             };

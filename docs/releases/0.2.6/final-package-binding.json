@@ -1,0 +1,12 @@
+{
+  "version": "0.2.6",
+  "source_commit": "2adbac8763de42e1d8facc97fe98e2d5c3321501",
+  "sha256": "382715ffd429bf4c4b02364131c6bd183775d29e127cc2f3049c56043ee203e6",
+  "bytes": 1066396,
+  "archive": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-release-402_1ljd/scm-sdk-0.2.6-final-382715ffd429bf4c4b02364131c6bd183775d29e127cc2f3049c56043ee203e6.crate",
+  "tested_source_commit": "f5aabc0d9516fc06fd0c4f83321a68d1560c373d",
+  "changed_since_qualified_package": [
+    ".cargo_vcs_info.json"
+  ],
+  "package_contents_match_qualified_checks": true
+}

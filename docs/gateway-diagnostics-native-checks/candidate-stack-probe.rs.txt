@@ -1,0 +1,36 @@
+#[test]
+fn candidate_default_stack_sixty_four_levels_probe() {
+    use super::super::{Context, Graph, Registry};
+    use std::collections::BTreeMap;
+    // A synthetic trusted graph exercises actual interpreter unwinding rather
+    // than only the diagnostic container. No frozen graph bytes are changed.
+    let mut nodes = BTreeMap::new();
+    nodes.insert("leaf".into(), json!({"kind": "ZodBoolean"}));
+    nodes.insert("never".into(), json!({"kind": "ZodNever"}));
+    let mut input = json!(1);
+    let mut child = "leaf".to_owned();
+    let depth: usize = std::env::var("SCM_STACK_PROBE_DEPTH").ok().and_then(|value| value.parse().ok()).unwrap_or(64);
+    for index in (0..depth).rev() {
+        let key = format!("field{index}");
+        let id = format!("node{index}");
+        nodes.insert(id.clone(), json!({"kind": "ZodObject", "unknownFields": "strict",
+            "catchall": {"$ref": "never"}, "properties": {(key.clone()): {"schema": {"$ref": child}}}}));
+        input = json!({(key): input});
+        child = id;
+    }
+    let registry = Box::leak(Box::new(Registry {
+        graph: Graph {
+            roots: BTreeMap::new(),
+            nodes,
+        },
+        semantics: BTreeMap::new(),
+    }));
+    let limits = ValidationLimits {
+        max_depth: 64,
+        ..Default::default()
+    };
+    let error = Context::new(registry, &limits, Mode::Request)
+        .walk("node0", Some(&input), 0)
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Validation);
+}

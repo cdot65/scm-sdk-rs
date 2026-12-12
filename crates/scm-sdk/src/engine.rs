@@ -644,22 +644,21 @@ impl Client {
                 } else {
                     &response.body
                 };
-                let value = crate::json_decode::from_slice(body)
-                    .map_err(|_| Error::new(ErrorKind::Decode))?;
+                let value = crate::json_decode::from_slice(body).map_err(|_| {
+                    Error::new(ErrorKind::Decode)
+                        .with_diagnostic_stage(crate::error::DiagnosticStage::ResponseJson)
+                })?;
                 let value = crate::validation::parse_one_of_with_limits(
                     schemas,
                     value,
                     options.response_mode(),
                     &self.contract_limits(self.inner.limits.max_response_bytes)?,
                 )
-                .map_err(|error| {
-                    Error::new(if error.kind() == ErrorKind::Limit {
-                        ErrorKind::Limit
-                    } else {
-                        ErrorKind::Decode
-                    })
-                })?;
-                crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))
+                .map_err(contract_response_failure)?;
+                crate::json_decode::from_value(value).map_err(|_| {
+                    Error::new(ErrorKind::Decode)
+                        .with_diagnostic_stage(crate::error::DiagnosticStage::ResponseModel)
+                })
             })
             .await
             .map_err(|error| response.annotate(error).with_operation(name))
@@ -722,22 +721,21 @@ impl Client {
                 } else {
                     response.body.as_ref()
                 };
-                let value = crate::json_decode::from_slice(body)
-                    .map_err(|_| Error::new(ErrorKind::Decode))?;
+                let value = crate::json_decode::from_slice(body).map_err(|_| {
+                    Error::new(ErrorKind::Decode)
+                        .with_diagnostic_stage(crate::error::DiagnosticStage::ResponseJson)
+                })?;
                 let value = normalize_contract(
                     schema,
                     value,
                     options.response_mode(),
                     &self.contract_limits(self.inner.limits.max_response_bytes)?,
                 )
-                .map_err(|e| {
-                    Error::new(if e.kind() == ErrorKind::Limit {
-                        ErrorKind::Limit
-                    } else {
-                        ErrorKind::Decode
-                    })
-                })?;
-                crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))
+                .map_err(contract_response_failure)?;
+                crate::json_decode::from_value(value).map_err(|_| {
+                    Error::new(ErrorKind::Decode)
+                        .with_diagnostic_stage(crate::error::DiagnosticStage::ResponseModel)
+                })
             })
             .await
     }
@@ -1356,6 +1354,32 @@ fn auth_rejection(status: StatusCode, headers: &HeaderMap) -> bool {
         || (status == StatusCode::FORBIDDEN
             && headers.get("x-opa-decision").is_none_or(|v| v != "false"))
 }
+/// Only value-free contract facts cross the decode boundary. Response metadata
+/// is attached by the buffered response afterward; arbitrary validator details
+/// must never be promoted into a post-send error.
+#[cfg(any(
+    feature = "scan",
+    feature = "management",
+    feature = "gateway",
+    feature = "dlp",
+    feature = "iam",
+    feature = "model-security",
+    feature = "red-team",
+    feature = "agentguard"
+))]
+fn contract_response_failure(error: Error) -> Error {
+    let kind = if error.kind() == ErrorKind::Limit {
+        ErrorKind::Limit
+    } else {
+        ErrorKind::Decode
+    };
+    let mut mapped = Error::new(kind);
+    if let Some(diagnostic) = error.diagnostic() {
+        mapped = mapped.with_diagnostic(diagnostic.clone());
+    }
+    mapped.with_diagnostic_stage(crate::error::DiagnosticStage::ResponseValidation)
+}
+
 #[cfg(any(
     feature = "scan",
     feature = "management",

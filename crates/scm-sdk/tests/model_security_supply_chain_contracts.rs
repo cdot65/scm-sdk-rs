@@ -375,7 +375,7 @@ fn rule(with_fields: bool) -> Value {
 #[tokio::test]
 async fn rule_responses_without_the_three_formerly_required_fields_decode() {
     let (client, wire, _) = clients();
-    // The current service omits these three fields; 0.2.5 failed to decode such a rule.
+    // The current service omits these three fields; 0.2.6 failed to decode such a rule.
     expect(
         &wire,
         MANAGEMENT,

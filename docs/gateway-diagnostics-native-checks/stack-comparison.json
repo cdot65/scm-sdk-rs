@@ -1,0 +1,191 @@
+{
+  "base_head": "c81b263c3214d4f5bd26099ffd6e318c2bcda346",
+  "baseline_validation_sha256": "eb76df2418411fab469effbb2410884b82fb0de69c85b18a4e625ebc6b8cd2d2",
+  "candidate_validation_sha256": "823bae120cc28a7ff17e1a137e6ddd62a6192bb5d1e17f1cd65fcf40aa50b70d",
+  "conditions": "Rust1.99 macOS ARM64 debug test harness; inherited environment cleared, RUST_MIN_STACK unset, default test worker. Only temporary synthetic tests injected; frozen graph unchanged.",
+  "baseline": [
+    {
+      "depth": 8,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-8.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 16,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-16.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 24,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-24.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 32,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-32.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 40,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-40.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 48,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-48.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 49,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-49.log",
+      "sha256": "7844eb02aa9676a73098651fd1d1195fd1625a5a09124ce840c7b8a275dd35b4"
+    },
+    {
+      "depth": 50,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-50.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 51,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-51.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 52,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-52.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 53,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-53.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 54,
+      "exit_code": 0,
+      "log": "sdk-baseline-stack-54.log",
+      "sha256": "656736c567fdbb003a971ed8a73e211205b74efe29b135d7a30609beab99c3b3"
+    },
+    {
+      "depth": 55,
+      "exit_code": -6,
+      "log": "sdk-baseline-stack-55.log",
+      "sha256": "186debe8571ad49c3f40d7e60689455d6c800ddf97cebd4255bba8bccb0a6adb"
+    },
+    {
+      "depth": 56,
+      "exit_code": -6,
+      "log": "sdk-baseline-stack-56.log",
+      "sha256": "b1a3c2f56812be68b52f56224dad03477606c9873d15acb04ccb33e54cdc31a2"
+    },
+    {
+      "depth": 64,
+      "exit_code": -6,
+      "log": "sdk-baseline-stack-64.log",
+      "sha256": "225d35dc2c6c8c645c4186850b7f594517d1829c7f5aa3d530bae1b1a485db70"
+    }
+  ],
+  "candidate": [
+    {
+      "depth": 8,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-8.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 16,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-16.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 24,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-24.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 32,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-32.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 40,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-40.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 48,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-48.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 49,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-49.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 50,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-50.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 51,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-51.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 52,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-52.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 53,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-53.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 54,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-54.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 55,
+      "exit_code": 0,
+      "log": "sdk-candidate-final-stack-55.log",
+      "sha256": "cc12ca64ed2b368b04f014350670756a461f5ac72398eba3400e8f6ef9f5dde0"
+    },
+    {
+      "depth": 56,
+      "exit_code": -6,
+      "log": "sdk-candidate-final-stack-56.log",
+      "sha256": "feba905e0b34b6376828f7e725f1217e454fcb1ffe8948546a57a7a6ce5467e0"
+    },
+    {
+      "depth": 64,
+      "exit_code": -6,
+      "log": "sdk-candidate-final-stack-64.log",
+      "sha256": "e8c217a4a209d6a8f0f1c345d38578fb5d7e00a506c0670231126fe894388abc"
+    }
+  ],
+  "interpretation": "Final candidate passes every sampled baseline-safe depth and also55. Base passes54 and fails55; final candidate passes55 and fails56. Both fail64 on the artificial trusted graph. An earlier wrapper version regressed at52, and was fixed by removing that recursive frame. No arbitrary-schema/native-stack guarantee is claimed."
+}

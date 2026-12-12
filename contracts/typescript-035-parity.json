@@ -8,7 +8,7 @@
     "contracts/sources/typescript-0.35.0/src/models/mgmt-security-profile.ts": "1d2fb2e9eef85e77cf6b8a5c7f7a5271808e3214c6c09ae921b0333040cefa7e",
     "crates/scm-sdk/tests/management_contracts.rs": "b7f46743bde2e83f420b51a5b7c18c045d29ad922a569e94e1ce9d662e2ecea8",
     "tools/typescript035_profiles.py": "4d7070e1de11dc956022b6710d54945efe3876cac6abfed949d37100f7b62a7a",
-    "tools/generate_models.py": "b0e8a27800b72ff4d459e244f6cbd254e63ff42c12029726bd07eda64bf569f6",
+    "tools/generate_models.py": "0d3c6081364524db303240ff187a4137b91f475a4e475116a999b31d83415377",
     "tools/generate_validation.py": "cda36e045957fbd36ec196a88c4a84b3f72e043b5e481e003eac7f381c2c2a7c",
     "tools/response_defaults.py": "b02f8c4766cbbd40ad7ed1137dfcf858bca40949b304b6bc44e1cb02148f25f4",
     "tools/verify_typescript035_source.py": "c2fb88f1d7081f68554565ada2c0d44601a954771c84d4e1e80973a3a9d2e8f3",

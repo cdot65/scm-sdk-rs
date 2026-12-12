@@ -1,0 +1,16 @@
+    Checking tokio v1.53.3
+    Checking simdutf8 v0.1.5
+    Checking rustls-native-certs v0.8.5
+    Checking tokio-util v0.7.20
+    Checking tower v0.5.3
+    Checking async-compression v0.4.50
+    Checking h2 v0.4.20
+    Checking tokio-rustls v0.26.6
+    Checking tower-http v0.6.11
+    Checking tokio-websockets v0.13.3
+    Checking hyper v1.12.0
+    Checking hyper-util v0.1.21
+    Checking hyper-rustls v0.27.10
+    Checking reqwest v0.13.5
+    Checking scm-sdk v0.2.6 (/private/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-release-402_1ljd/sdk-package)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 20.88s

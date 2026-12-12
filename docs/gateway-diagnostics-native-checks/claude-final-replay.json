@@ -1,0 +1,44 @@
+{
+  "repository": "scm-sdk-rs",
+  "hashes_verified": true,
+  "checks": [
+    {
+      "name": "sdk-lib-review8",
+      "exit_code": 0,
+      "passed": 217,
+      "expected": 217,
+      "elapsed_seconds": 0.61,
+      "log": "claude-final-sdk-lib-review8.log",
+      "log_sha256": "188075016e18ecee67a8654313f9924c4abd776d96df289b6ba4f5fbf942126b"
+    },
+    {
+      "name": "sdk-msrv-review8",
+      "exit_code": 0,
+      "passed": 217,
+      "expected": 217,
+      "elapsed_seconds": 0.624,
+      "log": "claude-final-sdk-msrv-review8.log",
+      "log_sha256": "9fd5d9d05fc3a88108c3ca5d953e3ccdc01871a7074f3f4c7a4e1aa6e9e0cbf4"
+    },
+    {
+      "name": "sdk-api-review8",
+      "exit_code": 0,
+      "passed": 1,
+      "expected": 1,
+      "elapsed_seconds": 0.065,
+      "log": "claude-final-sdk-api-review8.log",
+      "log_sha256": "bc94f88533b28dcd7721895257954cc9a6cc6a9323c339f93bf9a2a572373abe"
+    },
+    {
+      "name": "sdk-msrv-api8",
+      "exit_code": 0,
+      "passed": 1,
+      "expected": 1,
+      "elapsed_seconds": 0.074,
+      "log": "claude-final-sdk-msrv-api8.log",
+      "log_sha256": "e99a67206ab306a753c71438c472657e657506ce52465f6340e9ed1b6f62216d"
+    }
+  ],
+  "all_passed": true,
+  "note": "Replays only retained synthetic/loopback test binaries with a cleared environment; no Cargo, source edits, config stores or live service access."
+}

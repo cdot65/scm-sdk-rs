@@ -151,7 +151,7 @@
     },
     {
       "path": "tools/generate_models.py",
-      "sha256": "b0e8a27800b72ff4d459e244f6cbd254e63ff42c12029726bd07eda64bf569f6"
+      "sha256": "0d3c6081364524db303240ff187a4137b91f475a4e475116a999b31d83415377"
     },
     {
       "path": "contracts/vendor/red-team-management/0.86.0/mp-openapi.yaml",
@@ -163,7 +163,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "0888179cd3cb1ccb4e55951efd52e05458ced8f39f558629b1817c741b436625"
+      "sha256": "ea24d80493be5dbac5eeab9899bab6fef966d6e8c864162d5657959b18c29b36"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",

@@ -1,0 +1,107 @@
+{
+  "repository": "scm-sdk-rs",
+  "base": "c81b263c3214d4f5bd26099ffd6e318c2bcda346",
+  "execution": "Owner-supplied test environment; isolated source copies, cleared inherited environment, fresh Cargo state, locked public dependency inputs, synthetic/loopback tests only. No live API mutation or release.",
+  "tested_source_sha256": {
+    "crates/scm-sdk/src/engine.rs": "c8a15485c490a5b394f7d9c64856690e81b74e102419fcbf832d4b7e01a15899",
+    "crates/scm-sdk/src/engine/tests.rs": "24ddb869cf3d8f55b1c832a0815d568d0992f70140fad3fa35f3c0cd0ca9f8e4",
+    "crates/scm-sdk/src/error.rs": "feddf421ca75db79f41899d915060975d098b2ee4d2f5e8294d146940e87491e",
+    "crates/scm-sdk/src/error/diagnostic.rs": "fc3bbfa108818682ff5a1fd90be86899765d049a94d9d9587bc10254174cd95b",
+    "crates/scm-sdk/src/models/support.rs": "c57d415f1220298bcaffe19a4b973fc98f68e8f870edaa22b5c4f14e62f84227",
+    "crates/scm-sdk/src/validation.rs": "823bae120cc28a7ff17e1a137e6ddd62a6192bb5d1e17f1cd65fcf40aa50b70d",
+    "crates/scm-sdk/src/validation/tests.rs": "e612dc52501cb527896a143eaaa3c7ca20925767ae2669afa7525cd69e30fb37",
+    "crates/scm-sdk/src/validation/tests/diagnostics.rs": "9524d42e7d6f2561af258ce2beb48c267766ae8a26ef4977abdbece2f5750533",
+    "Cargo.toml": "37c43da56a265ea661edea0e7cc0cb9878b604073cab4d0c005eca887aa335e6",
+    "Cargo.lock": "27bd743195b765a4664369c235daca7dc7cd46ab7f68513f694978a6cbfa3847",
+    "tools/g25-repro/Cargo.toml": "d70e2580ef2bcb43f612200978833e513830f56a49047df75d9aafd614b0de7e",
+    "crates/scm-sdk/Cargo.toml": "9ebdd775e967017cf728125c5061c6d12401b15069e6348467d88cdf10b93328",
+    "contracts/native-probes/Cargo.toml": "327d3f018ef9ba816b7d10ee5c3a7402c1a77e6f195d8267ca5a51285cd06fe7",
+    "crates/scm-sdk/tests/gateway_diagnostics_api.rs": "8f8cf78c59b990c006d73bec8f667bb969feac1953d808b17aee844a061fda7f"
+  },
+  "checks": [
+    {
+      "command": "cargo test --locked --offline -p scm-sdk --no-default-features --features reqwest-transport,scan,management,red-team,dlp,model-security,gateway,agentguard --lib -- --test-threads=1",
+      "toolchain": "1.99.0",
+      "exit_code": 0,
+      "tests_passed": 217,
+      "log": "sdk-lib-review8.log",
+      "sha256": "190b4f18d74d3f85bb14fb1cc2a07203ad546f80280726485f2c896568a381c7",
+      "test_executable": {
+        "path": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/qualified-artifacts/scm-sdk-rs-sdk-lib-review8-1963ac88922f932c",
+        "sha256": "1963ac88922f932c7b85dfc2e1a9c81be302f1b87b6e0f18e5de4bc78bb80363"
+      }
+    },
+    {
+      "command": "cargo test --locked --offline -p scm-sdk --no-default-features --features reqwest-transport,scan,management,red-team,dlp,model-security,gateway,agentguard --lib -- --test-threads=1",
+      "toolchain": "1.89.0",
+      "exit_code": 0,
+      "tests_passed": 217,
+      "log": "sdk-msrv-review8.log",
+      "sha256": "817cfd790576849edf9bf80204e0da7ada2acea458914818e8b6b914a57fe589",
+      "test_executable": {
+        "path": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/qualified-artifacts/scm-sdk-rs-sdk-msrv-review8-5aa60e97cb68c295",
+        "sha256": "5aa60e97cb68c295ec7d1a67107a2e86f14f571dbaa4bd05337eb309c23bc18e"
+      }
+    },
+    {
+      "command": "cargo test --locked --offline -p scm-sdk --no-default-features --features reqwest-transport,scan,management,red-team,dlp,model-security,gateway,agentguard --test gateway_diagnostics_api",
+      "toolchain": "1.99.0",
+      "exit_code": 0,
+      "tests_passed": 1,
+      "log": "sdk-api-review8.log",
+      "sha256": "3382fa20b8e445beed0565427c39b9e8c511a578f2d4e7360a24cf31e6741fea",
+      "test_executable": {
+        "path": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/qualified-artifacts/scm-sdk-rs-sdk-api-review8-b9460ab45cc08a8b",
+        "sha256": "b9460ab45cc08a8b2cbbf2916248423f6a466b24c5afdac87cc549dbd35795b4"
+      }
+    },
+    {
+      "command": "cargo test --locked --offline -p scm-sdk --no-default-features --features reqwest-transport,scan,management,red-team,dlp,model-security,gateway,agentguard --test gateway_diagnostics_api",
+      "toolchain": "1.89.0",
+      "exit_code": 0,
+      "tests_passed": 1,
+      "log": "sdk-msrv-api8.log",
+      "sha256": "4f1cc583539bbfe608b976f12d74d3dbc1d36a7267f2801e52b0b2b48d4a718a",
+      "test_executable": {
+        "path": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/qualified-artifacts/scm-sdk-rs-sdk-msrv-api8-31cb6f7953b2219b",
+        "sha256": "31cb6f7953b2219b9791b98a8910a72ad72db0357e144cd1c35639d08a7a6233"
+      }
+    },
+    {
+      "command": "cargo clippy --locked --offline -p scm-sdk --no-default-features --features reqwest-transport,scan,management,red-team,dlp,model-security,gateway,agentguard --lib --tests -- -D warnings",
+      "toolchain": "1.99.0",
+      "exit_code": 0,
+      "tests_passed": null,
+      "log": "sdk-clippy-review8.log",
+      "sha256": "66382b71a8d6bc98175b722f4471d7e132cd04812fdadcefce0f21a4d2afa13e"
+    },
+    {
+      "command": "cargo check --locked --offline -p scm-sdk --no-default-features",
+      "toolchain": "1.99.0",
+      "exit_code": 0,
+      "tests_passed": null,
+      "log": "sdk-no-default8.log",
+      "sha256": "0048c169e255943cc437271a54222e727f3bdf1686c16d3c0de81a8aa5304ea6"
+    }
+  ],
+  "limits": [
+    "macOS ARM64 only; other platforms not exercised",
+    "SDK getter adoption in CLI and actual service contracts remain separate work",
+    "Not fleet qualification, publishing, deployment or release acceptance"
+  ],
+  "toolchains": {
+    "1.99.0": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: aarch64-apple-darwin\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+    "1.89.0": "rustc 1.89.0 (29483883e 2025-08-04)\nbinary: rustc\ncommit-hash: 29483883eed69d5fb4db01964cdf2af4d86e9cb2\ncommit-date: 2025-08-04\nhost: aarch64-apple-darwin\nrelease: 1.89.0\nLLVM version: 20.1.7\n"
+  },
+  "executables": {
+    "1.99.0": {
+      "path": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/qualified-artifacts/scm-sdk-rs-1.99.0-9dcb8a62b4bedfc9",
+      "sha256": "9dcb8a62b4bedfc971d2a22d99a9ca1cc3844dbca5fce7fd7505c3ab332d0f68"
+    },
+    "1.89.0": {
+      "path": "/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/qualified-artifacts/scm-sdk-rs-1.89.0-4cacc17a31fa4c0b",
+      "sha256": "4cacc17a31fa4c0b6da16ebfcb38f64e87c40c509a6ede7365bd273d9f8ba01a"
+    }
+  },
+  "tooling_side_effect": "Installing the isolated Rust1.89 toolchain caused rustup to auto-update its shared launcher from 1.29.1 to 1.29.3; compiler installations were isolated, and CLI installs were not replaced."
+}

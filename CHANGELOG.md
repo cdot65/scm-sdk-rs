@@ -46,8 +46,28 @@ been exercised against a live tenant.
 ### Unchanged
 
 - Default wire behaviour. Without a workspace selection, Red Team and Gateway
-  requests are byte-identical to 0.2.5.
+  requests are byte-identical to 0.2.6.
 - Frozen 0.34.0 schema roots, fixtures, constants and helper outputs.
+## 0.2.6 — Structured validation diagnostics
+
+- Add optional, value-free validation diagnostics through
+  `scm_sdk::error::Error::diagnostic()`: failure stage, bounded schema-owned
+  paths, reason, expected/received JSON kinds and truncation metadata. Dynamic
+  map keys and input values are never retained in this metadata.
+- Distinguish request validation, response JSON parsing, response contract
+  validation and typed response decoding where those seams expose diagnostics.
+  Preserve HTTP status, request/operation identifiers and remote outcome when
+  remapping buffered response failures.
+- Keep ordinary error formatting redacted. Diagnostic collection is bounded,
+  suppressed during discarded speculative branches, and does not change schema
+  acceptance, defaults or validation resource limits.
+- Add interpreter, engine and external-consumer regressions. See
+  [native checks](docs/GATEWAY_DIAGNOSTICS_NATIVE_CHECKS.md) for the executed
+  synthetic macOS ARM64 scope and remaining platform/service limitations.
+
+The [registry verification](docs/releases/0.2.6/registry.json) binds the published
+archive to the merged source and annotated Goshawks tag. Historical publication
+and phase receipts retain their original scope.
 
 ## 0.2.5 — Portkey MCP tags (8e5da0e)
 

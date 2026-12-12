@@ -48,14 +48,17 @@
         "crates/scm-sdk/src/dlp/reports.rs",
         "crates/scm-sdk/src/dlp/v1_contract.json",
         "crates/scm-sdk/src/dlp/v2_contract.json",
+        "crates/scm-sdk/src/error/diagnostic.rs",
         "crates/scm-sdk/src/models/dlp_api_v1.rs",
         "crates/scm-sdk/src/models/dlp_api_v2.rs",
         "crates/scm-sdk/src/models/gateway_official.rs",
         "crates/scm-sdk/src/models/model_security_data_plane.rs",
         "crates/scm-sdk/src/models/model_security_management.rs",
+        "crates/scm-sdk/src/validation/tests/diagnostics.rs",
         "crates/scm-sdk/src/vendor_contract.rs",
         "crates/scm-sdk/tests/adoption/mod.rs",
         "crates/scm-sdk/tests/dlp_adoption_contracts.rs",
+        "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
         "crates/scm-sdk/tests/gateway_official_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
@@ -65,6 +68,7 @@
         "tools/vendor_openapi.py"
       ],
       "changed": [
+        "Cargo.lock",
         "NOTICE",
         "contracts/compatibility/g25/audit.json",
         "contracts/compatibility/g25/comparison.json",
@@ -77,6 +81,7 @@
         "contracts/typescript-035-management-compatibility.json",
         "contracts/typescript-035-parity.json",
         "contracts/vendor/red-team-data-plane/0.93.0/operations.json",
+        "crates/scm-sdk/Cargo.toml",
         "crates/scm-sdk/NOTICE",
         "crates/scm-sdk/src/airs/gateway/common.rs",
         "crates/scm-sdk/src/airs/gateway/configs.rs",
@@ -109,9 +114,12 @@
         "crates/scm-sdk/src/dlp/data_profiles.rs",
         "crates/scm-sdk/src/dlp/mod.rs",
         "crates/scm-sdk/src/engine.rs",
+        "crates/scm-sdk/src/engine/tests.rs",
+        "crates/scm-sdk/src/error.rs",
         "crates/scm-sdk/src/lib.rs",
         "crates/scm-sdk/src/models/generated.rs",
         "crates/scm-sdk/src/models/mod.rs",
+        "crates/scm-sdk/src/models/support.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
@@ -123,7 +131,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 467
+      "unchanged": 462
     },
     "rust_readset": {
       "added": [
@@ -148,19 +156,24 @@
         "crates/scm-sdk/src/dlp/reports.rs",
         "crates/scm-sdk/src/dlp/v1_contract.json",
         "crates/scm-sdk/src/dlp/v2_contract.json",
+        "crates/scm-sdk/src/error/diagnostic.rs",
         "crates/scm-sdk/src/models/dlp_api_v1.rs",
         "crates/scm-sdk/src/models/dlp_api_v2.rs",
         "crates/scm-sdk/src/models/gateway_official.rs",
         "crates/scm-sdk/src/models/model_security_data_plane.rs",
         "crates/scm-sdk/src/models/model_security_management.rs",
+        "crates/scm-sdk/src/validation/tests/diagnostics.rs",
         "crates/scm-sdk/src/vendor_contract.rs",
         "crates/scm-sdk/tests/adoption/mod.rs",
         "crates/scm-sdk/tests/dlp_adoption_contracts.rs",
+        "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
         "crates/scm-sdk/tests/gateway_official_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs"
       ],
       "changed": [
+        "Cargo.lock",
+        "crates/scm-sdk/Cargo.toml",
         "crates/scm-sdk/NOTICE",
         "crates/scm-sdk/src/airs/gateway/common.rs",
         "crates/scm-sdk/src/airs/gateway/configs.rs",
@@ -193,9 +206,12 @@
         "crates/scm-sdk/src/dlp/data_profiles.rs",
         "crates/scm-sdk/src/dlp/mod.rs",
         "crates/scm-sdk/src/engine.rs",
+        "crates/scm-sdk/src/engine/tests.rs",
+        "crates/scm-sdk/src/error.rs",
         "crates/scm-sdk/src/lib.rs",
         "crates/scm-sdk/src/models/generated.rs",
         "crates/scm-sdk/src/models/mod.rs",
+        "crates/scm-sdk/src/models/support.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
@@ -203,7 +219,7 @@
         "crates/scm-sdk/tests/red_team_contracts.rs"
       ],
       "removed": [],
-      "unchanged": 141
+      "unchanged": 136
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -577,6 +593,7 @@
       "crates/scm-sdk/src/engine/tests.rs",
       "crates/scm-sdk/src/engine.rs",
       "crates/scm-sdk/src/environment.rs",
+      "crates/scm-sdk/src/error/diagnostic.rs",
       "crates/scm-sdk/src/error/problem.rs",
       "crates/scm-sdk/src/error.rs",
       "crates/scm-sdk/src/fixtures/gateway-contracts.json",
@@ -625,6 +642,7 @@
       "crates/scm-sdk/src/transport.rs",
       "crates/scm-sdk/src/validation/schema_graph.json",
       "crates/scm-sdk/src/validation/semantics.json",
+      "crates/scm-sdk/src/validation/tests/diagnostics.rs",
       "crates/scm-sdk/src/validation/tests.rs",
       "crates/scm-sdk/src/validation.rs",
       "crates/scm-sdk/src/vendor_contract.rs",
@@ -637,6 +655,7 @@
       "crates/scm-sdk/tests/g25_response_compatibility.rs",
       "crates/scm-sdk/tests/gateway_contracts.rs",
       "crates/scm-sdk/tests/gateway_control_contracts.rs",
+      "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
       "crates/scm-sdk/tests/gateway_official_contracts.rs",
       "crates/scm-sdk/tests/gateway_provision_contracts.rs",
       "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
@@ -669,7 +688,7 @@
   "retained_product_readset": [
     {
       "path": "Cargo.lock",
-      "sha256": "27bd743195b765a4664369c235daca7dc7cd46ab7f68513f694978a6cbfa3847"
+      "sha256": "f904326744cbe5476a226cba9b16f07c7cd11ee15a7c3f35fe399228f468ac1d"
     },
     {
       "path": "Cargo.toml",
@@ -1161,7 +1180,7 @@
     },
     {
       "path": "contracts/native-models.json",
-      "sha256": "6223fd9e9926f6c00cf71f54212f44734585e7f155fd45a2db7cd0c01100fe18"
+      "sha256": "f4bcc3806c76384f60e0740d620dc1a38a91d1f41da33c91e9c2b9170a2663a5"
     },
     {
       "path": "contracts/native-operation-mappings/agentguard-oauth.json",
@@ -1253,7 +1272,7 @@
     },
     {
       "path": "contracts/portkey-mcp-tags-overlay.json",
-      "sha256": "f897cc26eec8488df5211a7ee2c7f6d56204fe16dd9f55b9e19158d7d1512691"
+      "sha256": "e0ad5fbdc57bbc3e0bed7baa43b54055bb00e2b7db76240258a7eed26e0f1429"
     },
     {
       "path": "contracts/qualification.json",
@@ -1261,7 +1280,7 @@
     },
     {
       "path": "contracts/red-team-management-model-overlay.json",
-      "sha256": "78574c3710451e1b485d89ff750ffebd3056ae378dd3ca69c8edf5671736805b"
+      "sha256": "5dd3e899d91f57cfc5762fed16ef4f86aeab83b6b228c74e5615b082d29c9edb"
     },
     {
       "path": "contracts/red-team-management-union-extensions.json",
@@ -1269,7 +1288,7 @@
     },
     {
       "path": "contracts/response-defaults.json",
-      "sha256": "966feadaad7d5b65bda006f2cdcb472d3fd7f773985a89cd3c78672f40645a57"
+      "sha256": "5b046198110e920bd95984df66eee667a3d0cdc7165371a1233b2a62bd1854e9"
     },
     {
       "path": "contracts/sources/PROVENANCE.md",
@@ -1505,7 +1524,7 @@
     },
     {
       "path": "contracts/typescript-035-management-compatibility.json",
-      "sha256": "70fc0bd53c77505c7c1781047dbbfc5a2db8ec6e02e6331806b1396bcc8d6e65"
+      "sha256": "3e851766f38d462d36a32ca8fff6d5c08929ff814d9ac43c6d652591c7a2809d"
     },
     {
       "path": "contracts/typescript-035-oracle.json",
@@ -1513,7 +1532,7 @@
     },
     {
       "path": "contracts/typescript-035-parity.json",
-      "sha256": "f9ea15d7faf40be6064d7ceb400c4dc1ec60b0edb0e90e73e71ad38a5d304437"
+      "sha256": "6049863f167014c03cf6f3c59b8cf1948c9c00d46714a0ecb385249fc8815293"
     },
     {
       "path": "contracts/typescript.json",
@@ -1681,7 +1700,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "9ebdd775e967017cf728125c5061c6d12401b15069e6348467d88cdf10b93328"
+      "sha256": "4a6a085f51fa97df8773460e49b53fd7625bd814e49edeae41c6d8612bbcfdc7"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -2137,11 +2156,11 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "461ca04f3dc939e86ece3170b8d354a436780ae28a597f118510ce3bfbb86ec6"
+      "sha256": "50a31bdafddd0f2c4633add24bc6a203dfc0f5a32e4d6055648c3cdeca89e7e7"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
-      "sha256": "0ec04cfb45e85c2801fb44f153b1c600662a1c4b2bb7f99687ef80a6a410680d"
+      "sha256": "24ddb869cf3d8f55b1c832a0815d568d0992f70140fad3fa35f3c0cd0ca9f8e4"
     },
     {
       "path": "crates/scm-sdk/src/environment.rs",
@@ -2149,7 +2168,11 @@
     },
     {
       "path": "crates/scm-sdk/src/error.rs",
-      "sha256": "1e3de976fc1c716fae06257db298f9d2bddeabf5f0d66c7d79898b436e725133"
+      "sha256": "feddf421ca75db79f41899d915060975d098b2ee4d2f5e8294d146940e87491e"
+    },
+    {
+      "path": "crates/scm-sdk/src/error/diagnostic.rs",
+      "sha256": "fc3bbfa108818682ff5a1fd90be86899765d049a94d9d9587bc10254174cd95b"
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
@@ -2257,7 +2280,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/support.rs",
-      "sha256": "926e6d30ea0266b920504049f22e4ccc496ae0bdc82dd3654f6b2f1e99b15460"
+      "sha256": "c57d415f1220298bcaffe19a4b973fc98f68e8f870edaa22b5c4f14e62f84227"
     },
     {
       "path": "crates/scm-sdk/src/models/tests.rs",
@@ -2333,7 +2356,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "0888179cd3cb1ccb4e55951efd52e05458ced8f39f558629b1817c741b436625"
+      "sha256": "ea24d80493be5dbac5eeab9899bab6fef966d6e8c864162d5657959b18c29b36"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
@@ -2345,7 +2368,11 @@
     },
     {
       "path": "crates/scm-sdk/src/validation/tests.rs",
-      "sha256": "864dd83d8b61158592d937f116531de783600a30e43aa0422569f84c280d44fe"
+      "sha256": "158bd762ae8706c981c97d84ea2407806209bb33b447c6f0e5a94082f8af7c6e"
+    },
+    {
+      "path": "crates/scm-sdk/src/validation/tests/diagnostics.rs",
+      "sha256": "9524d42e7d6f2561af258ce2beb48c267766ae8a26ef4977abdbece2f5750533"
     },
     {
       "path": "crates/scm-sdk/src/vendor_contract.rs",
@@ -2365,7 +2392,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/dlp_adoption_contracts.rs",
-      "sha256": "391ba2bd6421038b40a773ea53fd42962239b05dfe25dde15b612fda934ca469"
+      "sha256": "36fb89028446bd8230a84b6582f3dfd8c93229c3db18002624220ac44366e7bf"
     },
     {
       "path": "crates/scm-sdk/tests/dlp_contracts.rs",
@@ -2388,8 +2415,12 @@
       "sha256": "1319ec1075cebfe781e41c22f9b0aa5e6cc07f1ccff4c5a7a83622b6aac76271"
     },
     {
+      "path": "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
+      "sha256": "8f8cf78c59b990c006d73bec8f667bb969feac1953d808b17aee844a061fda7f"
+    },
+    {
       "path": "crates/scm-sdk/tests/gateway_official_contracts.rs",
-      "sha256": "8758ebf3dce72938b38c3dc2f58ee607f7575c05e7203212b6a8c50739b69222"
+      "sha256": "c67c1a32d5b1191b349c079245c10071c37e06dc978fe3dc80cb944e72edc4af"
     },
     {
       "path": "crates/scm-sdk/tests/gateway_provision_contracts.rs",
@@ -2417,7 +2448,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
-      "sha256": "55af5960b60d7522ab67185bbbab1a7269c241d52c23c931423a403a6a34484a"
+      "sha256": "70048facaf3a53da4e958bbf98481b0e2cc7a52ae9ce2d15e6b7705ebd9282d8"
     },
     {
       "path": "crates/scm-sdk/tests/native_export_probes.rs",
@@ -2629,7 +2660,7 @@
     },
     {
       "path": "tools/generate_models.py",
-      "sha256": "b0e8a27800b72ff4d459e244f6cbd254e63ff42c12029726bd07eda64bf569f6"
+      "sha256": "0d3c6081364524db303240ff187a4137b91f475a4e475116a999b31d83415377"
     },
     {
       "path": "tools/generate_validation.py",
@@ -2981,8 +3012,8 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 32,
-    "changed_rust_inputs": 40,
+    "added_rust_inputs": 35,
+    "changed_rust_inputs": 45,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -2999,11 +3030,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "27bd743195b765a4664369c235daca7dc7cd46ab7f68513f694978a6cbfa3847"
+      "sha256": "f904326744cbe5476a226cba9b16f07c7cd11ee15a7c3f35fe399228f468ac1d"
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "9ebdd775e967017cf728125c5061c6d12401b15069e6348467d88cdf10b93328"
+      "sha256": "4a6a085f51fa97df8773460e49b53fd7625bd814e49edeae41c6d8612bbcfdc7"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -3459,11 +3490,11 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "461ca04f3dc939e86ece3170b8d354a436780ae28a597f118510ce3bfbb86ec6"
+      "sha256": "50a31bdafddd0f2c4633add24bc6a203dfc0f5a32e4d6055648c3cdeca89e7e7"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
-      "sha256": "0ec04cfb45e85c2801fb44f153b1c600662a1c4b2bb7f99687ef80a6a410680d"
+      "sha256": "24ddb869cf3d8f55b1c832a0815d568d0992f70140fad3fa35f3c0cd0ca9f8e4"
     },
     {
       "path": "crates/scm-sdk/src/environment.rs",
@@ -3471,7 +3502,11 @@
     },
     {
       "path": "crates/scm-sdk/src/error.rs",
-      "sha256": "1e3de976fc1c716fae06257db298f9d2bddeabf5f0d66c7d79898b436e725133"
+      "sha256": "feddf421ca75db79f41899d915060975d098b2ee4d2f5e8294d146940e87491e"
+    },
+    {
+      "path": "crates/scm-sdk/src/error/diagnostic.rs",
+      "sha256": "fc3bbfa108818682ff5a1fd90be86899765d049a94d9d9587bc10254174cd95b"
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
@@ -3579,7 +3614,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/support.rs",
-      "sha256": "926e6d30ea0266b920504049f22e4ccc496ae0bdc82dd3654f6b2f1e99b15460"
+      "sha256": "c57d415f1220298bcaffe19a4b973fc98f68e8f870edaa22b5c4f14e62f84227"
     },
     {
       "path": "crates/scm-sdk/src/models/tests.rs",
@@ -3655,7 +3690,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "0888179cd3cb1ccb4e55951efd52e05458ced8f39f558629b1817c741b436625"
+      "sha256": "ea24d80493be5dbac5eeab9899bab6fef966d6e8c864162d5657959b18c29b36"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
@@ -3667,7 +3702,11 @@
     },
     {
       "path": "crates/scm-sdk/src/validation/tests.rs",
-      "sha256": "864dd83d8b61158592d937f116531de783600a30e43aa0422569f84c280d44fe"
+      "sha256": "158bd762ae8706c981c97d84ea2407806209bb33b447c6f0e5a94082f8af7c6e"
+    },
+    {
+      "path": "crates/scm-sdk/src/validation/tests/diagnostics.rs",
+      "sha256": "9524d42e7d6f2561af258ce2beb48c267766ae8a26ef4977abdbece2f5750533"
     },
     {
       "path": "crates/scm-sdk/src/vendor_contract.rs",
@@ -3687,7 +3726,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/dlp_adoption_contracts.rs",
-      "sha256": "391ba2bd6421038b40a773ea53fd42962239b05dfe25dde15b612fda934ca469"
+      "sha256": "36fb89028446bd8230a84b6582f3dfd8c93229c3db18002624220ac44366e7bf"
     },
     {
       "path": "crates/scm-sdk/tests/dlp_contracts.rs",
@@ -3710,8 +3749,12 @@
       "sha256": "1319ec1075cebfe781e41c22f9b0aa5e6cc07f1ccff4c5a7a83622b6aac76271"
     },
     {
+      "path": "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
+      "sha256": "8f8cf78c59b990c006d73bec8f667bb969feac1953d808b17aee844a061fda7f"
+    },
+    {
       "path": "crates/scm-sdk/tests/gateway_official_contracts.rs",
-      "sha256": "8758ebf3dce72938b38c3dc2f58ee607f7575c05e7203212b6a8c50739b69222"
+      "sha256": "c67c1a32d5b1191b349c079245c10071c37e06dc978fe3dc80cb944e72edc4af"
     },
     {
       "path": "crates/scm-sdk/tests/gateway_provision_contracts.rs",
@@ -3739,7 +3782,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
-      "sha256": "55af5960b60d7522ab67185bbbab1a7269c241d52c23c931423a403a6a34484a"
+      "sha256": "70048facaf3a53da4e958bbf98481b0e2cc7a52ae9ce2d15e6b7705ebd9282d8"
     },
     {
       "path": "crates/scm-sdk/tests/native_export_probes.rs",

@@ -496,7 +496,7 @@ async fn an_unfamiliar_detection_rule_type_no_longer_fails_a_data_profile_respon
     let known = json!({"rule_type":"expression_tree","expression_tree":{"operator_type":"and","rule_item":{"detection_technique":"regex","match_type":"include"}}});
     let future = json!({"rule_type":"future_rule","future_member":{"kept":true}});
     let profile = json!({"id":"profile-1","name":"Confidential","detection_rules":[known.clone(), future.clone()]});
-    // 0.2.5 rejected the whole profile, and the whole page, on the unfamiliar rule.
+    // 0.2.6 rejected the whole profile, and the whole page, on the unfamiliar rule.
     assert!(
         validation::parse("DataProfileResponseSchema", profile.clone(), Mode::Response).is_err()
     );

@@ -1,0 +1,12 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling scm-sdk v0.2.5 (/private/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/scm-sdk-rs/crates/scm-sdk)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 54.12s
+     Running tests/gateway_diagnostics_api.rs (/var/folders/gb/80rbbhr936z3k_4n4m3fr0j00000gn/T/airs-gateway-native-checks-2vckw80y/sdk-msrv-target/debug/deps/gateway_diagnostics_api-5172ff2434ef9978)
+
+running 1 test
+test contract_diagnostic_types_are_nameable_from_an_external_consumer ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
