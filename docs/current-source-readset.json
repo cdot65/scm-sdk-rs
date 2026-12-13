@@ -76,6 +76,7 @@
         "contracts/native-gateway-bindings.json",
         "contracts/native-models.json",
         "contracts/native-probes/Cargo.lock",
+        "contracts/native-probes/Cargo.toml",
         "contracts/native-semantics.json",
         "contracts/portkey-mcp-tags-overlay.json",
         "contracts/red-team-management-model-overlay.json",
@@ -134,7 +135,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 460
+      "unchanged": 459
     },
     "rust_readset": {
       "added": [
@@ -693,7 +694,7 @@
   "retained_product_readset": [
     {
       "path": "Cargo.lock",
-      "sha256": "ec8fffda459e8cae000011948d86748103988782b1eb20b85b455739c9ec9a43"
+      "sha256": "672332bfbd11d039e3b4f0a6e6368a7e7c7551a0c6e8da6f512b41b95bb1b91c"
     },
     {
       "path": "Cargo.toml",
@@ -1249,11 +1250,11 @@
     },
     {
       "path": "contracts/native-probes/Cargo.lock",
-      "sha256": "e6162d2309f2af8c0a67727503f79bb4fe2fbd287ac61c3ea06523497c62d95a"
+      "sha256": "9230b36ecd9430f778d436e67402e96b332b7aa23fcc0f1107354c3f5090bcd7"
     },
     {
       "path": "contracts/native-probes/Cargo.toml",
-      "sha256": "327d3f018ef9ba816b7d10ee5c3a7402c1a77e6f195d8267ca5a51285cd06fe7"
+      "sha256": "339672b13e580bff07056e602ea2b4d6da832c392a07967ecf58b0a823a73e06"
     },
     {
       "path": "contracts/native-probes/src/main.rs",
@@ -1705,7 +1706,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "35dd17b7f9c9f1a633efc2a3d8de8751949a0a88dc2e85412a4ac9eb2639032b"
+      "sha256": "ea8f7742755487c541c5cb7a08abbc0a380634b9781413e1a7472820e79f0821"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -3039,11 +3040,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "ec8fffda459e8cae000011948d86748103988782b1eb20b85b455739c9ec9a43"
+      "sha256": "672332bfbd11d039e3b4f0a6e6368a7e7c7551a0c6e8da6f512b41b95bb1b91c"
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "35dd17b7f9c9f1a633efc2a3d8de8751949a0a88dc2e85412a4ac9eb2639032b"
+      "sha256": "ea8f7742755487c541c5cb7a08abbc0a380634b9781413e1a7472820e79f0821"
     },
     {
       "path": "crates/scm-sdk/LICENSE",

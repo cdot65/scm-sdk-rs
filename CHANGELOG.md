@@ -20,6 +20,13 @@ registry artifact and annotated tag.
 - Model Security rule responses accept three absent fields as empty; callers
   can no longer tell an absent field from an empty one on those models.
 
+### Security
+
+- The crate now requires `serde_json` 1.0.157 or later (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `url` 2.5.9 or later
+  (RUSTSEC-2026-0592). The lockfiles also leave the yanked `serde` 1.0.229
+  and `pin-project-lite` 0.2.17. See `docs/DEPENDENCIES.md`.
+
 ### Fixed
 
 - Model Security: a security rule, rule list or rule instance no longer fails
