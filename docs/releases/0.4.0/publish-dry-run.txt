@@ -1,0 +1,44 @@
+    Updating crates.io index
+   Packaging scm-sdk v0.4.0 (/home/cdot/development/goshawks.io/scm-sdk-rs/crates/scm-sdk)
+warning: ignoring test `agentguard_contracts` as `tests/agentguard_contracts.rs` is not included in the published package
+warning: ignoring test `configuration_contracts` as `tests/configuration_contracts.rs` is not included in the published package
+warning: ignoring test `dlp_adoption_contracts` as `tests/dlp_adoption_contracts.rs` is not included in the published package
+warning: ignoring test `dlp_contracts` as `tests/dlp_contracts.rs` is not included in the published package
+warning: ignoring test `facade_contracts` as `tests/facade_contracts.rs` is not included in the published package
+warning: ignoring test `g25_response_compatibility` as `tests/g25_response_compatibility.rs` is not included in the published package
+warning: ignoring test `gateway_contracts` as `tests/gateway_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_control_contracts` as `tests/gateway_control_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_diagnostics_api` as `tests/gateway_diagnostics_api.rs` is not included in the published package
+warning: ignoring test `gateway_official_contracts` as `tests/gateway_official_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_provision_contracts` as `tests/gateway_provision_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_runtime_contracts` as `tests/gateway_runtime_contracts.rs` is not included in the published package
+warning: ignoring test `helpers_contracts` as `tests/helpers_contracts.rs` is not included in the published package
+warning: ignoring test `iam_contracts` as `tests/iam_contracts.rs` is not included in the published package
+warning: ignoring test `management_contracts` as `tests/management_contracts.rs` is not included in the published package
+warning: ignoring test `model_security_contracts` as `tests/model_security_contracts.rs` is not included in the published package
+warning: ignoring test `model_security_supply_chain_contracts` as `tests/model_security_supply_chain_contracts.rs` is not included in the published package
+warning: ignoring test `native_export_probes` as `tests/native_export_probes.rs` is not included in the published package
+warning: ignoring test `native_realtime` as `tests/native_realtime.rs` is not included in the published package
+warning: ignoring test `oauth_management_contracts` as `tests/oauth_management_contracts.rs` is not included in the published package
+warning: ignoring test `parser_qualification` as `tests/parser_qualification.rs` is not included in the published package
+warning: ignoring test `portkey_access_contracts` as `tests/portkey_access_contracts.rs` is not included in the published package
+warning: ignoring test `portkey_mcp_tags_contracts` as `tests/portkey_mcp_tags_contracts.rs` is not included in the published package
+warning: ignoring test `portkey_mcp_tags_models` as `tests/portkey_mcp_tags_models.rs` is not included in the published package
+warning: ignoring test `realtime_contracts` as `tests/realtime_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_contracts` as `tests/red_team_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_management_contracts` as `tests/red_team_management_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_management_fixtures` as `tests/red_team_management_fixtures.rs` is not included in the published package
+warning: ignoring test `red_team_management_models` as `tests/red_team_management_models.rs` is not included in the published package
+warning: ignoring test `red_team_resources_contracts` as `tests/red_team_resources_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_vendor_models_generated` as `tests/red_team_vendor_models_generated.rs` is not included in the published package
+warning: ignoring test `red_team_workspace_contracts` as `tests/red_team_workspace_contracts.rs` is not included in the published package
+warning: ignoring test `representative_clients` as `tests/representative_clients.rs` is not included in the published package
+warning: ignoring test `scan_contracts` as `tests/scan_contracts.rs` is not included in the published package
+warning: ignoring test `schema_contracts` as `tests/schema_contracts.rs` is not included in the published package
+warning: ignoring test `typescript035_models` as `tests/typescript035_models.rs` is not included in the published package
+    Updating crates.io index
+    Packaged 195 files, 12.8MiB (1.2MiB compressed)
+   Verifying scm-sdk v0.4.0 (/home/cdot/development/goshawks.io/scm-sdk-rs/crates/scm-sdk)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.34s
+   Uploading scm-sdk v0.4.0 (/home/cdot/development/goshawks.io/scm-sdk-rs/crates/scm-sdk)
+warning: aborting upload due to dry run

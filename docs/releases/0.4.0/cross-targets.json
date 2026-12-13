@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "version": "0.4.0",
+  "toolchain": "1.99.0",
+  "passed": true,
+  "checks": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "selection": "minimal",
+      "features": [],
+      "exitCode": 0,
+      "durationSeconds": 0.591
+    },
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "selection": "products-and-caller-transports",
+      "features": [
+        "models",
+        "scan",
+        "management",
+        "dlp",
+        "iam",
+        "gateway",
+        "agentguard",
+        "realtime",
+        "model-security",
+        "red-team",
+        "tracing"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 26.748
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "selection": "minimal",
+      "features": [],
+      "exitCode": 0,
+      "durationSeconds": 0.597
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "selection": "products-and-caller-transports",
+      "features": [
+        "models",
+        "scan",
+        "management",
+        "dlp",
+        "iam",
+        "gateway",
+        "agentguard",
+        "realtime",
+        "model-security",
+        "red-team",
+        "tracing"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 34.09
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "selection": "minimal",
+      "features": [],
+      "exitCode": 0,
+      "durationSeconds": 0.619
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "selection": "products-and-caller-transports",
+      "features": [
+        "models",
+        "scan",
+        "management",
+        "dlp",
+        "iam",
+        "gateway",
+        "agentguard",
+        "realtime",
+        "model-security",
+        "red-team",
+        "tracing"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 28.311
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "selection": "minimal",
+      "features": [],
+      "exitCode": 0,
+      "durationSeconds": 0.615
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "selection": "products-and-caller-transports",
+      "features": [
+        "models",
+        "scan",
+        "management",
+        "dlp",
+        "iam",
+        "gateway",
+        "agentguard",
+        "realtime",
+        "model-security",
+        "red-team",
+        "tracing"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 28.697
+    }
+  ],
+  "scope": "cargo check of the library only; nothing is linked or run and native transports are excluded"
+}

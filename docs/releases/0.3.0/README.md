@@ -87,3 +87,10 @@ The ordinary CI workflow `Credential-free SDK qualification` passed as run 5 on
 the reviewed head before the merge. It is a source check on an
 operator-admitted one-shot runner, not fleet, private-material or package
 admission.
+
+## Platforms
+
+Recorded after publication, from the tag `v0.3.0`: the [platform record](platforms.json).
+macOS ARM64 passed natively (six check contexts and both clean package checks),
+and the Rust 1.99.0 archive built on the Mac is byte-identical to the published
+crate. The Windows MSVC target was compile-checked only.
