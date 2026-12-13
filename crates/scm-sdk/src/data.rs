@@ -8,7 +8,7 @@ use std::fmt;
 /// Open wire-field container and typed string-keyed dictionary used by generated
 /// models, for example MCP `tags`. Construct with `collect()` or `From<BTreeMap>`;
 /// ordinary formatting redacts keys and values.
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub use crate::models::{Extensions, TypedMap};
 
 /// An omitted or present nonnull field. Omission requires serde(default) and

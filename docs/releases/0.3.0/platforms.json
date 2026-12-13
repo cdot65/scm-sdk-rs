@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0",
+  "source": "tag v0.3.0, commit 4e6b0be9878e7fd646d8f35b86265e10df68d633",
+  "recordedOn": "2026-12-13",
+  "platforms": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "evidence": "native execution",
+      "host": "Linux x86-64 development host",
+      "summary": "Release qualification: clean package checks on Rust 1.99.0 and 1.89.0 and 18 check-rust contexts.",
+      "records": [
+        "docs/releases/0.3.0/package-qualification-1.99.0.json",
+        "docs/releases/0.3.0/package-qualification-1.89.0.json",
+        "docs/evidence/spec-adoption-2026-12/local-verification.json"
+      ]
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "evidence": "native execution",
+      "host": "Apple silicon Mac, macOS 27.2.1",
+      "summary": "scripts/check-rust.py for all, default and minimal features and scripts/check-package.py --require-clean, each on Rust 1.99.0 and 1.89.0, from a fresh clone of the tag. All eight pass. The Rust 1.99.0 archive built on the Mac is byte-identical to the published crate.",
+      "publishedArchiveSha256": "427bf170a6d0c6d49589f19e1de0cb49c2f1e446d952d2da194b84d40fdb5164",
+      "receipts": [
+        {
+          "receipt": "package-1.89.0.json",
+          "receiptSha256": "97f7f0d7c4dba686aa1331dac7e86d35a88abff5818dc150ce91afbb70f9a1a9",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 20,
+          "commandsPassed": 20,
+          "testsPassed": 399,
+          "kind": "check-package",
+          "releaseCommit": "4e6b0be9878e7fd646d8f35b86265e10df68d633",
+          "requireClean": true,
+          "effectiveDirty": false,
+          "archiveSha256": "fe62ceb10b1b908a9dc54d47ebd7b8e243e840db3d09c48b394f6215b62b4e5b",
+          "files": 175
+        },
+        {
+          "receipt": "package-1.99.0.json",
+          "receiptSha256": "963d04f5645db5dd2986c0197fa04ffa4baaa8939539eae001baa5ab998ed899",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 20,
+          "commandsPassed": 20,
+          "testsPassed": 399,
+          "kind": "check-package",
+          "releaseCommit": "4e6b0be9878e7fd646d8f35b86265e10df68d633",
+          "requireClean": true,
+          "effectiveDirty": false,
+          "archiveSha256": "427bf170a6d0c6d49589f19e1de0cb49c2f1e446d952d2da194b84d40fdb5164",
+          "files": 175
+        },
+        {
+          "receipt": "rust-1.89.0-all.json",
+          "receiptSha256": "9f2838db4c0d0b71ad6908ab255dab927dade61287c904c0e411a0d09484d369",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 603,
+          "kind": "check-rust",
+          "featureSet": "all",
+          "rustInputsSha256": "8456e8a618eda4f615bfa0ad44148096a06614aa342df58edaec9393fb35323b",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.89.0-default.json",
+          "receiptSha256": "9310e36144c4d553be545c3cc20bcd32beaab85b56720866e874d1d6405e0155",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 225,
+          "kind": "check-rust",
+          "featureSet": "default",
+          "rustInputsSha256": "8456e8a618eda4f615bfa0ad44148096a06614aa342df58edaec9393fb35323b",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.89.0-minimal.json",
+          "receiptSha256": "610ec3f3ec19136a5c5e2d263726cd4820862953b46cf44c2be0db7f4c3895d9",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 186,
+          "kind": "check-rust",
+          "featureSet": "minimal",
+          "rustInputsSha256": "8456e8a618eda4f615bfa0ad44148096a06614aa342df58edaec9393fb35323b",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-all.json",
+          "receiptSha256": "fc54ec0cd5cb9b8ce1cb81adb32a6ea59ea330bc9a493d90b3e41a866622e859",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 603,
+          "kind": "check-rust",
+          "featureSet": "all",
+          "rustInputsSha256": "8456e8a618eda4f615bfa0ad44148096a06614aa342df58edaec9393fb35323b",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-default.json",
+          "receiptSha256": "b63a08ab01d6c83091a80a10a8b398fd58e8983cec1c27450979d6bdd7168486",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 225,
+          "kind": "check-rust",
+          "featureSet": "default",
+          "rustInputsSha256": "8456e8a618eda4f615bfa0ad44148096a06614aa342df58edaec9393fb35323b",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-minimal.json",
+          "receiptSha256": "c75131131b556110249f7d6dfa3fef38f51152185b2276294621c8564ab4880b",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 186,
+          "kind": "check-rust",
+          "featureSet": "minimal",
+          "rustInputsSha256": "8456e8a618eda4f615bfa0ad44148096a06614aa342df58edaec9393fb35323b",
+          "os": "Darwin",
+          "machine": "arm64"
+        }
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "evidence": "compile only",
+      "host": "cross-compiled on the Linux host",
+      "summary": "scripts/check-cross.py: cargo check of the library with no features and with every product and caller-transport feature. Passes. Nothing was linked or run.",
+      "checks": [
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "selection": "minimal",
+          "exitCode": 0
+        },
+        {
+          "target": "x86_64-unknown-linux-gnu",
+          "selection": "products-and-caller-transports",
+          "exitCode": 0
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "selection": "minimal",
+          "exitCode": 0
+        },
+        {
+          "target": "aarch64-unknown-linux-gnu",
+          "selection": "products-and-caller-transports",
+          "exitCode": 0
+        },
+        {
+          "target": "aarch64-apple-darwin",
+          "selection": "minimal",
+          "exitCode": 0
+        },
+        {
+          "target": "aarch64-apple-darwin",
+          "selection": "products-and-caller-transports",
+          "exitCode": 0
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "selection": "minimal",
+          "exitCode": 0
+        },
+        {
+          "target": "x86_64-pc-windows-msvc",
+          "selection": "products-and-caller-transports",
+          "exitCode": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No Windows machine executed 0.3.0. Windows executables were run under Wine for 0.4.0 only; see docs/releases/0.4.0/platforms.json.",
+    "Native HTTP, TLS and WebSocket transports are outside the cross-compile check.",
+    "Raw receipts are retained on the hosts that produced them; this record holds their SHA-256 and outcomes."
+  ]
+}

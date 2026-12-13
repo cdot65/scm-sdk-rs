@@ -3,27 +3,42 @@ mod generated;
 mod support;
 pub use support::BinaryFile;
 pub use support::{Extensions, TypedMap};
+#[cfg(feature = "models-agentguard")]
 pub mod agentguard;
+#[cfg(feature = "models-dlp")]
 pub mod dlp;
 /// Current Enterprise DLP API v1 (incidents) model contracts.
+#[cfg(feature = "models-dlp")]
 pub mod dlp_api_v1;
 /// Current Enterprise DLP API v2 model contracts.
+#[cfg(feature = "models-dlp")]
 pub mod dlp_api_v2;
+#[cfg(feature = "models-gateway")]
 pub mod gateway;
 /// Current official Prisma AIRS AI Gateway model contracts.
+#[cfg(feature = "models-gateway")]
 pub mod gateway_official;
+#[cfg(feature = "models-iam")]
 pub mod iam;
+#[cfg(feature = "models-management")]
 pub mod management;
+#[cfg(feature = "models-model-security")]
 pub mod model_security;
 /// Current Model Security data plane model contracts.
+#[cfg(feature = "models-model-security")]
 pub mod model_security_data_plane;
 /// Current Model Security management plane model contracts.
+#[cfg(feature = "models-model-security")]
 pub mod model_security_management;
+#[cfg(feature = "models-red-team")]
 pub mod red_team;
 /// Current vendor dataplane model contracts.
+#[cfg(feature = "models-red-team")]
 pub mod red_team_data_plane;
 /// Additive current management model contracts.
+#[cfg(feature = "models-red-team")]
 pub mod red_team_management;
+#[cfg(feature = "models-scan")]
 pub mod scan;
 pub mod shared;
 #[cfg(test)]

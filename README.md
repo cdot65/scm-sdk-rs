@@ -6,7 +6,9 @@ private-material admission and new-fleet readiness remain pending; see
 links below preserve original outcomes and do not claim destination acceptance.
 The source reset itself published no release. 0.3.0, with the December 2026
 specification adoption, is the latest published release; its
-[registry verification](docs/releases/0.3.0/registry.json) binds the artifact. Existing consumers retain their released pins until
+[registry verification](docs/releases/0.3.0/registry.json) binds the artifact.
+The current source prepares 0.4.0, which splits the generated models by product
+family; publication requires verification of the new registry artifact. Existing consumers retain their released pins until
 deliberately upgraded, including desktop =0.2.4.
 
 
@@ -27,7 +29,10 @@ at least 46/50, with each category at least 8/10. The five-attempt exception and
 recorded deficiencies follow the maintainer’s review policy. [Phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json) records the
 accepted reviews and exact source evidence.
 
-Crate version: **0.3.0**, adding the
+Crate version: **0.4.0**. It compiles each product's typed models only with
+that product ([release qualification](docs/releases/0.4.0/README.md)); a
+scan-only build of the crate drops from about 10 seconds to under one. It
+retains the 0.3.0
 [December 2026 specification adoption](docs/spec-adoption-2026-12-plan.md): 70 operations
 across Model Security, DLP and the official AI Gateway specification, and workspace
 selection for Red Team and Gateway ([release qualification](docs/releases/0.3.0/README.md)).
@@ -82,12 +87,12 @@ and remains live-unverified. Existing 0.2.0 APIs and G10 behavior are retained.
 
 ## Start here
 
-After the 0.3.0 registry artifact verifies, pin that release using the shorter
+After the 0.4.0 registry artifact verifies, pin that release using the shorter
 dependency alias. If publication is unverified, retain your existing released pin:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.3.0" }
+scm = { package = "scm-sdk", version = "=0.4.0" }
 ```
 
 The alias exposes `scm::airs::scan`, `scm::airs::management`, and the other product
@@ -114,6 +119,13 @@ Product guides cover [scanning](docs/SCANNING.md), [management](docs/MANAGEMENT.
 [provisioning/recovery](docs/PROVISIONING.md), and [errors](docs/ERRORS.md).
 
 ## Features and qualification
+
+Each product feature compiles that product's client and its own typed models.
+`models` compiles the typed models of every product, and `models-scan`,
+`models-management`, `models-model-security`, `models-red-team`,
+`models-gateway`, `models-agentguard`, `models-dlp` and `models-iam` compile
+one family's models without its client. Before 0.4.0 every product feature
+compiled all of them; add `models` to keep that.
 
 Other product clients are opt-in through their named Cargo features. Experimental
 [AgentGuard](docs/AGENTGUARD.md) uses `agentguard`. [Realtime](docs/REALTIME.md)

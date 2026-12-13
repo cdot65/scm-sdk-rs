@@ -35,6 +35,17 @@ There is no old-owner Git/HTTP or registry fallback. Missing inputs fail closed.
 TypeScript commit stays historical provenance; no ancestors are imported.
 
 Choose Rust formatting, check/lint/test feature selections from actual changes.
+To run several `scripts/check-rust.py` contexts side by side, each in its own
+target directory, use the matrix runner. It skips contexts whose receipt already
+passed for the current Rust inputs:
+
+```sh
+python3 scripts/check-rust-matrix.py --jobs 4 1.99.0:all 1.89.0:all 1.99.0:gateway 1.99.0:dlp
+```
+
+The generated models live in `crates/scm-sdk/src/models/generated/`, one part per
+product family, and each part compiles only under that family's `models-*`
+feature. A single-product check therefore compiles only that product's models.
 Run focused generator regressions when their contracts change. Read the maintained
 product guides (`FOUNDATION.md`, `CONFIGURATION.md`, `SECURITY.md`, `VALIDATION.md`
 and product-plane guides) before changing public behavior. Retain all licensed

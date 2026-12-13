@@ -248,7 +248,7 @@ fn all_semantic_bindings_are_exercised() {
             ),
             "native_binary" => {
                 assert!(parse(schema, json!({"bytes":[1,2,3]}), Mode::Request).is_err());
-                #[cfg(feature = "models")]
+                #[cfg(feature = "models-core")]
                 {
                     let file = BinaryPart::new(bytes::Bytes::from_static(b"binary")).unwrap();
                     validate_binary(schema, &file).unwrap();

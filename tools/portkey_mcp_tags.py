@@ -293,6 +293,18 @@ class Overlay:
         }
 
 
+def declaring_source(root, source, evidence, item):
+    """File that holds the evidence: the named source, or one part of a split module."""
+    path = root / source
+    if evidence in path.read_text():
+        return source
+    directory = path.with_suffix('')
+    hits = [part for part in sorted(directory.glob('*.rs')) if evidence in part.read_text()] if directory.is_dir() else []
+    if len(hits) != 1:
+        raise ValueError('Supplemental capability source drift: ' + item)
+    return hits[0].relative_to(root).as_posix()
+
+
 SUPPLEMENTAL = (
     # (public Rust item, kind, source, evidence substring, test "file::fn", delta items)
     ('scm_sdk::airs::gateway::AIGatewayMcpIntegrationsClient::list_with_options', 'method',
@@ -328,8 +340,7 @@ def supplemental_capabilities(root=ROOT):
     records = []
     for item, kind, source, evidence, test, deltas in SUPPLEMENTAL:
         test_file, test_name = test.split('::')
-        if evidence not in (root / source).read_text():
-            raise ValueError('Supplemental capability source drift: ' + item)
+        source = declaring_source(root, source, evidence, item)
         if not re.search(rf'fn {test_name}\(', (root / test_file).read_text()):
             raise ValueError('Supplemental capability test missing: ' + item)
         steps = sorted({step for row in ledger['bindings'] if row['delta'] in deltas for step in row['liveSteps']})

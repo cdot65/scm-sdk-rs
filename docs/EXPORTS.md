@@ -11,7 +11,9 @@ Rust paths, actual Cargo feature requirements, source and test bindings, explici
 language adaptations and an external public compile probe. Missing or deferred
 adapters remain errors. Source-proposed features are retained separately from
 actual native features: shared validation is available in the core, model contracts
-through `models`, and product clients through their named features.
+through `models`, and product clients through their named features. From 0.4.0
+`models` is the union of one `models-*` feature per product family, and a
+product feature enables only its own family's contracts.
 
 ## Three kinds of proof
 

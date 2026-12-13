@@ -1,4 +1,7 @@
 //! Prisma AIRS Red Teaming, with explicit data, management and broker endpoints.
+/// Typed contracts of this family. Enabled by `models-red-team`, by the product feature
+/// and by `models`.
+#[cfg(feature = "models-red-team")]
 pub mod models {
     pub use crate::models::red_team::*;
     /// Exact current vendor schemas, alongside the compatible existing models.

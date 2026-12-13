@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "method": "cargo +1.99.0 build -p scm-sdk --lib (debug) after touching src/lib.rs with dependencies already built, so only this crate is rebuilt. One sample per row on one 32-core Linux x86-64 host.",
+  "before": {
+    "source": "19d3d27867 (0.3.0 source)",
+    "seconds": {
+      "scan": 10.0,
+      "dlp": 10.1,
+      "red-team": 10.1,
+      "gateway": 10.3,
+      "ALL": 15.0
+    }
+  },
+  "after": {
+    "source": "split working tree later committed as a10faff7e9",
+    "seconds": {
+      "scan": 0.7,
+      "dlp": 0.9,
+      "red-team": 2.4,
+      "gateway": 5.9,
+      "ALL": 11.2
+    }
+  },
+  "note": "ALL is --all-features; the other rows are --no-default-features with that one product feature."
+}

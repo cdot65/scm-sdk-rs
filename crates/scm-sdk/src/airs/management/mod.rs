@@ -1,4 +1,7 @@
 //! AIRS management, authenticated with immutable SCM OAuth service credentials.
+/// Typed contracts of this family. Enabled by `models-management`, by the product feature
+/// and by `models`.
+#[cfg(feature = "models-management")]
 pub mod models {
     pub use crate::models::management::*;
 }

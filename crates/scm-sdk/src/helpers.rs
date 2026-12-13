@@ -431,16 +431,16 @@ pub fn json_nullable<T>(
 }
 
 /// Decode a generic Spring envelope and validate each content item with the caller's parser.
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub fn page_schema<T>(
     input: &Value,
     mut inner: impl FnMut(&Value) -> Result<T>,
-) -> Result<crate::dlp::models::Page<T>> {
+) -> Result<crate::shared::models::Page<T>> {
     bounded_json(input)?;
-    let source: crate::dlp::models::Page<crate::data::JsonValue> =
+    let source: crate::shared::models::Page<crate::data::JsonValue> =
         crate::json_decode::from_value(input.clone())
             .map_err(|_| Error::new(ErrorKind::Validation))?;
-    let mut page = crate::dlp::models::Page::new(
+    let mut page = crate::shared::models::Page::new(
         source
             .content
             .iter()

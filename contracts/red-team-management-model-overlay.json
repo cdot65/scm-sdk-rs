@@ -151,7 +151,7 @@
     },
     {
       "path": "tools/generate_models.py",
-      "sha256": "0d3c6081364524db303240ff187a4137b91f475a4e475116a999b31d83415377"
+      "sha256": "19302c97cd2347f8eb86f28bbb7a64c6769f82e698feed702b087087d9d68011"
     },
     {
       "path": "contracts/vendor/red-team-management/0.86.0/mp-openapi.yaml",
@@ -163,7 +163,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "ea24d80493be5dbac5eeab9899bab6fef966d6e8c864162d5657959b18c29b36"
+      "sha256": "d5a5fb6c0fb25a6932d03e01035c36ce9a9690972500e4b673f19850ce569f75"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
@@ -171,7 +171,87 @@
     },
     {
       "path": "crates/scm-sdk/src/models/generated.rs",
-      "sha256": "10285543341427294111c90de83a1a03f6b904c7593b2e3c6c4f44971d7d4cf5"
+      "sha256": "fa6871d18cfff42c5d0adbda09e63b8f6611276e9dbcc3686050894bd24ccf2a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/agentguard.rs",
+      "sha256": "d2d480b53d8d17899c5794e01cb59c82451ad23c87b8dce60383501f66f5378e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/common.rs",
+      "sha256": "0006bc6ab6a885392159a0d7f8d766666c76fb1bd0d2c5f579058e7fac3ec706"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/dlp.rs",
+      "sha256": "be6c40f0d9d9e20dcff45f0f6708e0ccdf37aba30ecc4c0518f9b31708ee7e30"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_1.rs",
+      "sha256": "6c9fd24f02e9d4efc76121f043bfaeacaf51b7ca22314d1254c0608b8e3f9803"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_2.rs",
+      "sha256": "3a8802b6dbffcbf65d241f6891e41be1671a1d720cf82e170a96977c98bf6117"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_3.rs",
+      "sha256": "000b7b708bce015d825c69cedced9aab10c998a2938a87a423cc97914b1f3b76"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_4.rs",
+      "sha256": "1571035f2ddc398c61ff004df99464df45e447000a1da17091dc9f1e5d53690f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_5.rs",
+      "sha256": "cf54776cf9f316f97e9c35d63c57f6f815973ea7ad9a88273a6740e02a3e42f1"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_6.rs",
+      "sha256": "a1eee04a9beb5988af12723e1a83fdfcfe7e2550924e2bc14f8db70d25fa677d"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_7.rs",
+      "sha256": "a65a0f5f4f4fc8ac4b15918dd55b7b6fc65d88c76b8086cd8ab48dd5d14f14a6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/iam.rs",
+      "sha256": "8a1bc3c35450a77964def42e61ab354f0e05e2de52fa1636514191862ae1f568"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/management.rs",
+      "sha256": "1b181cabe657605f5006769d92f75c4fac7b8615fd0c38235389962ac9d1f1f9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/model_security.rs",
+      "sha256": "62b152506ff5b99c89868429ffefb3ad4553b29af3818c8a3ea3183d8ee1ee0a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/red_team_1.rs",
+      "sha256": "8cb570b1be348751e08c9a91ea2509b9e88b2097af8d142eabcec39bbb281ab0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/red_team_2.rs",
+      "sha256": "7b95c9ba97880cba096243dbb38d7385e9844a265bebbe28557db366d18b392c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/scan.rs",
+      "sha256": "7e332851b5a6323d9704b4943b5e3fa21bab0f2d576f8a6d57a2d433c1ec115f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_gateway_iam.rs",
+      "sha256": "ff3477c200875c098cf0fc5d1b4f6da74addd232ae744b6928c1f46d2fa671fb"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_management_gateway.rs",
+      "sha256": "7e4c9ae6d4e8c946db6f9a1d793d6619f02c21922403c6bb5a857cc200a6f8e7"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_model_security_gateway.rs",
+      "sha256": "62af35d13bc59ae42e886fe91d5e5ec95f96487c88a6f07d4aad6ef54de73133"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
+      "sha256": "7bdf1885178d7081d253f74694bf137afd3f3053c076f2f6745962d2d774ede5"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team_management.rs",

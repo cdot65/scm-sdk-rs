@@ -1,5 +1,5 @@
 //! Independent TypeScript 0.35.0 outcomes and additive response compatibility.
-#![cfg(feature = "models")]
+#![cfg(feature = "models-management")]
 use scm_sdk::{
     airs::management::models::*,
     data::Optional,

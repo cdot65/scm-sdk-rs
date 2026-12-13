@@ -254,7 +254,7 @@ fn raw_value_newtype_uses_public_json_deserializer_protocol() {
     assert_eq!(serde_json::from_str::<Value>(raw.get()).unwrap(), value);
 }
 
-#[cfg(feature = "models")]
+#[cfg(feature = "models-gateway")]
 #[test]
 fn intersection_reenters_compatible_decoding_for_both_sides() {
     use crate::models::gateway::Intersection;

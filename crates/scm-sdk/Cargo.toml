@@ -1,6 +1,6 @@
 [package]
 name = "scm-sdk"
-version = "0.3.0"
+version = "0.4.0"
 description = "Native async Strata Cloud Manager SDK, beginning with Prisma AIRS"
 edition.workspace = true
 rust-version.workspace = true
@@ -16,17 +16,27 @@ categories = ["api-bindings", "asynchronous"]
 default = ["reqwest-transport", "scan"]
 reqwest-transport = ["dep:reqwest"]
 tracing = ["dep:tracing"]
-models = []
-scan = ["models"]
-management = ["models", "dlp"]
-dlp = ["models"]
-iam = ["models", "dep:getrandom"]
-gateway = ["models", "iam"]
-agentguard = ["models"]
+# Every typed model namespace. Each product feature enables only its own.
+models = ["models-scan", "models-management", "models-model-security", "models-red-team", "models-gateway", "models-agentguard", "models-dlp", "models-iam"]
+models-core = []
+models-scan = ["models-core"]
+models-management = ["models-core"]
+models-model-security = ["models-core"]
+models-red-team = ["models-core"]
+models-gateway = ["models-core"]
+models-agentguard = ["models-core"]
+models-dlp = ["models-core"]
+models-iam = ["models-core"]
+scan = ["models-scan"]
+management = ["models-management", "dlp"]
+dlp = ["models-dlp"]
+iam = ["models-iam", "dep:getrandom"]
+gateway = ["models-gateway", "iam"]
+agentguard = ["models-agentguard"]
 realtime = ["gateway"]
 ws-transport = ["realtime", "dep:tokio-websockets", "dep:rustls", "dep:tokio-rustls", "dep:rustls-native-certs", "dep:httparse", "dep:aws-lc-rs", "tokio/net"]
-model-security = ["models"]
-red-team = ["models"]
+model-security = ["models-model-security"]
+red-team = ["models-red-team"]
 
 [dependencies]
 base64 = "0.22.1"

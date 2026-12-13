@@ -1,4 +1,7 @@
 //! Prisma AIRS Model Security, with separate OAuth data and management planes.
+/// Typed contracts of this family. Enabled by `models-model-security`, by the product feature
+/// and by `models`.
+#[cfg(feature = "models-model-security")]
 pub mod models {
     pub use crate::models::model_security::*;
     /// Exact current data plane schemas, alongside the compatible existing models.

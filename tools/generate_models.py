@@ -17,6 +17,18 @@ OUT = ROOT / "crates/scm-sdk/src/models"
 FAMILIES = {"airs::scan": "scan", "airs::management": "management", "airs::model_security": "model_security", "airs::red_team": "red_team", "airs::gateway": "gateway", "airs::agentguard": "agentguard", "dlp": "dlp", "shared::iam": "iam", "shared": "shared"}
 KEYWORDS = set("as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while abstract become box do final macro override priv typeof unsized virtual yield try gen".split())
 UNION_PINS = ROOT / "contracts/native-union-variants.json"
+# Cargo feature that compiles each family's models. `shared` is part of the
+# always-present core. The `models` feature enables every one of them.
+MODEL_FEATURES = {"scan": "models-scan", "management": "models-management", "model_security": "models-model-security",
+                  "red_team": "models-red-team", "gateway": "models-gateway", "agentguard": "models-agentguard",
+                  "dlp": "models-dlp", "iam": "models-iam", "shared": None}
+GENERATED_HEADER = ("use super::support::*;\nuse crate::data::{Optional,Nullable,Patch,FiniteNumber,JsonValue,JsonObject};\n"
+                    "use serde::{Serialize,Deserialize,ser::SerializeMap};\nuse std::fmt;\n")
+# Models that always-available helpers return. They join the shared family so
+# they exist, and can be named, under every `models-*` feature.
+CORE_MODELS = {"Page"}
+# Unformatted bytes per generated part before a family is divided again.
+PART_LIMIT = 500_000
 STRING_CHECKS = {"min", "max", "uuid", "email", "url", "datetime", "regex"}
 NUMBER_CHECKS = {"int", "finite", "min", "max", "multipleOf"}
 REGEX_SOURCES = {r"^[A-Za-z0-9][A-Za-z0-9_-]*$",r"^[^,\s]+__[^,\s]+$",r"^[a-zA-Z0-9_-]+$",r"^\d+$"}
@@ -603,21 +615,24 @@ class Generator:
         # All dependencies are public through family exports, while canonical
         # declarations remain generated once and share structural identity.
         all_names = sorted(set(self.declarations) | set(self.aliases))
-        body = "//! Generated native models. Regenerate with tools/generate_models.py.\n#![allow(clippy::large_enum_variant)]\nuse super::support::*;\nuse crate::data::{Optional,Nullable,Patch,FiniteNumber,JsonValue,JsonObject};\nuse serde::{Serialize,Deserialize,ser::SerializeMap};\nuse std::fmt;\n"
+        body = "//! Generated native models. Regenerate with tools/generate_models.py.\n#![allow(clippy::large_enum_variant)]\n" + GENERATED_HEADER
         body += "\n".join(self.declarations[name] for name in sorted(self.declarations))
         for name, target in sorted(self.aliases.items()):
             if target in self.declarations:
                 body += f"/// Capability-preserving alias of the canonical native model.\npub type {name}={target};\n"
         outputs = {OUT / "generated.rs": body, OUT / "support.rs": SUPPORT}
         module = "//! Native typed product and shared model namespaces.\nmod generated;\nmod support;\npub use support::BinaryFile;\npub use support::{Extensions, TypedMap};\n#[cfg(test)]\nmod tests;\n"
+        self.reachable = {}
         visible_names=set(self.declarations)|set(self.aliases)
         for declaration in self.declarations.values():
             visible_names.update(re.findall(r"pub struct (\w+Builder)\b",declaration))
         qualified=re.compile(r"super::(?:"+"|".join(sorted(self.external_modules))+r")::[A-Za-z0-9_]+") if self.external_modules else None
         dependency_map={name:set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b",qualified.sub("",content) if qualified else content))&visible_names for name,content in self.declarations.items()}
         dependency_map.update({name:{target} for name,target in self.aliases.items()})
+        if only is None:
+            self.family_exports["shared"] |= CORE_MODELS & visible_names
         for family in FAMILIES.values():
-            module += f"pub mod {family};\n"
+            module += model_cfg([family]) + f"pub mod {family};\n"
             pending=list(self.family_exports[family]&visible_names)
             reachable=set()
             while pending:
@@ -625,6 +640,7 @@ class Generator:
                 if name in reachable:continue
                 reachable.add(name)
                 pending.extend(dependency_map.get(name,set())-reachable)
+            self.reachable[family] = reachable
             outputs[OUT / f"{family}.rs"] = "//! Native model contracts and their reachable dependencies; client availability is recorded separately.\n"+("pub use super::generated::{"+",".join(sorted(reachable))+"};\n" if reachable else "")+"pub use super::support::*;\npub use crate::data::{Optional,Nullable,Patch,FiniteNumber,JsonValue,JsonObject};\n"
         outputs[OUT / "mod.rs"] = module
         return outputs
@@ -885,6 +901,91 @@ class Generator:
             self.model_rows.append(row)
 
 
+def model_cfg(families):
+    """Attribute that compiles an item when any of these families' models are enabled."""
+    features = sorted({MODEL_FEATURES[family] for family in families})
+    if None in features or not features:
+        return ""
+    if len(features) == 1:
+        return f'#[cfg(feature = "{features[0]}")]\n'
+    return "#[cfg(any(" + ", ".join(f'feature = "{feature}"' for feature in features) + "))]\n"
+
+
+def split_generated(generator, rust, module_families):
+    """Replace the single generated module by one part per product family.
+
+    A declaration goes to the part of the families that reach it, so a part and
+    everything it refers to compile under the same condition. `module_families`
+    names the family of each sibling model module that declarations refer to.
+    """
+    monolith = rust[OUT / "generated.rs"]
+    families = [family for family in FAMILIES.values()]
+    def users(name):
+        return tuple(family for family in families if name in generator.reachable[family])
+    groups = {}
+    for name in sorted(generator.declarations):
+        groups.setdefault(users(name), []).append(generator.declarations[name])
+    for name, target in sorted(generator.aliases.items()):
+        if target in generator.declarations:
+            groups.setdefault(users(name), []).append(
+                f"/// Capability-preserving alias of the canonical native model.\npub type {name}={target};\n")
+    every = [family for family in families if MODEL_FEATURES[family]]
+    modules = {}  # module name -> (cfg attribute, declarations)
+    for key in sorted(groups, key=lambda key: (len(key) != 1, key)):
+        if not key:
+            # Reached by no family export: only meaningful when every family is present.
+            name, condition = "unexported", "#[cfg(all(" + ", ".join(f'feature = "{MODEL_FEATURES[f]}"' for f in every) + "))]\n"
+        elif "shared" in key:
+            name, condition = "common", ""
+        elif len(key) == 1:
+            name, condition = key[0], model_cfg(key)
+        else:
+            name, condition = "shared_" + "_".join(key), model_cfg(key)
+        modules.setdefault(name, (condition, []))[1].extend(groups[key])
+    parts = []  # (module name, cfg attribute, source)
+    for name, (condition, items) in modules.items():
+        chunks, current, size = [], [], 0
+        for item in items:
+            if current and size + len(item) > PART_LIMIT:
+                chunks.append(current); current, size = [], 0
+            current.append(item); size += len(item)
+        chunks.append(current)
+        for index, chunk in enumerate(chunks, 1):
+            parts.append((name if len(chunks) == 1 else f"{name}_{index}", condition, "\n".join(chunk)))
+    names = [name for name, _, _ in parts]
+    if len(set(names)) != len(names):
+        raise ValueError("Generated model parts collide")
+    emitted = sum(len(source) for _, _, source in parts)
+    declared = sum(len(text) for text in generator.declarations.values())
+    if emitted < declared:
+        raise ValueError("Generated model split lost a declaration")
+    root = ("//! Generated native models. Regenerate with tools/generate_models.py.\n"
+            "//!\n//! One part per product family; a part compiles only when that family's\n"
+            "//! `models-*` feature is enabled. `models` enables all of them.\n"
+            "#[allow(unused_imports)]\nuse super::support;\n")
+    referenced = sorted(set(re.findall(r"\bsuper::([a-z_0-9]+)::", monolith)) - {"support"})
+    for module in referenced:
+        if module not in module_families:
+            raise ValueError("Generated models refer to an unclassified sibling module: " + module)
+        root += model_cfg([module_families[module]]) + f"#[allow(unused_imports)]\nuse super::{module};\n"
+    outputs = {}
+    for name, condition, source in parts:
+        root += condition + f"mod {name};\n" + condition + f"#[allow(unused_imports)]\npub use {name}::*;\n"
+        outputs[OUT / "generated" / f"{name}.rs"] = (
+            "//! Generated native models. Regenerate with tools/generate_models.py.\n"
+            "#![allow(clippy::large_enum_variant)]\n#![allow(unused_imports)]\n" + GENERATED_HEADER
+            + "use super::*;\n" + source)
+    outputs[OUT / "generated.rs"] = root
+    return outputs
+
+
+def generated_part_paths():
+    """Repository paths of the generated model root and its parts, as last written."""
+    directory = OUT / "generated"
+    parts = sorted(path for path in directory.glob("*.rs")) if directory.is_dir() else []
+    return [str(path.relative_to(ROOT)) for path in [OUT / "generated.rs", *parts]]
+
+
 def validate_graph_contract(inventory, validator_source=None):
     """Refuse unimplemented nested checks and key normalization at generation time."""
     nodes=inventory["schemas"]["definitions"]
@@ -1087,20 +1188,23 @@ def main():
         if args.only in {None, "red_team"}:
             for name, bound in [('TargetConnectionType', 'TargetCreateRequestConnectionType'), ('ResponseMode', 'TargetCreateRequestResponseMode')]:
                 declaration = '#[derive(Clone, PartialEq, Eq)]\n#[non_exhaustive]\npub enum ' + name + ' {'
-                rust[OUT / "generated.rs"] = management.replace_once(rust[OUT / "generated.rs"], declaration,
-                    '/// Frozen TypeScript constant parity. Current management values are named on `' + bound + '`.\n'
-                    '/// Unknown response strings remain represented by `Unknown(String)`.\n'
-                    + declaration)
+                note = ('/// Frozen TypeScript constant parity. Current management values are named on `' + bound + '`.\n'
+                        '/// Unknown response strings remain represented by `Unknown(String)`.\n' + declaration)
+                rust[OUT / "generated.rs"] = management.replace_once(rust[OUT / "generated.rs"], declaration, note)
+                owners = [key for key, text in generator.declarations.items() if declaration in text]
+                if len(owners) != 1:
+                    raise ValueError("Annotated constant declaration is missing or ambiguous: " + name)
+                generator.declarations[owners[0]] = management.replace_once(generator.declarations[owners[0]], declaration, note)
         rust[OUT / "red_team_data_plane.rs"] = vendor_source
         rust[OUT / "red_team_management.rs"] = management_source
-        rust[OUT / "mod.rs"] += "/// Additive current management model contracts.\npub mod red_team_management;\n"
+        rust[OUT / "mod.rs"] += "/// Additive current management model contracts.\n" + model_cfg(["red_team"]) + "pub mod red_team_management;\n"
         management_names = set(management_generator.declarations) | set(management_generator.aliases)
         for declaration in management_generator.declarations.values():
             management_names.update(re.findall(r"pub struct (\w+Builder)\b", declaration))
         rust[OUT / "red_team.rs"] += "/// Additive management models.\npub use super::red_team_management::{" + ",".join(sorted(management_names)) + "};\n"
         outputs[management.EXTENSIONS] = json.dumps(management_overlay.extension_ledger(), indent=2) + "\n"
-        rust[OUT / "mod.rs"] += "/// Current vendor dataplane model contracts.\npub mod red_team_data_plane;\n"
-        rust[OUT / "mod.rs"] += adoption_overlay.module_declarations()
+        rust[OUT / "mod.rs"] += "/// Current vendor dataplane model contracts.\n" + model_cfg(["red_team"]) + "pub mod red_team_data_plane;\n"
+        rust[OUT / "mod.rs"] += adoption_overlay.module_declarations(model_cfg)
         primary = re.search(r"pub use super::generated::\{([^}]+)\}", rust[OUT / "red_team.rs"])
         existing = set(primary.group(1).split(",")) if primary else set()
         available = set(vendor_generator.declarations) | set(vendor_generator.aliases)
@@ -1115,6 +1219,16 @@ def main():
                 UNION_PINS.write_text(json.dumps(pins,indent=2)+"\n")
             if not UNION_PINS.is_file():raise ValueError("Reviewed positional union pins are missing; initialize once before review")
             management_overlay.verify_union_pins(pins,json.loads(UNION_PINS.read_text()),verify_union_pins)
+        if not args.only:
+            module_families = {"red_team_data_plane": "red_team", "red_team_management": "red_team",
+                               **adoption_overlay.module_families()}
+            rust.update(split_generated(generator, rust, module_families))
+            expected_parts = {file for file in rust if file.parent == OUT / "generated"}
+            stale = sorted(set((OUT / "generated").glob("*")) - expected_parts) if (OUT / "generated").is_dir() else []
+            if stale and args.check:
+                raise ValueError("Generated model directory holds an unexpected file: " + stale[0].name)
+            for file in stale:
+                file.unlink()
         formatter = shutil.which("rustfmt") or str(pathlib.Path.home() / ".cargo/bin/rustfmt")
         for file, content in rust.items():
             result = subprocess.run([formatter, "+1.99.0", "--edition", "2024"], input=content, text=True, capture_output=True)
@@ -1126,7 +1240,8 @@ def main():
             "contracts/vendor/red-team-management/0.86.0/mp-openapi.yaml",
             "contracts/vendor/red-team-management/0.86.0/openapi.json",
             "crates/scm-sdk/src/validation.rs", "crates/scm-sdk/src/validation/schema_graph.json",
-            "crates/scm-sdk/src/models/generated.rs", "crates/scm-sdk/src/models/red_team_management.rs",
+            *sorted(str(file.relative_to(ROOT)) for file in rust if file == OUT / "generated.rs" or file.parent == OUT / "generated"),
+            "crates/scm-sdk/src/models/red_team_management.rs",
             "crates/scm-sdk/tests/red_team_management_models.rs", "crates/scm-sdk/tests/red_team_management_contracts.rs",
             "tools/test_red_team_management_models.py", "NOTICE",
             "crates/scm-sdk/examples/red_team_management.rs",

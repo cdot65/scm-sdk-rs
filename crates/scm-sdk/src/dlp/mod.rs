@@ -1,4 +1,7 @@
 //! Canonical DLP resources, authenticated with an explicit SCM OAuth client.
+/// Typed contracts of this family. Enabled by `models-dlp`, by the product feature
+/// and by `models`.
+#[cfg(feature = "models-dlp")]
 pub mod models {
     pub use crate::models::dlp::*;
     /// Exact current incident schemas (`/v4/api/incidents`).

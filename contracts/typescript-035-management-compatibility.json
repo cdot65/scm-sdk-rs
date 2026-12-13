@@ -9,7 +9,7 @@
     "sourceBindings": [
       {
         "path": "contracts/red-team-management-model-overlay.json",
-        "sha256": "5dd3e899d91f57cfc5762fed16ef4f86aeab83b6b228c74e5615b082d29c9edb"
+        "sha256": "8d723abad27cad8afb7f2f1cdd4213c38116d1c12f2ad00f33e2790dd60b794b"
       },
       {
         "path": "contracts/red-team-management-union-extensions.json",

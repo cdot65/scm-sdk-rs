@@ -21,13 +21,13 @@ pub mod streaming;
 pub mod transport;
 pub mod validation;
 
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub mod airs;
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub mod dlp;
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 mod models;
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub mod shared;
 
 #[cfg(any(feature = "dlp", feature = "red-team", feature = "gateway"))]
