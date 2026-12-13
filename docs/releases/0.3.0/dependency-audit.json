@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0",
+  "checkedOn": "2026-12-13",
+  "tool": "cargo-audit 0.22.2",
+  "command": "cargo audit --db <fresh clone> --file <lockfile> --deny warnings",
+  "advisoryDatabase": {
+    "source": "https://github.com/RustSec/advisory-db",
+    "revision": "9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "commitDate": "2026-12-11T09:57:40+01:00",
+    "advisories": 1641
+  },
+  "before": {
+    "sourceCommit": "d87c930863ce9b56e19adf2203f2e3a2f84d667c",
+    "passed": false,
+    "lockfiles": [
+      {
+        "path": "Cargo.lock",
+        "sha256": "ec8fffda459e8cae000011948d86748103988782b1eb20b85b455739c9ec9a43",
+        "exitCode": 1
+      },
+      {
+        "path": "contracts/native-probes/Cargo.lock",
+        "sha256": "e6162d2309f2af8c0a67727503f79bb4fe2fbd287ac61c3ea06523497c62d95a",
+        "exitCode": 1
+      }
+    ],
+    "findings": [
+      {
+        "crate": "serde_json",
+        "version": "1.0.154",
+        "kind": "vulnerability",
+        "ids": [
+          "RUSTSEC-2026-0649",
+          "RUSTSEC-2026-0650",
+          "RUSTSEC-2026-0659"
+        ],
+        "resolved": "1.0.157"
+      },
+      {
+        "crate": "url",
+        "version": "2.5.8",
+        "kind": "vulnerability",
+        "ids": [
+          "RUSTSEC-2026-0592"
+        ],
+        "resolved": "2.5.9"
+      },
+      {
+        "crate": "serde",
+        "version": "1.0.229",
+        "kind": "yanked",
+        "resolved": "1.0.230"
+      },
+      {
+        "crate": "serde_core",
+        "version": "1.0.229",
+        "kind": "yanked",
+        "resolved": "1.0.230"
+      },
+      {
+        "crate": "serde_derive",
+        "version": "1.0.229",
+        "kind": "yanked",
+        "resolved": "1.0.230"
+      },
+      {
+        "crate": "pin-project-lite",
+        "version": "0.2.17",
+        "kind": "yanked",
+        "resolved": "0.2.19"
+      }
+    ]
+  },
+  "after": {
+    "sourceCommit": "6aa2646bd93f9df44cc9255c2459f227567ba9fb",
+    "passed": true,
+    "lockfiles": [
+      {
+        "path": "Cargo.lock",
+        "sha256": "672332bfbd11d039e3b4f0a6e6368a7e7c7551a0c6e8da6f512b41b95bb1b91c",
+        "exitCode": 0
+      },
+      {
+        "path": "contracts/native-probes/Cargo.lock",
+        "sha256": "9230b36ecd9430f778d436e67402e96b332b7aa23fcc0f1107354c3f5090bcd7",
+        "exitCode": 0
+      }
+    ],
+    "findings": []
+  },
+  "alsoMoved": [
+    {
+      "crate": "form_urlencoded",
+      "from": "1.2.2",
+      "to": "1.2.3",
+      "reason": "required by url 2.5.9"
+    }
+  ],
+  "limitations": [
+    "cargo-deny was not installed on the preparing host, so scripts/check-dependencies.py and its license, source and bans policy were not rerun for the changed versions.",
+    "tools/g25-repro/Cargo.lock is a historical reproduction input outside the audited set and was left unchanged."
+  ]
+}
