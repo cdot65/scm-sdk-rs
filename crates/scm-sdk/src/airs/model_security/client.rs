@@ -1,6 +1,8 @@
 use super::{
-    ModelSecurityCustomRulesClient, ModelSecurityGroupsClient, ModelSecurityModelsClient,
-    ModelSecurityRulesClient, ModelSecurityScansClient, models::PyPIAuthResponse, oauth,
+    ModelSecurityArtifactOverridesClient, ModelSecurityArtifactScansClient,
+    ModelSecurityArtifactsClient, ModelSecurityCustomRulesClient, ModelSecurityGroupsClient,
+    ModelSecurityModelsClient, ModelSecurityRulesClient, ModelSecurityScansClient,
+    ModelSecuritySupplyChainGroupsClient, models::PyPIAuthResponse, oauth,
 };
 use crate::{Client, Endpoint, RawRequest, RequestOptions, Result};
 /// All planes share one OAuth provider, session, limiter, transport and destination policy.
@@ -50,6 +52,30 @@ impl ModelSecurityClient {
     pub fn models(&self) -> ModelSecurityModelsClient {
         ModelSecurityModelsClient {
             client: self.data.clone(),
+        }
+    }
+    /// Access supply chain artifact scans, their evaluations and violations.
+    pub fn artifact_scans(&self) -> ModelSecurityArtifactScansClient {
+        ModelSecurityArtifactScansClient {
+            client: self.data.clone(),
+        }
+    }
+    /// Access scanned supply chain artifacts.
+    pub fn artifacts(&self) -> ModelSecurityArtifactsClient {
+        ModelSecurityArtifactsClient {
+            client: self.data.clone(),
+        }
+    }
+    /// Access supply chain security groups and their rule instances.
+    pub fn supply_chain_security_groups(&self) -> ModelSecuritySupplyChainGroupsClient {
+        ModelSecuritySupplyChainGroupsClient {
+            client: self.management.clone(),
+        }
+    }
+    /// Access artifact trust overrides.
+    pub fn artifact_overrides(&self) -> ModelSecurityArtifactOverridesClient {
+        ModelSecurityArtifactOverridesClient {
+            client: self.management.clone(),
         }
     }
     /// Access security groups and their rule instances.

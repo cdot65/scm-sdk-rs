@@ -12,7 +12,10 @@ revision afef9d08030a56e18a04ea078f589313f1fa2b0c, OpenAPI version 0.93.0.
 Current Red Team management models and contracts also derive from
 PaloAltoNetworks/pan.dev revision 582e30543bf2adfd8b0ee457170d22b5c380dfbe,
 OpenAPI version 0.86.0.
-The following MIT notice applies to both specifications and derived material.
+Current Model Security supply chain, Red Team workspace scope and Enterprise DLP
+models and contracts derive from PaloAltoNetworks/pan.dev revision
+5c22b415694b1375880dff5d25b33be15ace5265.
+The following MIT notice applies to these specifications and derived material.
 
 MIT License
 
@@ -35,6 +38,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+AI Gateway egress allowlist, Anthropic Messages, Decisions, Workspace Service,
+integration and workspace scope contracts derive from the official Prisma AIRS AI
+Gateway specification, PaloAltoNetworks/openapi revision
+22c32c31246fc6c6e92d4b467f65e4450af73f62. That repository publishes no license
+file. The specification is used and redistributed here under the authorization
+recorded in contracts/vendor/panw-ai-gateway/22c32c3/source.json.
 
 Portkey access-policy contracts derive from Portkey-AI/openapi revision
 a27feb9efaac3653d2d94eca5d7d210944b6e160. Its inherited license follows.

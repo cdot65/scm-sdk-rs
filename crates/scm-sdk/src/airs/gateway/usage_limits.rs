@@ -5,12 +5,12 @@ use http::Method;
 /// Explicit OAuth usage limits operations; response formatting is redacted.
 #[derive(Clone, Debug)]
 pub struct AIGatewayUsageLimitsClient {
-    pub(super) client: Client,
+    pub(super) client: common::Scoped,
 }
 impl AIGatewayUsageLimitsClient {
     pub fn new(client: Client) -> Result<Self> {
         Ok(Self {
-            client: common::oauth(client)?,
+            client: common::Scoped::new(common::oauth(client)?),
         })
     }
     pub async fn list(

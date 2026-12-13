@@ -1,0 +1,53 @@
+{
+  "list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get": {
+    "queryKinds": {
+      "limit": "integer",
+      "skip": "integer",
+      "sort_field": "string",
+      "sort_order": "string",
+      "result": "string",
+      "rule_instance_uuid": "string"
+    },
+    "querySchema": "vendor:model-security-dp:5c22b41:list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get:query"
+  },
+  "list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get": {
+    "queryKinds": {
+      "limit": "integer",
+      "skip": "integer"
+    },
+    "querySchema": "vendor:model-security-dp:5c22b41:list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get:query"
+  },
+  "list_artifact_scans_v1_artifact_scans_get": {
+    "queryKinds": {
+      "sort_field": "string",
+      "sort_order": "string",
+      "limit": "integer",
+      "skip": "integer",
+      "parent_uuid": "string",
+      "statuses": "array:string",
+      "artifact_types": "array:string",
+      "fingerprint": "string",
+      "search_query": "string",
+      "start_time": "string",
+      "end_time": "string"
+    },
+    "querySchema": "vendor:model-security-dp:5c22b41:list_artifact_scans_v1_artifact_scans_get:query"
+  },
+  "list_artifacts_v1_artifacts_get": {
+    "queryKinds": {
+      "artifact_type": "string",
+      "search_query": "string",
+      "fingerprint": "string",
+      "latest_version_outcomes": "array:string",
+      "latest_version_source_types": "array:string",
+      "latest_version_channels": "array:string",
+      "sort_field": "string",
+      "sort_order": "string",
+      "limit": "integer",
+      "skip": "integer",
+      "start_time": "string",
+      "end_time": "string"
+    },
+    "querySchema": "vendor:model-security-dp:5c22b41:list_artifacts_v1_artifacts_get:query"
+  }
+}

@@ -1,6 +1,6 @@
 use crate::{
-    Error, ErrorKind, Result,
-    data::{FiniteNumber, Optional},
+    Client, Error, ErrorKind, RawRequest, RequestOptions, Result,
+    data::{FiniteNumber, Optional, Patch},
     pagination::Page,
 };
 
@@ -140,3 +140,154 @@ pub(super) fn spring<T>(
     };
     Ok(Page { items, next })
 }
+
+/// Listing options for peripherals. Omitted values are not sent.
+#[derive(Clone, Default)]
+#[non_exhaustive]
+pub struct PeripheralListParams {
+    pub page: Option<u64>,
+    pub size: Option<u32>,
+    pub sort: Vec<String>,
+    /// Comma-separated peripheral types: `usb`, `printer`, `network_share`.
+    pub peripheral_type: Option<String>,
+    pub with_groups: Option<bool>,
+}
+crate::redaction::redacted_debug!(PeripheralListParams);
+
+/// Listing options for endpoint policies. Omitted values are not sent.
+#[derive(Clone, Default)]
+#[non_exhaustive]
+pub struct EndpointPolicyListParams {
+    pub page: Option<u64>,
+    pub size: Option<u32>,
+    pub sort: Vec<String>,
+    pub enabled: Option<bool>,
+}
+crate::redaction::redacted_debug!(EndpointPolicyListParams);
+pub type DocumentTypeListParams = SpringListParams;
+pub type EdmDatasetListParams = SpringListParams;
+
+/// Validate a v2 query against its pinned operation contract before auth.
+pub(super) fn v2_query(
+    operation: &str,
+    query: Vec<(String, String)>,
+) -> Result<Vec<(String, String)>> {
+    static CONTRACTS: crate::vendor_contract::Contracts = std::sync::OnceLock::new();
+    crate::vendor_contract::checked_query(
+        &CONTRACTS,
+        include_str!("v2_contract.json"),
+        operation,
+        query,
+    )
+}
+/// Validate a v1 (incidents) query against its pinned operation contract before auth.
+pub(super) fn v1_query(
+    operation: &str,
+    query: Vec<(String, String)>,
+) -> Result<Vec<(String, String)>> {
+    static CONTRACTS: crate::vendor_contract::Contracts = std::sync::OnceLock::new();
+    crate::vendor_contract::checked_query(
+        &CONTRACTS,
+        include_str!("v1_contract.json"),
+        operation,
+        query,
+    )
+}
+fn present<T>(value: Patch<T>) -> Optional<T> {
+    match value {
+        Patch::Value(value) => Optional::Value(value),
+        Patch::Unset | Patch::Null => Optional::Unset,
+    }
+}
+/// Page position for current page envelopes, whose members may be null or absent.
+pub(super) fn vendor_page<T>(
+    content: Patch<Vec<T>>,
+    last: Patch<bool>,
+    total_pages: Patch<FiniteNumber>,
+    page: u64,
+    size: u32,
+) -> Result<Page<T, u64>> {
+    let items = match content {
+        Patch::Value(items) => items,
+        Patch::Unset | Patch::Null => Vec::new(),
+    };
+    spring(items, present(last), present(total_pages), page, size)
+}
+/// Send a validated JSON body to an operation that returns no content.
+pub(super) async fn send_model_empty<T: serde::Serialize>(
+    client: &Client,
+    request: RawRequest,
+    body: &T,
+    schema: &str,
+    options: Option<&RequestOptions>,
+) -> Result<()> {
+    let options = client.operation_options(options)?;
+    let bytes = client.validated_json(body, schema, &options).await?;
+    client
+        .send_empty(request.body(bytes, "application/json")?, Some(&options))
+        .await
+}
+/// Offset walk shared by the current Spring resource families.
+macro_rules! spring_walk {
+    ($client:ident, $params:ty, $item:ty) => {
+        impl $client {
+            /// Walk pages from the requested page. An empty non-final page is an error.
+            pub fn list_pages(
+                &self,
+                params: &$params,
+                max_pages: usize,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<crate::pagination::Pages<'static, $item, u64>> {
+                super::common::query(params.page, params.size, &params.sort)?;
+                let client = self.clone();
+                let mut params = params.clone();
+                let initial = params.page.unwrap_or(0);
+                let size = params.size.unwrap_or(50);
+                params.size = Some(size);
+                let options = self.client.operation_options(options)?;
+                crate::pagination::Pages::new(
+                    initial,
+                    options,
+                    self.client.session(),
+                    max_pages,
+                    move |page, options| {
+                        let client = client.clone();
+                        let mut params = params.clone();
+                        params.page = Some(page);
+                        async move {
+                            let result = client.list(&params, Some(&options)).await?;
+                            super::common::vendor_page(
+                                result.content,
+                                result.last,
+                                result.total_pages,
+                                page,
+                                size,
+                            )
+                        }
+                    },
+                )
+            }
+            pub fn list_items(
+                &self,
+                params: &$params,
+                max_pages: usize,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<crate::pagination::Items<'static, $item, u64>> {
+                Ok(self.list_pages(params, max_pages, options)?.items())
+            }
+            /// Collect within explicit item, byte and page bounds.
+            pub async fn list_all(
+                &self,
+                params: &$params,
+                collect: crate::pagination::CollectOptions,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::pagination::CollectionResult<$item, u64> {
+                match self.list_pages(params, collect.max_pages, options) {
+                    Ok(pages) => pages.collect(collect).await,
+                    Err(error) => Err(error.into()),
+                }
+            }
+        }
+    };
+}
+pub(super) use spring_walk;

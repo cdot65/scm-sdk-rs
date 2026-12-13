@@ -5,9 +5,9 @@
   "generatorSha256": "b02f8c4766cbbd40ad7ed1137dfcf858bca40949b304b6bc44e1cb02148f25f4",
   "sources": {
     "contracts/typescript.json": "213cce0477275f166a4185a3a5e109b70f5393608543545d3fd5b50ecc7fe1b0",
-    "contracts/native-models.json": "988899a5ded1acd28318d95a3ed34b4deea20a5ff750c0f5782e64cd6b1e27e0",
-    "crates/scm-sdk/src/validation/schema_graph.json": "16802b7dd881f9881893bee6b3e4c5097ad04d927fdbdf50f4e874a6475ccef6",
-    "crates/scm-sdk/src/validation/semantics.json": "97f6397b8e1dfefac5132b16a7e730f6fd2b6bd98a62c29cd4a88c557765128d"
+    "contracts/native-models.json": "f4bcc3806c76384f60e0740d620dc1a38a91d1f41da33c91e9c2b9170a2663a5",
+    "crates/scm-sdk/src/validation/schema_graph.json": "d2641391ed79e20b0022d7b48b9e146c8702d0af7cf444edf0c47937c4037659",
+    "crates/scm-sdk/src/validation/semantics.json": "113c6874187850a57b4e4bf2f89fbdaf61ed87413581b5e0a76e9f1c1700ee54"
   },
   "rustOnlyAdditions": [
     "scm_sdk::RequestOptions::without_response_defaults",

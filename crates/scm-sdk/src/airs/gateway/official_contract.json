@@ -1,0 +1,29 @@
+{
+  "listEgressAllowlist": {
+    "queryKinds": {
+      "search": "string",
+      "current_page": "integer",
+      "page_size": "integer"
+    },
+    "querySchema": "vendor:ai-gateway:22c32c3:listEgressAllowlist:query"
+  },
+  "listIntegrations": {
+    "queryKinds": {
+      "current_page": "integer",
+      "page_size": "integer",
+      "workspace_id": "string",
+      "type": "string",
+      "tags": "string"
+    },
+    "querySchema": "vendor:ai-gateway:22c32c3:listIntegrations:query"
+  },
+  "listWorkspaces": {
+    "queryKinds": {
+      "limit": "integer",
+      "offset": "integer",
+      "name": "string",
+      "exact_name": "string"
+    },
+    "querySchema": "vendor:ai-gateway:22c32c3:listWorkspaces:query"
+  }
+}

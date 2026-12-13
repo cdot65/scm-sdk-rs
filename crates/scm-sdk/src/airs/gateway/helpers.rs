@@ -106,6 +106,63 @@ pub fn redact_ai_gateway_secrets(
     }
     Ok(JsonValue::new(output))
 }
+const OAUTH_CLIENT_SECRET: GatewaySecretRule = GatewaySecretRule {
+    path: &["configurations", "oauth_client_secret"],
+    redact: crate::constants::GatewaySecretRedaction::Value,
+    one_time: None,
+};
+/// Secret members the official AI Gateway specification adds to provider
+/// configurations: the OpenAI and Anthropic OAuth client secret.
+///
+/// [`AI_GATEWAY_SECRET_FIELDS`] keeps exact parity with the frozen TypeScript
+/// 0.34.0 baseline and does not list them. These rules are applied in addition
+/// by [`redact_ai_gateway_official_secrets`].
+pub const AI_GATEWAY_OFFICIAL_SECRET_FIELDS: &[(AIGatewaySecretOperation, GatewaySecretRules)] = &[
+    (
+        AIGatewaySecretOperation::IntegrationsCreate,
+        GatewaySecretRules {
+            request: &[OAUTH_CLIENT_SECRET],
+            response: &[],
+        },
+    ),
+    (
+        AIGatewaySecretOperation::IntegrationsUpdate,
+        GatewaySecretRules {
+            request: &[OAUTH_CLIENT_SECRET],
+            response: &[],
+        },
+    ),
+    (
+        AIGatewaySecretOperation::ProvidersGet,
+        GatewaySecretRules {
+            request: &[],
+            response: &[OAUTH_CLIENT_SECRET],
+        },
+    ),
+];
+/// Redact with the frozen rules and the members the official specification added.
+///
+/// Use this for integration and provider payloads that may carry OAuth client
+/// credentials. [`redact_ai_gateway_secrets`] keeps the frozen behaviour.
+pub fn redact_ai_gateway_official_secrets(
+    operation: AIGatewaySecretOperation,
+    input: &JsonValue,
+    direction: Option<GatewaySecretDirection>,
+) -> Result<JsonValue> {
+    let redacted = redact_ai_gateway_secrets(operation, input, direction)?;
+    let Some((_, rules)) = AI_GATEWAY_OFFICIAL_SECRET_FIELDS
+        .iter()
+        .find(|(name, _)| *name == operation)
+    else {
+        return Ok(redacted);
+    };
+    let mut output = redacted.as_value().clone();
+    let mut work = 1_000_000usize;
+    for rule in rules.direction(direction.unwrap_or_default()) {
+        redact_path(&mut output, rule.path, &mut work)?;
+    }
+    Ok(JsonValue::new(output))
+}
 fn redact_path(value: &mut Value, path: &[&str], work: &mut usize) -> Result<()> {
     *work = work
         .checked_sub(1)

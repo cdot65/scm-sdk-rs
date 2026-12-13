@@ -154,7 +154,7 @@ impl ModelSecurityGroupsClient {
                     .segment("rule-instances")?
                     .named("airs.model_security.groups.list_rule_instances")
                     .query(query.query()?),
-                "ListModelSecurityRuleInstancesResponseSchema",
+                "adopted:2026-12:ListModelSecurityRuleInstancesResponseSchema",
                 options,
             )
             .await
@@ -174,7 +174,7 @@ impl ModelSecurityGroupsClient {
                     .segment("rule-instances")?
                     .segment(instance)?
                     .named("airs.model_security.groups.get_rule_instance"),
-                "ModelSecurityRuleInstanceResponseSchema",
+                "adopted:2026-12:ModelSecurityRuleInstanceResponseSchema",
                 options,
             )
             .await
@@ -197,7 +197,7 @@ impl ModelSecurityGroupsClient {
                     .named("airs.model_security.groups.update_rule_instance"),
                 body,
                 "ModelSecurityRuleInstanceUpdateRequestSchema",
-                "ModelSecurityRuleInstanceResponseSchema",
+                "adopted:2026-12:ModelSecurityRuleInstanceResponseSchema",
                 options,
             )
             .await

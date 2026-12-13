@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/PaloAltoNetworks/openapi",
+  "commit": "22c32c31246fc6c6e92d4b467f65e4450af73f62",
+  "committedAt": "2026-12-12",
+  "retrievedAt": "2026-12-12",
+  "scope": "Official Prisma AIRS AI Gateway API 3.0.0 specification adopted by tools/spec_adoption.py for the egress allowlist, Anthropic Messages, Decisions, Workspace Service, integration and workspace_id contracts.",
+  "files": {
+    "openapi.yaml": {
+      "path": "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
+      "sha256": "7ec17b413096044976069f55ebc6bfa2fcffa369e0a9964fcada974b9b384cfe",
+      "gitBlobSha1": "451fd6dccf522ffbbb48f9aba7ec5900158391c5",
+      "bytes": 543397,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/openapi/22c32c31246fc6c6e92d4b467f65e4450af73f62/openapi.yaml"
+    }
+  },
+  "license": null,
+  "licenseStatus": "No license file or info.license is published in the upstream repository at this commit.",
+  "authorization": {
+    "grantedBy": "Repository owner, on behalf of the Palo Alto Networks product this SDK represents",
+    "date": "2026-12-12",
+    "statement": "The owner directed that this SDK uses this official specification. For new work this supersedes the excluded-pending-license disposition recorded for commit 2931d49 in contracts/sources/PROVENANCE.md, which remains the frozen baseline's historical record.",
+    "record": "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md"
+  },
+  "yamlParser": {
+    "package": "js-yaml",
+    "version": "4.3.2"
+  },
+  "redistributed": true,
+  "usedForGeneration": true
+}

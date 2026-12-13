@@ -5,12 +5,12 @@ use http::Method;
 /// Explicit OAuth mcp servers operations; response formatting is redacted.
 #[derive(Clone, Debug)]
 pub struct AIGatewayMcpServersClient {
-    pub(super) client: Client,
+    pub(super) client: common::Scoped,
 }
 impl AIGatewayMcpServersClient {
     pub fn new(client: Client) -> Result<Self> {
         Ok(Self {
-            client: common::oauth(client)?,
+            client: common::Scoped::new(common::oauth(client)?),
         })
     }
     /// List MCP servers. `tags` (Portkey 8e5da0e) must be a JSON object of string

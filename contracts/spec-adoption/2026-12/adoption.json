@@ -1,0 +1,3050 @@
+{
+  "schemaVersion": 1,
+  "pins": {
+    "model-security-dp": {
+      "repository": "https://github.com/PaloAltoNetworks/pan.dev",
+      "commit": "5c22b415694b1375880dff5d25b33be15ace5265",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-model-security/dataplane/data-plane.yml",
+      "sha256": "a4420bf5fedbf6f4d3d1b397311da653ba590e3c47189aab1448b787e9df4921",
+      "apiVersion": "0.1.0",
+      "rootPrefix": "vendor:model-security-dp:5c22b41:",
+      "modelModule": "crates/scm-sdk/src/models/model_security_data_plane.rs",
+      "compiledNodes": 922,
+      "namedSchemas": 57
+    },
+    "model-security-mgmt": {
+      "repository": "https://github.com/PaloAltoNetworks/pan.dev",
+      "commit": "5c22b415694b1375880dff5d25b33be15ace5265",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-model-security/management/mgmt-plane.yml",
+      "sha256": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce",
+      "apiVersion": "0.1.0",
+      "rootPrefix": "vendor:model-security-mgmt:5c22b41:",
+      "modelModule": "crates/scm-sdk/src/models/model_security_management.rs",
+      "compiledNodes": 824,
+      "namedSchemas": 69
+    },
+    "dlp-v2": {
+      "repository": "https://github.com/PaloAltoNetworks/pan.dev",
+      "commit": "5c22b415694b1375880dff5d25b33be15ace5265",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/dlp/dlp-api-spec-v2.yaml",
+      "sha256": "9382020efb603409baee6549b1ddeeabcbb023a09db2ef63a23b84ea034ce29a",
+      "apiVersion": "2.0.0",
+      "rootPrefix": "vendor:dlp-v2:5c22b41:",
+      "modelModule": "crates/scm-sdk/src/models/dlp_api_v2.rs",
+      "compiledNodes": 991,
+      "namedSchemas": 43
+    },
+    "dlp-v1": {
+      "repository": "https://github.com/PaloAltoNetworks/pan.dev",
+      "commit": "5c22b415694b1375880dff5d25b33be15ace5265",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/dlp/dlp-api-spec.yaml",
+      "sha256": "29d8650bdbd8c1e3f694efde992e28ce1416019eced8ef9772d425000fa240a6",
+      "apiVersion": "1.0.0",
+      "rootPrefix": "vendor:dlp-v1:5c22b41:",
+      "modelModule": "crates/scm-sdk/src/models/dlp_api_v1.rs",
+      "compiledNodes": 570,
+      "namedSchemas": 19
+    },
+    "ai-gateway": {
+      "repository": "https://github.com/PaloAltoNetworks/openapi",
+      "commit": "22c32c31246fc6c6e92d4b467f65e4450af73f62",
+      "path": "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
+      "sha256": "7ec17b413096044976069f55ebc6bfa2fcffa369e0a9964fcada974b9b384cfe",
+      "apiVersion": "3.0.0",
+      "rootPrefix": "vendor:ai-gateway:22c32c3:",
+      "modelModule": "crates/scm-sdk/src/models/gateway_official.rs",
+      "compiledNodes": 558,
+      "namedSchemas": 34
+    }
+  },
+  "generator": {
+    "tools/spec_adoption.py": "04cb5238ed897a260d1cc61bb23821c7d97126229a399216316e444a9fe3263d",
+    "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
+  },
+  "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
+  "operations": {
+    "model-security-dp": {
+      "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-model-security/dataplane/data-plane.yml",
+      "sourceSha256": "a4420bf5fedbf6f4d3d1b397311da653ba590e3c47189aab1448b787e9df4921",
+      "upstreamOperationCount": 27,
+      "operationCount": 27,
+      "newOperations": 9,
+      "implemented": 27,
+      "operations": [
+        {
+          "operationId": "list_artifact_scans_v1_artifact_scans_get",
+          "method": "GET",
+          "path": "/v1/artifact-scans",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-dp:5c22b41:list_artifact_scans_v1_artifact_scans_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:list_artifact_scans_v1_artifact_scans_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_artifact_scan_v1_artifact_scans_post",
+          "method": "POST",
+          "path": "/v1/artifact-scans",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:model-security-dp:5c22b41:create_artifact_scan_v1_artifact_scans_post:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:model-security-dp:5c22b41:create_artifact_scan_v1_artifact_scans_post:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "lookup_artifact_scan_v1_artifact_scans_lookup_post",
+          "method": "POST",
+          "path": "/v1/artifact-scans/lookup",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "lookup",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:model-security-dp:5c22b41:lookup_artifact_scan_v1_artifact_scans_lookup_post:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:model-security-dp:5c22b41:lookup_artifact_scan_v1_artifact_scans_lookup_post:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_upload_url_v1_artifact_scans_upload_url_post",
+          "method": "POST",
+          "path": "/v1/artifact-scans/upload-url",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "create_upload_url",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:create_upload_url_v1_artifact_scans_upload_url_post:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_artifact_scan_v1_artifact_scans__scan_uuid__get",
+          "method": "GET",
+          "path": "/v1/artifact-scans/{scan_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:get_artifact_scan_v1_artifact_scans__scan_uuid__get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get",
+          "method": "GET",
+          "path": "/v1/artifact-scans/{scan_uuid}/evaluations",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "list_evaluations",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-dp:5c22b41:list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:list_artifact_scan_evaluations_v1_artifact_scans__scan_uuid__evaluations_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get",
+          "method": "GET",
+          "path": "/v1/artifact-scans/{scan_uuid}/rule-violations",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactScansClient",
+          "nativeMethod": "list_violations",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_scans.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-dp:5c22b41:list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:list_artifact_scan_violations_v1_artifact_scans__scan_uuid__rule_violations_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_artifacts_v1_artifacts_get",
+          "method": "GET",
+          "path": "/v1/artifacts",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactsClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/model_security/artifacts.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-dp:5c22b41:list_artifacts_v1_artifacts_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:list_artifacts_v1_artifacts_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_artifact_v1_artifacts__uuid__get",
+          "method": "GET",
+          "path": "/v1/artifacts/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/model_security/artifacts.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-dp:5c22b41:get_artifact_v1_artifacts__uuid__get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_evaluation_v1_evaluations__uuid__get",
+          "method": "GET",
+          "path": "/v1/evaluations/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_evaluation",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_model_version_v1_model_versions__uuid__get",
+          "method": "GET",
+          "path": "/v1/model-versions/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityModelsClient",
+              "method": "get_model_version",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_model_version_files_v1_model_versions__uuid__files_get",
+          "method": "GET",
+          "path": "/v1/model-versions/{uuid}/files",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityModelsClient",
+              "method": "list_model_version_files",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_models_v1_models_get",
+          "method": "GET",
+          "path": "/v1/models",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityModelsClient",
+              "method": "list_models",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_model_v1_models__uuid__get",
+          "method": "GET",
+          "path": "/v1/models/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityModelsClient",
+              "method": "get_model",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_model_versions_v1_models__uuid__model_versions_get",
+          "method": "GET",
+          "path": "/v1/models/{uuid}/model-versions",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityModelsClient",
+              "method": "list_model_versions",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_scans_v1_scans_get",
+          "method": "GET",
+          "path": "/v1/scans",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_scan_v1_scans_post",
+          "method": "POST",
+          "path": "/v1/scans",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_scan_label_keys_v1_scans_label_keys_get",
+          "method": "GET",
+          "path": "/v1/scans/label-keys",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_label_keys",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_scan_label_key_values_v1_scans_label_keys__key__values_get",
+          "method": "GET",
+          "path": "/v1/scans/label-keys/{key}/values",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_label_values",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_scan_evaluations_v1_scans__scan_uuid__evaluations_get",
+          "method": "GET",
+          "path": "/v1/scans/{scan_uuid}/evaluations",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_evaluations",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_files_v1_scans__scan_uuid__files_get",
+          "method": "GET",
+          "path": "/v1/scans/{scan_uuid}/files",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_files",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "add_scan_labels_v1_scans__scan_uuid__labels_post",
+          "method": "POST",
+          "path": "/v1/scans/{scan_uuid}/labels",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "add_labels",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "set_scan_labels_v1_scans__scan_uuid__labels_put",
+          "method": "PUT",
+          "path": "/v1/scans/{scan_uuid}/labels",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "set_labels",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "delete_scan_labels_v1_scans__scan_uuid__labels_delete",
+          "method": "DELETE",
+          "path": "/v1/scans/{scan_uuid}/labels",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "delete_labels",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_scan_violations_v1_scans__scan_uuid__rule_violations_get",
+          "method": "GET",
+          "path": "/v1/scans/{scan_uuid}/rule-violations",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_violations",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_scan_v1_scans__uuid__get",
+          "method": "GET",
+          "path": "/v1/scans/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_violation_v1_violations__uuid__get",
+          "method": "GET",
+          "path": "/v1/violations/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityScansClient",
+              "method": "get_violation",
+              "source": "crates/scm-sdk/src/airs/model_security/scans.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        }
+      ]
+    },
+    "model-security-mgmt": {
+      "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-model-security/management/mgmt-plane.yml",
+      "sourceSha256": "c91010afa8d55cb43edc7349f53addaa524d081512d0fdeb6bcfe5f8556480ce",
+      "upstreamOperationCount": 35,
+      "operationCount": 35,
+      "newOperations": 12,
+      "implemented": 35,
+      "operations": [
+        {
+          "operationId": "list_artifact_overrides_v1_artifact_overrides_get",
+          "method": "GET",
+          "path": "/v1/artifact-overrides",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactOverridesClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_overrides.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-mgmt:5c22b41:list_artifact_overrides_v1_artifact_overrides_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:list_artifact_overrides_v1_artifact_overrides_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_artifact_override_v1_artifact_overrides_post",
+          "method": "POST",
+          "path": "/v1/artifact-overrides",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactOverridesClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_overrides.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:model-security-mgmt:5c22b41:create_artifact_override_v1_artifact_overrides_post:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:create_artifact_override_v1_artifact_overrides_post:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_artifact_override_v1_artifact_overrides__override_uuid__get",
+          "method": "GET",
+          "path": "/v1/artifact-overrides/{override_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactOverridesClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_overrides.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:get_artifact_override_v1_artifact_overrides__override_uuid__get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "delete_artifact_override_v1_artifact_overrides__override_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/artifact-overrides/{override_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecurityArtifactOverridesClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/airs/model_security/artifact_overrides.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_custom_rules_v1_custom_rules_get",
+          "method": "GET",
+          "path": "/v1/custom-rules",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_custom_rule_v1_custom_rules_post",
+          "method": "POST",
+          "path": "/v1/custom-rules",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_custom_rules_versions_v1_custom_rules_versions_get",
+          "method": "GET",
+          "path": "/v1/custom-rules/versions",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "list_versions",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_custom_rule_v1_custom_rules__custom_rule_uuid__get",
+          "method": "GET",
+          "path": "/v1/custom-rules/{custom_rule_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "update_custom_rule_v1_custom_rules__custom_rule_uuid__put",
+          "method": "PUT",
+          "path": "/v1/custom-rules/{custom_rule_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "update",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "archive_custom_rule_v1_custom_rules__custom_rule_uuid__archive_post",
+          "method": "POST",
+          "path": "/v1/custom-rules/{custom_rule_uuid}/archive",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "archive",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_custom_rule_security_groups_v1_custom_rules__custom_rule_uuid__security_groups_get",
+          "method": "GET",
+          "path": "/v1/custom-rules/{custom_rule_uuid}/security-groups",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "list_security_groups",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "batch_assign_custom_rule_v1_custom_rules__custom_rule_uuid__security_groups_post",
+          "method": "POST",
+          "path": "/v1/custom-rules/{custom_rule_uuid}/security-groups",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "assign_security_groups",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "remove_custom_rule_assignment_v1_custom_rules__custom_rule_uuid__security_groups__sg_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/custom-rules/{custom_rule_uuid}/security-groups/{sg_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "remove_assignment",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "unarchive_custom_rule_v1_custom_rules__custom_rule_uuid__unarchive_post",
+          "method": "POST",
+          "path": "/v1/custom-rules/{custom_rule_uuid}/unarchive",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityCustomRulesClient",
+              "method": "unarchive",
+              "source": "crates/scm-sdk/src/airs/model_security/custom_rules.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_pypi_url_v1_pypi_authenticate_get",
+          "method": "GET",
+          "path": "/v1/pypi/authenticate",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityClient",
+              "method": "get_pypi_auth",
+              "source": "crates/scm-sdk/src/airs/model_security/client.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_security_groups_v1_security_groups_get",
+          "method": "GET",
+          "path": "/v1/security-groups",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_security_group_v1_security_groups_post",
+          "method": "POST",
+          "path": "/v1/security-groups",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_rule_instances_v1_security_groups__security_group_uuid__rule_instances_get",
+          "method": "GET",
+          "path": "/v1/security-groups/{security_group_uuid}/rule-instances",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "list_rule_instances",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_rule_instances_versions_v1_security_groups__security_group_uuid__rule_instances_versions_get",
+          "method": "GET",
+          "path": "/v1/security-groups/{security_group_uuid}/rule-instances/versions",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "list_rule_instance_versions",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_rule_instance_v1_security_groups__security_group_uuid__rule_instances__rule_instance_uuid__get",
+          "method": "GET",
+          "path": "/v1/security-groups/{security_group_uuid}/rule-instances/{rule_instance_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "get_rule_instance",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "update_rule_instance_v1_security_groups__security_group_uuid__rule_instances__rule_instance_uuid__put",
+          "method": "PUT",
+          "path": "/v1/security-groups/{security_group_uuid}/rule-instances/{rule_instance_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "update_rule_instance",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_security_group_v1_security_groups__uuid__get",
+          "method": "GET",
+          "path": "/v1/security-groups/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "update_security_group_v1_security_groups__uuid__put",
+          "method": "PUT",
+          "path": "/v1/security-groups/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "update",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "delete_security_group_v1_security_groups__uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/security-groups/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityGroupsClient",
+              "method": "delete",
+              "source": "crates/scm-sdk/src/airs/model_security/groups.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_security_rules_v1_security_rules_get",
+          "method": "GET",
+          "path": "/v1/security-rules",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityRulesClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_security_rules_versions_v1_security_rules_versions_get",
+          "method": "GET",
+          "path": "/v1/security-rules/versions",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityRulesClient",
+              "method": "list_versions",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_security_rule_v1_security_rules__uuid__get",
+          "method": "GET",
+          "path": "/v1/security-rules/{uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "ModelSecurityRulesClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/model_security/inventory.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_supply_chain_security_groups_v1_supply_chain_security_groups_get",
+          "method": "GET",
+          "path": "/v1/supply-chain-security-groups",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-mgmt:5c22b41:list_supply_chain_security_groups_v1_supply_chain_security_groups_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:list_supply_chain_security_groups_v1_supply_chain_security_groups_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "create_supply_chain_security_group_v1_supply_chain_security_groups_post",
+          "method": "POST",
+          "path": "/v1/supply-chain-security-groups",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:model-security-mgmt:5c22b41:create_supply_chain_security_group_v1_supply_chain_security_groups_post:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:create_supply_chain_security_group_v1_supply_chain_security_groups_post:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__get",
+          "method": "GET",
+          "path": "/v1/supply-chain-security-groups/{scsg_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:get_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch",
+          "method": "PATCH",
+          "path": "/v1/supply-chain-security-groups/{scsg_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:model-security-mgmt:5c22b41:patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:patch_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__patch:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "delete_supply_chain_security_group_v1_supply_chain_security_groups__scsg_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/supply-chain-security-groups/{scsg_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get",
+          "method": "GET",
+          "path": "/v1/supply-chain-security-groups/{scsg_uuid}/rule-instances",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "list_rule_instances",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": "vendor:model-security-mgmt:5c22b41:list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:list_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch",
+          "method": "PATCH",
+          "path": "/v1/supply-chain-security-groups/{scsg_uuid}/rule-instances",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "update_rule_instances",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:model-security-mgmt:5c22b41:bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:bulk_patch_scsg_rule_instances_v1_supply_chain_security_groups__scsg_uuid__rule_instances_patch:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "get_scsg_rule_instance_v1_supply_chain_security_groups__scsg_uuid__rule_instances__rule_instance_uuid__get",
+          "method": "GET",
+          "path": "/v1/supply-chain-security-groups/{scsg_uuid}/rule-instances/{rule_instance_uuid}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ModelSecuritySupplyChainGroupsClient",
+          "nativeMethod": "get_rule_instance",
+          "source": "crates/scm-sdk/src/airs/model_security/supply_chain_groups.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:model-security-mgmt:5c22b41:get_scsg_rule_instance_v1_supply_chain_security_groups__scsg_uuid__rule_instances__rule_instance_uuid__get:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        }
+      ]
+    },
+    "dlp-v2": {
+      "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/dlp/dlp-api-spec-v2.yaml",
+      "sourceSha256": "9382020efb603409baee6549b1ddeeabcbb023a09db2ef63a23b84ea034ce29a",
+      "upstreamOperationCount": 52,
+      "operationCount": 52,
+      "newOperations": 32,
+      "implemented": 52,
+      "operations": [
+        {
+          "operationId": "getReport",
+          "method": "GET",
+          "path": "/v1/public/report/{reportId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "ReportsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/reports.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:getReport:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getReport:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateIncidentAssignee",
+          "method": "PUT",
+          "path": "/v1/api/incidents/{incidentID}/assignee",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "set_assignee",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:updateIncidentAssignee:query",
+          "requestSchema": "vendor:dlp-v2:5c22b41:updateIncidentAssignee:body",
+          "requestContentType": "application/json",
+          "responseSchema": null,
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "body"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateIncidentNotes",
+          "method": "PUT",
+          "path": "/v1/api/incidents/{incidentID}/notes",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "set_notes",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:updateIncidentNotes:query",
+          "requestSchema": "vendor:dlp-v2:5c22b41:updateIncidentNotes:body",
+          "requestContentType": "application/json",
+          "responseSchema": null,
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "body"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteIncidentNotes",
+          "method": "DELETE",
+          "path": "/v1/api/incidents/{incidentID}/notes",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "delete_notes",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:deleteIncidentNotes:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 200,
+          "schemaParts": [
+            "query"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateIncidentResolutionStatus",
+          "method": "PUT",
+          "path": "/v1/api/incidents/{incidentID}/resolution-status",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "set_resolution_status",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:updateIncidentResolutionStatus:query",
+          "requestSchema": "vendor:dlp-v2:5c22b41:updateIncidentResolutionStatus:body",
+          "requestContentType": "application/json",
+          "responseSchema": null,
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "body"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getIncidentAssignees",
+          "method": "GET",
+          "path": "/v1/api/incidents/assignee",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "list_assignees",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getIncidentAssignees:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createOrUpdateIncidentAssignees",
+          "method": "PUT",
+          "path": "/v1/api/incidents/assignee",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "save_assignee",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:createOrUpdateIncidentAssignees:body",
+          "requestContentType": "application/json",
+          "responseSchema": null,
+          "successStatus": 200,
+          "schemaParts": [
+            "body"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getIncidentAssigneesById",
+          "method": "GET",
+          "path": "/v1/api/incidents/assignee/{assigneeId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "get_assignee",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getIncidentAssigneesById:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getAllIncidentsV2",
+          "method": "GET",
+          "path": "/v2/api/incidents",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:getAllIncidentsV2:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getAllIncidentsV2:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getIncident",
+          "method": "GET",
+          "path": "/v2/api/incidents/{incidentID}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "LegacyIncidentsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/legacy_incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:getIncident:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getIncident:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getPeripheral",
+          "method": "GET",
+          "path": "/v2/api/peripherals/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "PeripheralsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/peripherals.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getPeripheral:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updatePeripheral",
+          "method": "PUT",
+          "path": "/v2/api/peripherals/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "PeripheralsClient",
+          "nativeMethod": "replace",
+          "source": "crates/scm-sdk/src/dlp/peripherals.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:updatePeripheral:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:updatePeripheral:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deletePeripheral",
+          "method": "DELETE",
+          "path": "/v2/api/peripherals/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "PeripheralsClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/dlp/peripherals.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getOcrEnablement",
+          "method": "GET",
+          "path": "/v2/api/ocr",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "OcrEnablementClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/ocr.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:getOcrEnablement:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getOcrEnablement:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateOcrEnablement",
+          "method": "PUT",
+          "path": "/v2/api/ocr",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "OcrEnablementClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/dlp/ocr.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:updateOcrEnablement:body",
+          "requestContentType": "application/json",
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [
+            "body"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getEndpointPolicy",
+          "method": "GET",
+          "path": "/v2/api/endpoint-policies/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EndpointPoliciesClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/endpoint_policies.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getEndpointPolicy:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateEndpointPolicy",
+          "method": "PUT",
+          "path": "/v2/api/endpoint-policies/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EndpointPoliciesClient",
+          "nativeMethod": "replace",
+          "source": "crates/scm-sdk/src/dlp/endpoint_policies.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:updateEndpointPolicy:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:updateEndpointPolicy:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "patchEndpointPolicy",
+          "method": "PATCH",
+          "path": "/v2/api/endpoint-policies/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EndpointPoliciesClient",
+          "nativeMethod": "patch",
+          "source": "crates/scm-sdk/src/dlp/endpoint_policies.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:patchEndpointPolicy:body",
+          "requestContentType": "application/merge-patch+json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:patchEndpointPolicy:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteEndpointPolicy",
+          "method": "DELETE",
+          "path": "/v2/api/endpoint-policies/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EndpointPoliciesClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/dlp/endpoint_policies.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getDocumentType",
+          "method": "GET",
+          "path": "/v2/api/document-types/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "DocumentTypesClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/document_types.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getDocumentType:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateDocumentType",
+          "method": "PUT",
+          "path": "/v2/api/document-types/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "DocumentTypesClient",
+          "nativeMethod": "replace",
+          "source": "crates/scm-sdk/src/dlp/document_types.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:updateDocumentType:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:updateDocumentType:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "patchDocumentType",
+          "method": "PATCH",
+          "path": "/v2/api/document-types/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "DocumentTypesClient",
+          "nativeMethod": "patch",
+          "source": "crates/scm-sdk/src/dlp/document_types.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:patchDocumentType:body",
+          "requestContentType": "application/merge-patch+json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:patchDocumentType:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteDocumentType",
+          "method": "DELETE",
+          "path": "/v2/api/document-types/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "DocumentTypesClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/dlp/document_types.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getDictionary",
+          "method": "GET",
+          "path": "/v2/api/dictionaries/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DictionariesClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/dlp/dictionaries.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateDictionary",
+          "method": "PUT",
+          "path": "/v2/api/dictionaries/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DictionariesClient",
+              "method": "replace",
+              "source": "crates/scm-sdk/src/dlp/dictionaries.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "patchDictionary",
+          "method": "PATCH",
+          "path": "/v2/api/dictionaries/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DictionariesClient",
+              "method": "patch",
+              "source": "crates/scm-sdk/src/dlp/dictionaries.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteDictionary",
+          "method": "DELETE",
+          "path": "/v2/api/dictionaries/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DictionariesClient",
+              "method": "delete",
+              "source": "crates/scm-sdk/src/dlp/dictionaries.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getDataProfile",
+          "method": "GET",
+          "path": "/v2/api/data-profiles/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataProfilesClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/dlp/data_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateDataProfile",
+          "method": "PUT",
+          "path": "/v2/api/data-profiles/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataProfilesClient",
+              "method": "replace",
+              "source": "crates/scm-sdk/src/dlp/data_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "patchDataProfile",
+          "method": "PATCH",
+          "path": "/v2/api/data-profiles/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataProfilesClient",
+              "method": "patch",
+              "source": "crates/scm-sdk/src/dlp/data_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getDataPattern",
+          "method": "GET",
+          "path": "/v2/api/data-patterns/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataPatternsClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/dlp/data_patterns.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateDataPattern",
+          "method": "PUT",
+          "path": "/v2/api/data-patterns/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataPatternsClient",
+              "method": "replace",
+              "source": "crates/scm-sdk/src/dlp/data_patterns.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "patchDataPattern",
+          "method": "PATCH",
+          "path": "/v2/api/data-patterns/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataPatternsClient",
+              "method": "patch",
+              "source": "crates/scm-sdk/src/dlp/data_patterns.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteDataPattern",
+          "method": "DELETE",
+          "path": "/v2/api/data-patterns/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataPatternsClient",
+              "method": "delete",
+              "source": "crates/scm-sdk/src/dlp/data_patterns.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getDataFilteringProfile",
+          "method": "GET",
+          "path": "/v2/api/data-filtering-profiles/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataFilteringProfilesClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/dlp/filtering_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateDataFilteringProfile",
+          "method": "PUT",
+          "path": "/v2/api/data-filtering-profiles/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataFilteringProfilesClient",
+              "method": "replace",
+              "source": "crates/scm-sdk/src/dlp/filtering_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listPeripherals",
+          "method": "GET",
+          "path": "/v2/api/peripherals",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "PeripheralsClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/dlp/peripherals.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:listPeripherals:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:listPeripherals:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createPeripheral",
+          "method": "POST",
+          "path": "/v2/api/peripherals",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "PeripheralsClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/dlp/peripherals.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:createPeripheral:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:createPeripheral:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listEndpointPolicies",
+          "method": "GET",
+          "path": "/v2/api/endpoint-policies",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EndpointPoliciesClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/dlp/endpoint_policies.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:listEndpointPolicies:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:listEndpointPolicies:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createEndpointPolicy",
+          "method": "POST",
+          "path": "/v2/api/endpoint-policies",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EndpointPoliciesClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/dlp/endpoint_policies.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v2:5c22b41:createEndpointPolicy:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v2:5c22b41:createEndpointPolicy:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listDocumentTypes",
+          "method": "GET",
+          "path": "/v2/api/document-types",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "DocumentTypesClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/dlp/document_types.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:listDocumentTypes:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:listDocumentTypes:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createDocumentType",
+          "method": "POST",
+          "path": "/v2/api/document-types",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "DocumentTypesClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/dlp/document_types.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": "multipart/form-data",
+          "responseSchema": "vendor:dlp-v2:5c22b41:createDocumentType:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listDictionaries",
+          "method": "GET",
+          "path": "/v2/api/dictionaries",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DictionariesClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/dlp/dictionaries.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createDictionary",
+          "method": "POST",
+          "path": "/v2/api/dictionaries",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DictionariesClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/dlp/dictionaries.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listDataProfiles",
+          "method": "GET",
+          "path": "/v2/api/data-profiles",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataProfilesClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/dlp/data_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createDataProfile",
+          "method": "POST",
+          "path": "/v2/api/data-profiles",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataProfilesClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/dlp/data_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listDataPatterns",
+          "method": "GET",
+          "path": "/v2/api/data-patterns",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataPatternsClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/dlp/data_patterns.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createDataPattern",
+          "method": "POST",
+          "path": "/v2/api/data-patterns",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataPatternsClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/dlp/data_patterns.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getEdmDataset",
+          "method": "GET",
+          "path": "/v2/api/edm-datasets/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EdmDatasetsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/edm_datasets.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:getEdmDataset:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteEdmDataset",
+          "method": "DELETE",
+          "path": "/v2/api/edm-datasets/{resourceId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EdmDatasetsClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/dlp/edm_datasets.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": null,
+          "successStatus": 204,
+          "schemaParts": [],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listEdmDatasets",
+          "method": "GET",
+          "path": "/v2/api/edm-datasets",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "EdmDatasetsClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/dlp/edm_datasets.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v2:5c22b41:listEdmDatasets:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v2:5c22b41:listEdmDatasets:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listDataFilteringProfiles",
+          "method": "GET",
+          "path": "/v2/api/data-filtering-profiles",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "frozen",
+          "nativeBindings": [
+            {
+              "class": "DataFilteringProfilesClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/dlp/filtering_profiles.rs"
+            }
+          ],
+          "implemented": true,
+          "liveAcceptance": "unverified"
+        }
+      ]
+    },
+    "dlp-v1": {
+      "source": "contracts/vendor/pan-dev/5c22b41/openapi-specs/dlp/dlp-api-spec.yaml",
+      "sourceSha256": "29d8650bdbd8c1e3f694efde992e28ce1416019eced8ef9772d425000fa240a6",
+      "upstreamOperationCount": 5,
+      "operationCount": 5,
+      "newOperations": 5,
+      "implemented": 5,
+      "operations": [
+        {
+          "operationId": "getIncidentInventoryTableResults",
+          "method": "GET",
+          "path": "/v4/api/incidents",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "IncidentsClient",
+          "nativeMethod": "results",
+          "source": "crates/scm-sdk/src/dlp/incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v1:5c22b41:getIncidentInventoryTableResults:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v1:5c22b41:getIncidentInventoryTableResults:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getIncidentInventory",
+          "method": "POST",
+          "path": "/v4/api/incidents",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "IncidentsClient",
+          "nativeMethod": "query",
+          "source": "crates/scm-sdk/src/dlp/incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v1:5c22b41:getIncidentInventory:query",
+          "requestSchema": "vendor:dlp-v1:5c22b41:getIncidentInventory:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v1:5c22b41:getIncidentInventory:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "exportIncidentsAndGetUrl",
+          "method": "POST",
+          "path": "/v4/api/incidents/download",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "IncidentsClient",
+          "nativeMethod": "export",
+          "source": "crates/scm-sdk/src/dlp/incidents.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v1:5c22b41:exportIncidentsAndGetUrl:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v1:5c22b41:exportIncidentsAndGetUrl:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateIncidents",
+          "method": "POST",
+          "path": "/v4/api/incidents/management",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "IncidentsClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/dlp/incidents.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:dlp-v1:5c22b41:updateIncidents:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:dlp-v1:5c22b41:updateIncidents:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getIncidentDetails",
+          "method": "GET",
+          "path": "/v4/api/incidents/{id}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "IncidentsClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/dlp/incidents.rs",
+          "implemented": true,
+          "querySchema": "vendor:dlp-v1:5c22b41:getIncidentDetails:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:dlp-v1:5c22b41:getIncidentDetails:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        }
+      ]
+    },
+    "ai-gateway": {
+      "source": "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
+      "sourceSha256": "7ec17b413096044976069f55ebc6bfa2fcffa369e0a9964fcada974b9b384cfe",
+      "upstreamOperationCount": 207,
+      "operationCount": 12,
+      "newOperations": 12,
+      "implemented": 12,
+      "operations": [
+        {
+          "operationId": "createDecisions",
+          "method": "POST",
+          "path": "/decisions",
+          "deprecated": false,
+          "headerParameters": [
+            {
+              "name": "x-portkey-trace-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-parent-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-name",
+              "required": false
+            },
+            {
+              "name": "x-portkey-metadata",
+              "required": false
+            }
+          ],
+          "binding": "vendor",
+          "nativeClass": "RuntimeClient",
+          "nativeMethod": "create_decisions",
+          "source": "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createDecisions:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createDecisions:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listEgressAllowlist",
+          "method": "GET",
+          "path": "/egress-allowlist",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": "vendor:ai-gateway:22c32c3:listEgressAllowlist:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:listEgressAllowlist:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createEgressAllowlistEntry",
+          "method": "POST",
+          "path": "/egress-allowlist",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createEgressAllowlistEntry:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getEgressAllowlistEntry",
+          "method": "GET",
+          "path": "/egress-allowlist/{egressAllowlistId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:getEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateEgressAllowlistEntry",
+          "method": "PUT",
+          "path": "/egress-allowlist/{egressAllowlistId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:updateEgressAllowlistEntry:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:updateEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "deleteEgressAllowlistEntry",
+          "method": "DELETE",
+          "path": "/egress-allowlist/{egressAllowlistId}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "AIGatewayEgressAllowlistClient",
+          "nativeMethod": "delete",
+          "source": "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:deleteEgressAllowlistEntry:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createMessage",
+          "method": "POST",
+          "path": "/messages",
+          "deprecated": false,
+          "headerParameters": [
+            {
+              "name": "x-portkey-trace-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-parent-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-name",
+              "required": false
+            },
+            {
+              "name": "x-portkey-metadata",
+              "required": false
+            }
+          ],
+          "binding": "vendor",
+          "nativeClass": "RuntimeClient",
+          "nativeMethod": "create_message",
+          "source": "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createMessage:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createMessage:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "countMessageTokens",
+          "method": "POST",
+          "path": "/messages/count_tokens",
+          "deprecated": false,
+          "headerParameters": [
+            {
+              "name": "x-portkey-trace-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-parent-span-id",
+              "required": false
+            },
+            {
+              "name": "x-portkey-span-name",
+              "required": false
+            },
+            {
+              "name": "x-portkey-metadata",
+              "required": false
+            }
+          ],
+          "binding": "vendor",
+          "nativeClass": "RuntimeClient",
+          "nativeMethod": "count_message_tokens",
+          "source": "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:countMessageTokens:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:countMessageTokens:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "listWorkspaces",
+          "method": "GET",
+          "path": "/workspaces",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "list",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": "vendor:ai-gateway:22c32c3:listWorkspaces:query",
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:listWorkspaces:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "query",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "createWorkspace",
+          "method": "POST",
+          "path": "/workspaces",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "create",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:createWorkspace:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:createWorkspace:response",
+          "successStatus": 201,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "getWorkspace",
+          "method": "GET",
+          "path": "/workspaces/{id}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "get",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": null,
+          "requestContentType": null,
+          "responseSchema": "vendor:ai-gateway:22c32c3:getWorkspace:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        },
+        {
+          "operationId": "updateWorkspace",
+          "method": "PUT",
+          "path": "/workspaces/{id}",
+          "deprecated": false,
+          "headerParameters": [],
+          "binding": "vendor",
+          "nativeClass": "WorkspaceServiceClient",
+          "nativeMethod": "update",
+          "source": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
+          "implemented": true,
+          "querySchema": null,
+          "requestSchema": "vendor:ai-gateway:22c32c3:updateWorkspace:body",
+          "requestContentType": "application/json",
+          "responseSchema": "vendor:ai-gateway:22c32c3:updateWorkspace:response",
+          "successStatus": 200,
+          "schemaParts": [
+            "body",
+            "response"
+          ],
+          "liveAcceptance": "unverified"
+        }
+      ]
+    }
+  },
+  "frozenClones": {
+    "rootPrefix": "adopted:2026-12:",
+    "roots": {
+      "adopted:2026-12:AdvancedDataProfileRequestSchema": "s_adopt2612_s008540",
+      "adopted:2026-12:CustomRuleCreateRequestSchema": "s_adopt2612_s009696",
+      "adopted:2026-12:DataProfilePatchRequestSchema": "s_adopt2612_s008548",
+      "adopted:2026-12:DataProfileResponseSchema": "s_adopt2612_s008557",
+      "adopted:2026-12:DetectionRuleSchema": "s_adopt2612_s008539",
+      "adopted:2026-12:GatewayIntegrationCreateRequestSchema": "s_adopt2612_s006351",
+      "adopted:2026-12:GatewayIntegrationUpdateRequestSchema": "s_adopt2612_s006366",
+      "adopted:2026-12:ListModelSecurityRuleInstancesResponseSchema": "s_adopt2612_s010258",
+      "adopted:2026-12:ListModelSecurityRulesResponseSchema": "s_adopt2612_s010203",
+      "adopted:2026-12:ModelSecurityRuleInstanceResponseSchema": "s_adopt2612_s010206",
+      "adopted:2026-12:ModelSecurityRuleResponseSchema": "s_adopt2612_s010183",
+      "adopted:2026-12:PageDataProfileResponseSchema": "s_adopt2612_s008595"
+    },
+    "nodes": {
+      "s006351": "s_adopt2612_s006351",
+      "s006366": "s_adopt2612_s006366",
+      "s006367": "s_adopt2612_s006367",
+      "s008539": "s_adopt2612_s008539",
+      "s008540": "s_adopt2612_s008540",
+      "s008543": "s_adopt2612_s008543",
+      "s008548": "s_adopt2612_s008548",
+      "s008554": "s_adopt2612_s008554",
+      "s008555": "s_adopt2612_s008555",
+      "s008556": "s_adopt2612_s008556",
+      "s008557": "s_adopt2612_s008557",
+      "s008590": "s_adopt2612_s008590",
+      "s008591": "s_adopt2612_s008591",
+      "s008592": "s_adopt2612_s008592",
+      "s008595": "s_adopt2612_s008595",
+      "s008597": "s_adopt2612_s008597",
+      "s009696": "s_adopt2612_s009696",
+      "s010183": "s_adopt2612_s010183",
+      "s010203": "s_adopt2612_s010203",
+      "s010205": "s_adopt2612_s010205",
+      "s010206": "s_adopt2612_s010206",
+      "s010241": "s_adopt2612_s010241",
+      "s010242": "s_adopt2612_s010242",
+      "s010258": "s_adopt2612_s010258",
+      "s010260": "s_adopt2612_s010260"
+    },
+    "requestProjections": [
+      {
+        "frozenRoot": "CustomRuleCreateRequestSchema",
+        "source": "model-security-mgmt",
+        "upstreamSchema": "CustomRuleCreateRequestSchema",
+        "fields": [
+          "artifact_type"
+        ]
+      },
+      {
+        "frozenRoot": "GatewayIntegrationCreateRequestSchema",
+        "source": "ai-gateway",
+        "upstreamSchema": "CreateIntegrationRequest",
+        "fields": [
+          "tags"
+        ]
+      },
+      {
+        "frozenRoot": "GatewayIntegrationUpdateRequestSchema",
+        "source": "ai-gateway",
+        "upstreamSchema": "UpdateIntegrationRequest",
+        "fields": [
+          "tags"
+        ]
+      }
+    ],
+    "responsePresenceWaivers": [
+      {
+        "frozenRoot": "ModelSecurityRuleResponseSchema",
+        "source": "model-security-mgmt",
+        "upstreamSchema": "ModelSecurityRuleResponseSchema",
+        "fields": [
+          "editable_fields",
+          "constant_values",
+          "default_values"
+        ]
+      }
+    ],
+    "responseOpenUnions": [
+      {
+        "frozenRoot": "DetectionRuleSchema",
+        "responseRoots": [
+          "DataProfileResponseSchema",
+          "PageDataProfileResponseSchema"
+        ]
+      }
+    ]
+  },
+  "modelAdditions": [
+    {
+      "frozenSchema": "s009914",
+      "frozenRoot": "ScanBaseResponseSchema",
+      "field": "channel",
+      "kind": "response",
+      "source": "model-security-dp",
+      "upstreamSchema": "ScanBaseResponseSchema"
+    },
+    {
+      "frozenSchema": "s009914",
+      "frozenRoot": "ScanBaseResponseSchema",
+      "field": "model_uuid",
+      "kind": "response",
+      "source": "model-security-dp",
+      "upstreamSchema": "ScanBaseResponseSchema"
+    },
+    {
+      "frozenSchema": "s009914",
+      "frozenRoot": "ScanBaseResponseSchema",
+      "field": "supply_chain_security_group_uuid",
+      "kind": "response",
+      "source": "model-security-dp",
+      "upstreamSchema": "ScanBaseResponseSchema"
+    },
+    {
+      "frozenSchema": "s009914",
+      "frozenRoot": "ScanBaseResponseSchema",
+      "field": "supply_chain_security_group_name",
+      "kind": "response",
+      "source": "model-security-dp",
+      "upstreamSchema": "ScanBaseResponseSchema"
+    },
+    {
+      "frozenSchema": "s010083",
+      "frozenRoot": "RuleEvaluationResponseSchema",
+      "field": "analysis_type",
+      "kind": "response",
+      "source": "model-security-dp",
+      "upstreamSchema": "RuleEvaluationResponseSchema"
+    },
+    {
+      "frozenSchema": "s009754",
+      "frozenRoot": "CustomRuleListItemSchema",
+      "field": "artifact_type",
+      "kind": "response",
+      "source": "model-security-mgmt",
+      "upstreamSchema": "CustomRuleListItemSchema"
+    },
+    {
+      "frozenSchema": "s009727",
+      "frozenRoot": "CustomRuleResponseSchema",
+      "field": "artifact_type",
+      "kind": "response",
+      "source": "model-security-mgmt",
+      "upstreamSchema": "CustomRuleResponseSchema"
+    },
+    {
+      "frozenSchema": "s010271",
+      "frozenRoot": "ModelSecurityGroupResponseSchema",
+      "field": "artifact_type",
+      "kind": "response",
+      "source": "model-security-mgmt",
+      "upstreamSchema": "ModelSecurityGroupResponseSchema"
+    },
+    {
+      "frozenSchema": "s010183",
+      "frozenRoot": "ModelSecurityRuleResponseSchema",
+      "field": "analysis_type",
+      "kind": "response",
+      "source": "model-security-mgmt",
+      "upstreamSchema": "ModelSecurityRuleResponseSchema"
+    },
+    {
+      "frozenSchema": "s010183",
+      "frozenRoot": "ModelSecurityRuleResponseSchema",
+      "field": "artifact_type",
+      "kind": "response",
+      "source": "model-security-mgmt",
+      "upstreamSchema": "ModelSecurityRuleResponseSchema"
+    },
+    {
+      "frozenSchema": "s009696",
+      "frozenRoot": "CustomRuleCreateRequestSchema",
+      "field": "artifact_type",
+      "kind": "request",
+      "source": "model-security-mgmt",
+      "upstreamSchema": "CustomRuleCreateRequestSchema"
+    },
+    {
+      "frozenSchema": "s006351",
+      "frozenRoot": "GatewayIntegrationCreateRequestSchema",
+      "field": "tags",
+      "kind": "request",
+      "source": "ai-gateway",
+      "upstreamSchema": "CreateIntegrationRequest"
+    },
+    {
+      "frozenSchema": "s006367",
+      "frozenRoot": "GatewayIntegrationUpdateRequestSchema",
+      "field": "tags",
+      "kind": "request",
+      "source": "ai-gateway",
+      "upstreamSchema": "UpdateIntegrationRequest"
+    }
+  ],
+  "reviewedLowerings": {
+    "model-security-dp": {
+      "orderedOneOf": [],
+      "replacements": [],
+      "patchRequests": {},
+      "unenforcedConstraints": [
+        {
+          "pointer": "#/components/schemas/ArtifactScanLookupRequestSchema/properties/fingerprint",
+          "keyword": "pattern",
+          "value": "^[a-f0-9]{64}$"
+        },
+        {
+          "pointer": "#/components/schemas/UploadSubmissionSchema/properties/checksum_crc32c",
+          "keyword": "pattern",
+          "value": "^[A-Za-z0-9+/]{5}[AQgw]==$"
+        }
+      ]
+    },
+    "model-security-mgmt": {
+      "orderedOneOf": [
+        "#/components/schemas/ConditionGroup-Input/properties/conditions/items",
+        "#/components/schemas/ConditionGroup-Output/properties/conditions/items",
+        "#/components/schemas/CustomRuleCreateRequestSchema/properties/condition",
+        "#/components/schemas/CustomRuleListItemSchema/properties/condition/anyOf/0",
+        "#/components/schemas/CustomRuleResponseSchema/properties/condition/anyOf/0",
+        "#/components/schemas/CustomRuleUpdateRequestSchema/properties/condition/anyOf/0"
+      ],
+      "replacements": [],
+      "patchRequests": {},
+      "unenforcedConstraints": [
+        {
+          "pointer": "#/components/schemas/ScsgRuleInstancesBulkPatchRequestSchema/properties/rule_instances",
+          "keyword": "maxProperties",
+          "value": 100
+        }
+      ]
+    },
+    "dlp-v2": {
+      "orderedOneOf": [],
+      "replacements": [
+        "#/components/schemas/DocumentTypePatchRequest",
+        "#/components/schemas/EndpointPolicyPatchRequest",
+        "#/components/schemas/NetworkSharePeripheralRequest",
+        "#/components/schemas/PeripheralRequest",
+        "#/components/schemas/PrinterPeripheralRequest",
+        "#/components/schemas/UsbPeripheralRequest"
+      ],
+      "patchRequests": {
+        "EndpointPolicyPatchRequest": {
+          "fullRequest": "EndpointPolicyRequest",
+          "upstreamSha256": "502c3302f21dd8beaf0bf7a4c3faa4cb4237d6b4d8a7b379e6f351f006910398",
+          "members": [
+            "classifiers",
+            "description",
+            "enabled",
+            "name",
+            "priority",
+            "response",
+            "scope",
+            "severity",
+            "type"
+          ]
+        },
+        "DocumentTypePatchRequest": {
+          "fullRequest": "DocumentTypeRequest",
+          "upstreamSha256": "300c6289187a7b5f37f57412dcaaae5a59b31ec0811e92a960e835c5fcbe6813",
+          "members": [
+            "category",
+            "description",
+            "detection_technique",
+            "l1_category_id",
+            "l2_category_id",
+            "name",
+            "original_file_name"
+          ]
+        }
+      },
+      "unenforcedConstraints": [
+        {
+          "pointer": "#/components/schemas/EdmDatasetResponse/properties/active_fields",
+          "keyword": "uniqueItems",
+          "value": true
+        },
+        {
+          "pointer": "#/components/schemas/EdmDatasetResponse/properties/all_fields",
+          "keyword": "uniqueItems",
+          "value": true
+        },
+        {
+          "pointer": "#/components/schemas/MatchInfo/properties/edm_columns",
+          "keyword": "uniqueItems",
+          "value": true
+        }
+      ]
+    },
+    "dlp-v1": {
+      "orderedOneOf": [],
+      "replacements": [],
+      "patchRequests": {},
+      "unenforcedConstraints": []
+    },
+    "ai-gateway": {
+      "orderedOneOf": [],
+      "replacements": [],
+      "patchRequests": {},
+      "unenforcedConstraints": [
+        {
+          "pointer": "#/components/schemas/UpdateEgressAllowlistRequest",
+          "keyword": "anyOfRequired",
+          "value": [
+            [
+              "domain"
+            ],
+            [
+              "description"
+            ]
+          ]
+        },
+        {
+          "pointer": "#/components/schemas/UpdateEgressAllowlistRequest",
+          "keyword": "minProperties",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "historicalRoots": "Frozen roots, nodes and fixtures are byte-identical and keep 0.34.0 acceptance.",
+    "requests": "Vendor request and query roots reject undeclared members and out-of-vocabulary values before authentication.",
+    "responses": "Responses keep the shared tolerant policy: unknown fields and enum values are preserved; string formats, lengths and numeric bounds are not enforced on service data.",
+    "liveAcceptance": "Not established by generated contracts or local fixtures."
+  }
+}

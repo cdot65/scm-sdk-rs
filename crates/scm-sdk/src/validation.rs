@@ -939,6 +939,7 @@ impl<'a> Context<'a> {
                             node.get("checks")
                                 .and_then(Value::as_array)
                                 .ok_or_else(invalid)?,
+                            self.mode,
                         )?;
                         Ok(Some(self.clone_value(input.ok_or_else(invalid)?, depth)?))
                     }
@@ -1474,16 +1475,25 @@ fn rfc3339(value: &str) -> bool {
     second < 60 || (hour * 60 + minute - offset).rem_euclid(1440) == 1439
 }
 
-fn check_number(value: f64, checks: &[Value]) -> Result<()> {
+fn check_number(value: f64, checks: &[Value], mode: Mode) -> Result<()> {
     if !value.is_finite() {
         return Err(invalid());
     }
     for check in checks {
-        let valid = match check
+        let kind = check
             .get("kind")
             .and_then(Value::as_str)
-            .ok_or_else(invalid)?
+            .ok_or_else(invalid)?;
+        // Service numbers are data. A bound marked request-only still has its
+        // metadata validated, but never rejects a response.
+        if mode.is_response()
+            && matches!(kind, "min" | "max")
+            && check.get("requestOnly") == Some(&Value::Bool(true))
         {
+            check["value"].as_f64().ok_or_else(invalid)?;
+            continue;
+        }
+        let valid = match kind {
             "int" => value.fract() == 0.0,
             "finite" => value.is_finite(),
             "min" => {

@@ -105,6 +105,15 @@ impl RawRequest {
     pub fn json_value(self, value: &serde_json::Value, limit: usize) -> Result<Self> {
         self.json(value, limit)
     }
+    /// Method, base path and appended segments, for route-scoped query defaults.
+    #[cfg(feature = "gateway")]
+    pub(crate) fn route(&self) -> (&Method, &str, &[String]) {
+        (&self.method, &self.path, &self.segments)
+    }
+    #[cfg(feature = "gateway")]
+    pub(crate) fn has_query(&self, key: &str) -> bool {
+        self.query.iter().any(|(name, _)| name == key)
+    }
     pub(crate) fn named(mut self, name: &'static str) -> Self {
         self.name = name;
         self

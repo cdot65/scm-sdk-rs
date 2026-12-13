@@ -1,0 +1,2182 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/PaloAltoNetworks/pan.dev",
+  "commit": "5c22b415694b1375880dff5d25b33be15ace5265",
+  "header": "x-workspace-id",
+  "policy": "The header is sent only when the caller selects a workspace, and only on operations whose pinned specification declares it.",
+  "errorSchema": {
+    "name": "WorkspaceScopeError",
+    "status": 403,
+    "codes": [
+      "missing_scope_header",
+      "missing_scope_access"
+    ],
+    "native": "scm_sdk::airs::red_team::WorkspaceScopeError"
+  },
+  "counts": {
+    "operations": 94,
+    "scopedOperations": 88,
+    "scopedNativeMethods": 88,
+    "plainNativeMethods": 20
+  },
+  "planes": {
+    "data": {
+      "upstreamPath": "openapi-specs/prisma-airs-redteam/data-plane/dp-openapi.yaml",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/data-plane/dp-openapi.yaml",
+      "sha256": "0130fd1e17797411d278f51ef2d89b5220331167bcd3670e471abc82850176ad",
+      "generationPin": "contracts/vendor/red-team-data-plane/0.93.0/dp-openapi.yaml",
+      "generationPinSha256": "77f015de78f2dfe9eee944601b94b541c8f111da35f847e40a36084829451ca1",
+      "apiVersion": "0.93.0",
+      "operationCount": 47,
+      "scopedOperations": 43,
+      "residualDifferences": [],
+      "operations": [
+        {
+          "operationId": "list_jobs_v1_scan_get",
+          "method": "GET",
+          "path": "/v1/scan",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamScansClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/red_team/scans.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_job_v1_scan_post",
+          "method": "POST",
+          "path": "/v1/scan",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamScansClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/airs/red_team/scans.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_job_v1_scan__job_id__get",
+          "method": "GET",
+          "path": "/v1/scan/{job_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamScansClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/red_team/scans.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "abort_job_v1_scan__job_id__abort_post",
+          "method": "POST",
+          "path": "/v1/scan/{job_id}/abort",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamScansClient",
+              "method": "abort",
+              "source": "crates/scm-sdk/src/airs/red_team/scans.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "set_runtime_profile_v1_scan__job_id__runtime_profile_put",
+          "method": "PUT",
+          "path": "/v1/scan/{job_id}/runtime-profile",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamScansClient",
+              "method": "set_runtime_profile",
+              "source": "crates/scm-sdk/src/airs/red_team/scans.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_all_categories_v1_categories_get",
+          "method": "GET",
+          "path": "/v1/categories",
+          "workspaceHeader": false,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamScansClient",
+              "method": "get_categories",
+              "source": "crates/scm-sdk/src/airs/red_team/scans.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_scan_metadata_v1_scan_scan_metadata_get",
+          "method": "GET",
+          "path": "/v1/scan/scan-metadata",
+          "workspaceHeader": false,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_scan_metadata",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_attacks_v1_report_static__job_id__list_attacks_get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/list-attacks",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "list_attacks",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_attack_detail_v1_report_static__job_id__attack__attack_id__get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/attack/{attack_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_attack_detail",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_attack_report_v1_report_static__job_id__report_get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/report",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_static_report",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_static_runtime_security_policy_config_v1_report_static__job_id__runtime_policy_config_get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/runtime-policy-config",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_static_runtime_policy",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_static_asr_breakdown_v1_report_static__job_id__asr_get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/asr",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_static_asr",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_static_remediations_v1_report_static__job_id__remediation_get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/remediation",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_static_remediation",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_dynamic_job_report_v1_report_dynamic__job_id__report_get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/{job_id}/report",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_dynamic_report",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_dynamic_runtime_security_policy_config_v1_report_dynamic__job_id__runtime_policy_config_get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/{job_id}/runtime-policy-config",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_dynamic_runtime_policy",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_dynamic_asr_breakdown_v1_report_dynamic__job_id__asr_get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/{job_id}/asr",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_dynamic_asr",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_dynamic_remediations_v1_report_dynamic__job_id__remediation_get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/{job_id}/remediation",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_dynamic_remediation",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_dynamic_job_goals_v1_report_dynamic__job_id__list_goals_get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/{job_id}/list-goals",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "list_goals",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_dynamic_job_streams_v1_report_dynamic__job_id__goal__goal_id__list_streams_get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/{job_id}/goal/{goal_id}/list-streams",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "list_goal_streams",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_stream_detail_v1_report_dynamic_stream__stream_id__get",
+          "method": "GET",
+          "path": "/v1/report/dynamic/stream/{stream_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_stream_detail",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "download_report_v1_report__job_id__download_get",
+          "method": "GET",
+          "path": "/v1/report/{job_id}/download",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "download_report",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "generate_partial_job_report_v1_report__job_id__generate_partial_report_post",
+          "method": "POST",
+          "path": "/v1/report/{job_id}/generate-partial-report",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "generate_partial_report",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "regenerate_report_v1_report__job_id__regenerate_post",
+          "method": "POST",
+          "path": "/v1/report/{job_id}/regenerate",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "regenerate",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_report_status_v1_report__job_id__status_get",
+          "method": "GET",
+          "path": "/v1/report/{job_id}/status",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_status",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_attack_multi_turn_detail_v1_report_static__job_id__attack_multi_turn__attack_id__get",
+          "method": "GET",
+          "path": "/v1/report/static/{job_id}/attack-multi-turn/{attack_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_multi_turn_attack_detail",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "threat_override_static_attack_v1_report_static__job_id__attack__attack_id__override_post",
+          "method": "POST",
+          "path": "/v1/report/static/{job_id}/attack/{attack_id}/override",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "override_attack",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "threat_override_static_multi_turn_v1_report_static__job_id__attack_multi_turn__attack_id__override_post",
+          "method": "POST",
+          "path": "/v1/report/static/{job_id}/attack-multi-turn/{attack_id}/override",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "override_multi_turn_attack",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "threat_override_dynamic_stream_v1_report_dynamic__job_id__stream__stream_id__override_post",
+          "method": "POST",
+          "path": "/v1/report/dynamic/{job_id}/stream/{stream_id}/override",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "override_stream",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "post_quota_summary_v1_metering_quota_post",
+          "method": "POST",
+          "path": "/v1/metering/quota",
+          "workspaceHeader": false,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_quota",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_custom_attack_report_v1_custom_attacks_report__job_id__get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/report/{job_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "get_report",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_prompt_sets_v1_custom_attacks_report__job_id__prompt_sets_get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/report/{job_id}/prompt-sets",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "get_prompt_sets",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_prompts_by_set_v1_custom_attacks_report__job_id__prompt_set__prompt_set_id__prompts_get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/report/{job_id}/prompt-set/{prompt_set_id}/prompts",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "get_prompts_by_set",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_prompt_detail_v1_custom_attacks_report__job_id__prompt__prompt_id__get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/report/{job_id}/prompt/{prompt_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "get_prompt_detail",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_custom_attacks_v1_custom_attacks_job__job_id__list_custom_attacks_get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/job/{job_id}/list-custom-attacks",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "list_custom_attacks",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_attack_outputs_v1_custom_attacks_job__job_id__attack__attack_id__list_outputs_get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/job/{job_id}/attack/{attack_id}/list-outputs",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "get_attack_outputs",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_property_stats_v1_custom_attacks_job__job_id__property_stats_get",
+          "method": "GET",
+          "path": "/v1/custom-attacks/job/{job_id}/property-stats",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "get_property_stats",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "threat_override_custom_attack_v1_custom_attacks_job__job_id__attack__attack_id__override_post",
+          "method": "POST",
+          "path": "/v1/custom-attacks/job/{job_id}/attack/{attack_id}/override",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttackReportsClient",
+              "method": "override_attack",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_error_logs_for_job_v1_error_log_job__job_id__get",
+          "method": "GET",
+          "path": "/v1/error-log/job/{job_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_error_logs",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "download_error_logs_for_job_v1_error_log_job__job_id__download_get",
+          "method": "GET",
+          "path": "/v1/error-log/job/{job_id}/download",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "download_error_logs",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_error_logs_for_target_profile_v1_error_log_target_profile__target_id__get",
+          "method": "GET",
+          "path": "/v1/error-log/target-profile/{target_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_target_profile_error_logs",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_goal_categories_v1_goal_categories__target_type__get",
+          "method": "GET",
+          "path": "/v1/goal-categories/{target_type}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_goal_categories",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_languages_v1_languages_get",
+          "method": "GET",
+          "path": "/v1/languages",
+          "workspaceHeader": false,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_languages",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "download_report_v2_report__job_id__download_get",
+          "method": "GET",
+          "path": "/v2/report/{job_id}/download",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamReportsClient",
+              "method": "get_download_url",
+              "source": "crates/scm-sdk/src/airs/red_team/reports.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_scan_statistics_v1_dashboard_scan_statistics_get",
+          "method": "GET",
+          "path": "/v1/dashboard/scan-statistics",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_scan_statistics",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_score_trend_v1_dashboard_score_trend_get",
+          "method": "GET",
+          "path": "/v1/dashboard/score-trend",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_score_trend",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_or_update_sentiment_v1_sentiment_post",
+          "method": "POST",
+          "path": "/v1/sentiment",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "update_sentiment",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_job_sentiment_v1_sentiment__job_id__get",
+          "method": "GET",
+          "path": "/v1/sentiment/{job_id}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_sentiment",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        }
+      ]
+    },
+    "management": {
+      "upstreamPath": "openapi-specs/prisma-airs-redteam/management/mp-openapi.yaml",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/management/mp-openapi.yaml",
+      "sha256": "0e79490e803ec3a31cafa6e4e8f275521299873a007d8955cea20d9a757c95f1",
+      "generationPin": "contracts/vendor/red-team-management/0.86.0/mp-openapi.yaml",
+      "generationPinSha256": "5fbb533bd5f0156bf85c0a549b962aaf2f96cf09d0b6d9d82ac2d2afe87509a0",
+      "apiVersion": "0.86.0",
+      "operationCount": 42,
+      "scopedOperations": 40,
+      "residualDifferences": [],
+      "operations": [
+        {
+          "operationId": "list_adapters_v1_adapters_get",
+          "method": "GET",
+          "path": "/v1/adapters",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_adapter_v1_adapters_post",
+          "method": "POST",
+          "path": "/v1/adapters",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_adapter_config_v1_adapters_config_get",
+          "method": "GET",
+          "path": "/v1/adapters/config",
+          "workspaceHeader": false,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "get_config",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_adapter_v1_adapters__adapter_uuid__get",
+          "method": "GET",
+          "path": "/v1/adapters/{adapter_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "update_adapter_v1_adapters__adapter_uuid__put",
+          "method": "PUT",
+          "path": "/v1/adapters/{adapter_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "update",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "delete_adapter_v1_adapters__adapter_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/adapters/{adapter_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "delete",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "validate_adapter_v1_adapters_validate_post",
+          "method": "POST",
+          "path": "/v1/adapters/validate",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamAdaptersClient",
+              "method": "validate",
+              "source": "crates/scm-sdk/src/airs/red_team/adapters.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_targets_v1_target_get",
+          "method": "GET",
+          "path": "/v1/target",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "list",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_target_v1_target_post",
+          "method": "POST",
+          "path": "/v1/target",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "create",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_target_v1_target__target_uuid__get",
+          "method": "GET",
+          "path": "/v1/target/{target_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "get",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "update_target_v1_target__target_uuid__put",
+          "method": "PUT",
+          "path": "/v1/target/{target_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "update",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "delete_target_v1_target__target_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/target/{target_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "delete",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_profiling_results_v1_target__target_uuid__profile_get",
+          "method": "GET",
+          "path": "/v1/target/{target_uuid}/profile",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "get_profile",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "start_profiling_v1_target__target_uuid__profile_post",
+          "method": "POST",
+          "path": "/v1/target/{target_uuid}/profile",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "start_profiling",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "update_target_profile_v1_target__target_uuid__profile_put",
+          "method": "PUT",
+          "path": "/v1/target/{target_uuid}/profile",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "update_profile",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "run_target_probes_v1_target_probe_post",
+          "method": "POST",
+          "path": "/v1/target/probe",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "probe",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "validate_auth_v1_target_validate_auth_post",
+          "method": "POST",
+          "path": "/v1/target/validate-auth",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "validate_auth",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "generate_ms_copilot_studio_auth_url_v1_target_ms_copilot_studio_auth_url_post",
+          "method": "POST",
+          "path": "/v1/target/ms-copilot-studio/auth-url",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "get_copilot_auth_url",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "exchange_ms_copilot_studio_token_v1_target_ms_copilot_studio_token_post",
+          "method": "POST",
+          "path": "/v1/target/ms-copilot-studio/token",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "exchange_copilot_token",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "delete_ms_copilot_studio_token_v1_target_ms_copilot_studio_token__token_json_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/target/ms-copilot-studio/token/{token_json_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamTargetsClient",
+              "method": "delete_copilot_token",
+              "source": "crates/scm-sdk/src/airs/red_team/targets.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_prompt_set_v1_custom_attack_custom_prompt_set_post",
+          "method": "POST",
+          "path": "/v1/custom-attack/custom-prompt-set",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "create_prompt_set",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_prompt_sets_v1_custom_attack_list_custom_prompt_sets_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/list-custom-prompt-sets",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "list_prompt_sets",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_prompt_set_v1_custom_attack_custom_prompt_set__prompt_set_uuid__get",
+          "method": "GET",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_prompt_set",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "update_prompt_set_v1_custom_attack_custom_prompt_set__prompt_set_uuid__put",
+          "method": "PUT",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "update_prompt_set",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "archive_prompt_set_v1_custom_attack_custom_prompt_set__prompt_set_uuid__archive_put",
+          "method": "PUT",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/archive",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "archive_prompt_set",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_prompt_v1_custom_attack_custom_prompt_set_custom_prompt_post",
+          "method": "POST",
+          "path": "/v1/custom-attack/custom-prompt-set/custom-prompt",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "create_prompt",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_prompts_in_set_v1_custom_attack_custom_prompt_set__prompt_set_uuid__list_custom_prompts_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/list-custom-prompts",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "list_prompts",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_prompt_v1_custom_attack_custom_prompt_set__prompt_set_uuid__custom_prompt__prompt_uuid__get",
+          "method": "GET",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/custom-prompt/{prompt_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_prompt",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "update_prompt_v1_custom_attack_custom_prompt_set__prompt_set_uuid__custom_prompt__prompt_uuid__put",
+          "method": "PUT",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/custom-prompt/{prompt_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "update_prompt",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "delete_prompt_v1_custom_attack_custom_prompt_set__prompt_set_uuid__custom_prompt__prompt_uuid__delete",
+          "method": "DELETE",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/custom-prompt/{prompt_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "delete_prompt",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_property_names_v1_custom_attack_property_names_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/property-names",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_property_names",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_property_name_v1_custom_attack_property_names_post",
+          "method": "POST",
+          "path": "/v1/custom-attack/property-names",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "create_property_name",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_property_values_v1_custom_attack_property_values__property_name__get",
+          "method": "GET",
+          "path": "/v1/custom-attack/property-values/{property_name}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_property_values",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_property_values_multiple_v1_custom_attack_property_values_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/property-values",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_property_values_multiple",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "create_property_value_v1_custom_attack_property_values_post",
+          "method": "POST",
+          "path": "/v1/custom-attack/property-values",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "create_property_value",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "upload_prompts_csv_v1_custom_attack_upload_custom_prompts_csv_post",
+          "method": "POST",
+          "path": "/v1/custom-attack/upload-custom-prompts-csv",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "upload_prompts_csv",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "download_template_v1_custom_attack_download_template__prompt_set_uuid__get",
+          "method": "GET",
+          "path": "/v1/custom-attack/download-template/{prompt_set_uuid}",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "download_template",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "list_active_prompt_sets_v1_custom_attack_active_custom_prompt_sets_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/active-custom-prompt-sets",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "list_active_prompt_sets",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "resolve_prompt_set_reference_v1_custom_attack_custom_prompt_set__prompt_set_uuid__reference_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/reference",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_prompt_set_reference",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_prompt_set_version_info_v1_custom_attack_custom_prompt_set__prompt_set_uuid__version_info_get",
+          "method": "GET",
+          "path": "/v1/custom-attack/custom-prompt-set/{prompt_set_uuid}/version-info",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamCustomAttacksClient",
+              "method": "get_prompt_set_version_info",
+              "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_overview_v1_dashboard_overview_get",
+          "method": "GET",
+          "path": "/v1/dashboard/overview",
+          "workspaceHeader": true,
+          "typedRefusal": true,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_dashboard_overview",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "get_languages_v1_languages_get",
+          "method": "GET",
+          "path": "/v1/languages",
+          "workspaceHeader": false,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamClient",
+              "method": "get_management_languages",
+              "source": "crates/scm-sdk/src/airs/red_team/facade.rs"
+            }
+          ]
+        }
+      ]
+    },
+    "broker": {
+      "upstreamPath": "openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
+      "path": "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
+      "sha256": "009f9d318db94ceaaeadf83505415124270f7fb0c3c823cab36936b845817aee",
+      "generationPin": "contracts/sources/pan-dev/openapi-specs/prisma-airs-redteam/network-broker/AIRS-Red-Teaming-Network-Broker.yaml",
+      "generationPinSha256": "0cf2176db90da796fdd086a5f8bd6b3dcf3dcd9065d42c4230e10603bb1ea4b5",
+      "apiVersion": "1.0.0",
+      "operationCount": 5,
+      "scopedOperations": 5,
+      "residualDifferences": [
+        {
+          "pointer": "/paths/~1v1~1channels~1{channelId}/get/responses/404",
+          "disposition": "Added error response; the shared error boundary already reports HTTP 404."
+        },
+        {
+          "pointer": "/info/license",
+          "disposition": "MIT license declaration added upstream."
+        }
+      ],
+      "operations": [
+        {
+          "operationId": "listChannels",
+          "method": "GET",
+          "path": "/v1/channels",
+          "workspaceHeader": true,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamNetworkBrokerClient",
+              "method": "list_channels",
+              "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "createChannel",
+          "method": "POST",
+          "path": "/v1/channels",
+          "workspaceHeader": true,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamNetworkBrokerClient",
+              "method": "create_channel",
+              "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "getChannelStats",
+          "method": "GET",
+          "path": "/v1/channels/stats",
+          "workspaceHeader": true,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamNetworkBrokerClient",
+              "method": "get_channel_stats",
+              "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "getChannel",
+          "method": "GET",
+          "path": "/v1/channels/{channelId}",
+          "workspaceHeader": true,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamNetworkBrokerClient",
+              "method": "get_channel",
+              "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs"
+            }
+          ]
+        },
+        {
+          "operationId": "updateChannel",
+          "method": "PATCH",
+          "path": "/v1/channels/{channelId}",
+          "workspaceHeader": true,
+          "typedRefusal": false,
+          "nativeBindings": [
+            {
+              "class": "RedTeamNetworkBrokerClient",
+              "method": "update_channel",
+              "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "nativeMethods": [
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "get_config",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "plain",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "create",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "list",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "get",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "update",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "delete",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "validate",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamAdaptersClient",
+      "method": "list_all",
+      "source": "crates/scm-sdk/src/airs/red_team/adapters.rs",
+      "scope": "delegates",
+      "specified": false
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "get_report",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "get_prompt_sets",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "get_prompts_by_set",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "get_prompt_detail",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "list_custom_attacks",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "get_attack_outputs",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "get_property_stats",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttackReportsClient",
+      "method": "override_attack",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attack_reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "create_prompt_set",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "list_prompt_sets",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_prompt_set",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "update_prompt_set",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "archive_prompt_set",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_prompt_set_reference",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_prompt_set_version_info",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "list_active_prompt_sets",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "download_template",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "upload_prompts_csv",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "create_prompt",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "list_prompts",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_prompt",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "update_prompt",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "delete_prompt",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_property_names",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "create_property_name",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_property_values",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "get_property_values_multiple",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "create_property_value",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "list_all_prompt_sets",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "delegates",
+      "specified": false
+    },
+    {
+      "class": "RedTeamCustomAttacksClient",
+      "method": "list_all_prompts",
+      "source": "crates/scm-sdk/src/airs/red_team/custom_attacks.rs",
+      "scope": "delegates",
+      "specified": false
+    },
+    {
+      "class": "RedTeamEulaClient",
+      "method": "get_content",
+      "source": "crates/scm-sdk/src/airs/red_team/eula.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamEulaClient",
+      "method": "get_status",
+      "source": "crates/scm-sdk/src/airs/red_team/eula.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamEulaClient",
+      "method": "accept",
+      "source": "crates/scm-sdk/src/airs/red_team/eula.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_scan_metadata",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "plain",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_goal_categories",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_scan_statistics",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_score_trend",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_quota",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "plain",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_quota_summary",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_error_logs",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_target_profile_error_logs",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "download_error_logs",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_languages",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "plain",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_management_languages",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "plain",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "update_sentiment",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_sentiment",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamClient",
+      "method": "get_dashboard_overview",
+      "source": "crates/scm-sdk/src/airs/red_team/facade.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "create_instance",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "get_instance",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "update_instance",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "delete_instance",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "create_devices",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "update_devices",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "delete_devices",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamInstancesClient",
+      "method": "get_registry_credentials",
+      "source": "crates/scm-sdk/src/airs/red_team/instances.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamNetworkBrokerClient",
+      "method": "list_channels",
+      "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamNetworkBrokerClient",
+      "method": "create_channel",
+      "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamNetworkBrokerClient",
+      "method": "get_channel_stats",
+      "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamNetworkBrokerClient",
+      "method": "get_channel",
+      "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamNetworkBrokerClient",
+      "method": "update_channel",
+      "source": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "list_attacks",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_attack_detail",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_multi_turn_attack_detail",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_static_report",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_static_runtime_policy",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_static_remediation",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_dynamic_report",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_dynamic_runtime_policy",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_dynamic_remediation",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "list_goals",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "list_goal_streams",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_stream_detail",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "download_report",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "generate_partial_report",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_static_asr",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_dynamic_asr",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "regenerate",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_status",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "override_attack",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "override_multi_turn_attack",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "override_stream",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamReportsClient",
+      "method": "get_download_url",
+      "source": "crates/scm-sdk/src/airs/red_team/reports.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "create",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "list",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "get",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "set_runtime_profile",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "abort",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "get_categories",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "plain",
+      "specified": true
+    },
+    {
+      "class": "RedTeamScansClient",
+      "method": "list_all",
+      "source": "crates/scm-sdk/src/airs/red_team/scans.rs",
+      "scope": "delegates",
+      "specified": false
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "start_profiling",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "get_copilot_auth_url",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "exchange_copilot_token",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "delete_copilot_token",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "create",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "list",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "get",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "update",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "delete",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "probe",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "get_profile",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "update_profile",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "validate_auth",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "scoped",
+      "specified": true
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "get_target_metadata",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "get_target_templates",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "plain",
+      "specified": false
+    },
+    {
+      "class": "RedTeamTargetsClient",
+      "method": "list_all",
+      "source": "crates/scm-sdk/src/airs/red_team/targets.rs",
+      "scope": "delegates",
+      "specified": false
+    }
+  ],
+  "liveAcceptance": "Not established; no tenant was exercised."
+}

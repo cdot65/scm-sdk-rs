@@ -4,9 +4,9 @@ This is the independent `goshawks.io/scm-sdk-rs` source preparation. Shared CI,
 private-material admission and new-fleet readiness remain pending; see
 [verification status](docs/verification-status.json). Historical review/registry
 links below preserve original outcomes and do not claim destination acceptance.
-The source reset itself published no release. The current source prepares
-0.2.6 with structured validation diagnostics; publication requires verification
-of the new registry artifact. Existing consumers retain their released pins until
+The source reset itself published no release. 0.2.6 is the latest published
+release. The current source prepares 0.3.0 with the December 2026 specification
+adoption; publication requires verification of the new registry artifact. Existing consumers retain their released pins until
 deliberately upgraded, including desktop =0.2.4.
 
 
@@ -27,8 +27,12 @@ at least 46/50, with each category at least 8/10. The five-attempt exception and
 recorded deficiencies follow the maintainer’s review policy. [Phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json) records the
 accepted reviews and exact source evidence.
 
-Crate version: **0.2.6**, adding optional, value-free validation diagnostics
-([error API](docs/ERRORS.md)). It retains the 0.2.5 Portkey MCP tags update: typed MCP integration
+Crate version: **0.3.0**, adding the
+[December 2026 specification adoption](docs/spec-adoption-2026-12-plan.md): 70 operations
+across Model Security, DLP and the official AI Gateway specification, and workspace
+selection for Red Team and Gateway ([release qualification](docs/releases/0.3.0/README.md)).
+It retains the 0.2.6 optional, value-free validation diagnostics
+([error API](docs/ERRORS.md)) and the 0.2.5 Portkey MCP tags update: typed MCP integration
 and server `tags`, tags list filters and `list_with_options` from `Portkey-AI/openapi`
 `8e5da0e` ([MCP tags](docs/GATEWAY_CONTROL.md#portkey-mcp-tags-8e5da0e)), and retains the
 TypeScript 0.35.0 directional-profile update from 0.2.4.
@@ -40,6 +44,12 @@ It retains five experimental
 [Red Team dataplane 0.93.0 coverage](docs/RED_TEAM.md): **47 operations**, including
 11 new calls, with a separately pinned vendor ledger. See the
 [migration notes](CHANGELOG.md) before adopting the stricter query contract.
+
+0.3.0 adds the [December 2026 specification adoption](docs/spec-adoption-2026-12-plan.md):
+Model Security supply chain scans, groups and overrides, Red Team and Gateway
+workspace selection, eight DLP families, and the official AI Gateway egress
+allowlist, Messages, Decisions and Workspace Service. See the [changelog](CHANGELOG.md).
+These contracts have no live acceptance yet.
 
 Directional profiles add `ContentTypeConfiguration` and
 `ContentTypeConfigurations`; see the [directional-profile guide](https://github.com/cdot65/scm-sdk-rs/blob/v0.2.4/docs/DIRECTIONAL_PROFILES.md).
@@ -72,12 +82,12 @@ and remains live-unverified. Existing 0.2.0 APIs and G10 behavior are retained.
 
 ## Start here
 
-After the 0.2.6 registry artifact verifies, pin that release using the shorter
+After the 0.3.0 registry artifact verifies, pin that release using the shorter
 dependency alias. If publication is unverified, retain your existing released pin:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.2.6" }
+scm = { package = "scm-sdk", version = "=0.3.0" }
 ```
 
 The alias exposes `scm::airs::scan`, `scm::airs::management`, and the other product

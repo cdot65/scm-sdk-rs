@@ -9,7 +9,7 @@
     "sourceBindings": [
       {
         "path": "contracts/red-team-management-model-overlay.json",
-        "sha256": "b1cd2ccc8f6d2a4c6608ea447d191f34416357ba317e4014eb9c914e12dcff98"
+        "sha256": "5dd3e899d91f57cfc5762fed16ef4f86aeab83b6b228c74e5615b082d29c9edb"
       },
       {
         "path": "contracts/red-team-management-union-extensions.json",
@@ -17,7 +17,7 @@
       },
       {
         "path": "crates/scm-sdk/src/airs/red_team/targets.rs",
-        "sha256": "8fe737f5bef62806d2287b53deb4d1cdd762f672ff2a9479de4ff5b3821efdbf"
+        "sha256": "fd0e1c27fc07b5a53a36e7c26cf5abc0e5852bb5421f084cc4e3b778b48db562"
       },
       {
         "path": "crates/scm-sdk/examples/red_team_management.rs",

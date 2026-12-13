@@ -21,8 +21,8 @@ This 0.2.4 delivery snapshot describes the resolved root and native-probe lockfi
 | `aws-lc-rs` | 1.18.2, optional direct native WS | 1.71.0 | ISC AND (Apache-2.0 OR ISC) |
 | `rustls` | 0.23.46, optional direct native WS | 1.71 | Apache-2.0 OR ISC OR MIT |
 | `rustls-native-certs` | 0.8.5, optional direct native WS | 1.71 | Apache-2.0 OR ISC OR MIT |
-| `serde` | 1.0.229 | 1.56 | MIT OR Apache-2.0 |
-| `serde_json` | 1.0.154 | 1.71 | MIT OR Apache-2.0 |
+| `serde` | 1.0.230 | 1.71 | MIT OR Apache-2.0 |
+| `serde_json` | 1.0.157 | 1.71 | MIT OR Apache-2.0 |
 | `sha2` | 0.10.9 | Unspecified | MIT OR Apache-2.0 |
 | `tokio` | 1.53.3 | 1.71 | MIT |
 | `tokio-rustls` | 0.26.6, optional native WS | 1.71 | MIT OR Apache-2.0 |
@@ -30,7 +30,7 @@ This 0.2.4 delivery snapshot describes the resolved root and native-probe lockfi
 | `tokio-util` | 0.7.20 | 1.85 | MIT |
 | `tracing` | 0.1.44, optional direct SDK instrumentation | 1.65.0 | MIT |
 | `time` | 0.3.55 | 1.88 | MIT OR Apache-2.0 |
-| `url` | 2.5.8 | 1.63 | MIT OR Apache-2.0 |
+| `url` | 2.5.9 | 1.63 | MIT OR Apache-2.0 |
 | `zeroize` | 1.9.1 | 1.85 | Apache-2.0 OR MIT |
 | `flate2`, test dependency | 1.1.10 | 1.67.0 | MIT OR Apache-2.0 |
 
@@ -87,7 +87,25 @@ Project-owned code is Apache-2.0. The crate carries copies of the repository `LI
 
 The frozen TypeScript source is separately licensed Apache-2.0 at commit `4a80dbdb3dc14365e1c25d838ac0bd139485d48c`. Source hashes, original notices, permitted specification inputs, corrections, and fixture provenance are retained in `contracts/manifest.json`. Generated/native adaptations retain the applicable attribution. Product names do not imply a Palo Alto Networks endorsement.
 
-The official PANW Gateway specification is not bundled or used for generation while its redistribution license remains unresolved. The dated evidence and historical licensed specification records are recorded by the provenance ledger. Development-only TypeScript tooling and specification fixtures are outside the crate's package include list. Cargo dependencies retain their own licenses and notices; license expressions above report package metadata and do not replace inspection of bundled source notices.
+Until 0.3.0 the official PANW Gateway specification was not bundled or used for generation because its redistribution license was unresolved. The owner authorized its use on 2026-12-12; the pinned copy and that authorization are recorded in `contracts/vendor/panw-ai-gateway/22c32c3/`, and it remains outside the published crate. The dated evidence and historical licensed specification records are recorded by the provenance ledger. Development-only TypeScript tooling and specification fixtures are outside the crate's package include list. Cargo dependencies retain their own licenses and notices; license expressions above report package metadata and do not replace inspection of bundled source notices.
+
+## 0.3.0 advisory update
+
+On 2026-12-13 the 0.3.0 release preparation audited both lockfiles with
+cargo-audit 0.22.2 against the current RustSec database. The locks inherited
+from 0.2.6 failed: `serde_json` 1.0.154 (RUSTSEC-2026-0649, -0650 and -0659),
+`url` 2.5.8 (RUSTSEC-2026-0592), and yanked `serde`, `serde_core` and
+`serde_derive` 1.0.229 and `pin-project-lite` 0.2.17. All were reported after
+0.2.6 was published.
+
+Both lockfiles now resolve `serde_json` 1.0.157, `url` 2.5.9 (with
+`form_urlencoded` 1.2.3), `serde` 1.0.230 and `pin-project-lite` 0.2.19, and
+both audits pass with warnings denied. The crate's minimum requirements rise to
+`serde_json` 1.0.157 and `url` 2.5.9 so a consumer cannot resolve an affected
+version. No other package moved. The table above reflects these four changes;
+its other rows remain the 2026-10-22 snapshot. `scripts/check-dependencies.py`
+then passed for these locks with the pinned cargo-audit 0.22.2 and cargo-deny
+0.20.2; the receipt is `docs/releases/0.3.0/dependency-policy.json`.
 
 ## Automated advisory, license and source policy
 

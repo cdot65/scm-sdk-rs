@@ -48,3 +48,30 @@ All 14 mutation methods have no automatic replay. Transport failure or decode fa
 `crates/scm-sdk/tests/model_security_contracts.rs` independently authors literal endpoint, method, ordered query, header, JSON-body, and response fixtures from frozen Model Security source and schemas. Its 17 tests invoke every baseline method and cover every mutation's uncertain no-replay result, all query fields, endpoint/header isolation, pre-authentication rejection, capped-total and opaque-token resumes, collection bounds, shared deadlines, and cancellation with buffered rows.
 
 `contracts/native-operation-mappings/model-security.json` binds each baseline method to its concrete native method and named tests. These are offline contract checks. Live acceptance remains unverified and is recorded separately. The frozen Model Security family has no CSV, multipart, or binary transport operations; those Phase 5 contracts belong to Red Team.
+
+## Supply Chain Security (pan.dev 5c22b41)
+
+The pinned data and management specifications at `PaloAltoNetworks/pan.dev` `5c22b41` add 21 operations. They validate against `vendor:model-security-dp:5c22b41:` and `vendor:model-security-mgmt:5c22b41:` roots and return the exact current models under `airs::model_security::models::data_plane` and `models::management`.
+
+| Client (facade accessor) | Methods | Plane and routes |
+| --- | --- | --- |
+| `ModelSecurityArtifactScansClient` (`artifact_scans`) | `list`, `create`, `lookup`, `create_upload_url`, `get`, `list_evaluations`, `list_violations`, plus `pages` and `list_all` | Data: `/v1/artifact-scans` |
+| `ModelSecurityArtifactsClient` (`artifacts`) | `list`, `get`, plus `pages` and `list_all` | Data: `/v1/artifacts` |
+| `ModelSecuritySupplyChainGroupsClient` (`supply_chain_security_groups`) | `list`, `create`, `get`, `update` (PATCH), `delete`, `list_rule_instances`, `update_rule_instances` (bulk PATCH), `get_rule_instance`, plus `pages`, `list_all` and `rule_instance_pages` | Management: `/v1/supply-chain-security-groups` |
+| `ModelSecurityArtifactOverridesClient` (`artifact_overrides`) | `list`, `create`, `get`, `delete`, plus `pages` and `list_all` | Management: `/v1/artifact-overrides` |
+
+- Queries are checked against the operation's pinned contract before authentication: undeclared keys, values outside a declared vocabulary, malformed UUIDs and out-of-range numbers are rejected locally.
+- `ArtifactListOptions::new(artifact_type)` carries the query the service requires.
+- `create_upload_url` returns an upload location as data. The SDK never uploads to it or follows it.
+- A list whose `count_capped` is true does not use its reported total to end a walk.
+- Responses keep the shared tolerant policy. Open vocabularies such as `Channel`, `SourceType` and `EvalOutcome` are open enums: an unfamiliar value is `Unknown(String)`.
+
+### Changes to existing models and requests
+
+- **Rule responses decode without three formerly required fields.** Upstream no longer requires `editable_fields`, `constant_values` and `default_values` on a security rule. 0.2.6 failed to decode a rule, a rule list or a rule instance when one was absent. The field types are unchanged; an absent field decodes as its empty value, so an absent field and an explicitly empty one are not distinguished on these three fields. Request-mode validation still requires them, and the frozen `ModelSecurityRuleResponseSchema` root is unchanged.
+- **New typed views.** `ScanBaseResponse` gains `channel`, `model_uuid`, `supply_chain_security_group_uuid` and `supply_chain_security_group_name`; `RuleEvaluationResponse` gains `analysis_type`; `ModelSecurityRuleResponse` gains `analysis_type` and `artifact_type`; `CustomRuleResponse`, `CustomRuleListItem` and `ModelSecurityGroupResponse` gain `artifact_type`. Each is optional, and a value that does not fit the typed view stays in `extensions`.
+- **`CustomRuleCreateRequest.artifact_type`** is accepted and validated through a versioned clone of the frozen request root.
+- **New list filters:** `model_uuid` and `supply_chain_security_group_uuid` on scan lists; `artifact_type` on security-rule and custom-rule lists.
+- `SKIPPED` is a current evaluation result. `RuleEvaluationResponse.result` is a string and carries it unchanged; the frozen `RuleEvaluationResult` constant keeps its 0.34.0 values, and `models::data_plane::RuleEvaluationResult` names the current ones.
+
+None of these contracts has been exercised against a live tenant.

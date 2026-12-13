@@ -1,6 +1,22 @@
 use super::{common, models::*};
-use crate::{Client, Error, ErrorKind, RawRequest, RequestOptions, Result};
+use crate::{Client, Error, ErrorKind, RawRequest, RequestOptions, Result, vendor_contract::Pairs};
 use http::Method;
+
+/// Filters for integration listing, from the official specification.
+/// Omitted values are not sent.
+#[derive(Clone, Default)]
+#[non_exhaustive]
+pub struct GatewayIntegrationsListOptions {
+    pub current_page: Option<u64>,
+    pub page_size: Option<u32>,
+    pub workspace_id: Option<String>,
+    /// `workspace`, `organisation` or `all`.
+    pub r#type: Option<String>,
+    /// A JSON object of string values, for example from
+    /// [`mcp_tags_filter`](super::mcp_tags_filter).
+    pub tags: Option<String>,
+}
+crate::redaction::redacted_debug!(GatewayIntegrationsListOptions);
 
 #[derive(Clone, Debug)]
 pub struct AIGatewayIntegrationsClient {
@@ -16,6 +32,33 @@ impl AIGatewayIntegrationsClient {
         self.client
             .send_contract(
                 RawRequest::read("/integrations").named("airs.gateway.integrations.list"),
+                "ListIntegrationsResponseSchema",
+                options,
+            )
+            .await
+    }
+    /// List integrations with the official query contract: `current_page`,
+    /// `page_size`, `workspace_id`, `type` and a JSON-object `tags` filter. All
+    /// inputs are checked before authentication. [`Self::list`] is unchanged.
+    pub async fn list_with_options(
+        &self,
+        query: &GatewayIntegrationsListOptions,
+        options: Option<&RequestOptions>,
+    ) -> Result<ListIntegrationsResponse> {
+        if let Some(tags) = &query.tags {
+            super::mcp_tags::validate_mcp_tags_filter(tags)?;
+        }
+        let mut pairs = Pairs::new();
+        pairs.number("current_page", query.current_page)?;
+        pairs.number("page_size", query.page_size.map(u64::from))?;
+        pairs.text("workspace_id", query.workspace_id.as_deref())?;
+        pairs.text("type", query.r#type.as_deref())?;
+        pairs.text("tags", query.tags.as_deref())?;
+        self.client
+            .send_contract(
+                RawRequest::read("/integrations")
+                    .query(common::official_query("listIntegrations", pairs.finish())?)
+                    .named("airs.gateway.integrations.list_with_options"),
                 "ListIntegrationsResponseSchema",
                 options,
             )
@@ -47,7 +90,7 @@ impl AIGatewayIntegrationsClient {
                 RawRequest::new(Method::POST, "/integrations")
                     .named("airs.gateway.integrations.create"),
                 body,
-                "GatewayIntegrationCreateRequestSchema",
+                "adopted:2026-12:GatewayIntegrationCreateRequestSchema",
                 "GatewayWriteResponseSchema",
                 options,
             )
@@ -66,7 +109,7 @@ impl AIGatewayIntegrationsClient {
                     .segment(id)?
                     .named("airs.gateway.integrations.update"),
                 body,
-                "GatewayIntegrationUpdateRequestSchema",
+                "adopted:2026-12:GatewayIntegrationUpdateRequestSchema",
                 "GatewayWriteResponseSchema",
                 options,
             )

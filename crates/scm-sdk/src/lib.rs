@@ -33,6 +33,9 @@ pub mod shared;
 #[cfg(any(feature = "dlp", feature = "red-team", feature = "gateway"))]
 mod multipart;
 
+#[cfg(any(feature = "dlp", feature = "gateway", feature = "model-security"))]
+mod vendor_contract;
+
 mod json_decode;
 mod observability;
 mod redaction;

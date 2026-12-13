@@ -6,6 +6,16 @@ pub use crate::realtime::{
 };
 pub mod models {
     pub use crate::models::gateway::*;
+    /// Schemas of the official Prisma AIRS AI Gateway specification for the
+    /// operations added after the 0.34.0 baseline.
+    pub use crate::models::gateway_official as official;
+}
+/// Root of one pinned official operation contract (`query`, `body` or `response`).
+#[cfg(feature = "gateway")]
+macro_rules! official_root {
+    ($operation:literal, $part:literal) => {
+        concat!("vendor:ai-gateway:22c32c3:", $operation, ":", $part)
+    };
 }
 #[cfg(feature = "gateway")]
 mod admin_guardrails;
@@ -19,6 +29,8 @@ mod common;
 mod configs;
 #[cfg(feature = "gateway")]
 mod deployments;
+#[cfg(feature = "gateway")]
+mod egress_allowlist;
 #[cfg(feature = "gateway")]
 mod guardrails;
 #[cfg(feature = "gateway")]
@@ -54,6 +66,8 @@ mod telemetry;
 #[cfg(feature = "gateway")]
 mod usage_limits;
 #[cfg(feature = "gateway")]
+mod workspace_service;
+#[cfg(feature = "gateway")]
 mod workspaces;
 #[cfg(feature = "gateway")]
 pub use crate::routing::{GatewayRouting, RuntimeReplay};
@@ -72,6 +86,8 @@ pub use common::{
 pub use configs::*;
 #[cfg(feature = "gateway")]
 pub use deployments::*;
+#[cfg(feature = "gateway")]
+pub use egress_allowlist::*;
 #[cfg(feature = "gateway")]
 pub use guardrails::*;
 #[cfg(feature = "gateway")]
@@ -107,6 +123,8 @@ pub use telemetry::*;
 #[cfg(feature = "gateway")]
 pub use usage_limits::*;
 #[cfg(feature = "gateway")]
+pub use workspace_service::*;
+#[cfg(feature = "gateway")]
 pub use workspaces::*;
 #[cfg(feature = "gateway")]
 #[derive(Clone, Debug)]
@@ -116,6 +134,7 @@ pub struct AIGatewayClient {
     admin: crate::Client,
     iam: crate::shared::iam::IamScopesClient,
     runtime: Option<RuntimeClient>,
+    workspace: Option<common::WorkspaceId>,
 }
 #[cfg(feature = "gateway")]
 impl AIGatewayClient {
@@ -149,7 +168,42 @@ impl AIGatewayClient {
             admin,
             iam,
             runtime: None,
+            workspace: None,
         })
+    }
+    /// Select the workspace for control-plane resource clients created from this facade.
+    ///
+    /// The official specification requires a `workspace_id` query parameter on
+    /// control-plane operations for configs, guardrails, MCP servers, providers
+    /// and rate and usage limits. After a selection those requests carry it,
+    /// unless the call supplies its own `workspace_id`. Without a selection
+    /// requests are sent exactly as before. The identifier is a workspace UUID.
+    ///
+    /// ```no_run
+    /// use scm_sdk::{Result, airs::gateway::AIGatewayClient};
+    /// async fn guardrail(gateway: &AIGatewayClient, workspace_id: &str, id: &str) -> Result<()> {
+    ///     let scoped = gateway.with_workspace(workspace_id)?;
+    ///     let _guardrail = scoped.guardrails().get(id, None).await?;
+    ///     Ok(())
+    /// }
+    /// ```
+    pub fn with_workspace(&self, workspace_id: &str) -> crate::Result<Self> {
+        let mut scoped = self.clone();
+        scoped.workspace = Some(common::WorkspaceId::new(workspace_id)?);
+        Ok(scoped)
+    }
+    /// Stop adding a workspace to control-plane requests.
+    pub fn without_workspace(&self) -> Self {
+        let mut plain = self.clone();
+        plain.workspace = None;
+        plain
+    }
+    /// The selected workspace, if any.
+    pub fn workspace_id(&self) -> Option<&str> {
+        self.workspace.as_ref().map(common::WorkspaceId::as_str)
+    }
+    fn scoped(&self) -> common::Scoped {
+        common::Scoped::with_workspace(self.data.clone(), self.workspace.clone())
     }
     /// Borrow the OAuth data-plane client and its shared session.
     pub fn client(&self) -> &crate::Client {
@@ -184,7 +238,7 @@ impl AIGatewayClient {
     }
     pub fn guardrails(&self) -> AIGatewayGuardrailsClient {
         AIGatewayGuardrailsClient {
-            client: self.data.clone(),
+            client: self.scoped(),
             admin: Some(self.admin.clone()),
         }
     }
@@ -195,7 +249,7 @@ impl AIGatewayClient {
     }
     pub fn configs(&self) -> AIGatewayConfigsClient {
         AIGatewayConfigsClient {
-            client: self.data.clone(),
+            client: self.scoped(),
         }
     }
     pub fn deployments(&self) -> AIGatewayDeploymentsClient {
@@ -210,12 +264,12 @@ impl AIGatewayClient {
     }
     pub fn providers(&self) -> AIGatewayProvidersClient {
         AIGatewayProvidersClient {
-            client: self.data.clone(),
+            client: self.scoped(),
         }
     }
     pub fn rate_limits(&self) -> AIGatewayRateLimitsClient {
         AIGatewayRateLimitsClient {
-            client: self.data.clone(),
+            client: self.scoped(),
         }
     }
     pub fn log_exports(&self) -> AIGatewayLogExportsClient {
@@ -235,7 +289,7 @@ impl AIGatewayClient {
     }
     pub fn mcp_servers(&self) -> AIGatewayMcpServersClient {
         AIGatewayMcpServersClient {
-            client: self.data.clone(),
+            client: self.scoped(),
         }
     }
     pub fn mcp_integrations(&self) -> AIGatewayMcpIntegrationsClient {
@@ -250,7 +304,7 @@ impl AIGatewayClient {
     }
     pub fn usage_limits(&self) -> AIGatewayUsageLimitsClient {
         AIGatewayUsageLimitsClient {
-            client: self.data.clone(),
+            client: self.scoped(),
         }
     }
     pub fn secret_references(&self) -> AIGatewaySecretReferencesClient {
@@ -262,6 +316,22 @@ impl AIGatewayClient {
         AIGatewayPluginsClient {
             client: self.admin.clone(),
         }
+    }
+    /// Access the organisation egress allowlist on the admin plane.
+    pub fn egress_allowlist(&self) -> AIGatewayEgressAllowlistClient {
+        AIGatewayEgressAllowlistClient {
+            client: self.admin.clone(),
+        }
+    }
+    /// Reach the Workspace Service at its own explicitly admitted endpoint.
+    ///
+    /// The client's destination policy must admit `endpoint`. The same OAuth
+    /// identity is used; the tenant routing header is not sent.
+    pub fn workspace_service(
+        &self,
+        endpoint: crate::Endpoint,
+    ) -> crate::Result<WorkspaceServiceClient> {
+        WorkspaceServiceClient::new(self.data.with_endpoint(endpoint)?)
     }
     pub fn audit_logs(&self) -> AIGatewayAuditLogsClient {
         AIGatewayAuditLogsClient {

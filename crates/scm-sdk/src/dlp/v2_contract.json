@@ -1,0 +1,95 @@
+{
+  "deleteIncidentNotes": {
+    "queryKinds": {
+      "region": "string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:deleteIncidentNotes:query"
+  },
+  "getAllIncidentsV2": {
+    "queryKinds": {
+      "ascending": "boolean",
+      "channel": "string",
+      "end_time": "string",
+      "file_shas": "string",
+      "page_number": "integer",
+      "page_size": "integer",
+      "region": "string",
+      "report_ids": "array:string",
+      "sort_by": "string",
+      "start_time": "string",
+      "user_ids": "array:string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:getAllIncidentsV2:query"
+  },
+  "getIncident": {
+    "queryKinds": {
+      "region": "string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:getIncident:query"
+  },
+  "getOcrEnablement": {
+    "queryKinds": {
+      "target-service-name": "string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:getOcrEnablement:query"
+  },
+  "getReport": {
+    "queryKinds": {
+      "fetchSnippets": "boolean"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:getReport:query"
+  },
+  "listDocumentTypes": {
+    "queryKinds": {
+      "page": "integer",
+      "size": "integer",
+      "sort": "array:string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:listDocumentTypes:query"
+  },
+  "listEdmDatasets": {
+    "queryKinds": {
+      "page": "integer",
+      "size": "integer",
+      "sort": "array:string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:listEdmDatasets:query"
+  },
+  "listEndpointPolicies": {
+    "queryKinds": {
+      "page": "integer",
+      "size": "integer",
+      "sort": "array:string",
+      "enabled": "boolean"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:listEndpointPolicies:query"
+  },
+  "listPeripherals": {
+    "queryKinds": {
+      "page": "integer",
+      "size": "integer",
+      "sort": "array:string",
+      "peripheral-type": "string",
+      "with-groups": "boolean"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:listPeripherals:query"
+  },
+  "updateIncidentAssignee": {
+    "queryKinds": {
+      "region": "string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:updateIncidentAssignee:query"
+  },
+  "updateIncidentNotes": {
+    "queryKinds": {
+      "region": "string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:updateIncidentNotes:query"
+  },
+  "updateIncidentResolutionStatus": {
+    "queryKinds": {
+      "region": "string"
+    },
+    "querySchema": "vendor:dlp-v2:5c22b41:updateIncidentResolutionStatus:query"
+  }
+}

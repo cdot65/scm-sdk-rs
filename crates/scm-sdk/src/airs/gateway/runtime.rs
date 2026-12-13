@@ -11,6 +11,8 @@ use serde::Serialize;
 
 #[path = "runtime_audio.rs"]
 mod audio;
+#[path = "runtime_messages.rs"]
+mod messages;
 #[path = "runtime_resources.rs"]
 mod resources;
 pub use audio::{TranscriptionResult, TranslationResult};

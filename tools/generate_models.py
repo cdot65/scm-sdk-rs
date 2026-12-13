@@ -128,9 +128,9 @@ impl<T> fmt::Debug for OpenString<T> { fn fmt(&self, f: &mut fmt::Formatter<'_>)
 
 /// Validate and normalize a schema before decoding its native model.
 pub fn parse<T: serde::de::DeserializeOwned>(schema: &str, value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<T> {
-    let value = crate::json_decode::ensure_supported(value).map_err(|_| crate::Error::new(crate::ErrorKind::Validation))?;
+    let value = crate::json_decode::ensure_supported(value).map_err(|_| crate::Error::new(crate::ErrorKind::Validation).with_diagnostic_stage(mode.diagnostic_stage()))?;
     let value = crate::validation::parse(schema, value, mode)?;
-    crate::json_decode::from_value(value).map_err(|_| crate::Error::new(crate::ErrorKind::Validation))
+    crate::json_decode::from_value(value).map_err(|_| crate::Error::new(crate::ErrorKind::Validation).with_diagnostic_stage(match mode { crate::validation::Mode::Request => crate::error::DiagnosticStage::RequestValidation, _ => crate::error::DiagnosticStage::ResponseModel }))
 }
 
 /// Convert a typed model within the standalone validator's default byte bound.
@@ -274,6 +274,9 @@ class Generator:
         self.model_rows = []
         self.union_rows = []
         self.external_types = {}
+        # Vendor modules whose type paths must not be read as references to
+        # same-named frozen models when family re-exports are computed.
+        self.external_modules = set()
         # Root schemas receive stable public names before nested names are allocated.
         for name, entry in self.schemas.items():
             native = pascal(name.removesuffix("Schema"))
@@ -473,12 +476,17 @@ class Generator:
             typed = f"{'Patch' if nullable else 'Optional'}<{base}>" if optional else f"Nullable<{base}>" if nullable else base
             fields.append((wire, field, typed, optional))
         projections = {wire for wire, entry in properties.items() if entry.get("vendorProjection")}
+        # A reviewed response-presence waiver keeps the field's public type; an
+        # omitted response value decodes as that type's empty value.
+        waived = {wire for wire, entry in properties.items() if entry.get("responsePresenceWaiver")}
+        if any(optional for wire, _, _, optional in fields if wire in waived):
+            raise ValueError("Presence waivers apply only to required model fields")
         if any(not optional for wire, _, _, optional in fields if wire in projections):
             raise ValueError("Vendor response projections must remain optional")
         body = f"#[derive(Clone, PartialEq" + ("" if projections else ", Deserialize") + f")]\n#[non_exhaustive]\npub struct {name} {{\n"
         for wire, field, typed, optional in fields:
             if not projections:
-                body += f"#[serde(rename={quoted(wire)}" + (",default" if optional else "") + ")]\n"
+                body += f"#[serde(rename={quoted(wire)}" + (",default" if optional or wire in waived else "") + ")]\n"
             body += f"pub {field}:{typed},\n"
         if not projections:
             body += "#[serde(flatten)]\n"
@@ -494,7 +502,7 @@ class Generator:
             body += "#[derive(Deserialize)]struct BaselineWire{\n"
             for wire, field, typed, optional in fields:
                 if wire not in projections:
-                    body += f"#[serde(rename={quoted(wire)}" + (",default" if optional else "") + f")] {field}:{typed},\n"
+                    body += f"#[serde(rename={quoted(wire)}" + (",default" if optional or wire in waived else "") + f")] {field}:{typed},\n"
             body += f"#[serde(flatten)]extensions:Extensions<{extension_type}>}}\n"
             body += "let baseline:BaselineWire=crate::json_decode::from_value(serde_json::Value::Object(raw)).map_err(|_|serde::de::Error::custom(\"baseline response model mismatch\"))?;\n"
             body += "Ok(Self{" + "".join((field if wire in projections else f"{field}:baseline.{field}") + "," for wire,field,_,_ in fields) + "extensions:baseline.extensions})}}\n"
@@ -605,7 +613,8 @@ class Generator:
         visible_names=set(self.declarations)|set(self.aliases)
         for declaration in self.declarations.values():
             visible_names.update(re.findall(r"pub struct (\w+Builder)\b",declaration))
-        dependency_map={name:set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b",content))&visible_names for name,content in self.declarations.items()}
+        qualified=re.compile(r"super::(?:"+"|".join(sorted(self.external_modules))+r")::[A-Za-z0-9_]+") if self.external_modules else None
+        dependency_map={name:set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\b",qualified.sub("",content) if qualified else content))&visible_names for name,content in self.declarations.items()}
         dependency_map.update({name:{target} for name,target in self.aliases.items()})
         for family in FAMILIES.values():
             module += f"pub mod {family};\n"
@@ -1052,11 +1061,14 @@ def main():
     import red_team_management_models as management
     import typescript035_profiles as profiles
     import portkey_mcp_tags as portkey
+    import spec_adoption as adoption
+    adoption_overlay = adoption.Overlay()
     profiles_overlay = profiles.Overlay()
     portkey_overlay = portkey.Overlay()
     management_overlay = management.Overlay()
     _, _, _, current, vendor_graph, _ = vendor.contract()
     merged = portkey_overlay.extend_graph(profiles_overlay.extend_graph(management_overlay.extend_graph(vendor.extend_graph(compact_graph(inventory), vendor_graph))))
+    merged = adoption_overlay.extend_graph(merged)
     outputs = {ROOT / "crates/scm-sdk/src/validation/schema_graph.json": json.dumps(merged, separators=(",", ":"), ensure_ascii=False) + "\n"}
     if not args.graph_only:
         generator = Generator(inventory)
@@ -1066,7 +1078,10 @@ def main():
         management_overlay.augment_models(generator, management_generator)
         profiles_overlay.augment_models(generator)
         portkey_overlay.augment_models(generator)
+        adoption_sources = adoption_overlay.model_outputs(Generator)
+        adoption_overlay.augment_models(generator)
         rust = generator.generate(args.only)
+        rust.update(adoption_sources)
         if not args.only:
             management_overlay.verify_model_names(generator)
         if args.only in {None, "red_team"}:
@@ -1085,6 +1100,7 @@ def main():
         rust[OUT / "red_team.rs"] += "/// Additive management models.\npub use super::red_team_management::{" + ",".join(sorted(management_names)) + "};\n"
         outputs[management.EXTENSIONS] = json.dumps(management_overlay.extension_ledger(), indent=2) + "\n"
         rust[OUT / "mod.rs"] += "/// Current vendor dataplane model contracts.\npub mod red_team_data_plane;\n"
+        rust[OUT / "mod.rs"] += adoption_overlay.module_declarations()
         primary = re.search(r"pub use super::generated::\{([^}]+)\}", rust[OUT / "red_team.rs"])
         existing = set(primary.group(1).split(",")) if primary else set()
         available = set(vendor_generator.declarations) | set(vendor_generator.aliases)
@@ -1134,6 +1150,9 @@ def main():
         ledger["portkeyMcpTagsModelExports"] = portkey_overlay.supplemental_models()
         outputs[portkey.LEDGER] = json.dumps(portkey_overlay.ledger(), indent=2) + "\n"
         outputs[ROOT / "contracts/native-models.json"] = json.dumps(ledger, indent=2) + "\n"
+        outputs[adoption.LEDGER] = json.dumps(adoption_overlay.ledger(), indent=2, ensure_ascii=False) + "\n"
+        for contract, value in adoption_overlay.contracts().items():
+            outputs[contract] = json.dumps(value, indent=2, ensure_ascii=False) + "\n"
     for file, content in outputs.items():
         if args.check:
             if not file.is_file() or file.read_text() != content:
