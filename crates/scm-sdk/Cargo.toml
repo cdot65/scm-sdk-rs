@@ -1,6 +1,6 @@
 [package]
 name = "scm-sdk"
-version = "0.2.6"
+version = "0.3.0"
 description = "Native async Strata Cloud Manager SDK, beginning with Prisma AIRS"
 edition.workspace = true
 rust-version.workspace = true
@@ -87,3 +87,7 @@ required-features = ["red-team"]
 [[example]]
 name = "directional_profiles"
 required-features = ["management"]
+
+[[example]]
+name = "spec_adoption"
+required-features = ["model-security", "red-team", "dlp", "gateway"]

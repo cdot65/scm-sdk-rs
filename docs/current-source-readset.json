@@ -27,6 +27,7 @@
         "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md",
         "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
         "contracts/vendor/panw-ai-gateway/22c32c3/source.json",
+        "crates/scm-sdk/examples/spec_adoption.rs",
         "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
         "crates/scm-sdk/src/airs/gateway/official_contract.json",
         "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
@@ -74,6 +75,7 @@
         "contracts/compatibility/g25/comparison.json",
         "contracts/native-gateway-bindings.json",
         "contracts/native-models.json",
+        "contracts/native-probes/Cargo.lock",
         "contracts/native-semantics.json",
         "contracts/portkey-mcp-tags-overlay.json",
         "contracts/red-team-management-model-overlay.json",
@@ -125,16 +127,18 @@
         "crates/scm-sdk/src/validation/semantics.json",
         "crates/scm-sdk/src/validation/tests.rs",
         "crates/scm-sdk/tests/red_team_contracts.rs",
+        "scripts/check-package.py",
         "tools/g25_audit.py",
         "tools/generate_models.py",
         "tools/generate_validation.py",
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 462
+      "unchanged": 460
     },
     "rust_readset": {
       "added": [
+        "crates/scm-sdk/examples/spec_adoption.rs",
         "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
         "crates/scm-sdk/src/airs/gateway/official_contract.json",
         "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
@@ -495,6 +499,7 @@
       "crates/scm-sdk/examples/response_compatibility.rs",
       "crates/scm-sdk/examples/response_defaults.rs",
       "crates/scm-sdk/examples/scan.rs",
+      "crates/scm-sdk/examples/spec_adoption.rs",
       "crates/scm-sdk/src/airs/agentguard/client.rs",
       "crates/scm-sdk/src/airs/agentguard/mod.rs",
       "crates/scm-sdk/src/airs/gateway/access_policies.rs",
@@ -688,7 +693,7 @@
   "retained_product_readset": [
     {
       "path": "Cargo.lock",
-      "sha256": "f904326744cbe5476a226cba9b16f07c7cd11ee15a7c3f35fe399228f468ac1d"
+      "sha256": "ec8fffda459e8cae000011948d86748103988782b1eb20b85b455739c9ec9a43"
     },
     {
       "path": "Cargo.toml",
@@ -1244,7 +1249,7 @@
     },
     {
       "path": "contracts/native-probes/Cargo.lock",
-      "sha256": "d338d3c2624059387a9ff163dbfca3b541fdcfaf68fc630938db0a3b95eda8a6"
+      "sha256": "e6162d2309f2af8c0a67727503f79bb4fe2fbd287ac61c3ea06523497c62d95a"
     },
     {
       "path": "contracts/native-probes/Cargo.toml",
@@ -1700,7 +1705,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "4a6a085f51fa97df8773460e49b53fd7625bd814e49edeae41c6d8612bbcfdc7"
+      "sha256": "35dd17b7f9c9f1a633efc2a3d8de8751949a0a88dc2e85412a4ac9eb2639032b"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -1773,6 +1778,10 @@
     {
       "path": "crates/scm-sdk/examples/scan.rs",
       "sha256": "d05176edaee33940d4f323b744868c17a20c9a04e45c1a29764af6f538ba494f"
+    },
+    {
+      "path": "crates/scm-sdk/examples/spec_adoption.rs",
+      "sha256": "86392ed1845ffba3c16b160ca1c36b97d21cd72f213f29d2b47c1c8b7f6c22a6"
     },
     {
       "path": "crates/scm-sdk/src/airs/agentguard/client.rs",
@@ -2552,7 +2561,7 @@
     },
     {
       "path": "scripts/check-package.py",
-      "sha256": "10959c9c95eda80bbfd523f9c69f2dfdcb81bceff75755caff6eb6fb5176cb6e"
+      "sha256": "25fd4ab0cb7d34bf307d516023a1529864c896007b176591fcb7218e32256e0e"
     },
     {
       "path": "scripts/check-prepublication.py",
@@ -3012,7 +3021,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 35,
+    "added_rust_inputs": 36,
     "changed_rust_inputs": 45,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -3030,11 +3039,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "f904326744cbe5476a226cba9b16f07c7cd11ee15a7c3f35fe399228f468ac1d"
+      "sha256": "ec8fffda459e8cae000011948d86748103988782b1eb20b85b455739c9ec9a43"
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "4a6a085f51fa97df8773460e49b53fd7625bd814e49edeae41c6d8612bbcfdc7"
+      "sha256": "35dd17b7f9c9f1a633efc2a3d8de8751949a0a88dc2e85412a4ac9eb2639032b"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -3107,6 +3116,10 @@
     {
       "path": "crates/scm-sdk/examples/scan.rs",
       "sha256": "d05176edaee33940d4f323b744868c17a20c9a04e45c1a29764af6f538ba494f"
+    },
+    {
+      "path": "crates/scm-sdk/examples/spec_adoption.rs",
+      "sha256": "86392ed1845ffba3c16b160ca1c36b97d21cd72f213f29d2b47c1c8b7f6c22a6"
     },
     {
       "path": "crates/scm-sdk/src/airs/agentguard/client.rs",

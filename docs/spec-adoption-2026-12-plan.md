@@ -101,9 +101,10 @@ and [Gateway runtime](GATEWAY_RUNTIME.md).
   route shapes. The SDK's existing routes differ and predate this adoption.
 - Streaming for `/messages`: the official specification documents no streaming
   response.
-- A version bump and release. The source still reports 0.2.6; that version is
-  published and must not be republished with different bytes. Choose the next
-  version in the release process.
+- Publication. The owner chose 0.3.0 for this adoption on 2026-12-13; the
+  version bump and candidate package checks are recorded in
+  [release qualification](releases/0.3.0/README.md). Publishing and tagging
+  remain manual from an approved revision.
 - Moving the `airs_drift.py` baseline. See [drift monitoring](DRIFT.md).
 
 ## Verification

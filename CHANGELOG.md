@@ -1,11 +1,24 @@
 # Changelog
 
-## Unreleased — December 2026 specification adoption
+## 0.3.0 — December 2026 specification adoption
 
 Adopts pan.dev `5c22b41` and the official AI Gateway specification
 `PaloAltoNetworks/openapi` `22c32c3`. See `docs/spec-adoption-2026-12-plan.md`.
-The crate version is unchanged until a release is cut. No new operation has
-been exercised against a live tenant.
+No new operation has been exercised against a live tenant.
+
+Not yet published. [Release qualification](docs/releases/0.3.0/README.md) records
+the candidate package checks; publication is established only by a verified
+registry artifact and annotated tag.
+
+### Compatibility
+
+- No public item is removed and no existing method signature changes.
+- The associated `SCHEMA` identifier changes on six generated models, which
+  now validate against adopted schema roots: `ModelSecurityRuleResponse`,
+  `CustomRuleCreateRequest`, `DataProfileResponse`, `PageDataProfileResponse`,
+  `GatewayIntegrationCreateRequest` and `GatewayIntegrationUpdateRequest`.
+- Model Security rule responses accept three absent fields as empty; callers
+  can no longer tell an absent field from an empty one on those models.
 
 ### Fixed
 
@@ -42,6 +55,9 @@ been exercised against a live tenant.
 - AI Gateway: `tags` on integration create and update requests,
   `AIGatewayIntegrationsClient::list_with_options`, and
   `redact_ai_gateway_official_secrets` with `AI_GATEWAY_OFFICIAL_SECRET_FIELDS`.
+
+- The offline `spec_adoption` example, which calls one adopted operation of
+  each product family through a synthetic transport.
 
 ### Unchanged
 

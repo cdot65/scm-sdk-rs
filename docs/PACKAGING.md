@@ -96,3 +96,19 @@ extracted files, while registry verification compares exact published bytes with
 the development-compiler proof. Publication requires the phase20 review and
 candidate guard; completion additionally requires registry, tag and terminal
 49-job CI receipts. Package checks alone do not establish publication or live acceptance.
+
+## Specification adoption release 0.3.0
+
+0.3.0 requires clean archive qualification on Rust 1.89.0 and 1.99.0 with
+`scripts/check-package.py --require-clean`. In addition to the earlier examples,
+the checker executes `spec_adoption` inside the extracted package and from the
+separate consumer crate. That example calls one adopted operation of each
+product family (Model Security, DLP, AI Gateway control and runtime, Red Team
+workspace selection) through a synthetic transport and asserts the request
+that was sent. It runs offline and needs no credential.
+
+The consumer lock in `contracts/native-probes/Cargo.lock` names the crate
+version, so it moves with each version bump; no dependency changes.
+[The 0.3.0 record](releases/0.3.0/README.md) retains the two clean proofs.
+The full adoption wire corpus stays in the repository integration tests and is
+not redistributed.
