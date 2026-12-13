@@ -103,9 +103,9 @@ Both lockfiles now resolve `serde_json` 1.0.157, `url` 2.5.9 (with
 both audits pass with warnings denied. The crate's minimum requirements rise to
 `serde_json` 1.0.157 and `url` 2.5.9 so a consumer cannot resolve an affected
 version. No other package moved. The table above reflects these four changes;
-its other rows remain the 2026-10-22 snapshot. cargo-deny was not available
-on the preparing host, so `scripts/check-dependencies.py` and its license and
-source policy have not been rerun for these versions.
+its other rows remain the 2026-10-22 snapshot. `scripts/check-dependencies.py`
+then passed for these locks with the pinned cargo-audit 0.22.2 and cargo-deny
+0.20.2; the receipt is `docs/releases/0.3.0/dependency-policy.json`.
 
 ## Automated advisory, license and source policy
 

@@ -53,15 +53,16 @@ Also checked:
   was published. They were updated and both lockfiles now pass with warnings
   denied ([audit record](dependency-audit.json),
   [dependency review](../../DEPENDENCIES.md#030-advisory-update)).
+  `scripts/check-dependencies.py` then passed for the updated locks with the
+  pinned cargo-audit 0.22.2 and cargo-deny 0.20.2: fresh RustSec audits of
+  both lockfiles and the license, source and bans policy over all 206
+  packages of the SDK graph ([receipt](dependency-policy.json)).
 - **Repository checks.** The [local verification record](../../evidence/spec-adoption-2026-12/local-verification.json)
   lists the `scripts/check-rust.py` runs (format, check, Clippy with warnings
   denied, tests, examples, rustdoc) on the same Rust inputs.
 
 ## Not checked
 
-- cargo-deny was not installed, so `scripts/check-dependencies.py` and its
-  license, source and bans policy were not rerun for the four changed
-  dependency versions.
 - Only Linux x86-64 executed code. Other platforms were not run.
 - The fleet CI job, private-material admission and the 30 remaining contexts
   of the original 48-context Rust matrix were not run.

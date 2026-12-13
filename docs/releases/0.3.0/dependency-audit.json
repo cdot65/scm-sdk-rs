@@ -98,7 +98,12 @@
     }
   ],
   "limitations": [
-    "cargo-deny was not installed on the preparing host, so scripts/check-dependencies.py and its license, source and bans policy were not rerun for the changed versions.",
     "tools/g25-repro/Cargo.lock is a historical reproduction input outside the audited set and was left unchanged."
-  ]
+  ],
+  "policyCheck": {
+    "command": "python3 scripts/check-dependencies.py",
+    "passed": true,
+    "receipt": "docs/releases/0.3.0/dependency-policy.json",
+    "advisoryRevision": "9af89d8dc6de67777f9d58b78106c8add835ea2b"
+  }
 }
