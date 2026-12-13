@@ -29,6 +29,35 @@ guidance is diagnostic metadata: it does not enable replay or extend the
 operation budget. Safe-read and explicit runtime replay policies remain separate.
 Allowlisted service codes include the SCM `data.errorCode` envelope.
 
+## Validation diagnostics
+
+Since **0.2.6**, `Error::diagnostic()` returns an optional
+`error::ValidationDiagnostic` describing the first decisive validation issue
+without copying any value:
+
+| Accessor | Meaning |
+| --- | --- |
+| `stage()` | `DiagnosticStage`: `RequestValidation`, `ResponseJson`, `ResponseValidation` or `ResponseModel` |
+| `schema()` | Optional canonical schema node identifier |
+| `path()` | Schema-owned path segments: `Field(name)`, `Index(n)`, or `MapMember` for a caller-supplied map key |
+| `reason()` | Optional `DiagnosticReason`: `Required`, `WrongType`, `UnexpectedField` or `Constraint` |
+| `expected()`, `received()` | Optional `JsonKind`: `Missing`, `Null`, `Boolean`, `Number`, `String`, `Array` or `Object` |
+| `truncated()` | Whether the path was shortened |
+
+Paths are capped at 64 segments and field names at 128 bytes. Dynamic map keys
+and input values are never retained. HTTP status, request and operation
+identifiers and the remote outcome are preserved when a buffered response
+failure is remapped. Diagnostics do not change schema acceptance, defaults or
+validation limits, and ordinary formatting stays redacted.
+
+```rust
+fn explain(error: &scm_sdk::Error) {
+    if let Some(diagnostic) = error.diagnostic() {
+        eprintln!("{:?} failed: {:?}", diagnostic.stage(), diagnostic.reason());
+    }
+}
+```
+
 ## Application errors and formatting
 
 `Error::custom(message, error_type, metadata)` accepts an explicit application

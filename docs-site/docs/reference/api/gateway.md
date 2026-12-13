@@ -18,6 +18,7 @@ and endpoint policy. Configure runtime access explicitly with `with_runtime`;
 | SCM resources | `workspaces()`, `guardrails()`, `telemetry()`, `configs()`, `deployments()` |
 | Administration | `organisations()`, `providers()`, `rate_limits()`, `api_keys()`, `integrations()`, `audit_logs()` |
 | Additional resources | `mcp_servers()`, `mcp_integrations()`, `usage_limits()`, `secret_references()`, `plugins()` |
+| Official specification (0.3.0) | `egress_allowlist()`, `workspace_service(endpoint)`, `with_workspace(id)`; runtime `create_message`, `count_message_tokens`, `create_decisions` |
 | Runtime inference | `create_completion`, `create_chat_completion`, `create_embedding`, `create_response` |
 | Streaming | `create_completion_stream`, `create_chat_completion_stream`, `create_response_stream` |
 
@@ -38,7 +39,7 @@ resource limits instead of assuming an unlimited connection lifetime.
 
 ## Models and signatures
 
-See the [Gateway module](https://docs.rs/scm-sdk/0.2.5/scm_sdk/airs/gateway/index.html).
-Hosted 0.2.5 rustdoc is built with default features; generate `--all-features`
+See the [Gateway module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/airs/gateway/index.html).
+Hosted 0.4.0 rustdoc is built with default features; generate `--all-features`
 documentation for optional client and access-policy signatures using the
 [reference instructions](./index.md).

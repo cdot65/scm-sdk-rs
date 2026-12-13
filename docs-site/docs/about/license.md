@@ -30,5 +30,5 @@ project-owned Apache license.
 
 Read the distributed license and attribution in the published source:
 
-- [LICENSE for 0.2.5](https://docs.rs/crate/scm-sdk/0.2.5/source/LICENSE)
-- [NOTICE for 0.2.5](https://docs.rs/crate/scm-sdk/0.2.5/source/NOTICE)
+- [LICENSE for 0.4.0](https://docs.rs/crate/scm-sdk/0.4.0/source/LICENSE)
+- [NOTICE for 0.4.0](https://docs.rs/crate/scm-sdk/0.4.0/source/NOTICE)

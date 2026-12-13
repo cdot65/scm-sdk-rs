@@ -2,7 +2,8 @@
 title: AI Gateway
 ---
 
-Enable `gateway` for native clients, or `models` for model contracts alone.
+Enable `gateway` for native clients, or `models-gateway` (or `models`) for model
+contracts alone.
 Gateway SCM management, runtime inference, and public pricing use separate
 credential planes. Applications own the async runtime and select all credentials,
 transports, and endpoints explicitly.
@@ -28,6 +29,43 @@ guardrails/admin guardrails, providers, API keys, integrations/MCP integrations,
 MCP servers, deployments, plugins, organisations, audit logs, usage/rate limits,
 log exports, and secret references. Each leaf also has a public constructor for
 narrower integrations. Public pricing remains a standalone client.
+
+## Official specification additions
+
+**Since 0.3.0** the SDK also follows the official AI Gateway specification
+(`PaloAltoNetworks/openapi` `22c32c3`), adding 12 operations with models under
+`airs::gateway::models::official`:
+
+| Addition | Details |
+| --- | --- |
+| `egress_allowlist()` → `AIGatewayEgressAllowlistClient` | Admin plane, `/egress-allowlist`: `list`, `create`, `get`, `update`, `delete` for the organisation-wide domain allowlist |
+| `workspace_service(endpoint)` → `WorkspaceServiceClient` | The Prisma AIRS Workspace Service on its own explicitly admitted host (`api.sase.paloaltonetworks.com/airs/workspace/v1` in production): `list`, `create`, `get`, `update`. Its workspace IDs are the `workspace_id` values the control plane expects |
+| `RuntimeClient::create_message` | Anthropic-format `POST /messages`; `stream: true` is rejected before sending because only the JSON response is specified |
+| `RuntimeClient::count_message_tokens` | `POST /messages/count_tokens` |
+| `RuntimeClient::create_decisions` | `POST /decisions` |
+
+`AIGatewayClient::with_workspace(id)` selects a workspace for control-plane
+clients created from the facade. The 43 bound routes for configs, guardrails,
+MCP servers, providers and rate and usage limits then carry the required
+`workspace_id` query, unless a call supplies its own. Without a selection,
+requests are byte-identical to 0.2.6.
+
+```rust
+use scm_sdk::{Result, airs::gateway::AIGatewayClient};
+
+async fn guardrail(gateway: &AIGatewayClient, workspace_id: &str, id: &str) -> Result<()> {
+    let scoped = gateway.with_workspace(workspace_id)?;
+    let _guardrail = scoped.guardrails().get(id, None).await?;
+    Ok(())
+}
+```
+
+Integration create and update requests accept `tags`, and
+`AIGatewayIntegrationsClient::list_with_options` lists with filters.
+`redact_ai_gateway_official_secrets` applies the frozen redaction rules plus the
+OAuth client-credential members the official specification adds
+(`AI_GATEWAY_OFFICIAL_SECRET_FIELDS`); `redact_ai_gateway_secrets` keeps the
+frozen behavior. These operations have offline contract coverage only.
 
 ## Telemetry contracts
 

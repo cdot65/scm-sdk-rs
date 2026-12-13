@@ -17,7 +17,9 @@ Shared SCM resources have canonical namespaces outside individual AIRS clients.
 
 `DlpClient::new` accepts a configured client. Its resource accessors are
 `data_patterns()`, `data_profiles()`, `dictionaries()` and
-`data_filtering_profiles()`. AIRS management also provides a DLP convenience
+`data_filtering_profiles()`. Since 0.3.0 it also exposes `peripherals()`, `ocr()`,
+`endpoint_policies()`, `document_types()`, `edm_datasets()`, `reports()`,
+`incidents()` and `legacy_incidents()`; see the [DLP guide](/shared/dlp#endpoint-incident-and-report-clients). AIRS management also provides a DLP convenience
 entry point, while these resources retain their canonical `dlp` namespace.
 
 ## IAM scopes
@@ -32,8 +34,8 @@ Cargo feature does not grant service permissions.
 
 ## Generated reference
 
-- [DLP module](https://docs.rs/scm-sdk/0.2.5/scm_sdk/dlp/index.html)
-- [Shared IAM module](https://docs.rs/scm-sdk/0.2.5/scm_sdk/shared/iam/index.html)
+- [DLP module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/dlp/index.html)
+- [Shared IAM module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/shared/iam/index.html)
 
 Optional client signatures require local documentation with `--all-features`;
 see the [API reference overview](./index.md).

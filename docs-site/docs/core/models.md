@@ -2,11 +2,11 @@
 title: Models and Patch Values
 ---
 
-Models are ordinary Rust data, generated from the frozen TypeScript contract inventory. Applications need no JavaScript runtime, Node dependency, or schema compiler. Enable the `models` Cargo feature; `scan` enables it automatically.
+Models are ordinary Rust data, generated from the frozen TypeScript contract inventory. Applications need no JavaScript runtime, Node dependency, or schema compiler. Each product feature enables its own models; `models` enables every family, and `models-<family>` enables one family without its client. See [model features](/getting-started/installation#model-features).
 
 ## Public namespaces
 
-Typed contracts live under `airs::{scan,management,model_security,red_team,gateway,agentguard}::models`, `dlp::models`, `shared::iam::models`, and `shared::models`. Each family reexports its own contracts and reachable nested types. Structurally identical schema roots share canonical Rust declarations. The `models` feature does not select every product client. All frozen baseline methods are now implemented under their owning product features; the operation and export ledgers record those requirements and separate live status.
+Typed contracts live under `airs::{scan,management,model_security,red_team,gateway,agentguard}::models`, `dlp::models`, `shared::iam::models`, and `shared::models`. Each family reexports its own contracts and reachable nested types. Structurally identical schema roots share canonical Rust declarations. Since 0.4.0 a family's namespace is compiled only when its `models-<family>` feature is enabled, directly, through its product feature, or through `models`; `shared::models` is available under any of them. The generated declarations are split into one source file per product family, so enabling one family compiles only the declarations it can reach. The `models` feature does not select every product client. All frozen baseline methods are now implemented under their owning product features; the operation and export ledgers record those requirements and separate live status.
 
 The generation ledger, `contracts/native-models.json`, lists all 1,086 public schema exports and 1,157 source model type/interface exports. Every known object field has a concrete Rust type. Additional plain JSON interfaces and exact source aliases cover workspace provisioning records, IAM inputs, Gateway chat/embedding aliases, token information, and secret metadata. Behavioral configuration, client, pagination, and realtime interfaces have concrete native adapters with recorded ownership; they are distinct from generated wire models. `Error` provides the native sanitized error metadata equivalent.
 

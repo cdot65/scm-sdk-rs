@@ -7,12 +7,19 @@ slug: /overview
 
 `scm-sdk` is a community-maintained, native async Rust SDK for Strata Cloud Manager. **Prisma AIRS is the first implemented product family**, alongside shared DLP and IAM clients. NGFW and SASE are planned product areas; this release does not provide those clients.
 
-The current published release is **0.2.5**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
+The current published release is **0.4.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
 
-The **0.2.5** patch adds typed [MCP integration and server tags](/airs/gateway-control#mcp-tags-portkey-8e5da0e),
-tag list filters and `list_with_options` from the Portkey AI Gateway OpenAPI.
-The earlier **0.2.4** patch added [directional security-profile models](/airs/directional-profiles)
-with TypeScript 0.35.0 request validation and preserved unknown response values.
+**0.4.0** compiles each product's typed models only with that product, which
+makes single-product builds much faster. It is a breaking change for code that
+used another product's models without enabling them; see
+[model features](/getting-started/installation#model-features).
+**0.3.0** adopted the December 2026 vendor specifications: new
+[Model Security](/airs/model-security#artifacts-and-supply-chain-groups),
+[DLP](/shared/dlp#endpoint-incident-and-report-clients) and
+[AI Gateway](/airs/gateway#official-specification-additions) clients, and
+workspace selection for [Red Team](/airs/red-team#workspace-selection) and Gateway.
+**0.2.6** added [structured validation diagnostics](/core/errors#validation-diagnostics).
+See the [release notes](/about/release-notes) for every change.
 
 ## Choose your starting point
 
@@ -27,7 +34,7 @@ with TypeScript 0.35.0 request validation and preserved unknown response values.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.2.5" }
+scm = { package = "scm-sdk", version = "=0.4.0" }
 ```
 
 Start with [installation](/getting-started/installation) and the [quick start](/getting-started/quick-start). Select optional product features as needed. Use the [API reference](/reference/api/) for client families and Rust API documentation.
