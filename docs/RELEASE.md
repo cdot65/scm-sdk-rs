@@ -50,9 +50,11 @@ scan. The destination remains blocked until a valid scoped scan/reuse case and a
 applicable assertions in [verification coverage](verification-coverage.json) are
 accounted for. [Verification status](verification-status.json) is not a release pass.
 
-No new GitHub distribution or mirror is enabled. Any future GitHub destination
-needs explicit project/destination opt-in and verified access. Existing docs URLs
-remain consumer requirements; Forgejo-built accepted output replaces any old
-GitHub build handoff only at recorded consumer cutover. Historical procedures and
-receipts remain accessible at the
+Forgejo (`goshawks.io/scm-sdk-rs`) remains the canonical source, with push
+mirrors enabled to `github.com/cdot65/scm-sdk-rs` (which builds and hosts GitHub
+Pages at `https://cdot65.github.io/scm-sdk-rs/` from `docs/scm-github-pages`)
+and `github.com/goshawks-io/scm-sdk-rs`. Any additional GitHub distribution or
+release publication needs explicit project/destination opt-in and verified
+access. Existing docs URLs remain consumer requirements. Historical procedures
+and receipts remain accessible at the
 [original selected source](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/RELEASE.md).
