@@ -19,6 +19,10 @@ resource clients routed to their appropriate plane.
 | `security_groups()` | Group creation, listing, retrieval, update and deletion; rule instance operations |
 | `security_rules()` | Security rule inventory |
 | `custom_rules()` | Custom rules and their versions |
+| `artifact_scans()` | Artifact scans, lookup, upload URLs, evaluations and violations (0.3.0) |
+| `artifacts()` | Artifact inventory (0.3.0) |
+| `supply_chain_security_groups()` | Supply chain security groups and their rule instances (0.3.0) |
+| `artifact_overrides()` | Artifact overrides (0.3.0) |
 
 Scan resources also expose `add_labels`, `set_labels`, `delete_labels`,
 `get_label_keys`, `get_label_values`, `get_evaluation` and `get_violation`.
@@ -30,7 +34,7 @@ all service collections have the same cursor or total-count behavior.
 
 ## Models and signatures
 
-See the [Model Security module](https://docs.rs/scm-sdk/0.2.5/scm_sdk/airs/model_security/index.html)
+See the [Model Security module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/airs/model_security/index.html)
 for its model namespace. For optional client signatures, generate local rustdoc
 with `--all-features` using the [reference instructions](./index.md).
 

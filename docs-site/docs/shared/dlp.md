@@ -2,7 +2,7 @@
 title: Data Loss Prevention
 ---
 
-Enable the `dlp` feature for canonical DLP operations. `management` also enables DLP. Models remain available under `dlp::models` whenever `models` is enabled. The implementation matches the frozen TypeScript SDK's four `/v2/api/*` resource clients; live acceptance remains unverified until Phase 8.
+Enable the `dlp` feature for canonical DLP operations. `management` also enables DLP. Models are available under `dlp::models` with `dlp`, `models-dlp` or `models`. The implementation matches the frozen TypeScript SDK's four `/v2/api/*` resource clients and, since 0.3.0, eight more families from the pan.dev DLP specification; live acceptance remains unverified.
 
 Construct `DlpClient::new(client)` with an explicit DLP endpoint and SCM OAuth authentication. It rejects scan/runtime credentials. The client retains the caller's transport, destination admission, tenant identity, request bounds and session. Management convenience access uses the same implementation with an explicitly admitted DLP destination.
 
@@ -18,6 +18,27 @@ Tenant routing remains caller-selected: `Authentication::oauth(provider, true)` 
 Every client also exposes `list_pages` and `list_items`. There is no invented create/delete endpoint for filtering profiles or delete endpoint for data profiles. The legacy AIRS `/v1/mgmt/dlpprofiles` resource remains a separate management contract.
 
 Page and item helpers take `(params, max_pages, request_options)`, with request lifecycle options last. Their argument order was standardized during prerelease review to match the other product clients.
+
+## Endpoint, incident and report clients
+
+**Since 0.3.0** `DlpClient` also exposes eight clients from the pan.dev DLP
+specification (37 operations), with models under `dlp::models::api_v2` and
+`dlp::models::api_v1`:
+
+| Accessor | Client | Route | Operations |
+| --- | --- | --- | --- |
+| `peripherals()` | `PeripheralsClient` | `/v2/api/peripherals` | `list`, `create`, `get`, `replace`, `delete` |
+| `ocr()` | `OcrEnablementClient` | `/v2/api/ocr` | `get`, `update` |
+| `endpoint_policies()` | `EndpointPoliciesClient` | `/v2/api/endpoint-policies` | `list`, `create`, `get`, `replace`, `patch`, `delete` |
+| `document_types()` | `DocumentTypesClient` | `/v2/api/document-types` | `list`, `create`, `get`, `replace`, `patch`, `delete` |
+| `edm_datasets()` | `EdmDatasetsClient` | `/v2/api/edm-datasets` | `list`, `get`, `delete` |
+| `reports()` | `ReportsClient` | `/v1/public/report` | `get` |
+| `incidents()` | `IncidentsClient` | `/v4/api/incidents` | `query`, `results`, `export`, `update`, `get` |
+| `legacy_incidents()` | `LegacyIncidentsClient` | `/v1/api/incidents`, `/v2/api/incidents` | `list`, `get`, `set_assignee`, `set_notes`, `delete_notes`, `set_resolution_status`, `list_assignees`, `save_assignee`, `get_assignee` |
+
+They share the request, patch and mutation rules below. Since 0.3.0 a data
+profile response also decodes when a detection rule has an unfamiliar
+`rule_type`.
 
 ## Requests and patches
 

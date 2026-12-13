@@ -7,7 +7,7 @@ slug: /reference/api/
 # Rust API reference
 
 `scm-sdk` exposes native async Rust clients under the crate name `scm_sdk`.
-This reference covers **0.2.5**, with Rust **1.89** as the minimum supported compiler.
+This reference covers **0.4.0**, with Rust **1.89** as the minimum supported compiler.
 
 | Area | Module | Feature |
 | --- | --- | --- |
@@ -24,10 +24,10 @@ Paths here use `scm_sdk::`; with the dependency alias from the [installation gui
 ## Choose the reference you need
 
 These pages explain client entry points, feature selection and behavior that
-matters when integrating the SDK. The [generated Rust documentation](https://docs.rs/scm-sdk/0.2.5/scm_sdk/)
+matters when integrating the SDK. The [generated Rust documentation](https://docs.rs/scm-sdk/0.4.0/scm_sdk/)
 provides signatures and type definitions for the features built by docs.rs.
 
-The hosted **0.2.5** documentation uses default features. Optional family client
+The hosted **0.4.0** documentation uses default features. Optional family client
 signatures are available by generating documentation from the SDK source checkout:
 
 ```sh
@@ -35,12 +35,13 @@ cargo doc -p scm-sdk --all-features --no-deps --open
 ```
 
 Default features enable `scan` and `reqwest-transport`. Enable additional families
-explicitly; `models` alone provides model types without those optional clients.
+explicitly; `models` (or one `models-<family>` feature) provides model types without
+those optional clients. See [model features](/getting-started/installation#model-features).
 The SDK uses your application's async runtime.
 
 ```toml
 [dependencies]
-scm-sdk = { version = "=0.2.5", features = ["management", "model-security", "red-team", "gateway"] }
+scm-sdk = { version = "=0.4.0", features = ["management", "model-security", "red-team", "gateway"] }
 ```
 
 Availability of an API method does not establish tenant permission or live

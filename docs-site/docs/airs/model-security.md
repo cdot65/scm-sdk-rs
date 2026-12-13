@@ -23,6 +23,30 @@ UUID path arguments are validated before requesting tokens, and path segments ar
 
 Direct lists omit unspecified pagination and filters. Their public product option types retain the frozen fields, with Rust snake_case names; `is_background_refresh` sends `isBackgroundRefresh`, and file `type_` sends `type`. A positive `u32` page limit and nonnegative JavaScript-safe `u64` offset/generation replace unvalidated numeric runtime casts. Custom-rule lists and snapshot histories additionally enforce their source limit of 100; custom-rule sort fields and directions remain closed source choices. These checks reject invalid values before authentication.
 
+## Artifacts and supply chain groups
+
+**Since 0.3.0** the facade also exposes four clients from the pan.dev Model
+Security specification (21 operations), with models under
+`models::data_plane` and `models::management`:
+
+| Accessor | Client | Plane and route | Operations |
+| --- | --- | --- | --- |
+| `artifact_scans()` | `ModelSecurityArtifactScansClient` | Data: `/v1/artifact-scans` | `list`, `create`, `lookup`, `create_upload_url`, `get`, `list_evaluations`, `list_violations` |
+| `artifacts()` | `ModelSecurityArtifactsClient` | Data: `/v1/artifacts` | `list`, `get` |
+| `supply_chain_security_groups()` | `ModelSecuritySupplyChainGroupsClient` | Management: `/v1/supply-chain-security-groups` | `list`, `create`, `get`, `update`, `delete`, `list_rule_instances`, `update_rule_instances`, `get_rule_instance` |
+| `artifact_overrides()` | `ModelSecurityArtifactOverridesClient` | Management: `/v1/artifact-overrides` | `list`, `create`, `get`, `delete` |
+
+List operations also have `pages` and `list_all` helpers with the bounded
+collection behavior described below. Existing models gain typed `channel`,
+`model_uuid`, supply chain security group, `analysis_type` and `artifact_type`
+fields, `CustomRuleCreateRequest` gains `artifact_type`, and lists accept
+`model_uuid`, `supply_chain_security_group_uuid` and `artifact_type` filters.
+
+Since 0.3.0 a security rule, rule list or rule instance also decodes when
+`editable_fields`, `constant_values` or `default_values` is absent; an absent
+field decodes as empty. These operations have offline contract coverage only;
+none has been run against a live tenant.
+
 ## Paging and saved positions
 
 Every frozen all-page helper returns a bounded `CollectionResult` with explicit completion, partial data, and resume position. Configure its `CollectOptions`; defaults are 10,000 items, 64 MiB of serialized collection data, and 1,000 pages. Offset helpers start at zero with page size 50 unless supplied. Their `pages`, `model_pages`, `version_pages`, or `file_pages` alternatives expose caller-driven walks and allow an explicit initial position. All requests in a walk share one deadline and cancellation snapshot.

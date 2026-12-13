@@ -19,7 +19,7 @@ Use the `scm` dependency alias so imports begin with `scm::`:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.2.5" }
+scm = { package = "scm-sdk", version = "=0.4.0" }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -35,7 +35,7 @@ Add the features your application uses:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.2.5", features = ["management", "red-team", "model-security"] }
+scm = { package = "scm-sdk", version = "=0.4.0", features = ["management", "red-team", "model-security"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -52,7 +52,8 @@ HTTP transport alongside the three selected product clients.
 | `gateway` | AI Gateway clients; also enables `iam`. |
 | `dlp` | Shared DLP clients. |
 | `iam` | Shared IAM clients. |
-| `models` | Model contracts without enabling every product client. |
+| `models` | Typed models of every product, without their clients. |
+| `models-<family>` | One product family's typed models without its client; see below. |
 | `agentguard` | Experimental AgentGuard integration. |
 | `realtime` | Experimental realtime interfaces with a caller-supplied connector; also enables `gateway`. |
 | `ws-transport` | Native realtime WebSocket connector; also enables `realtime`. |
@@ -61,11 +62,36 @@ HTTP transport alongside the three selected product clients.
 For a Red Teaming application that does not need scanning:
 
 ```toml
-scm = { package = "scm-sdk", version = "=0.2.5", default-features = false, features = ["reqwest-transport", "red-team"] }
+scm = { package = "scm-sdk", version = "=0.4.0", default-features = false, features = ["reqwest-transport", "red-team"] }
 ```
 
 Disabling `reqwest-transport` means supplying your own HTTP transport. HTTP and
 WebSocket connectors have separate proxy and TLS configuration.
+
+## Model features
+
+Since **0.4.0** a product feature compiles only its own typed models, so a
+single-product build no longer compiles every product's models. Each family's
+models also have their own feature:
+
+| Feature | Models | Enabled by |
+| --- | --- | --- |
+| `models-scan` | `airs::scan::models` | `scan` |
+| `models-management` | `airs::management::models` | `management` |
+| `models-model-security` | `airs::model_security::models` | `model-security` |
+| `models-red-team` | `airs::red_team::models` | `red-team` |
+| `models-gateway` | `airs::gateway::models` | `gateway` |
+| `models-agentguard` | `airs::agentguard::models` | `agentguard` |
+| `models-dlp` | `dlp::models` | `dlp`, and `management` through `dlp` |
+| `models-iam` | `shared::iam::models` | `iam`, and `gateway` through `iam` |
+| `models-core` | `shared::models` | Every feature above |
+| `models` | All of the above | — |
+
+**Breaking change from 0.3.0:** before 0.4.0 every product feature enabled all
+model namespaces. With the default features, for example,
+`scm_sdk::airs::gateway::models` now needs `gateway`, `models-gateway` or
+`models`. To keep every namespace, add `models`; its meaning is unchanged. No
+model, field or public path changed, and wire behavior is identical.
 
 ## Next steps
 

@@ -44,7 +44,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
-          editUrl: 'https://github.com/cdot65/scm-sdk-rs/edit/docs/scm-github-pages/docs-site/',
+          editUrl: 'https://git.cdot.io/goshawks.io/scm-sdk-rs/_edit/docs/scm-github-pages/docs-site/',
         },
         blog: false,
         theme: {

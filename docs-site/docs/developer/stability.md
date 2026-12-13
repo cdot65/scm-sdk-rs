@@ -2,10 +2,16 @@
 title: Stability and Compatibility
 ---
 
-The current Rust crate version is [**0.2.5**](https://crates.io/crates/scm-sdk/0.2.5), the [MCP tags patch](/airs/gateway-control#mcp-tags-portkey-8e5da0e); it retains the 0.2.4 [directional security-profile patch](/airs/directional-profiles).
-The retained registry receipt (`docs/checks/release-registry-0.2.5.json`)
+The current Rust crate version is [**0.4.0**](https://crates.io/crates/scm-sdk/0.4.0).
+It splits the generated models by product family; a product feature now enables
+only its own models, which is the one breaking change from 0.3.0
+([model features](/getting-started/installation#model-features)). 0.3.0 adopted the
+December 2026 vendor specifications and 0.2.6 added validation diagnostics; see the
+[release notes](/about/release-notes). The
+[0.4.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.4.0/registry.json)
 records the verified archive and source identity. Publication remains separate
-from directional live acceptance.
+from live acceptance; the operations added in 0.3.0 have not been run against a
+live tenant.
 The [access-policy family](/airs/access-policies) remains experimental/live-unverified;
 its Portkey key/control-plane contract is separate from SCM OAuth.
 

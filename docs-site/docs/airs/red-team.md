@@ -2,8 +2,8 @@
 title: AI Red Teaming
 ---
 
-Enable `red-team` for the native clients; the `models` feature alone exposes the
-model contracts. The application supplies SCM OAuth credentials, its runtime,
+Enable `red-team` for the native clients; `models-red-team` (or `models`) alone
+exposes the model contracts. The application supplies SCM OAuth credentials, its runtime,
 and explicit endpoints. The frozen service defaults are:
 
 | Plane | Endpoint |
@@ -21,6 +21,38 @@ They transmit SDK-owned `service-name: api` and
 `User-Agent: PAN-AIRS/<crate-version>-rust-sdk` defaults. Each resource client also
 has a public constructor accepting an explicit `Client` for narrower integrations.
 No credentials or tenant registrations are loaded implicitly.
+
+## Workspace selection
+
+**Since 0.3.0**, `RedTeamClient::with_workspace(id)` returns a client scoped to
+one workspace. It sends `x-workspace-id` on the 88 data, management and broker
+operations whose specification declares it; other operations and the EULA and
+instance endpoints never carry it. `without_workspace()` returns to the
+caller's default workspace and `workspace_id()` reports the selection. The
+seven resource clients (scans, targets, reports, custom attacks, custom attack
+reports, adapters and the network broker) have the same `with_workspace` and
+`workspace_id` methods.
+
+Without a selection, requests are byte-identical to 0.2.6 and the service uses
+the caller's default workspace. A scope refusal is HTTP 403;
+`WorkspaceScopeError::from_error(&error)` classifies it as
+`MissingScopeHeader` (no selection and no usable default) or
+`MissingScopeAccess` (no access to the selected workspace).
+
+```rust
+use scm_sdk::{Result, airs::red_team::{RedTeamClient, RedTeamScanListOptions, WorkspaceScopeError}};
+
+async fn workspace_scans(red_team: &RedTeamClient) -> Result<()> {
+    let scoped = red_team.with_workspace("workspace-a")?;
+    if let Err(error) = scoped.scans().list(&RedTeamScanListOptions::default(), None).await {
+        if let Some(scope) = WorkspaceScopeError::from_error(&error) {
+            eprintln!("workspace refused: {}", scope.code());
+        }
+        return Err(error);
+    }
+    Ok(())
+}
+```
 
 ## Current dataplane contract
 

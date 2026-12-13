@@ -11,7 +11,10 @@ slug: /reference/api/red-teaming
 `RedTeamClient` separates data, management and network-broker endpoints.
 Its resource accessors include `scans()`, `reports()`, `targets()`,
 `custom_attacks()`, `custom_attack_reports()`, `adapters()`, `instances()`,
-`eula()` and `network_broker()`.
+`eula()` and `network_broker()`. Since 0.3.0, `with_workspace(id)`,
+`without_workspace()` and `workspace_id()` select a workspace and
+`WorkspaceScopeError` classifies scope refusals; see
+[workspace selection](/airs/red-team#workspace-selection).
 
 | Resource | Selected methods |
 | --- | --- |
@@ -48,7 +51,7 @@ effectiveness for your tenant.
 
 ## Models and signatures
 
-See the [Red Team module](https://docs.rs/scm-sdk/0.2.5/scm_sdk/airs/red_team/index.html).
+See the [Red Team module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/airs/red_team/index.html).
 `models::data_plane` provides current vendor dataplane DTOs alongside compatible
 existing models. Optional client signatures require local rustdoc with
 `--all-features`; see the [reference overview](./index.md).

@@ -26,6 +26,7 @@ All async methods take `Option<&RequestOptions>` last. One absolute deadline cov
 | Vector stores | `create_vector_store`, `list_vector_stores`, `get_vector_store`, `modify_vector_store`, `delete_vector_store`, `create_vector_store_file`, `list_vector_store_files`, `get_vector_store_file`, `delete_vector_store_file`, `create_vector_store_file_batch`, `get_vector_store_file_batch`, `cancel_vector_store_file_batch`, `list_files_in_vector_store_batch` |
 | Batches | `create_batch`, `list_batches`, `retrieve_batch`, `cancel_batch`, `get_batch_output` |
 | Logs and feedback | `get_log`, `create_logs`, `create_feedback`, `update_feedback` |
+| Messages and decisions (0.3.0, [official specification](/airs/gateway#official-specification-additions)) | `create_message`, `count_message_tokens`, `create_decisions` |
 | Experimental realtime (`realtime` feature) | `connect_realtime`; separate WebSocket connector and runtime-key upgrade |
 
 Requests use the exact frozen route literals and schema-specific query contracts. Optional query fields are omitted when unset. Explicit zero, negative values permitted by their own schemas, false and empty strings are retained. Arrays become repeated ordered keys, including duplicates. No unrelated control-plane identifier length limit is imposed on runtime IDs; URL, traversal and control checks still apply. IDs are encoded once as individual path segments. `update_feedback` retains its separate UUID requirement.

@@ -76,6 +76,15 @@ explicit publication control. Service qualification is recorded separately in
 must not be hidden as SDK successes. Remote CI execution and additional native
 platform runtime qualification require retained evidence.
 
+## 0.3.0 dependency minimums
+
+Since 0.3.0 the crate requires `serde_json` **1.0.157** or later
+(RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `url` **2.5.9**
+or later (RUSTSEC-2026-0592), so Cargo cannot resolve an affected version for
+an application that depends on `scm-sdk` 0.3.0 or later. The SDK's own lockfiles
+also leave the yanked `serde` 1.0.229 and `pin-project-lite` 0.2.17. Applications
+should still audit their own resolved graph.
+
 ## 0.2.4 TLS dependency patches
 
 The 0.2.4 root and native-probe lockfiles resolve `rustls-webpki` to **0.103.16** and

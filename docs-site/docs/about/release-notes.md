@@ -9,6 +9,82 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.4.0 — Generated models split by product family
+
+[Published crate](https://crates.io/crates/scm-sdk/0.4.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.4.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.4.0/registry.json)
+
+- **Breaking:** a product feature now enables only its own typed model
+  namespace. Before 0.4.0 every product feature enabled all of them. With the
+  default features, for example, `scm_sdk::airs::gateway::models` now needs
+  `gateway`, `models-gateway` or `models`. Add `models` to keep every namespace.
+- Adds `models-scan`, `models-management`, `models-model-security`,
+  `models-red-team`, `models-gateway`, `models-agentguard`, `models-dlp` and
+  `models-iam` for one family's models without its client; `models-core` holds
+  the shared containers. See [model features](/getting-started/installation#model-features).
+- Adds `shared::models::Page` and `shared::models::PageableObject`, so
+  `helpers::page_schema` is available under every product feature.
+- The generated models are split into one file per product family. Rebuilding
+  only this crate in debug: `scan` 10.0 s → 0.7 s, `dlp` 10.1 s → 0.9 s,
+  `red-team` 10.1 s → 2.4 s, `gateway` 10.3 s → 5.9 s, all features 15.0 s → 11.2 s.
+- No model, field, public path or wire behavior changes. With `models` or all
+  features enabled the public surface equals 0.3.0 plus the two additions above.
+- Checked natively on Linux x86-64, macOS ARM64 and Windows x86-64; see
+  [platform support](/developer/platforms).
+
+## 0.3.0 — December 2026 specification adoption
+
+[Published crate](https://crates.io/crates/scm-sdk/0.3.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.3.0/README.md)
+
+Adopts pan.dev `5c22b41` and the official AI Gateway specification
+(`PaloAltoNetworks/openapi` `22c32c3`). No new operation has been exercised
+against a live tenant.
+
+- **Model Security:** artifact scans, artifacts, supply chain security groups
+  and artifact overrides (21 operations), new typed fields and list filters. See
+  [Model Security](/airs/model-security#artifacts-and-supply-chain-groups).
+- **Red Teaming:** `with_workspace`, `without_workspace` and `workspace_id`
+  send `x-workspace-id` on the 88 operations that declare it;
+  `WorkspaceScopeError` classifies scope refusals. See
+  [workspace selection](/airs/red-team#workspace-selection).
+- **DLP:** peripherals, OCR, endpoint policies, document types, EDM datasets,
+  reports, incidents and legacy incidents (37 operations). See
+  [DLP](/shared/dlp#endpoint-incident-and-report-clients).
+- **AI Gateway:** egress allowlist, Workspace Service, `create_message`,
+  `count_message_tokens` and `create_decisions` (12 operations);
+  `AIGatewayClient::with_workspace`; integration `tags` and `list_with_options`;
+  `redact_ai_gateway_official_secrets`. See
+  [official specification additions](/airs/gateway#official-specification-additions).
+- **Fixed:** Model Security rules decode when `editable_fields`,
+  `constant_values` or `default_values` is absent (as empty); DLP data profiles
+  decode with an unfamiliar detection `rule_type`; responses are no longer
+  rejected for a number outside a bound the specification declares for requests.
+- **Compatibility:** no public item is removed and no method signature changes.
+  Six generated models validate against adopted schema roots and change their
+  `SCHEMA` identifier: `ModelSecurityRuleResponse`, `CustomRuleCreateRequest`,
+  `DataProfileResponse`, `PageDataProfileResponse`,
+  `GatewayIntegrationCreateRequest` and `GatewayIntegrationUpdateRequest`.
+  Without a workspace selection, requests are byte-identical to 0.2.6.
+- **Security:** requires `serde_json` 1.0.157 or later (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659) and `url` 2.5.9 or later
+  (RUSTSEC-2026-0592).
+- Adds the offline `spec_adoption` example.
+
+## 0.2.6 — Structured validation diagnostics
+
+[Published crate](https://crates.io/crates/scm-sdk/0.2.6)
+
+- Adds optional, value-free [validation diagnostics](/core/errors#validation-diagnostics)
+  through `Error::diagnostic()`: failure stage, bounded schema-owned path,
+  reason, expected and received JSON kinds, and truncation.
+- Distinguishes request validation, response JSON parsing, response contract
+  validation and typed response decoding, and keeps HTTP status, identifiers
+  and remote outcome when remapping buffered response failures.
+- Ordinary error formatting stays redacted; schema acceptance, defaults and
+  validation limits are unchanged.
+
 ## 0.2.5 — Portkey MCP tags
 
 [Published crate](https://crates.io/crates/scm-sdk/0.2.5)
