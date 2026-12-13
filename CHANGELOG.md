@@ -12,8 +12,10 @@ profile: `scan` 10.0 s to 0.7 s, `dlp` 10.1 s to 0.9 s, `red-team` 10.1 s to
 2.4 s, `gateway` 10.3 s to 5.9 s, all features 15.0 s to 11.2 s. The largest
 generated file is now 0.66 MB.
 
-Not yet published. [Release qualification](docs/releases/0.4.0/README.md)
-records the candidate checks.
+Published on 2026-12-13. The [registry verification](docs/releases/0.4.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.4.0`. [Release qualification](docs/releases/0.4.0/README.md) records the
+checks, including native runs on Linux x86-64, macOS ARM64 and Windows x86-64.
 
 ### Changed (breaking)
 
