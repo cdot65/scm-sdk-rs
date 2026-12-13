@@ -1,8 +1,8 @@
 # scm-sdk 0.4.0 release qualification
 
-0.4.0 splits the generated models by product family. This is a candidate
-record. **0.4.0 is not published and has no tag** until a
-[Published artifact](#published-artifact) section is added below.
+0.4.0 splits the generated models by product family. **0.4.0 is published**;
+see [Published artifact](#published-artifact). The sections before it are the
+candidate record made before publication.
 
 These are new manual checks on development hosts. Old CI, protected
 private-material, fleet and live-service receipts remain historical and are not
@@ -74,3 +74,21 @@ Also checked:
 - On Windows, `scripts/check-rust.py` and `scripts/check-package.py` were not
   run because the host has no Git or Python; `cargo` was run directly, without
   the rustfmt and rustdoc steps.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.4.0
+on 2026-12-13. The archive downloaded from crates.io is byte-identical to the
+uploaded package, SHA-256
+`302f72884197de2869b16e4059a5dd2b9a2e16d0bb22f6aacf8003f04473c80c`, and the
+registry reports the same checksum. The annotated Goshawks tag `v0.4.0` binds
+source `ebbea290c26b004e2127633c29832dbd5a2330eb`, the merge of the reviewed
+pull request head `7ab33ca33aa72c1b9793bccd4cd284e6f7fb008d`; the two have the
+same tree.
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 195 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the commit. [Publish output](publish.txt).
+
+The ordinary CI workflow `Credential-free SDK qualification` passed on the
+reviewed head before the merge.
