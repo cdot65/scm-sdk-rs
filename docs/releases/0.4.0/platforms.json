@@ -377,14 +377,61 @@
     },
     {
       "target": "x86_64-pc-windows-msvc",
-      "evidence": "compile only",
-      "host": "cross-compiled on the Linux host",
-      "summary": "scripts/check-cross.py passes for this target; see cross-targets.json. Nothing was linked or run."
+      "evidence": "native execution",
+      "host": "Windows Server 2022 (10.0.20348), x86-64, MSVC build tools 2022",
+      "summary": "cargo test for the crate from a git archive of the candidate commit, with every feature including the native HTTP, TLS and WebSocket transports. All steps exit 0.",
+      "sourceArchiveSha256": "c6091fe5db4e49dd2ef1ae2358aae423f5182216536c22db129b9966c9b0eeac",
+      "steps": [
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo test -p scm-sdk --locked --all-features",
+          "exitCode": 0,
+          "testsPassed": 591,
+          "testsFailed": 0,
+          "outputSha256": "e5237e5e609240ae1b0cacd69fa0d632911e79f9611a1373dabe6354a322219b"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo test -p scm-sdk --locked",
+          "exitCode": 0,
+          "testsPassed": 212,
+          "testsFailed": 0,
+          "outputSha256": "9a9dd4362dd8cce30d03cdf7247dd8eb02d32706093ea065da38e47bc27f8177"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo test -p scm-sdk --locked --no-default-features",
+          "exitCode": 0,
+          "testsPassed": 185,
+          "testsFailed": 0,
+          "outputSha256": "db435394bd805ac97731850f0c1f20cb1ca5c3a1da37ad11cba12ef2f11b6d05"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo clippy -p scm-sdk --locked --all-features --all-targets -- -D warnings",
+          "exitCode": 0
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo run -p scm-sdk --locked --all-features --example spec_adoption",
+          "exitCode": 0
+        },
+        {
+          "toolchain": "1.89.0",
+          "command": "cargo test -p scm-sdk --locked --all-features",
+          "exitCode": 0,
+          "testsPassed": 591,
+          "testsFailed": 0,
+          "outputSha256": "66b33dbb1c652da3dfd69c507107bd9df8434559cd0a4e8faa4ad6aab456a41f",
+          "note": "A first attempt stopped with 'not enough space on the disk'; it passed after the 1.99.0 build directory was removed."
+        }
+      ],
+      "notRun": "scripts/check-rust.py and scripts/check-package.py need Git and Python, which this host does not have; cargo was run directly. rustfmt and rustdoc checks were not run on Windows."
     }
   ],
   "limitations": [
-    "Wine is not Windows: it shows the Windows build of the crate runs its tests, not that a Windows kernel, certificate store or network stack behaves the same.",
-    "Native HTTP, TLS and WebSocket transports were executed on Linux and macOS only.",
-    "Raw receipts are retained on the hosts that produced them; this record holds their SHA-256 and outcomes."
+    "Wine is not Windows; the Wine run is kept as supporting evidence beside the native Windows run.",
+    "One fewer test runs on Windows than on Linux with all features (591 against 592).",
+    "Raw receipts and command output are retained on the hosts that produced them; this record holds their SHA-256 and outcomes."
   ]
 }

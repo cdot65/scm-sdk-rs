@@ -37,8 +37,8 @@ Source commit `a10faff7e9c309c0589e22dc9373f7211d21ff58`.
 | --- | --- | --- |
 | Linux x86-64 | Native. Clean package checks on Rust 1.99.0 and 1.89.0 ([1.99.0](package-qualification-1.99.0.json), [1.89.0](package-qualification-1.89.0.json)) and [24 check contexts](local-verification.json) | Pass |
 | macOS ARM64 | Native. Six check contexts and both clean package checks, from a fresh clone | Pass; archives byte-identical to Linux |
-| Windows x86-64 | Windows executables run under Wine: 37 test programs, 559 tests | Pass |
-| Windows x86-64 (MSVC target) | Compile only | Pass |
+| Windows x86-64 (MSVC) | Native, Windows Server 2022. `cargo test` with all, default and no features on Rust 1.99.0, all features on 1.89.0, plus Clippy and the offline example | Pass: 591 tests with all features on each toolchain |
+| Windows x86-64 (GNU) | Windows executables run under Wine: 37 test programs, 559 tests | Pass |
 
 [Platform record](platforms.json) has the per-run detail and what each kind of
 evidence does and does not show.
@@ -71,4 +71,6 @@ Also checked:
 ## Not checked
 
 - Private-material admission and live tenants.
-- Native HTTP, TLS and WebSocket transports on Windows under Wine.
+- On Windows, `scripts/check-rust.py` and `scripts/check-package.py` were not
+  run because the host has no Git or Python; `cargo` was run directly, without
+  the rustfmt and rustdoc steps.

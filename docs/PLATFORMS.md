@@ -43,9 +43,9 @@ records:
 
 - [0.3.0](releases/0.3.0/platforms.json): Linux x86-64 and macOS ARM64 executed
   natively; the Windows MSVC target was compile-checked.
-- [0.4.0](releases/0.4.0/platforms.json): Linux x86-64 and macOS ARM64 executed
-  natively; Windows x86-64 test programs were executed under Wine and the MSVC
-  target was compile-checked.
+- [0.4.0](releases/0.4.0/platforms.json): Linux x86-64, macOS ARM64 and Windows
+  x86-64 (MSVC) all executed natively, including the native transports. Windows
+  GNU test programs were also executed under Wine.
 
 Wine runs Windows executables on Linux. It is evidence that the Windows build
 passes its tests, not that a Windows machine was used.
