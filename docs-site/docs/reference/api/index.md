@@ -27,8 +27,9 @@ These pages explain client entry points, feature selection and behavior that
 matters when integrating the SDK. The [generated Rust documentation](https://docs.rs/scm-sdk/0.4.0/scm_sdk/)
 provides signatures and type definitions for the features built by docs.rs.
 
-The hosted **0.4.0** documentation uses default features. Optional family client
-signatures are available by generating documentation from the SDK source checkout:
+The hosted **0.4.0** documentation uses default features (`scan` and
+`reqwest-transport`). Optional family clients and their model namespaces are
+available by generating documentation from the SDK source checkout:
 
 ```sh
 cargo doc -p scm-sdk --all-features --no-deps --open

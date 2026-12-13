@@ -37,5 +37,6 @@ Cargo feature does not grant service permissions.
 - [DLP module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/dlp/index.html)
 - [Shared IAM module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/shared/iam/index.html)
 
-Optional client signatures require local documentation with `--all-features`;
-see the [API reference overview](./index.md).
+Hosted 0.4.0 rustdoc uses default features, so optional client signatures and
+`dlp::models` / `shared::iam::models` require local documentation with
+`--all-features`; see the [API reference overview](./index.md).
