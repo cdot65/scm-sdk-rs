@@ -40,7 +40,7 @@ Collection defaults remain 10,000 items, 64 MiB of serialized array bytes and 1,
 
 `json_nullable(input, inner_parser)` returns `Patch<T>`. Omission and explicit null bypass the inner parser; present nonnull JSON is bounded and passed to it. `Patch<T>` also supports arbitrary native types directly, including types that cannot be represented as JSON. This replaces the exported Zod optional/nullable factory without a runtime schema dependency.
 
-With `models`, `page_schema(input, item_parser)` decodes a generic `dlp::models::Page<T>`, validates each content item with the caller's parser and preserves additional fields. Required content, optional nonnull finite metadata and nested pageable/sort descriptors retain the source envelope. Known metadata nulls and invalid item values are rejected. Applications can compose their own typed parser, including `validation::parse` for a frozen schema. The Rust factory returns parsed typed data rather than a JavaScript Zod object.
+With `models-core` (enabled by any product or `models-*` feature, or `models`), `page_schema(input, item_parser)` decodes a generic `shared::models::Page<T>` (also reexported under `dlp::models::Page<T>` when `dlp` or `models-dlp` is enabled), validates each content item with the caller's parser and preserves additional fields. Required content, optional nonnull finite metadata and nested pageable/sort descriptors retain the source envelope. Known metadata nulls and invalid item values are rejected. Applications can compose their own typed parser, including `validation::parse` for a frozen schema. The Rust factory returns parsed typed data rather than a JavaScript Zod object.
 
 ## Gateway configuration and JSON paths
 

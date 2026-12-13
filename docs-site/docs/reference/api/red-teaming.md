@@ -53,5 +53,7 @@ effectiveness for your tenant.
 
 See the [Red Team module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/airs/red_team/index.html).
 `models::data_plane` provides current vendor dataplane DTOs alongside compatible
-existing models. Optional client signatures require local rustdoc with
-`--all-features`; see the [reference overview](./index.md).
+existing models when `red-team`, `models-red-team` or `models` is enabled.
+Hosted 0.4.0 rustdoc uses default features, so optional client signatures and
+`airs::red_team::models` require local rustdoc with `--all-features` (or
+`--features red-team`); see the [reference overview](./index.md).

@@ -34,10 +34,11 @@ transport failure; reconcile service state before retrying a write.
 
 ## Models and signatures
 
-The [management module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/airs/management/index.html)
-contains its model namespace. Hosted 0.4.0 rustdoc omits optional management client
-signatures; generate documentation with `--all-features` as described in the
-[API reference overview](./index.md).
+Hosted 0.4.0 rustdoc is built with default features, so optional management
+client signatures and `airs::management::models` are omitted; generate
+documentation with `--all-features` (or `--features management`) as described in
+the [API reference overview](./index.md). See the
+[management module](https://docs.rs/scm-sdk/0.4.0/scm_sdk/airs/management/index.html).
 
 ## Profile models in 0.2.4
 

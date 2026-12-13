@@ -58,9 +58,11 @@ bounded private-material inventory. See the retained diagnosis in [CI.md](https:
 
 Defaults are `scan` and `reqwest-transport`. Named product features are
 `management`, `dlp`, `iam`, `model-security`, `red-team`, `gateway` and `agentguard`;
-`models` selects shared contracts. Management includes canonical DLP and Gateway
-includes canonical IAM. Minimal builds retain data/validation/auth/configuration
-primitives and require an injected transport for requests.
+`models` selects every product family's typed contracts, while `models-<family>`
+selects one family's contracts (`models-core` holds `shared::models`).
+Management includes canonical DLP and Gateway includes canonical IAM. Minimal
+builds retain data/validation/auth/configuration primitives and require an
+injected transport for requests.
 
 `realtime` adds a caller WebSocket connector and includes Gateway.
 `ws-transport` adds the optional native direct TCP/TLS adapter, currently 64-bit
