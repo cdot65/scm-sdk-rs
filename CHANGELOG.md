@@ -6,9 +6,10 @@ Adopts pan.dev `5c22b41` and the official AI Gateway specification
 `PaloAltoNetworks/openapi` `22c32c3`. See `docs/spec-adoption-2026-12-plan.md`.
 No new operation has been exercised against a live tenant.
 
-Not yet published. [Release qualification](docs/releases/0.3.0/README.md) records
-the candidate package checks; publication is established only by a verified
-registry artifact and annotated tag.
+Published on 2026-12-13. The [registry verification](docs/releases/0.3.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.3.0`; [release qualification](docs/releases/0.3.0/README.md) records the
+package checks.
 
 ### Compatibility
 

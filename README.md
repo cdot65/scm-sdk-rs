@@ -4,9 +4,9 @@ This is the independent `goshawks.io/scm-sdk-rs` source preparation. Shared CI,
 private-material admission and new-fleet readiness remain pending; see
 [verification status](docs/verification-status.json). Historical review/registry
 links below preserve original outcomes and do not claim destination acceptance.
-The source reset itself published no release. 0.2.6 is the latest published
-release. The current source prepares 0.3.0 with the December 2026 specification
-adoption; publication requires verification of the new registry artifact. Existing consumers retain their released pins until
+The source reset itself published no release. 0.3.0, with the December 2026
+specification adoption, is the latest published release; its
+[registry verification](docs/releases/0.3.0/registry.json) binds the artifact. Existing consumers retain their released pins until
 deliberately upgraded, including desktop =0.2.4.
 
 
