@@ -5,7 +5,7 @@
   "generatorSha256": "b02f8c4766cbbd40ad7ed1137dfcf858bca40949b304b6bc44e1cb02148f25f4",
   "sources": {
     "contracts/typescript.json": "213cce0477275f166a4185a3a5e109b70f5393608543545d3fd5b50ecc7fe1b0",
-    "contracts/native-models.json": "f4bcc3806c76384f60e0740d620dc1a38a91d1f41da33c91e9c2b9170a2663a5",
+    "contracts/native-models.json": "225b102d1157b80522f6bef587affce547d9daffa1bf6a235c95a554208edbe0",
     "crates/scm-sdk/src/validation/schema_graph.json": "d2641391ed79e20b0022d7b48b9e146c8702d0af7cf444edf0c47937c4037659",
     "crates/scm-sdk/src/validation/semantics.json": "113c6874187850a57b4e4bf2f89fbdaf61ed87413581b5e0a76e9f1c1700ee54"
   },

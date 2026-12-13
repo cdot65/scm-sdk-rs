@@ -1593,7 +1593,7 @@ impl<'de> Deserialize<'de> for NativeDate {
 }
 
 /// The canonical native file/Blob input; JSON encoding is rejected.
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub use crate::models::BinaryFile as BinaryPart;
 
 fn boundary(schema: &str, expected: &str) -> Result<()> {
@@ -1615,7 +1615,7 @@ fn boundary(schema: &str, expected: &str) -> Result<()> {
     }
     Err(limit())
 }
-#[cfg(feature = "models")]
+#[cfg(feature = "models-core")]
 pub fn validate_binary(schema: &str, value: &BinaryPart) -> Result<()> {
     boundary(schema, "native_binary")?;
     value.validate(512 * 1024 * 1024)

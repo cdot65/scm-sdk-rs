@@ -1,4 +1,13 @@
-use super::{agentguard::AgentGuardScanStats, dlp::*, scan::*, shared::*};
+// Each test names the model family it exercises, so it runs under every feature
+// set that compiles that family.
+#![allow(unused_imports)]
+#[cfg(feature = "models-agentguard")]
+use super::agentguard::AgentGuardScanStats;
+#[cfg(feature = "models-dlp")]
+use super::dlp::*;
+#[cfg(feature = "models-scan")]
+use super::scan::*;
+use super::shared::*;
 use crate::validation::Mode;
 use serde_json::json;
 
@@ -13,6 +22,7 @@ fn enum_unknown_values_roundtrip_and_never_format_payloads() {
     assert!(!format!("{outcome:?}").contains("future-sensitive"));
 }
 
+#[cfg(feature = "models-scan")]
 #[test]
 fn known_fields_and_unknown_extensions_roundtrip_with_redacted_debug() {
     let value = json!({"report_id":"report-secret","scan_id":"scan-secret","category":"future-category","action":"future-action","timeout":false,"error":false,"errors":[],"unknown-sensitive-key":{"private":"prompt-secret"}});
@@ -39,6 +49,7 @@ fn extensions_cannot_duplicate_or_override_known_fields() {
     assert!(serde_json::to_value(&metadata).is_err());
 }
 
+#[cfg(feature = "models-scan")]
 #[test]
 fn optional_nonnull_fields_reject_null_and_preserve_omission() {
     assert!(serde_json::from_value::<ToolEvent>(json!({"input":null})).is_err());
@@ -50,6 +61,7 @@ fn optional_nonnull_fields_reject_null_and_preserve_omission() {
     );
 }
 
+#[cfg(feature = "models-agentguard")]
 #[test]
 fn required_nullable_fields_accept_null_and_reject_missing() {
     let value = json!({"unique_skills_scanned":{"count":0,"percent_change":null},"total_vulnerabilities_found":{"count":0,"percent_change":null},"top_vulnerability":null});
@@ -59,6 +71,7 @@ fn required_nullable_fields_accept_null_and_reject_missing() {
     assert!(serde_json::from_value::<AgentGuardScanStats>(missing).is_err());
 }
 
+#[cfg(feature = "models-dlp")]
 #[test]
 fn patch_fields_preserve_omission_clear_and_replacement() {
     let omitted = DataProfilePatchRequest::builder()
@@ -92,6 +105,7 @@ fn patch_fields_preserve_omission_clear_and_replacement() {
     );
 }
 
+#[cfg(feature = "models-scan")]
 #[test]
 fn validated_build_checks_semantics_after_presence() {
     assert!(ToolEvent::builder().build().is_ok());
@@ -140,6 +154,7 @@ fn binary_file_is_bounded_header_safe_and_not_json() {
     }
 }
 
+#[cfg(any(feature = "models-dlp", feature = "models-gateway"))]
 fn accepted_schema_value(name: &str) -> serde_json::Value {
     use std::sync::OnceLock;
     static CORPUS: OnceLock<serde_json::Value> = OnceLock::new();
@@ -164,6 +179,7 @@ fn accepted_schema_value(name: &str) -> serde_json::Value {
     matches[0]["output"].clone()
 }
 
+#[cfg(feature = "models-gateway")]
 #[test]
 fn stream_event_literal_discriminators_preserve_native_variant_identity() {
     use super::gateway::GatewayInferenceResponseStreamEvent as Event;
@@ -187,6 +203,7 @@ fn stream_event_literal_discriminators_preserve_native_variant_identity() {
     }
 }
 
+#[cfg(feature = "models-gateway")]
 #[test]
 fn chat_message_roles_preserve_native_variant_identity() {
     use super::gateway::{
@@ -234,6 +251,7 @@ fn chat_message_roles_preserve_native_variant_identity() {
     }
 }
 
+#[cfg(feature = "models-gateway")]
 #[test]
 fn literal_decoders_reject_mismatches_and_whole_unions_retain_unknown_values() {
     use super::gateway::{
@@ -266,6 +284,7 @@ fn literal_decoders_reject_mismatches_and_whole_unions_retain_unknown_values() {
     assert!(!format!("{event:?}").contains("future-secret"));
 }
 
+#[cfg(feature = "models-gateway")]
 #[test]
 fn numeric_literal_unions_choose_the_matching_literal() {
     use super::gateway::{
@@ -311,6 +330,7 @@ fn numeric_literal_unions_choose_the_matching_literal() {
     assert!(Zero::new(0.into()).is_ok());
 }
 
+#[cfg(feature = "models-dlp")]
 #[test]
 fn dlp_explicit_discriminator_selects_the_matching_rule() {
     let tree = accepted_schema_value("DefaultTreeDetectionRuleSchema");

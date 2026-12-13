@@ -58,7 +58,7 @@
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "04cb5238ed897a260d1cc61bb23821c7d97126229a399216316e444a9fe3263d",
+    "tools/spec_adoption.py": "5b8d25bca689ab0f5f2ade5a93d320c93161f3a435e7ff142af5bc382f61b17d",
     "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",

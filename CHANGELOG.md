@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.4.0 — Generated models split by product family
+
+The generated models were one 6.8 MB file that every build compiled in full.
+They are now one part per product family under `src/models/generated/`, and a
+part compiles only when that family's models are enabled. No model, field or
+public path changes.
+
+Measured on one 32-core Linux host, rebuilding only this crate in the debug
+profile: `scan` 10.0 s to 0.7 s, `dlp` 10.1 s to 0.9 s, `red-team` 10.1 s to
+2.4 s, `gateway` 10.3 s to 5.9 s, all features 15.0 s to 11.2 s. The largest
+generated file is now 0.66 MB.
+
+Not yet published. [Release qualification](docs/releases/0.4.0/README.md)
+records the candidate checks.
+
+### Changed (breaking)
+
+- A product feature now enables only its own typed model namespace. Before
+  0.4.0 every product feature enabled all of them. With the default features,
+  for example, `scm_sdk::airs::gateway::models` now needs `gateway`,
+  `models-gateway` or `models`.
+- To keep every model namespace, add the `models` feature. Its meaning is
+  unchanged.
+
+### Added
+
+- `models-scan`, `models-management`, `models-model-security`,
+  `models-red-team`, `models-gateway`, `models-agentguard`, `models-dlp` and
+  `models-iam`: one family's typed models without its client. `models-core`
+  holds the shared containers and is implied by all of them.
+- `shared::models::Page` and `shared::models::PageableObject`, so
+  `helpers::page_schema` stays available under every product feature. They are
+  the same types as `dlp::models::Page` and `dlp::models::PageableObject`.
+- `scripts/check-rust-matrix.py` runs several check contexts in parallel.
+
+### Unchanged
+
+- Wire behaviour, validation, schema roots and every public path under the
+  features that enable it. With `models` or all features enabled the public
+  surface is identical to 0.3.0 plus the two additions above.
+
 ## 0.3.0 — December 2026 specification adoption
 
 Adopts pan.dev `5c22b41` and the official AI Gateway specification

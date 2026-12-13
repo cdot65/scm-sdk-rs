@@ -197,7 +197,7 @@ impl Error {
         self.details_mut().diagnostic = Some(diagnostic);
         self
     }
-    #[cfg(any(feature = "models", test))]
+    #[cfg(any(feature = "models-core", test))]
     pub(crate) fn with_diagnostic_stage(mut self, stage: DiagnosticStage) -> Self {
         self.details_mut()
             .diagnostic

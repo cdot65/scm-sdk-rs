@@ -167,7 +167,7 @@ impl ValidationDiagnostic {
         }
     }
 
-    #[cfg(any(feature = "models", test))]
+    #[cfg(any(feature = "models-core", test))]
     pub(crate) fn set_stage(&mut self, stage: DiagnosticStage) {
         self.stage = stage;
     }

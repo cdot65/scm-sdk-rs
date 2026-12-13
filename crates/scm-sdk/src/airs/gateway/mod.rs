@@ -4,6 +4,9 @@ pub use crate::realtime::{
     GatewayRealtimeConnection, GatewayRealtimeOptions, GatewayRealtimeReceiver,
     GatewayRealtimeSender, GatewayWebSocket, GatewayWebSocketFactory, WebSocketConnector,
 };
+/// Typed contracts of this family. Enabled by `models-gateway`, by the product feature
+/// and by `models`.
+#[cfg(feature = "models-gateway")]
 pub mod models {
     pub use crate::models::gateway::*;
     /// Schemas of the official Prisma AIRS AI Gateway specification for the

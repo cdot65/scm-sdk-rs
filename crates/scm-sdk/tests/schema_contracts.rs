@@ -417,10 +417,10 @@ fn omitted_roots_match_actual_zod_undefined_and_default_results() {
 
 #[test]
 fn native_boundaries_accept_rust_values_and_reject_json_class_spoofs() {
-    #[cfg(feature = "models")]
+    #[cfg(feature = "models-core")]
     use bytes::Bytes;
     use futures_util::future::BoxFuture;
-    #[cfg(feature = "models")]
+    #[cfg(feature = "models-core")]
     use scm_sdk::validation::{BinaryPart, validate_binary};
     use scm_sdk::{
         Error, ErrorKind, RequestOptions, Result,
@@ -442,7 +442,7 @@ fn native_boundaries_accept_rust_values_and_reject_json_class_spoofs() {
     let transport = NeverNetwork(AtomicUsize::new(0));
     let cancellation = RequestOptions::with_timeout(Duration::from_secs(1)).unwrap();
     let date = NativeDate::from_epoch_millis(0).unwrap();
-    #[cfg(feature = "models")]
+    #[cfg(feature = "models-core")]
     let binary = BinaryPart::new(Bytes::from_static(b"fixture"))
         .unwrap()
         .with_filename("fixture.bin")
@@ -450,7 +450,7 @@ fn native_boundaries_accept_rust_values_and_reject_json_class_spoofs() {
         .with_content_type("application/octet-stream")
         .unwrap();
     assert_eq!(date.epoch_millis(), 0);
-    #[cfg(feature = "models")]
+    #[cfg(feature = "models-core")]
     assert_eq!(binary.bytes().as_ref(), b"fixture");
     let mut checked = 0;
     for binding in fixtures()["nativeBindings"].as_array().unwrap() {
@@ -458,10 +458,10 @@ fn native_boundaries_accept_rust_values_and_reject_json_class_spoofs() {
         let expression = binding["expression"]["text"].as_str().unwrap_or("");
         if binding["kind"] == "ZodDate" {
             validate_date(sid, &date).unwrap();
-            #[cfg(feature = "models")]
+            #[cfg(feature = "models-core")]
             assert!(validate_binary(sid, &binary).is_err());
         } else if expression.contains("Blob") {
-            #[cfg(feature = "models")]
+            #[cfg(feature = "models-core")]
             validate_binary(sid, &binary).unwrap();
             assert!(validate_date(sid, &date).is_err());
         } else if expression.contains("AbortSignal") {

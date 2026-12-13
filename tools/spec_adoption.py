@@ -811,9 +811,14 @@ class Overlay:
         self.additions = additions
         return additions
 
-    def module_declarations(self):
-        return "".join(f"/// Current {source.config['title']} model contracts.\npub mod {source.config['module']};\n"
+    def module_declarations(self, condition=lambda families: ""):
+        return "".join(f"/// Current {source.config['title']} model contracts.\n"
+                       + condition([source.config["family"]]) + f"pub mod {source.config['module']};\n"
                        for source in self.sources.values())
+
+    def module_families(self):
+        """Model family of each vendored module, which decides its `models-*` feature."""
+        return {source.config["module"]: source.config["family"] for source in self.sources.values()}
 
     # -- ledgers ----------------------------------------------------------
     def existing_bindings(self, source):

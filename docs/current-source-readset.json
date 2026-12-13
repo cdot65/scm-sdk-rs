@@ -53,6 +53,26 @@
         "crates/scm-sdk/src/models/dlp_api_v1.rs",
         "crates/scm-sdk/src/models/dlp_api_v2.rs",
         "crates/scm-sdk/src/models/gateway_official.rs",
+        "crates/scm-sdk/src/models/generated/agentguard.rs",
+        "crates/scm-sdk/src/models/generated/common.rs",
+        "crates/scm-sdk/src/models/generated/dlp.rs",
+        "crates/scm-sdk/src/models/generated/gateway_1.rs",
+        "crates/scm-sdk/src/models/generated/gateway_2.rs",
+        "crates/scm-sdk/src/models/generated/gateway_3.rs",
+        "crates/scm-sdk/src/models/generated/gateway_4.rs",
+        "crates/scm-sdk/src/models/generated/gateway_5.rs",
+        "crates/scm-sdk/src/models/generated/gateway_6.rs",
+        "crates/scm-sdk/src/models/generated/gateway_7.rs",
+        "crates/scm-sdk/src/models/generated/iam.rs",
+        "crates/scm-sdk/src/models/generated/management.rs",
+        "crates/scm-sdk/src/models/generated/model_security.rs",
+        "crates/scm-sdk/src/models/generated/red_team_1.rs",
+        "crates/scm-sdk/src/models/generated/red_team_2.rs",
+        "crates/scm-sdk/src/models/generated/scan.rs",
+        "crates/scm-sdk/src/models/generated/shared_gateway_iam.rs",
+        "crates/scm-sdk/src/models/generated/shared_management_gateway.rs",
+        "crates/scm-sdk/src/models/generated/shared_model_security_gateway.rs",
+        "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
         "crates/scm-sdk/src/models/model_security_data_plane.rs",
         "crates/scm-sdk/src/models/model_security_management.rs",
         "crates/scm-sdk/src/validation/tests/diagnostics.rs",
@@ -86,6 +106,7 @@
         "contracts/vendor/red-team-data-plane/0.93.0/operations.json",
         "crates/scm-sdk/Cargo.toml",
         "crates/scm-sdk/NOTICE",
+        "crates/scm-sdk/src/airs/agentguard/mod.rs",
         "crates/scm-sdk/src/airs/gateway/common.rs",
         "crates/scm-sdk/src/airs/gateway/configs.rs",
         "crates/scm-sdk/src/airs/gateway/guardrails.rs",
@@ -97,6 +118,7 @@
         "crates/scm-sdk/src/airs/gateway/rate_limits.rs",
         "crates/scm-sdk/src/airs/gateway/runtime.rs",
         "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+        "crates/scm-sdk/src/airs/management/mod.rs",
         "crates/scm-sdk/src/airs/model_security/client.rs",
         "crates/scm-sdk/src/airs/model_security/custom_rules.rs",
         "crates/scm-sdk/src/airs/model_security/groups.rs",
@@ -113,29 +135,39 @@
         "crates/scm-sdk/src/airs/red_team/reports.rs",
         "crates/scm-sdk/src/airs/red_team/scans.rs",
         "crates/scm-sdk/src/airs/red_team/targets.rs",
+        "crates/scm-sdk/src/airs/scan/mod.rs",
+        "crates/scm-sdk/src/data.rs",
         "crates/scm-sdk/src/dlp/common.rs",
         "crates/scm-sdk/src/dlp/data_profiles.rs",
         "crates/scm-sdk/src/dlp/mod.rs",
         "crates/scm-sdk/src/engine.rs",
         "crates/scm-sdk/src/engine/tests.rs",
         "crates/scm-sdk/src/error.rs",
+        "crates/scm-sdk/src/helpers.rs",
+        "crates/scm-sdk/src/json_decode/tests.rs",
         "crates/scm-sdk/src/lib.rs",
         "crates/scm-sdk/src/models/generated.rs",
         "crates/scm-sdk/src/models/mod.rs",
+        "crates/scm-sdk/src/models/shared.rs",
         "crates/scm-sdk/src/models/support.rs",
+        "crates/scm-sdk/src/models/tests.rs",
+        "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
         "crates/scm-sdk/src/validation/tests.rs",
         "crates/scm-sdk/tests/red_team_contracts.rs",
+        "crates/scm-sdk/tests/schema_contracts.rs",
+        "crates/scm-sdk/tests/typescript035_models.rs",
         "scripts/check-package.py",
         "tools/g25_audit.py",
         "tools/generate_models.py",
         "tools/generate_validation.py",
+        "tools/portkey_mcp_tags.py",
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 459
+      "unchanged": 447
     },
     "rust_readset": {
       "added": [
@@ -165,6 +197,26 @@
         "crates/scm-sdk/src/models/dlp_api_v1.rs",
         "crates/scm-sdk/src/models/dlp_api_v2.rs",
         "crates/scm-sdk/src/models/gateway_official.rs",
+        "crates/scm-sdk/src/models/generated/agentguard.rs",
+        "crates/scm-sdk/src/models/generated/common.rs",
+        "crates/scm-sdk/src/models/generated/dlp.rs",
+        "crates/scm-sdk/src/models/generated/gateway_1.rs",
+        "crates/scm-sdk/src/models/generated/gateway_2.rs",
+        "crates/scm-sdk/src/models/generated/gateway_3.rs",
+        "crates/scm-sdk/src/models/generated/gateway_4.rs",
+        "crates/scm-sdk/src/models/generated/gateway_5.rs",
+        "crates/scm-sdk/src/models/generated/gateway_6.rs",
+        "crates/scm-sdk/src/models/generated/gateway_7.rs",
+        "crates/scm-sdk/src/models/generated/iam.rs",
+        "crates/scm-sdk/src/models/generated/management.rs",
+        "crates/scm-sdk/src/models/generated/model_security.rs",
+        "crates/scm-sdk/src/models/generated/red_team_1.rs",
+        "crates/scm-sdk/src/models/generated/red_team_2.rs",
+        "crates/scm-sdk/src/models/generated/scan.rs",
+        "crates/scm-sdk/src/models/generated/shared_gateway_iam.rs",
+        "crates/scm-sdk/src/models/generated/shared_management_gateway.rs",
+        "crates/scm-sdk/src/models/generated/shared_model_security_gateway.rs",
+        "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
         "crates/scm-sdk/src/models/model_security_data_plane.rs",
         "crates/scm-sdk/src/models/model_security_management.rs",
         "crates/scm-sdk/src/validation/tests/diagnostics.rs",
@@ -180,6 +232,7 @@
         "Cargo.lock",
         "crates/scm-sdk/Cargo.toml",
         "crates/scm-sdk/NOTICE",
+        "crates/scm-sdk/src/airs/agentguard/mod.rs",
         "crates/scm-sdk/src/airs/gateway/common.rs",
         "crates/scm-sdk/src/airs/gateway/configs.rs",
         "crates/scm-sdk/src/airs/gateway/guardrails.rs",
@@ -191,6 +244,7 @@
         "crates/scm-sdk/src/airs/gateway/rate_limits.rs",
         "crates/scm-sdk/src/airs/gateway/runtime.rs",
         "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
+        "crates/scm-sdk/src/airs/management/mod.rs",
         "crates/scm-sdk/src/airs/model_security/client.rs",
         "crates/scm-sdk/src/airs/model_security/custom_rules.rs",
         "crates/scm-sdk/src/airs/model_security/groups.rs",
@@ -207,24 +261,33 @@
         "crates/scm-sdk/src/airs/red_team/reports.rs",
         "crates/scm-sdk/src/airs/red_team/scans.rs",
         "crates/scm-sdk/src/airs/red_team/targets.rs",
+        "crates/scm-sdk/src/airs/scan/mod.rs",
+        "crates/scm-sdk/src/data.rs",
         "crates/scm-sdk/src/dlp/common.rs",
         "crates/scm-sdk/src/dlp/data_profiles.rs",
         "crates/scm-sdk/src/dlp/mod.rs",
         "crates/scm-sdk/src/engine.rs",
         "crates/scm-sdk/src/engine/tests.rs",
         "crates/scm-sdk/src/error.rs",
+        "crates/scm-sdk/src/helpers.rs",
+        "crates/scm-sdk/src/json_decode/tests.rs",
         "crates/scm-sdk/src/lib.rs",
         "crates/scm-sdk/src/models/generated.rs",
         "crates/scm-sdk/src/models/mod.rs",
+        "crates/scm-sdk/src/models/shared.rs",
         "crates/scm-sdk/src/models/support.rs",
+        "crates/scm-sdk/src/models/tests.rs",
+        "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
         "crates/scm-sdk/src/validation/tests.rs",
-        "crates/scm-sdk/tests/red_team_contracts.rs"
+        "crates/scm-sdk/tests/red_team_contracts.rs",
+        "crates/scm-sdk/tests/schema_contracts.rs",
+        "crates/scm-sdk/tests/typescript035_models.rs"
       ],
       "removed": [],
-      "unchanged": 136
+      "unchanged": 125
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -615,6 +678,26 @@
       "crates/scm-sdk/src/models/dlp_api_v2.rs",
       "crates/scm-sdk/src/models/gateway.rs",
       "crates/scm-sdk/src/models/gateway_official.rs",
+      "crates/scm-sdk/src/models/generated/agentguard.rs",
+      "crates/scm-sdk/src/models/generated/common.rs",
+      "crates/scm-sdk/src/models/generated/dlp.rs",
+      "crates/scm-sdk/src/models/generated/gateway_1.rs",
+      "crates/scm-sdk/src/models/generated/gateway_2.rs",
+      "crates/scm-sdk/src/models/generated/gateway_3.rs",
+      "crates/scm-sdk/src/models/generated/gateway_4.rs",
+      "crates/scm-sdk/src/models/generated/gateway_5.rs",
+      "crates/scm-sdk/src/models/generated/gateway_6.rs",
+      "crates/scm-sdk/src/models/generated/gateway_7.rs",
+      "crates/scm-sdk/src/models/generated/iam.rs",
+      "crates/scm-sdk/src/models/generated/management.rs",
+      "crates/scm-sdk/src/models/generated/model_security.rs",
+      "crates/scm-sdk/src/models/generated/red_team_1.rs",
+      "crates/scm-sdk/src/models/generated/red_team_2.rs",
+      "crates/scm-sdk/src/models/generated/scan.rs",
+      "crates/scm-sdk/src/models/generated/shared_gateway_iam.rs",
+      "crates/scm-sdk/src/models/generated/shared_management_gateway.rs",
+      "crates/scm-sdk/src/models/generated/shared_model_security_gateway.rs",
+      "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
       "crates/scm-sdk/src/models/generated.rs",
       "crates/scm-sdk/src/models/iam.rs",
       "crates/scm-sdk/src/models/management.rs",
@@ -694,7 +777,7 @@
   "retained_product_readset": [
     {
       "path": "Cargo.lock",
-      "sha256": "672332bfbd11d039e3b4f0a6e6368a7e7c7551a0c6e8da6f512b41b95bb1b91c"
+      "sha256": "dbd169c180b9534cf9b77cbf40472bf845c76a585562eecd1af46381f52a51a3"
     },
     {
       "path": "Cargo.toml",
@@ -730,7 +813,7 @@
     },
     {
       "path": "contracts/compatibility/g25/audit.json",
-      "sha256": "d5193ddebd2980d4583258c1223aeeab9be2106133a596605a65f2dbcfe4793a"
+      "sha256": "274866834e223d226e27aa3f57a125fc49c1217fc8407f8cd5fe3d2c0c554f11"
     },
     {
       "path": "contracts/compatibility/g25/cases.json",
@@ -738,7 +821,7 @@
     },
     {
       "path": "contracts/compatibility/g25/comparison.json",
-      "sha256": "8931b2297ea27335c212dc7126d436ef383f622d0de70151da8eda77f09cf741"
+      "sha256": "51b66ccceb2eb5fc3289b50571bddfc64de3e287ebf2489021470be4bff07d51"
     },
     {
       "path": "contracts/compatibility/g25/outcomes.json",
@@ -1186,7 +1269,7 @@
     },
     {
       "path": "contracts/native-models.json",
-      "sha256": "f4bcc3806c76384f60e0740d620dc1a38a91d1f41da33c91e9c2b9170a2663a5"
+      "sha256": "225b102d1157b80522f6bef587affce547d9daffa1bf6a235c95a554208edbe0"
     },
     {
       "path": "contracts/native-operation-mappings/agentguard-oauth.json",
@@ -1250,7 +1333,7 @@
     },
     {
       "path": "contracts/native-probes/Cargo.lock",
-      "sha256": "9230b36ecd9430f778d436e67402e96b332b7aa23fcc0f1107354c3f5090bcd7"
+      "sha256": "8dbbc53cdb64fb1cebba2732fd6b98bf9648e2cd4d9e84c9284afd83d8a8d1eb"
     },
     {
       "path": "contracts/native-probes/Cargo.toml",
@@ -1278,7 +1361,7 @@
     },
     {
       "path": "contracts/portkey-mcp-tags-overlay.json",
-      "sha256": "e0ad5fbdc57bbc3e0bed7baa43b54055bb00e2b7db76240258a7eed26e0f1429"
+      "sha256": "fa62176e85eecc99657b534d45307e980a9e4af196e8a7cd394ac5f89d383ec9"
     },
     {
       "path": "contracts/qualification.json",
@@ -1286,7 +1369,7 @@
     },
     {
       "path": "contracts/red-team-management-model-overlay.json",
-      "sha256": "5dd3e899d91f57cfc5762fed16ef4f86aeab83b6b228c74e5615b082d29c9edb"
+      "sha256": "8d723abad27cad8afb7f2f1cdd4213c38116d1c12f2ad00f33e2790dd60b794b"
     },
     {
       "path": "contracts/red-team-management-union-extensions.json",
@@ -1294,7 +1377,7 @@
     },
     {
       "path": "contracts/response-defaults.json",
-      "sha256": "5b046198110e920bd95984df66eee667a3d0cdc7165371a1233b2a62bd1854e9"
+      "sha256": "2acc6d875bb0fc0c6fde916e49073c47a72e0f16dd0b06eb32b2d4c277bf9f98"
     },
     {
       "path": "contracts/sources/PROVENANCE.md",
@@ -1518,7 +1601,7 @@
     },
     {
       "path": "contracts/spec-adoption/2026-12/adoption.json",
-      "sha256": "086facb0a19f3d896277aec924204e1d2bbfc9b620d1a199ad8f1cf4ab52e82e"
+      "sha256": "ddab7c8a8032ffc1c183481b4be576817eafa37750d2a9d65cfb78b411ce37fb"
     },
     {
       "path": "contracts/spec-adoption/2026-12/red-team-workspace-scope.json",
@@ -1530,7 +1613,7 @@
     },
     {
       "path": "contracts/typescript-035-management-compatibility.json",
-      "sha256": "3e851766f38d462d36a32ca8fff6d5c08929ff814d9ac43c6d652591c7a2809d"
+      "sha256": "9f61eadc311377cf76a93fe60f989ec1fa2f7c0fd3732f7672e3284a26c0a0db"
     },
     {
       "path": "contracts/typescript-035-oracle.json",
@@ -1538,7 +1621,7 @@
     },
     {
       "path": "contracts/typescript-035-parity.json",
-      "sha256": "6049863f167014c03cf6f3c59b8cf1948c9c00d46714a0ecb385249fc8815293"
+      "sha256": "98d9753e520f37a409ef372f945a0533dd59cc69d2421af32ab45de0d31ac5d3"
     },
     {
       "path": "contracts/typescript.json",
@@ -1706,7 +1789,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "ea8f7742755487c541c5cb7a08abbc0a380634b9781413e1a7472820e79f0821"
+      "sha256": "7f6400c639ae566a2baab80d32f0d08793385314880f5f5e9154ee4a53c06d00"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -1790,7 +1873,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/agentguard/mod.rs",
-      "sha256": "a4d18334395320f3237446453e697211301c77982a05f3d62536e6476af6a485"
+      "sha256": "a6e744d1de9ed25542ada2ae23f01473ec9a3c8e4a4f32ad3e54c99dfc031682"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/access_policies.rs",
@@ -1858,7 +1941,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/mod.rs",
-      "sha256": "d288f55c04ac30737dc00265fba2846b5c31954f6115949a5519c63f13977f27"
+      "sha256": "188fc7b79950612441c4659525120e1b6ae867c1c38b07e7a3da9659c4b0c14e"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
@@ -1946,7 +2029,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/management/mod.rs",
-      "sha256": "c51401cb2a3b49630822107c4dd2ccefc0f952058a9a45cbff81d458b809e06a"
+      "sha256": "2652e3285bfd7f6ded8b366be2da3e3923779f2b57c2fa6f66ca6752bd59bf92"
     },
     {
       "path": "crates/scm-sdk/src/airs/management/oauth_management.rs",
@@ -2002,7 +2085,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/model_security/mod.rs",
-      "sha256": "ecf368a831acc070101269e9cd224cb986e1f71e733ed95624a12feac72489af"
+      "sha256": "9668aa3129afbdb68f6b8f38804b5b0a90e9f5cd75c114e27ebdddadaa3cf7cf"
     },
     {
       "path": "crates/scm-sdk/src/airs/model_security/query.rs",
@@ -2050,7 +2133,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/red_team/mod.rs",
-      "sha256": "cf90ee497dce169801a5c1995cd208fda7d6738d9eed535ffc2b122c90297f9d"
+      "sha256": "6adf27124fed053b840eccf1c639d465b2928ae3363beb3009af6a3bf09d2dbe"
     },
     {
       "path": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
@@ -2074,7 +2157,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/scan/mod.rs",
-      "sha256": "c46db2eef83e1c3f248c8f030e8c0fb627fa91452ab747759ac3a0b48df13f10"
+      "sha256": "8e63a28842a5deaed38126a67a9765108e4e6040247b5a5a9bba2f3e2e76501c"
     },
     {
       "path": "crates/scm-sdk/src/airs/scan/scanner.rs",
@@ -2098,7 +2181,7 @@
     },
     {
       "path": "crates/scm-sdk/src/data.rs",
-      "sha256": "42f5e039d49edf34306f8da99fc0a4540ff67b973694c32e94fa802ca747899e"
+      "sha256": "097660289f2e8f2d335ef46821d43cba704d30a7282a8470986b85676044a227"
     },
     {
       "path": "crates/scm-sdk/src/dlp/common.rs",
@@ -2142,7 +2225,7 @@
     },
     {
       "path": "crates/scm-sdk/src/dlp/mod.rs",
-      "sha256": "593b50590b21be6f8cb8d62caac585a4409677d5615e7f174c390feeab284144"
+      "sha256": "d3f30897fb35497442bd9b4f2e510abc3bd4c8cb3f0a21aa08a6896bbcb6e4a3"
     },
     {
       "path": "crates/scm-sdk/src/dlp/ocr.rs",
@@ -2178,11 +2261,11 @@
     },
     {
       "path": "crates/scm-sdk/src/error.rs",
-      "sha256": "feddf421ca75db79f41899d915060975d098b2ee4d2f5e8294d146940e87491e"
+      "sha256": "136d6e0ef12b46a6baf65ec48cece6f975423d72eb8b5d199ba2ce42f3a91ee8"
     },
     {
       "path": "crates/scm-sdk/src/error/diagnostic.rs",
-      "sha256": "fc3bbfa108818682ff5a1fd90be86899765d049a94d9d9587bc10254174cd95b"
+      "sha256": "81a894f86fb6d6536684125534d25b00a5f79c3889dfb2ea1d8b724e086d5935"
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
@@ -2202,7 +2285,7 @@
     },
     {
       "path": "crates/scm-sdk/src/helpers.rs",
-      "sha256": "df3b6be6fc8119d1d580443e93cd5cc53eeb5da73c1fbea6cbe8ece255d8bcd7"
+      "sha256": "575574dc118c333c2a09c71124129d310d0dae77a2d646ed04b81e47b5f227ce"
     },
     {
       "path": "crates/scm-sdk/src/json_decode.rs",
@@ -2210,11 +2293,11 @@
     },
     {
       "path": "crates/scm-sdk/src/json_decode/tests.rs",
-      "sha256": "7313b68701b71af4d0450bea423832a307789990736c6929ba3fc3b895d5611d"
+      "sha256": "935a6014052e7bd49d1303d12b388f8248e233f7dfc43279ed15fc666c3109aa"
     },
     {
       "path": "crates/scm-sdk/src/lib.rs",
-      "sha256": "aca9ccdf4802710deb9ff0e4fad3a33510727dede3572f5f78f8720d1dd4e17e"
+      "sha256": "7441d24151a8427aa31f4009aa23ae60efb154c347792c73375cc4361eeb99f9"
     },
     {
       "path": "crates/scm-sdk/src/models/agentguard.rs",
@@ -2242,7 +2325,87 @@
     },
     {
       "path": "crates/scm-sdk/src/models/generated.rs",
-      "sha256": "10285543341427294111c90de83a1a03f6b904c7593b2e3c6c4f44971d7d4cf5"
+      "sha256": "fa6871d18cfff42c5d0adbda09e63b8f6611276e9dbcc3686050894bd24ccf2a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/agentguard.rs",
+      "sha256": "d2d480b53d8d17899c5794e01cb59c82451ad23c87b8dce60383501f66f5378e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/common.rs",
+      "sha256": "0006bc6ab6a885392159a0d7f8d766666c76fb1bd0d2c5f579058e7fac3ec706"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/dlp.rs",
+      "sha256": "be6c40f0d9d9e20dcff45f0f6708e0ccdf37aba30ecc4c0518f9b31708ee7e30"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_1.rs",
+      "sha256": "6c9fd24f02e9d4efc76121f043bfaeacaf51b7ca22314d1254c0608b8e3f9803"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_2.rs",
+      "sha256": "3a8802b6dbffcbf65d241f6891e41be1671a1d720cf82e170a96977c98bf6117"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_3.rs",
+      "sha256": "000b7b708bce015d825c69cedced9aab10c998a2938a87a423cc97914b1f3b76"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_4.rs",
+      "sha256": "1571035f2ddc398c61ff004df99464df45e447000a1da17091dc9f1e5d53690f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_5.rs",
+      "sha256": "cf54776cf9f316f97e9c35d63c57f6f815973ea7ad9a88273a6740e02a3e42f1"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_6.rs",
+      "sha256": "a1eee04a9beb5988af12723e1a83fdfcfe7e2550924e2bc14f8db70d25fa677d"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_7.rs",
+      "sha256": "a65a0f5f4f4fc8ac4b15918dd55b7b6fc65d88c76b8086cd8ab48dd5d14f14a6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/iam.rs",
+      "sha256": "8a1bc3c35450a77964def42e61ab354f0e05e2de52fa1636514191862ae1f568"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/management.rs",
+      "sha256": "1b181cabe657605f5006769d92f75c4fac7b8615fd0c38235389962ac9d1f1f9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/model_security.rs",
+      "sha256": "62b152506ff5b99c89868429ffefb3ad4553b29af3818c8a3ea3183d8ee1ee0a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/red_team_1.rs",
+      "sha256": "8cb570b1be348751e08c9a91ea2509b9e88b2097af8d142eabcec39bbb281ab0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/red_team_2.rs",
+      "sha256": "7b95c9ba97880cba096243dbb38d7385e9844a265bebbe28557db366d18b392c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/scan.rs",
+      "sha256": "7e332851b5a6323d9704b4943b5e3fa21bab0f2d576f8a6d57a2d433c1ec115f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_gateway_iam.rs",
+      "sha256": "ff3477c200875c098cf0fc5d1b4f6da74addd232ae744b6928c1f46d2fa671fb"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_management_gateway.rs",
+      "sha256": "7e4c9ae6d4e8c946db6f9a1d793d6619f02c21922403c6bb5a857cc200a6f8e7"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_model_security_gateway.rs",
+      "sha256": "62af35d13bc59ae42e886fe91d5e5ec95f96487c88a6f07d4aad6ef54de73133"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
+      "sha256": "7bdf1885178d7081d253f74694bf137afd3f3053c076f2f6745962d2d774ede5"
     },
     {
       "path": "crates/scm-sdk/src/models/iam.rs",
@@ -2254,7 +2417,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "c106226d2752c2361db77706bd5151c1d93bb86e1f4248d1b5b2229ae9684c48"
+      "sha256": "438126e33bbf5afd2a7e89c3cb1dc46f1c95066e98e7c87aa7a33428e59bf6c4"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -2286,7 +2449,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/shared.rs",
-      "sha256": "0425485b520704064f51bfdb947417887b669712160930231a04d8616501923a"
+      "sha256": "820890b449bb1c94a10e6d7206e853e8bccf52a2bb63261ff262a307c73629c4"
     },
     {
       "path": "crates/scm-sdk/src/models/support.rs",
@@ -2294,7 +2457,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/tests.rs",
-      "sha256": "3973bc81cfbc0bb710523635c0e38c0799d6ffebe4d924f2dcb12004069264a8"
+      "sha256": "23da6efe8dafbb64634c6f46593ac2e8ba3e926dc5bb2325a9722a3b53843f8d"
     },
     {
       "path": "crates/scm-sdk/src/multipart.rs",
@@ -2338,7 +2501,7 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/mod.rs",
-      "sha256": "5f52fa8b562648bf9730c278d6658c46006bffae796dd17491afa30462b57658"
+      "sha256": "8ed1512815a3e7ec2cf7fd174c036e6e0840056572589f3653ce2fc027f0002a"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/scopes.rs",
@@ -2366,7 +2529,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "ea24d80493be5dbac5eeab9899bab6fef966d6e8c864162d5657959b18c29b36"
+      "sha256": "d5a5fb6c0fb25a6932d03e01035c36ce9a9690972500e4b673f19850ce569f75"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
@@ -2378,7 +2541,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation/tests.rs",
-      "sha256": "158bd762ae8706c981c97d84ea2407806209bb33b447c6f0e5a94082f8af7c6e"
+      "sha256": "5543c79be45908c6ca7a44464474140a2362f1c7ba3c9476a808d6eddfdf16aa"
     },
     {
       "path": "crates/scm-sdk/src/validation/tests/diagnostics.rs",
@@ -2530,11 +2693,11 @@
     },
     {
       "path": "crates/scm-sdk/tests/schema_contracts.rs",
-      "sha256": "702d599394328c375a6647ccaa0cf1d092355568b6c063d23974652fb7ac749a"
+      "sha256": "8944bc7046b8e3b1c66729908eaacd0d4ee0863be8b91303e542007a0cd63c18"
     },
     {
       "path": "crates/scm-sdk/tests/typescript035_models.rs",
-      "sha256": "26a9ea6a3043c68d58067a5e367213c04be6197f0dbf89c4cd8835d3e32ad05d"
+      "sha256": "d39ebcb45898a4483907a0f631b147d883d9ba64ee57b9788ee996c5b01f65ce"
     },
     {
       "path": "scripts/bootstrap-python.sh",
@@ -2670,7 +2833,7 @@
     },
     {
       "path": "tools/generate_models.py",
-      "sha256": "0d3c6081364524db303240ff187a4137b91f475a4e475116a999b31d83415377"
+      "sha256": "19302c97cd2347f8eb86f28bbb7a64c6769f82e698feed702b087087d9d68011"
     },
     {
       "path": "tools/generate_validation.py",
@@ -2742,7 +2905,7 @@
     },
     {
       "path": "tools/portkey_mcp_tags.py",
-      "sha256": "2e0970c4f88455f6bff2e88a63bf2d2bf252a1a1f5b3e5e2e13f5290a831cf43"
+      "sha256": "292c3bc7570bd82e4c2689eca236b332bff739434b3db7caa3f7209583d7d7f3"
     },
     {
       "path": "tools/qualification.py",
@@ -2794,7 +2957,7 @@
     },
     {
       "path": "tools/spec_adoption.py",
-      "sha256": "04cb5238ed897a260d1cc61bb23821c7d97126229a399216316e444a9fe3263d"
+      "sha256": "5b8d25bca689ab0f5f2ade5a93d320c93161f3a435e7ff142af5bc382f61b17d"
     },
     {
       "path": "tools/test_airs_drift.py",
@@ -3022,8 +3185,8 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 36,
-    "changed_rust_inputs": 45,
+    "added_rust_inputs": 56,
+    "changed_rust_inputs": 56,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -3040,11 +3203,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "672332bfbd11d039e3b4f0a6e6368a7e7c7551a0c6e8da6f512b41b95bb1b91c"
+      "sha256": "dbd169c180b9534cf9b77cbf40472bf845c76a585562eecd1af46381f52a51a3"
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "ea8f7742755487c541c5cb7a08abbc0a380634b9781413e1a7472820e79f0821"
+      "sha256": "7f6400c639ae566a2baab80d32f0d08793385314880f5f5e9154ee4a53c06d00"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -3128,7 +3291,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/agentguard/mod.rs",
-      "sha256": "a4d18334395320f3237446453e697211301c77982a05f3d62536e6476af6a485"
+      "sha256": "a6e744d1de9ed25542ada2ae23f01473ec9a3c8e4a4f32ad3e54c99dfc031682"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/access_policies.rs",
@@ -3196,7 +3359,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/mod.rs",
-      "sha256": "d288f55c04ac30737dc00265fba2846b5c31954f6115949a5519c63f13977f27"
+      "sha256": "188fc7b79950612441c4659525120e1b6ae867c1c38b07e7a3da9659c4b0c14e"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
@@ -3284,7 +3447,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/management/mod.rs",
-      "sha256": "c51401cb2a3b49630822107c4dd2ccefc0f952058a9a45cbff81d458b809e06a"
+      "sha256": "2652e3285bfd7f6ded8b366be2da3e3923779f2b57c2fa6f66ca6752bd59bf92"
     },
     {
       "path": "crates/scm-sdk/src/airs/management/oauth_management.rs",
@@ -3340,7 +3503,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/model_security/mod.rs",
-      "sha256": "ecf368a831acc070101269e9cd224cb986e1f71e733ed95624a12feac72489af"
+      "sha256": "9668aa3129afbdb68f6b8f38804b5b0a90e9f5cd75c114e27ebdddadaa3cf7cf"
     },
     {
       "path": "crates/scm-sdk/src/airs/model_security/query.rs",
@@ -3388,7 +3551,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/red_team/mod.rs",
-      "sha256": "cf90ee497dce169801a5c1995cd208fda7d6738d9eed535ffc2b122c90297f9d"
+      "sha256": "6adf27124fed053b840eccf1c639d465b2928ae3363beb3009af6a3bf09d2dbe"
     },
     {
       "path": "crates/scm-sdk/src/airs/red_team/network_broker.rs",
@@ -3412,7 +3575,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/scan/mod.rs",
-      "sha256": "c46db2eef83e1c3f248c8f030e8c0fb627fa91452ab747759ac3a0b48df13f10"
+      "sha256": "8e63a28842a5deaed38126a67a9765108e4e6040247b5a5a9bba2f3e2e76501c"
     },
     {
       "path": "crates/scm-sdk/src/airs/scan/scanner.rs",
@@ -3436,7 +3599,7 @@
     },
     {
       "path": "crates/scm-sdk/src/data.rs",
-      "sha256": "42f5e039d49edf34306f8da99fc0a4540ff67b973694c32e94fa802ca747899e"
+      "sha256": "097660289f2e8f2d335ef46821d43cba704d30a7282a8470986b85676044a227"
     },
     {
       "path": "crates/scm-sdk/src/dlp/common.rs",
@@ -3480,7 +3643,7 @@
     },
     {
       "path": "crates/scm-sdk/src/dlp/mod.rs",
-      "sha256": "593b50590b21be6f8cb8d62caac585a4409677d5615e7f174c390feeab284144"
+      "sha256": "d3f30897fb35497442bd9b4f2e510abc3bd4c8cb3f0a21aa08a6896bbcb6e4a3"
     },
     {
       "path": "crates/scm-sdk/src/dlp/ocr.rs",
@@ -3516,11 +3679,11 @@
     },
     {
       "path": "crates/scm-sdk/src/error.rs",
-      "sha256": "feddf421ca75db79f41899d915060975d098b2ee4d2f5e8294d146940e87491e"
+      "sha256": "136d6e0ef12b46a6baf65ec48cece6f975423d72eb8b5d199ba2ce42f3a91ee8"
     },
     {
       "path": "crates/scm-sdk/src/error/diagnostic.rs",
-      "sha256": "fc3bbfa108818682ff5a1fd90be86899765d049a94d9d9587bc10254174cd95b"
+      "sha256": "81a894f86fb6d6536684125534d25b00a5f79c3889dfb2ea1d8b724e086d5935"
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
@@ -3540,7 +3703,7 @@
     },
     {
       "path": "crates/scm-sdk/src/helpers.rs",
-      "sha256": "df3b6be6fc8119d1d580443e93cd5cc53eeb5da73c1fbea6cbe8ece255d8bcd7"
+      "sha256": "575574dc118c333c2a09c71124129d310d0dae77a2d646ed04b81e47b5f227ce"
     },
     {
       "path": "crates/scm-sdk/src/json_decode.rs",
@@ -3548,11 +3711,11 @@
     },
     {
       "path": "crates/scm-sdk/src/json_decode/tests.rs",
-      "sha256": "7313b68701b71af4d0450bea423832a307789990736c6929ba3fc3b895d5611d"
+      "sha256": "935a6014052e7bd49d1303d12b388f8248e233f7dfc43279ed15fc666c3109aa"
     },
     {
       "path": "crates/scm-sdk/src/lib.rs",
-      "sha256": "aca9ccdf4802710deb9ff0e4fad3a33510727dede3572f5f78f8720d1dd4e17e"
+      "sha256": "7441d24151a8427aa31f4009aa23ae60efb154c347792c73375cc4361eeb99f9"
     },
     {
       "path": "crates/scm-sdk/src/models/agentguard.rs",
@@ -3580,7 +3743,87 @@
     },
     {
       "path": "crates/scm-sdk/src/models/generated.rs",
-      "sha256": "10285543341427294111c90de83a1a03f6b904c7593b2e3c6c4f44971d7d4cf5"
+      "sha256": "fa6871d18cfff42c5d0adbda09e63b8f6611276e9dbcc3686050894bd24ccf2a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/agentguard.rs",
+      "sha256": "d2d480b53d8d17899c5794e01cb59c82451ad23c87b8dce60383501f66f5378e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/common.rs",
+      "sha256": "0006bc6ab6a885392159a0d7f8d766666c76fb1bd0d2c5f579058e7fac3ec706"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/dlp.rs",
+      "sha256": "be6c40f0d9d9e20dcff45f0f6708e0ccdf37aba30ecc4c0518f9b31708ee7e30"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_1.rs",
+      "sha256": "6c9fd24f02e9d4efc76121f043bfaeacaf51b7ca22314d1254c0608b8e3f9803"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_2.rs",
+      "sha256": "3a8802b6dbffcbf65d241f6891e41be1671a1d720cf82e170a96977c98bf6117"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_3.rs",
+      "sha256": "000b7b708bce015d825c69cedced9aab10c998a2938a87a423cc97914b1f3b76"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_4.rs",
+      "sha256": "1571035f2ddc398c61ff004df99464df45e447000a1da17091dc9f1e5d53690f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_5.rs",
+      "sha256": "cf54776cf9f316f97e9c35d63c57f6f815973ea7ad9a88273a6740e02a3e42f1"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_6.rs",
+      "sha256": "a1eee04a9beb5988af12723e1a83fdfcfe7e2550924e2bc14f8db70d25fa677d"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/gateway_7.rs",
+      "sha256": "a65a0f5f4f4fc8ac4b15918dd55b7b6fc65d88c76b8086cd8ab48dd5d14f14a6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/iam.rs",
+      "sha256": "8a1bc3c35450a77964def42e61ab354f0e05e2de52fa1636514191862ae1f568"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/management.rs",
+      "sha256": "1b181cabe657605f5006769d92f75c4fac7b8615fd0c38235389962ac9d1f1f9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/model_security.rs",
+      "sha256": "62b152506ff5b99c89868429ffefb3ad4553b29af3818c8a3ea3183d8ee1ee0a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/red_team_1.rs",
+      "sha256": "8cb570b1be348751e08c9a91ea2509b9e88b2097af8d142eabcec39bbb281ab0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/red_team_2.rs",
+      "sha256": "7b95c9ba97880cba096243dbb38d7385e9844a265bebbe28557db366d18b392c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/scan.rs",
+      "sha256": "7e332851b5a6323d9704b4943b5e3fa21bab0f2d576f8a6d57a2d433c1ec115f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_gateway_iam.rs",
+      "sha256": "ff3477c200875c098cf0fc5d1b4f6da74addd232ae744b6928c1f46d2fa671fb"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_management_gateway.rs",
+      "sha256": "7e4c9ae6d4e8c946db6f9a1d793d6619f02c21922403c6bb5a857cc200a6f8e7"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_model_security_gateway.rs",
+      "sha256": "62af35d13bc59ae42e886fe91d5e5ec95f96487c88a6f07d4aad6ef54de73133"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
+      "sha256": "7bdf1885178d7081d253f74694bf137afd3f3053c076f2f6745962d2d774ede5"
     },
     {
       "path": "crates/scm-sdk/src/models/iam.rs",
@@ -3592,7 +3835,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "c106226d2752c2361db77706bd5151c1d93bb86e1f4248d1b5b2229ae9684c48"
+      "sha256": "438126e33bbf5afd2a7e89c3cb1dc46f1c95066e98e7c87aa7a33428e59bf6c4"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -3624,7 +3867,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/shared.rs",
-      "sha256": "0425485b520704064f51bfdb947417887b669712160930231a04d8616501923a"
+      "sha256": "820890b449bb1c94a10e6d7206e853e8bccf52a2bb63261ff262a307c73629c4"
     },
     {
       "path": "crates/scm-sdk/src/models/support.rs",
@@ -3632,7 +3875,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/tests.rs",
-      "sha256": "3973bc81cfbc0bb710523635c0e38c0799d6ffebe4d924f2dcb12004069264a8"
+      "sha256": "23da6efe8dafbb64634c6f46593ac2e8ba3e926dc5bb2325a9722a3b53843f8d"
     },
     {
       "path": "crates/scm-sdk/src/multipart.rs",
@@ -3676,7 +3919,7 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/mod.rs",
-      "sha256": "5f52fa8b562648bf9730c278d6658c46006bffae796dd17491afa30462b57658"
+      "sha256": "8ed1512815a3e7ec2cf7fd174c036e6e0840056572589f3653ce2fc027f0002a"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/scopes.rs",
@@ -3704,7 +3947,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "ea24d80493be5dbac5eeab9899bab6fef966d6e8c864162d5657959b18c29b36"
+      "sha256": "d5a5fb6c0fb25a6932d03e01035c36ce9a9690972500e4b673f19850ce569f75"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
@@ -3716,7 +3959,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation/tests.rs",
-      "sha256": "158bd762ae8706c981c97d84ea2407806209bb33b447c6f0e5a94082f8af7c6e"
+      "sha256": "5543c79be45908c6ca7a44464474140a2362f1c7ba3c9476a808d6eddfdf16aa"
     },
     {
       "path": "crates/scm-sdk/src/validation/tests/diagnostics.rs",
@@ -3868,11 +4111,11 @@
     },
     {
       "path": "crates/scm-sdk/tests/schema_contracts.rs",
-      "sha256": "702d599394328c375a6647ccaa0cf1d092355568b6c063d23974652fb7ac749a"
+      "sha256": "8944bc7046b8e3b1c66729908eaacd0d4ee0863be8b91303e542007a0cd63c18"
     },
     {
       "path": "crates/scm-sdk/tests/typescript035_models.rs",
-      "sha256": "26a9ea6a3043c68d58067a5e367213c04be6197f0dbf89c4cd8835d3e32ad05d"
+      "sha256": "d39ebcb45898a4483907a0f631b147d883d9ba64ee57b9788ee996c5b01f65ce"
     },
     {
       "path": "rustfmt.toml",
