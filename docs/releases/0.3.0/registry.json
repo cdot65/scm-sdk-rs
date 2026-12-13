@@ -1,0 +1,48 @@
+{
+ "version": "0.3.0",
+ "source_commit": "4e6b0be9878e7fd646d8f35b86265e10df68d633",
+ "sha256": "427bf170a6d0c6d49589f19e1de0cb49c2f1e446d952d2da194b84d40fdb5164",
+ "bytes": 1290812,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "6aa2646bd93f9df44cc9255c2459f227567ba9fb",
+ "tested_proofs": [
+  "docs/releases/0.3.0/package-qualification-1.99.0.json",
+  "docs/releases/0.3.0/package-qualification-1.89.0.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "4e6b0be9878e7fd646d8f35b86265e10df68d633",
+  "reviewed_head": "4b15e1db26c1e6f647a31890801d837b7f25c8ec",
+  "tree": "4907d76697b8d506ec87e7f23cce1a98e1f52dad"
+ },
+ "published": true,
+ "registry": "crates.io",
+ "published_at": "2026-12-13T10:39:57.561872Z",
+ "registry_checksum": "427bf170a6d0c6d49589f19e1de0cb49c2f1e446d952d2da194b84d40fdb5164",
+ "downloaded_bytes_identical": true,
+ "cargo_publish_exit_code": 0,
+ "ci": {
+  "workflow": "Credential-free SDK qualification",
+  "run": 5,
+  "commit": "4b15e1db26c1e6f647a31890801d837b7f25c8ec",
+  "result": "success",
+  "jobs": [
+   "Node source checks",
+   "contracts-and-package"
+  ],
+  "note": "Run on the reviewed pull request head, whose tree is identical to the merge commit. Executed on an operator-admitted one-shot runner; this is an ordinary source check, not fleet, private-material or package admission."
+ },
+ "limitations": [
+  "Local Linux x86-64 checks only; other platforms and live contracts remain outside this scope.",
+  "No protected private-material scan was executed or historical acceptance relabeled.",
+  "No adopted operation has been exercised against a live tenant."
+ ],
+ "annotated_tag": "v0.3.0",
+ "remote_tag_refs": {
+  "refs/tags/v0.3.0": "9deefba541514489a256173d6f1b583266b31a4b",
+  "refs/tags/v0.3.0^{}": "4e6b0be9878e7fd646d8f35b86265e10df68d633"
+ }
+}

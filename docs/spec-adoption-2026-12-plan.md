@@ -95,16 +95,15 @@ and [Gateway runtime](GATEWAY_RUNTIME.md).
 - **Gateway egress update:** `anyOf` of `required` lists ("at least one of") is
   recorded and enforced by the client.
 
+This adoption was released as scm-sdk 0.3.0 on 2026-12-13; see
+[release qualification](releases/0.3.0/README.md).
+
 ## Not adopted
 
 - Gateway `/analytics/*`, assistants and threads, and the official API-key
   route shapes. The SDK's existing routes differ and predate this adoption.
 - Streaming for `/messages`: the official specification documents no streaming
   response.
-- Publication. The owner chose 0.3.0 for this adoption on 2026-12-13; the
-  version bump and candidate package checks are recorded in
-  [release qualification](releases/0.3.0/README.md). Publishing and tagging
-  remain manual from an approved revision.
 - Moving the `airs_drift.py` baseline. See [drift monitoring](DRIFT.md).
 
 ## Verification

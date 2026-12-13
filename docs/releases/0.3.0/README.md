@@ -1,9 +1,8 @@
 # scm-sdk 0.3.0 release qualification
 
 The owner requested version 0.3.0 for the December 2026 specification adoption
-on 2026-12-13. This is a candidate record. **0.3.0 is not published and has no
-tag.** Publication is established only by a later verified registry checksum,
-downloaded bytes and annotated tag, not by this record.
+on 2026-12-13. **0.3.0 is published**; see [Published artifact](#published-artifact).
+The sections before it are the candidate record made before publication.
 
 These are new manual checks on one Linux x86-64 development host. Old CI,
 protected private-material, fleet and live-service receipts remain historical
@@ -64,19 +63,27 @@ Also checked:
 ## Not checked
 
 - Only Linux x86-64 executed code. Other platforms were not run.
-- The fleet CI job, private-material admission and the 30 remaining contexts
-  of the original 48-context Rust matrix were not run.
+- Private-material admission and the 30 remaining contexts of the original
+  48-context Rust matrix were not run. The ordinary CI job ran after this
+  record was written; see below.
 - No adopted operation has been exercised against a live tenant.
 
-## Before publication
+## Published artifact
 
-1. Review and merge the pull request. Merging changes the commit, so the
-   archive's `.cargo_vcs_info.json` and its SHA-256 will change.
-2. Package the merged revision from a clean tree and compare its files with
-   the proofs here. Only `.cargo_vcs_info.json` may differ.
-3. Publish manually from that approved revision. If the upload is retried,
-   check the remote status and digest first; never rebuild or overwrite a
-   used version.
-4. Verify the registry checksum and the downloaded bytes, create the annotated
-   tag `v0.3.0` on the published source, and record both here as
-   `registry.json`, as [0.2.6 did](../0.2.6/registry.json).
+[Registry verification](registry.json) establishes publication of scm-sdk 0.3.0
+on 2026-12-13. The archive downloaded from crates.io is byte-identical to the
+uploaded package, SHA-256
+`427bf170a6d0c6d49589f19e1de0cb49c2f1e446d952d2da194b84d40fdb5164`, and the
+registry reports the same checksum. The annotated Goshawks tag `v0.3.0` binds
+source `4e6b0be9878e7fd646d8f35b86265e10df68d633`, the merge of the reviewed
+pull request head `4b15e1db26c1e6f647a31890801d837b7f25c8ec`; the two have the
+same tree.
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 175 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the commit. [Publish output](publish.txt).
+
+The ordinary CI workflow `Credential-free SDK qualification` passed as run 5 on
+the reviewed head before the merge. It is a source check on an
+operator-admitted one-shot runner, not fleet, private-material or package
+admission.
