@@ -10,7 +10,13 @@ Pass the AIRS management base explicitly, commonly `https://api.apps.paloaltonet
 
 Canonical `ManagementClient::dlp(endpoint)` requires the separate DLP endpoint explicitly. The `management` feature always enables `dlp`; IAM remains independently selected with `iam`. It reuses the caller's admitted destination policy and OAuth identity; it never treats the management base as the DLP service. The legacy `dlp_profiles().list` remains `/v1/mgmt/dlpprofiles` on the management endpoint.
 
-All API requests, including injected transports, carry `service-name: api`, `User-Agent: PAN-AIRS/<crate-version>-rust-sdk`, and OAuth bearer authentication. The Rust User-Agent is a documented language/version difference from the baseline. JSON bodies carry `application/json`. Dashboard adds its tenant header; other management methods retain the caller's OAuth tenant-header setting. Credentials, queries, bodies, cursor values, and response contents are excluded from ordinary formatting.
+All API requests, including injected transports, carry `service-name: api`, `User-Agent: PAN-AIRS/<crate-version>-rust-sdk`, and OAuth bearer authentication. The Rust User-Agent is a documented language/version difference from the baseline. JSON bodies carry `application/json`. Dashboard adds its tenant header; other management methods retain the caller's OAuth tenant-header setting. Credentials, queries, bodies, cursor values, workspace identifiers, and response contents are excluded from ordinary formatting.
+
+### Workspace selection (`x-workspace-id`)
+
+Workspace-scoped AIRS management resource clients (`profiles`, `topics`, `api_keys`, `customer_apps`, and `scan_logs`) send `x-workspace-id` on every request, defaulting to `DEFAULT_WORKSPACE_ID` (`"workspace_default"`) when no explicit workspace is selected. Call `with_workspace(workspace_id)` on `ManagementClient` or any of those standalone resource clients to target a specific workspace, `with_default_workspace()` to return to `"workspace_default"`, and `workspace_id()` to inspect the effective value. Identifiers must be non-empty visible ASCII up to 256 bytes and are validated locally before authentication or transport; the header value is marked sensitive and omitted from `Debug` formatting.
+
+Unscoped clients — `dashboard`, `deployment_profiles`, legacy `dlp_profiles`, `oauth`, and canonical `dlp` — never send `x-workspace-id`, even when created from a workspace-scoped `ManagementClient`.
 
 ## Lists and lookups
 
@@ -51,6 +57,6 @@ Legacy scan logs preserve mixed-case `pageNumber`/`pageSize`, filter/time query 
 
 ## Evidence
 
-`crates/scm-sdk/tests/management_contracts.rs` contains independently authored literal routes, queries, headers, request bodies, and response shapes from frozen `src/management/*.ts` and `src/models/mgmt-*.ts`. Every one of the 56 methods has a concrete fixture invocation, including the 22 dashboard typed/raw methods. Further tests cover helpers, pre-authentication rejection, truncation and incomplete lookup handling, endpoint isolation, query redaction, and no-replay uncertainty for all 15 mutation entry points.
+`crates/scm-sdk/tests/management_contracts.rs` contains independently authored literal routes, queries, headers, request bodies, and response shapes from frozen `src/management/*.ts` and `src/models/mgmt-*.ts`. Every one of the 56 methods has a concrete fixture invocation, including the 22 dashboard typed/raw methods. Further tests cover helpers, pre-authentication rejection, truncation and incomplete lookup handling, endpoint isolation, query redaction, and no-replay uncertainty for all 15 mutation entry points. `crates/scm-sdk/tests/management_workspace_contracts.rs` verifies `x-workspace-id` defaulting (`workspace_default`), workspace propagation and reset across `ManagementClient` and standalone scoped clients, exclusion of unscoped subclients (`dashboard`, `deployment_profiles`, `dlp_profiles`, `oauth`, and `dlp`), pagination preservation, validation, and redaction.
 
 `contracts/native-operation-mappings/management.json` maps each baseline method to its native source and named test. Implementation, offline contract checks, and live acceptance are separate records. No live service success is asserted by these offline fixtures.

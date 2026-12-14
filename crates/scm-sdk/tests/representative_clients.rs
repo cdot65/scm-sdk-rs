@@ -238,9 +238,17 @@ mod management {
             "Bearer synthetic-scm-bearer"
         );
         assert_eq!(request.headers()["x-tsg-id"], "123456789");
+        assert_eq!(request.headers()["x-workspace-id"], "workspace_default");
+        assert!(request.headers()["x-workspace-id"].is_sensitive());
         assert_header_contract(
             request.headers(),
-            &["authorization", "service-name", "user-agent", "x-tsg-id"],
+            &[
+                "authorization",
+                "service-name",
+                "user-agent",
+                "x-tsg-id",
+                "x-workspace-id",
+            ],
         );
         assert!(!request.headers().contains_key("x-portkey-api-key"));
         assert!(!request.headers().contains_key("x-pan-token"));

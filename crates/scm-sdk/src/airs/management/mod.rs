@@ -21,7 +21,7 @@ mod profiles;
 mod topics;
 #[cfg(feature = "management")]
 use crate::{
-    Client, Endpoint, Error, ErrorKind, Result,
+    Client, Endpoint, Error, ErrorKind, RawRequest, RequestOptions, Result,
     data::{FiniteNumber, Optional},
     engine::AuthKind,
 };
@@ -38,13 +38,117 @@ pub use oauth_management::{GetTokenOptions, OAuthManagementClient};
 #[cfg(feature = "management")]
 pub use profiles::{PaginationOptions, ProfileListAllOptions, ProfilesClient};
 #[cfg(feature = "management")]
+use serde::{Serialize, de::DeserializeOwned};
+#[cfg(feature = "management")]
+use std::sync::Arc;
+#[cfg(feature = "management")]
 pub use topics::{TopicListAllOptions, TopicListOptions, TopicsClient};
+
+#[cfg(feature = "management")]
+const WORKSPACE_HEADER: &str = "x-workspace-id";
+
+/// Default workspace identifier sent as `x-workspace-id` on workspace-scoped
+/// AIRS management requests when no explicit workspace is selected.
+#[cfg(feature = "management")]
+pub const DEFAULT_WORKSPACE_ID: &str = "workspace_default";
+
+/// Management client plus the caller's workspace selection.
+///
+/// Workspace-scoped AIRS management resource clients always send `x-workspace-id`,
+/// defaulting to [`DEFAULT_WORKSPACE_ID`] (`"workspace_default"`) when no explicit
+/// workspace is selected. Unscoped clients (`dashboard`, `deployment_profiles`,
+/// `dlp_profiles`, `oauth`, and canonical `dlp`) hold a plain [`Client`] and never
+/// send `x-workspace-id`.
+#[cfg(feature = "management")]
+#[derive(Clone)]
+pub(super) struct Scoped {
+    client: Client,
+    workspace: Option<Arc<str>>,
+}
+#[cfg(feature = "management")]
+impl std::ops::Deref for Scoped {
+    type Target = Client;
+    fn deref(&self) -> &Client {
+        &self.client
+    }
+}
+#[cfg(feature = "management")]
+impl std::fmt::Debug for Scoped {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Scoped")
+            .field("client", &self.client)
+            .field("workspace_selected", &self.workspace.is_some())
+            .finish()
+    }
+}
+#[cfg(feature = "management")]
+impl Scoped {
+    pub(super) fn new(client: Client) -> Self {
+        Self {
+            client,
+            workspace: None,
+        }
+    }
+    /// Select a workspace. The identifier is an opaque visible-ASCII token.
+    pub(super) fn with_workspace(&self, workspace_id: &str) -> Result<Self> {
+        if workspace_id.is_empty()
+            || workspace_id.len() > 256
+            || !workspace_id.bytes().all(|byte| byte.is_ascii_graphic())
+        {
+            return Err(Error::new(ErrorKind::Validation));
+        }
+        Ok(Self {
+            client: self.client.clone(),
+            workspace: Some(workspace_id.into()),
+        })
+    }
+    pub(super) fn with_default_workspace(&self) -> Self {
+        Self::new(self.client.clone())
+    }
+    pub(super) fn workspace_id(&self) -> &str {
+        self.workspace.as_deref().unwrap_or(DEFAULT_WORKSPACE_ID)
+    }
+    pub(super) fn plain(&self) -> &Client {
+        &self.client
+    }
+    fn scope(&self, request: RawRequest) -> Result<RawRequest> {
+        request.header(WORKSPACE_HEADER, self.workspace_id())
+    }
+    pub(super) async fn send_contract<R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client
+            .send_contract(self.scope(request)?, schema, options)
+            .await
+    }
+    pub(super) async fn send_model<T: Serialize, R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        body: &T,
+        request_schema: &str,
+        response_schema: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client
+            .send_model(
+                self.scope(request)?,
+                body,
+                request_schema,
+                response_schema,
+                options,
+            )
+            .await
+    }
+}
 
 /// Product resource clients share one identity, transport, session and destination policy.
 #[cfg(feature = "management")]
 #[derive(Clone, Debug)]
 pub struct ManagementClient {
-    client: Client,
+    client: Scoped,
     dashboard_client: Client,
 }
 #[cfg(feature = "management")]
@@ -53,6 +157,9 @@ impl ManagementClient {
     ///
     /// Enable `management`. The supplied endpoint is the AIRS management base;
     /// dashboard requests derive their tenant header from the same OAuth identity.
+    /// Workspace-scoped resource clients (`profiles`, `topics`, `api_keys`,
+    /// `customer_apps`, and `scan_logs`) send `x-workspace-id` defaulting to
+    /// [`DEFAULT_WORKSPACE_ID`] (`"workspace_default"`).
     ///
     /// ```no_run
     /// use scm_sdk::{Client, Result, airs::management::{ManagementClient, PaginationOptions}};
@@ -66,13 +173,37 @@ impl ManagementClient {
         client.require_auth(AuthKind::OAuth)?;
         let dashboard_client = client.with_tsg_header(true)?;
         Ok(Self {
-            client,
+            client: Scoped::new(client),
             dashboard_client,
         })
     }
     /// Borrow the shared AIRS management client and its cancellation session.
     pub fn client(&self) -> &Client {
-        &self.client
+        self.client.plain()
+    }
+    /// Select the workspace sent as `x-workspace-id` for workspace-scoped resource
+    /// clients created from this facade (`profiles`, `topics`, `api_keys`,
+    /// `customer_apps`, and `scan_logs`).
+    ///
+    /// Unscoped clients (`dashboard`, `deployment_profiles`, `dlp_profiles`, `oauth`,
+    /// and canonical `dlp`) never carry `x-workspace-id`. The identifier must be a
+    /// non-empty visible-ASCII token of at most 256 bytes.
+    pub fn with_workspace(&self, workspace_id: &str) -> Result<Self> {
+        Ok(Self {
+            client: self.client.with_workspace(workspace_id)?,
+            dashboard_client: self.dashboard_client.clone(),
+        })
+    }
+    /// Reset workspace-scoped resource clients to [`DEFAULT_WORKSPACE_ID`] (`"workspace_default"`).
+    pub fn with_default_workspace(&self) -> Self {
+        Self {
+            client: self.client.with_default_workspace(),
+            dashboard_client: self.dashboard_client.clone(),
+        }
+    }
+    /// The workspace identifier sent as `x-workspace-id` on workspace-scoped requests.
+    pub fn workspace_id(&self) -> &str {
+        self.client.workspace_id()
     }
     /// Override only the dashboard origin/base path, subject to the shared policy.
     pub fn with_dashboard_endpoint(mut self, endpoint: Endpoint) -> Result<Self> {
@@ -112,13 +243,13 @@ impl ManagementClient {
     /// Access deployment profile inventory.
     pub fn deployment_profiles(&self) -> DeploymentProfilesClient {
         DeploymentProfilesClient {
-            client: self.client.clone(),
+            client: self.client.plain().clone(),
         }
     }
     /// Access the legacy AIRS management DLP profile listing.
     pub fn dlp_profiles(&self) -> DlpProfilesClient {
         DlpProfilesClient {
-            client: self.client.clone(),
+            client: self.client.plain().clone(),
         }
     }
     /// Access scan-log inventory with the management client's request bounds.
@@ -129,11 +260,11 @@ impl ManagementClient {
     }
     /// Access explicit token-management operations using the shared OAuth identity.
     pub fn oauth(&self) -> Result<OAuthManagementClient> {
-        OAuthManagementClient::new(self.client.clone())
+        OAuthManagementClient::new(self.client.plain().clone())
     }
     /// Canonical DLP requires its own explicitly admitted endpoint.
     pub fn dlp(&self, endpoint: Endpoint) -> Result<crate::dlp::DlpClient> {
-        crate::dlp::DlpClient::new(self.client.with_endpoint(endpoint)?)
+        crate::dlp::DlpClient::new(self.client.plain().with_endpoint(endpoint)?)
     }
 }
 #[cfg(feature = "management")]

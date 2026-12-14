@@ -65,6 +65,7 @@ struct Fixture {
     body: Option<Value>,
     reply: Option<Value>,
     tenant: bool,
+    workspace: Option<String>,
     failure: bool,
     delay: Duration,
 }
@@ -82,10 +83,27 @@ impl Wire {
         body: Option<Value>,
         reply: Value,
     ) {
-        self.push(method, path, query, body, Some(reply), (false, false));
+        self.push_fixture(
+            method,
+            path,
+            query,
+            body,
+            Some(reply),
+            (false, false, Some(DEFAULT_WORKSPACE_ID)),
+        );
+    }
+    fn expect_unscoped(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<Value>,
+        reply: Value,
+    ) {
+        self.push_fixture(method, path, query, body, Some(reply), (false, false, None));
     }
     fn dashboard(&self, path: &str, query: &[(&str, &str)], reply: Option<Value>) {
-        self.push(Method::GET, path, query, None, reply, (true, false));
+        self.push_fixture(Method::GET, path, query, None, reply, (true, false, None));
     }
     fn push(
         &self,
@@ -95,6 +113,24 @@ impl Wire {
         body: Option<Value>,
         reply: Option<Value>,
         flags: (bool, bool),
+    ) {
+        self.push_fixture(
+            method,
+            path,
+            query,
+            body,
+            reply,
+            (flags.0, flags.1, Some(DEFAULT_WORKSPACE_ID)),
+        );
+    }
+    fn push_fixture(
+        &self,
+        method: Method,
+        path: &str,
+        query: &[(&str, &str)],
+        body: Option<Value>,
+        reply: Option<Value>,
+        flags: (bool, bool, Option<&str>),
     ) {
         self.fixtures.lock().unwrap().push_back(Fixture {
             method,
@@ -106,6 +142,7 @@ impl Wire {
             body,
             reply,
             tenant: flags.0,
+            workspace: flags.2.map(str::to_owned),
             failure: flags.1,
             delay: Duration::ZERO,
         });
@@ -152,6 +189,11 @@ impl Transport for Wire {
             if expected.tenant {
                 wanted.push("x-tsg-id");
                 assert_eq!(headers["x-tsg-id"], "123456789");
+            }
+            if let Some(workspace) = expected.workspace {
+                wanted.push("x-workspace-id");
+                assert_eq!(headers["x-workspace-id"], workspace.as_str());
+                assert!(headers["x-workspace-id"].is_sensitive());
             }
             if expected.body.is_some() {
                 wanted.push("content-type");
@@ -639,7 +681,7 @@ async fn deployment_legacy_dlp_and_scan_log_methods_match_frozen_dialects() {
     let (management, wire, _) = clients();
     let mut deployment = DeploymentProfileListOptions::default();
     deployment.unactivated = Some(false);
-    wire.expect(
+    wire.expect_unscoped(
         Method::GET,
         "/v1/mgmt/deploymentprofiles",
         &[("unactivated", "false")],
@@ -651,7 +693,7 @@ async fn deployment_legacy_dlp_and_scan_log_methods_match_frozen_dialects() {
         .list(deployment, None)
         .await
         .unwrap();
-    wire.expect(
+    wire.expect_unscoped(
         Method::GET,
         "/v1/mgmt/dlpprofiles",
         &[],
@@ -1504,13 +1546,13 @@ async fn actual_empty_http_bodies_match_frozen_optional_and_required_schemas() {
             .unwrap()
             .is_empty()
     );
-    wire.push(
+    wire.push_fixture(
         Method::GET,
         "/v1/mgmt/dlpprofiles",
         &[],
         None,
         None,
-        (false, false),
+        (false, false, None),
     );
     assert!(
         management
@@ -1589,13 +1631,13 @@ async fn actual_empty_http_bodies_match_frozen_optional_and_required_schemas() {
         .unwrap(),
         json!({})
     );
-    wire.push(
+    wire.push_fixture(
         Method::GET,
         "/v1/mgmt/deploymentprofiles",
         &[],
         None,
         None,
-        (false, false),
+        (false, false, None),
     );
     assert_eq!(
         management

@@ -1,4 +1,4 @@
-use super::{models::*, next_offset, optional_items, tenant, uuid};
+use super::{Scoped, models::*, next_offset, optional_items, tenant, uuid};
 use crate::{
     Client, Error, ErrorKind, RawRequest, RequestOptions, Result,
     data::Optional,
@@ -56,12 +56,34 @@ impl Default for ProfileListAllOptions {
 }
 #[derive(Clone, Debug)]
 pub struct ProfilesClient {
-    pub(super) client: Client,
+    pub(super) client: Scoped,
 }
 impl ProfilesClient {
     pub fn new(client: Client) -> Result<Self> {
         client.require_auth(AuthKind::OAuth)?;
-        Ok(Self { client })
+        Ok(Self {
+            client: Scoped::new(client),
+        })
+    }
+    /// Select the workspace sent as `x-workspace-id` on this client's requests.
+    ///
+    /// Without an explicit selection, requests send [`super::DEFAULT_WORKSPACE_ID`]
+    /// (`"workspace_default"`).
+    pub fn with_workspace(&self, workspace_id: &str) -> Result<Self> {
+        Ok(Self {
+            client: self.client.with_workspace(workspace_id)?,
+        })
+    }
+    /// Reset this client's `x-workspace-id` header to [`super::DEFAULT_WORKSPACE_ID`]
+    /// (`"workspace_default"`).
+    pub fn with_default_workspace(&self) -> Self {
+        Self {
+            client: self.client.with_default_workspace(),
+        }
+    }
+    /// The workspace identifier sent as `x-workspace-id` on this client's requests.
+    pub fn workspace_id(&self) -> &str {
+        self.client.workspace_id()
     }
     pub async fn list_for_token(
         &self,

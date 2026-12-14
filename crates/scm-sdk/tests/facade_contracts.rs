@@ -88,7 +88,7 @@ async fn dispatched<T>(
     path: &str,
     tenant: bool,
     runtime: bool,
-) {
+) -> TransportRequest {
     let error = match future.await {
         Ok(_) => panic!("synthetic rejection must propagate"),
         Err(error) => error,
@@ -124,6 +124,7 @@ async fn dispatched<T>(
         );
         assert!(!request.headers().contains_key("x-portkey-api-key"));
     }
+    request
 }
 
 #[tokio::test]
@@ -361,7 +362,7 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
     let wire = Arc::new(Wire::default());
     let management = ManagementClient::new(raw(wire.clone())).unwrap();
     let data = "https://data.facade.test";
-    dispatched(
+    let request = dispatched(
         &wire,
         management
             .profiles()
@@ -372,7 +373,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
+    let request = dispatched(
         &wire,
         management
             .topics()
@@ -383,7 +385,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
+    let request = dispatched(
         &wire,
         management
             .api_keys()
@@ -394,7 +397,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
+    let request = dispatched(
         &wire,
         management
             .customer_apps()
@@ -405,7 +409,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
+    let request = dispatched(
         &wire,
         management
             .deployment_profiles()
@@ -416,7 +421,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert!(!request.headers().contains_key("x-workspace-id"));
+    let request = dispatched(
         &wire,
         management.dlp_profiles().list(None),
         data,
@@ -425,7 +431,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert!(!request.headers().contains_key("x-workspace-id"));
+    let request = dispatched(
         &wire,
         management
             .dashboard()
@@ -436,7 +443,8 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
-    dispatched(
+    assert!(!request.headers().contains_key("x-workspace-id"));
+    let request = dispatched(
         &wire,
         management
             .scan_logs()
@@ -447,8 +455,9 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
+    assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
     let body = serde_json::from_value(json!({"client_id":"client", "customer_app":"app"})).unwrap();
-    dispatched(
+    let request = dispatched(
         &wire,
         management
             .oauth()
@@ -460,10 +469,11 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
+    assert!(!request.headers().contains_key("x-workspace-id"));
     let dlp = management
         .dlp(Endpoint::parse("https://dlp.facade.test").unwrap())
         .unwrap();
-    dispatched(
+    let request = dispatched(
         &wire,
         dlp.data_patterns().list(&Default::default(), None),
         "https://dlp.facade.test",
@@ -472,6 +482,7 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
         false,
     )
     .await;
+    assert!(!request.headers().contains_key("x-workspace-id"));
     dispatched(
         &wire,
         dlp.data_profiles().list(&Default::default(), None),
