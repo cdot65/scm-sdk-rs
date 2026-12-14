@@ -4,16 +4,13 @@ This is the independent `goshawks.io/scm-sdk-rs` source preparation. Shared CI,
 private-material admission and new-fleet readiness remain pending; see
 [verification status](docs/verification-status.json). Historical review/registry
 links below preserve original outcomes and do not claim destination acceptance.
-The source reset itself published no release. 0.4.0, which splits the generated
-models by product family, is the latest published release; its
-[registry verification](docs/releases/0.4.0/registry.json) binds the artifact.
+The source reset itself published no release. 0.5.0, which adds AIRS management
+`x-workspace-id` workspace scoping (defaulting to `workspace_default`) and
+`ExceptionPatternsClient`, is the latest published release; its
+[registry verification](docs/releases/0.5.0/registry.json) binds the artifact.
 It was executed natively on Linux x86-64, macOS ARM64 and Windows x86-64
-([platform record](docs/releases/0.4.0/platforms.json)).
-The current source prepares 0.5.0, adding AIRS management `x-workspace-id`
-workspace scoping (defaulting to `workspace_default`) and
-`ExceptionPatternsClient`; publication requires verification of the new
-registry artifact. Existing consumers retain their released pins until
-deliberately upgraded, including desktop =0.2.4.
+([platform record](docs/releases/0.5.0/platforms.json)). Existing consumers
+retain their released pins until deliberately upgraded, including desktop =0.2.4.
 
 
 `scm-sdk` is a community-maintained native Rust SDK for Strata Cloud Manager,

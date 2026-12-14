@@ -46,7 +46,7 @@ records:
 - [0.4.0](releases/0.4.0/platforms.json): Linux x86-64, macOS ARM64 and Windows
   x86-64 (MSVC) all executed natively, including the native transports. Windows
   GNU test programs were also executed under Wine.
-- [0.5.0](releases/0.5.0/platforms.json) (candidate): Linux x86-64, macOS ARM64
+- [0.5.0](releases/0.5.0/platforms.json): Linux x86-64, macOS ARM64
   and Windows x86-64 (MSVC) all executed natively, including the native
   transports. macOS clean package archives are byte-identical to Linux on both
   Rust 1.99.0 and 1.89.0. Windows GNU test programs were also executed under

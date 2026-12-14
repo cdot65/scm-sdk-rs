@@ -6,8 +6,10 @@ Adds `x-workspace-id` workspace selection with a `"workspace_default"` fallback
 for workspace-scoped AIRS management resource clients, and adds
 `ExceptionPatternsClient` (`POST /v1/mgmt/exceptionpattern`).
 
-Not yet published. [Release qualification](docs/releases/0.5.0/README.md)
-records the candidate checks.
+Published on 2026-12-14. The [registry verification](docs/releases/0.5.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.5.0`. [Release qualification](docs/releases/0.5.0/README.md) records the
+checks, including native runs on Linux x86-64, macOS ARM64 and Windows x86-64.
 
 ### Changed
 
