@@ -5,10 +5,10 @@
 and adds `ExceptionPatternsClient` (`POST /v1/mgmt/exceptionpattern`).
 **0.5.0 is a candidate record and is not yet published or tagged.**
 
-These are new manual checks on one Linux x86-64 development host. Old CI,
-protected private-material, fleet, macOS/Windows native, and live-service
-receipts remain historical and are not relabeled. No production comparison
-values, tenant stores or credentials were used.
+These are new manual checks on development hosts. Old CI, protected
+private-material, fleet and live-service receipts remain historical and are not
+relabeled. No production comparison values, tenant stores or credentials were
+used.
 
 ## What changed
 
@@ -35,9 +35,9 @@ Source commit `ae8fddafa2a883a6fb934f6ea6e354e22fd424b2`.
 | Platform | Evidence | Result |
 | --- | --- | --- |
 | Linux x86-64 | Native. Clean package checks on Rust 1.99.0 and 1.89.0 ([1.99.0](package-qualification-1.99.0.json), [1.89.0](package-qualification-1.89.0.json)) and [24 check contexts](local-verification.json) | Pass |
-| Windows x86-64 (GNU) | Windows PE32+ executables run under Wine 11.23: 39 test programs, 567 tests ([platform record](platforms.json)) | Pass |
-| macOS ARM64 | Compile-only cross check ([cross-targets.json](cross-targets.json)); native execution pending macOS host | Compile-only pass |
-| Windows x86-64 (MSVC) | Compile-only cross check ([cross-targets.json](cross-targets.json)); native execution pending Windows host | Compile-only pass |
+| macOS ARM64 | Native. Eight check contexts (`all`, `default`, `minimal`, `management` on `1.99.0` and `1.89.0`) and both clean package checks, from a fresh clone | Pass; archives byte-identical to Linux |
+| Windows x86-64 (MSVC) | Native, Windows Server 2022. `cargo test` with all, default and no features on Rust 1.99.0, all features on 1.89.0, plus Clippy and the `spec_adoption` and `directional_profiles` offline examples | Pass: 599 tests with all features on each toolchain |
+| Windows x86-64 (GNU) | Windows PE32+ executables run under Wine 11.23: 39 test programs, 567 tests | Pass |
 
 [Platform record](platforms.json) has the per-run detail and what each kind of
 evidence does and does not show.
@@ -84,8 +84,9 @@ Also checked:
 
 ## Not checked
 
-- Native macOS ARM64 and Windows x86-64 test execution (compile-only cross
-  checks ran for `aarch64-apple-darwin` and `x86_64-pc-windows-msvc`).
 - Private-material admission and live tenants.
+- On Windows, `scripts/check-rust.py` and `scripts/check-package.py` were not
+  run because the host has no Git or Python; `cargo` was run directly, without
+  the rustfmt and rustdoc steps.
 - Publication and immutable `v0.5.0` tag verification (manual release step
   after PR approval and merge).
