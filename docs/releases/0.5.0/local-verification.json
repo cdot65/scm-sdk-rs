@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "sourceCommit": "ae8fddafa2a883a6fb934f6ea6e354e22fd424b2",
+  "recordedOn": "2026-12-14",
+  "scope": "Local execution of scripts/check-rust.py through scripts/check-rust-matrix.py --jobs 4 on one Linux x86-64 development host. Not fleet qualification, private-material admission or live-service evidence.",
+  "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings; product examples where the runner defines them",
+  "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+  "passed": 7,
+  "failed": 0,
+  "runs": [
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "all",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 600,
+      "receiptSha256": "fbe9cb6258ebcb8246c75c4ed83627a8fda697f3af268d4cbba63c9184e4f226"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "management",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 272,
+      "receiptSha256": "48a8958826079400532f42f8baa6d2424409649e32c883e5b120dc3591cb4d32"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "all",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 600,
+      "receiptSha256": "cf5e73429216086034234688deb45f85b0ea97c1dfdbb923d304acdb356142fd"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "212c4a2b466ba9e014d997f83a7560cda6c0bfd26e0ee89eb29ca98df14c15aa"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "management",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 272,
+      "receiptSha256": "ee00148bbbfd1e83b6ab226d0ba36e9d2ef0fdc3be30e3b39e8f3a21c73266d8"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "77f2ee1edfb71a0ff11097582ceb9ac6c0ce4667f212836bee600423f9e78f78"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "models",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 207,
+      "receiptSha256": "220ed2569e8fc09fe234b867fbb79354e38b639c3e56405fd0f3414fb1b80a25"
+    }
+  ]
+}
