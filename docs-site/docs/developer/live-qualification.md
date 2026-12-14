@@ -15,8 +15,8 @@ compiled executable, Rust version, host target, and execution time.
 ## Current read-only qualification
 
 No live run has been recorded since 0.2.5. The operations added in 0.3.0 and
-the 0.2.6 and 0.4.0 changes have offline contract coverage only; the receipts
-below describe the 0.2.5 runtime.
+0.5.0 and the 0.2.6 and 0.4.0 changes have offline contract coverage only; the
+receipts below describe the 0.2.5 runtime.
 
 
 The current maintenance run is [phase 31 attempt 02](https://github.com/cdot65/scm-sdk-rs/blob/v0.2.5/docs/checks/phase-31-live-attempt-02.json),

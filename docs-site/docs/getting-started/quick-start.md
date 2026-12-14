@@ -8,7 +8,7 @@ scan service.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.4.0" }
+scm = { package = "scm-sdk", version = "=0.5.0" }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
