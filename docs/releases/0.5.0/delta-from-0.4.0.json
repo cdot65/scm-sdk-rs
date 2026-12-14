@@ -1,0 +1,27 @@
+{
+  "from_version": "0.4.0",
+  "to_version": "0.5.0",
+  "previous_archive_sha256": "5e66e17ac600fadac5cee5252d18eac44089eec6066433fd29d65cd5eb4f2cf8",
+  "previous_archive_bytes": 1291348,
+  "candidate_archive_sha256": "099e2a1108f407236385eb71e2a0ad844d1da82fddb55d23641bf131d4b6c8b7",
+  "candidate_archive_bytes": 1295253,
+  "changed": [
+    ".cargo_vcs_info.json",
+    "Cargo.lock",
+    "Cargo.toml",
+    "Cargo.toml.orig",
+    "README.md",
+    "src/airs/management/api_keys.rs",
+    "src/airs/management/customer_apps.rs",
+    "src/airs/management/inventory.rs",
+    "src/airs/management/mod.rs",
+    "src/airs/management/profiles.rs",
+    "src/airs/management/topics.rs"
+  ],
+  "added": [
+    "src/airs/management/exception_pattern_models.rs",
+    "src/airs/management/exception_patterns.rs"
+  ],
+  "removed": [],
+  "unchanged_count": 184
+}

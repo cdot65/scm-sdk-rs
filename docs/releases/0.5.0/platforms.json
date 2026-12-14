@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "sourceCommit": "ae8fddafa2a883a6fb934f6ea6e354e22fd424b2",
+  "recordedOn": "2026-12-14",
+  "platforms": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "evidence": "native execution",
+      "host": "Linux x86-64 development host",
+      "summary": "Clean package checks on Rust 1.99.0 and 1.89.0, and 24 check-rust contexts.",
+      "records": [
+        "docs/releases/0.5.0/package-qualification-1.99.0.json",
+        "docs/releases/0.5.0/package-qualification-1.89.0.json",
+        "docs/releases/0.5.0/local-verification.json"
+      ]
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "evidence": "native execution",
+      "host": "Apple silicon Mac, macOS 27.2",
+      "summary": "scripts/check-rust.py for all, default, minimal and management features and scripts/check-package.py --require-clean, each on Rust 1.99.0 and 1.89.0, from a fresh clone of the candidate commit. All ten pass. Both archives built on the Mac are byte-identical to the ones built on Linux with the same toolchain.",
+      "receipts": [
+        {
+          "receipt": "package-1.89.0.json",
+          "receiptSha256": "94d469974efd28fd07e79c6aebd687f2644b2bee51b8d6ad2c84b858e73ede05",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 20,
+          "commandsPassed": 20,
+          "testsPassed": 399,
+          "kind": "check-package",
+          "releaseCommit": "ae8fddafa2a883a6fb934f6ea6e354e22fd424b2",
+          "requireClean": true,
+          "effectiveDirty": false,
+          "archiveSha256": "91fe616cee0cf84f556f0610ee5b7fbfbe1637e74a35f490256495b38e5c2584",
+          "files": 197
+        },
+        {
+          "receipt": "package-1.99.0.json",
+          "receiptSha256": "5d46d3fe67ed6cbc585ec5c513ada10c94cc42806189ef0af154674b400cd872",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 20,
+          "commandsPassed": 20,
+          "testsPassed": 399,
+          "kind": "check-package",
+          "releaseCommit": "ae8fddafa2a883a6fb934f6ea6e354e22fd424b2",
+          "requireClean": true,
+          "effectiveDirty": false,
+          "archiveSha256": "099e2a1108f407236385eb71e2a0ad844d1da82fddb55d23641bf131d4b6c8b7",
+          "files": 197
+        },
+        {
+          "receipt": "rust-1.89.0-all.json",
+          "receiptSha256": "b92c0cf3ec8e7659c4cf14e2c6a518c891a0b92556533689f5473f71568bf4e9",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 600,
+          "kind": "check-rust",
+          "featureSet": "all",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.89.0-default.json",
+          "receiptSha256": "6490935aa3a43dff35bbf57b4a59061c1abfb0ee49b400db90da9529570abc38",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 213,
+          "kind": "check-rust",
+          "featureSet": "default",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.89.0-management.json",
+          "receiptSha256": "ed2afc282c6c15171a9dcb629a2b8f22513b56ddb45e32551a856725c5afe626",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 7,
+          "commandsPassed": 7,
+          "testsPassed": 272,
+          "kind": "check-rust",
+          "featureSet": "management",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.89.0-minimal.json",
+          "receiptSha256": "364cf8c132739eb990116b62071e8ef59de5fc150c009a97f9465307e4405c44",
+          "passed": true,
+          "toolchain": "1.89.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 186,
+          "kind": "check-rust",
+          "featureSet": "minimal",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-all.json",
+          "receiptSha256": "ca5b1afd238330b505ffc5152086e4007deecd3d24c7f85ba4530bce13f18150",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 600,
+          "kind": "check-rust",
+          "featureSet": "all",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-default.json",
+          "receiptSha256": "a0088fca61421ba3b542042bbea12e43cdf5d9e2a8b0b3ec690e7f4766865836",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 213,
+          "kind": "check-rust",
+          "featureSet": "default",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-management.json",
+          "receiptSha256": "a1bcad8b69b1d7c7cb74d474b1ef4d58ed06d136c710041ca9f948989992dd4d",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 7,
+          "commandsPassed": 7,
+          "testsPassed": 272,
+          "kind": "check-rust",
+          "featureSet": "management",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        },
+        {
+          "receipt": "rust-1.99.0-minimal.json",
+          "receiptSha256": "05c663301f0f81e4bead97ae3f0a91de5b04653673127246e513863090bf7855",
+          "passed": true,
+          "toolchain": "1.99.0",
+          "hostTarget": "aarch64-apple-darwin",
+          "commands": 6,
+          "commandsPassed": 6,
+          "testsPassed": 186,
+          "kind": "check-rust",
+          "featureSet": "minimal",
+          "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
+          "os": "Darwin",
+          "machine": "arm64"
+        }
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-gnu",
+      "evidence": "Windows executables run under wine-11.23 on the Linux host; not a Windows machine",
+      "summary": "The library unit tests and every integration test program were cross-built with Rust 1.99.0 as PE32+ x86-64 executables, with every product and caller-transport feature and without the native HTTP, TLS and WebSocket transports, then executed under Wine. 39 programs, 567 tests passed, none failed.",
+      "features": "models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,tracing",
+      "programs": [
+        {
+          "program": "agentguard_contracts",
+          "exitCode": 0,
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "program": "configuration_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "dlp_adoption_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "dlp_contracts",
+          "exitCode": 0,
+          "passed": 17,
+          "failed": 0
+        },
+        {
+          "program": "exception_patterns_contracts",
+          "exitCode": 0,
+          "passed": 3,
+          "failed": 0
+        },
+        {
+          "program": "facade_contracts",
+          "exitCode": 0,
+          "passed": 3,
+          "failed": 0
+        },
+        {
+          "program": "g25_response_compatibility",
+          "exitCode": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "program": "gateway_contracts",
+          "exitCode": 0,
+          "passed": 11,
+          "failed": 0
+        },
+        {
+          "program": "gateway_control_contracts",
+          "exitCode": 0,
+          "passed": 22,
+          "failed": 0
+        },
+        {
+          "program": "gateway_diagnostics_api",
+          "exitCode": 0,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "program": "gateway_official_contracts",
+          "exitCode": 0,
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "program": "gateway_provision_contracts",
+          "exitCode": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "program": "gateway_runtime_contracts",
+          "exitCode": 0,
+          "passed": 14,
+          "failed": 0
+        },
+        {
+          "program": "helpers_contracts",
+          "exitCode": 0,
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "program": "iam_contracts",
+          "exitCode": 0,
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "program": "management_contracts",
+          "exitCode": 0,
+          "passed": 23,
+          "failed": 0
+        },
+        {
+          "program": "management_workspace_contracts",
+          "exitCode": 0,
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "program": "model_security_contracts",
+          "exitCode": 0,
+          "passed": 17,
+          "failed": 0
+        },
+        {
+          "program": "model_security_supply_chain_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "native_export_probes",
+          "exitCode": 0,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "program": "native_realtime",
+          "exitCode": 0,
+          "passed": 0,
+          "failed": 0
+        },
+        {
+          "program": "oauth_management_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "parser_qualification",
+          "exitCode": 0,
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "program": "portkey_access_contracts",
+          "exitCode": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "program": "portkey_mcp_tags_contracts",
+          "exitCode": 0,
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "program": "portkey_mcp_tags_models",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "realtime_contracts",
+          "exitCode": 0,
+          "passed": 11,
+          "failed": 0
+        },
+        {
+          "program": "red_team_contracts",
+          "exitCode": 0,
+          "passed": 29,
+          "failed": 0
+        },
+        {
+          "program": "red_team_management_contracts",
+          "exitCode": 0,
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "program": "red_team_management_fixtures",
+          "exitCode": 0,
+          "passed": 3,
+          "failed": 0
+        },
+        {
+          "program": "red_team_management_models",
+          "exitCode": 0,
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "program": "red_team_resources_contracts",
+          "exitCode": 0,
+          "passed": 21,
+          "failed": 0
+        },
+        {
+          "program": "red_team_vendor_models_generated",
+          "exitCode": 0,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "program": "red_team_workspace_contracts",
+          "exitCode": 0,
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "program": "representative_clients",
+          "exitCode": 0,
+          "passed": 15,
+          "failed": 0
+        },
+        {
+          "program": "scan_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "schema_contracts",
+          "exitCode": 0,
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "program": "scm_sdk",
+          "exitCode": 0,
+          "passed": 222,
+          "failed": 0
+        },
+        {
+          "program": "typescript035_models",
+          "exitCode": 0,
+          "passed": 4,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "evidence": "native execution",
+      "host": "Windows Server 2022 (10.0.20348), x86-64, MSVC build tools 2022",
+      "summary": "cargo test, clippy, and offline examples for the crate from a git archive of the candidate commit, with every feature including the native HTTP, TLS and WebSocket transports. All seven steps exit 0.",
+      "sourceArchiveSha256": "917947bf12f8fef9bca73a61a7ae6ea54b9fd9dc5fab4da01ad189cd19f2aad1",
+      "steps": [
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo test -p scm-sdk --locked --all-features",
+          "exitCode": 0,
+          "testsPassed": 599,
+          "testsFailed": 0,
+          "outputSha256": "9099b2d495b77f6ace3e627dcf00588118c914568a096733de5dd7e704a9f531"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo test -p scm-sdk --locked",
+          "exitCode": 0,
+          "testsPassed": 212,
+          "testsFailed": 0,
+          "outputSha256": "f3d9038d93efcf084355460e8366eff78a0408fa5ff6cd70f42b9178c9baec32"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo test -p scm-sdk --locked --no-default-features",
+          "exitCode": 0,
+          "testsPassed": 185,
+          "testsFailed": 0,
+          "outputSha256": "6c476d454172f4d39c5588d74927ced5fed025cc6a31daedbfd6772db02f6339",
+          "note": "Passed cleanly after clearing the prior --all-features/default target directory to keep free disk space above 25 GiB."
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo run -p scm-sdk --locked --no-default-features --features management --example directional_profiles",
+          "exitCode": 0,
+          "outputSha256": "168470795a8d1a7f73e20626211e3cfeb205f8e71cffd7391b7ac78b33075660"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo clippy -p scm-sdk --locked --all-features --all-targets -- -D warnings",
+          "exitCode": 0,
+          "outputSha256": "edcdce4d17ace71ab9700ae13cb258d82642fbba6b25c8f151b8497825aba78f"
+        },
+        {
+          "toolchain": "1.99.0",
+          "command": "cargo run -p scm-sdk --locked --all-features --example spec_adoption",
+          "exitCode": 0,
+          "outputSha256": "691516e18bf4f7c54ff5d5489bcf1f23e15a9a62175817452f3b506b83f9d08d"
+        },
+        {
+          "toolchain": "1.89.0",
+          "command": "cargo test -p scm-sdk --locked --all-features",
+          "exitCode": 0,
+          "testsPassed": 599,
+          "testsFailed": 0,
+          "outputSha256": "b45c413c8be410bb6184017d7501572265d02f4d3e613a5b15af8ddbd53b2e0a"
+        }
+      ],
+      "notRun": "scripts/check-rust.py and scripts/check-package.py need Git and Python, which this host does not have; cargo was run directly. rustfmt and rustdoc checks were not run on Windows."
+    }
+  ],
+  "limitations": [
+    "Wine is not Windows; the Wine run is kept as supporting evidence beside the native Windows run.",
+    "One fewer test runs on Windows than on Linux with all features (599 against 600).",
+    "Raw receipts and command output are retained on the hosts that produced them; this record holds their SHA-256 and outcomes."
+  ]
+}

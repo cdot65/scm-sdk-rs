@@ -36,7 +36,7 @@ Earlier GNU and cross-target receipts above retain their original source scope;
 they do not establish fresh native acceptance of this vendor update. The configured
 remote matrix records its actual host/compiler scope when it executes.
 
-## 0.3.0 and 0.4.0 platform records
+## 0.3.0, 0.4.0 and 0.5.0 platform records
 
 The table above is the historical boundary. Later releases keep their own
 records:
@@ -46,6 +46,11 @@ records:
 - [0.4.0](releases/0.4.0/platforms.json): Linux x86-64, macOS ARM64 and Windows
   x86-64 (MSVC) all executed natively, including the native transports. Windows
   GNU test programs were also executed under Wine.
+- [0.5.0](releases/0.5.0/platforms.json) (candidate): Linux x86-64, macOS ARM64
+  and Windows x86-64 (MSVC) all executed natively, including the native
+  transports. macOS clean package archives are byte-identical to Linux on both
+  Rust 1.99.0 and 1.89.0. Windows GNU test programs were also executed under
+  Wine.
 
 Wine runs Windows executables on Linux. It is evidence that the Windows build
 passes its tests, not that a Windows machine was used.

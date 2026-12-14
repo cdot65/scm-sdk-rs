@@ -1,4 +1,4 @@
-use super::models::*;
+use super::{Scoped, models::*};
 use crate::{Client, Error, ErrorKind, RawRequest, RequestOptions, Result, engine::AuthKind};
 use http::Method;
 use serde_json::json;
@@ -93,12 +93,34 @@ impl std::fmt::Debug for ScanLogQueryOptions {
 /// Legacy retrieval path retained for parity; prefer Dashboard session methods.
 #[derive(Clone, Debug)]
 pub struct ScanLogsClient {
-    pub(super) client: Client,
+    pub(super) client: Scoped,
 }
 impl ScanLogsClient {
     pub fn new(client: Client) -> Result<Self> {
         client.require_auth(AuthKind::OAuth)?;
-        Ok(Self { client })
+        Ok(Self {
+            client: Scoped::new(client),
+        })
+    }
+    /// Select the workspace sent as `x-workspace-id` on this client's requests.
+    ///
+    /// Without an explicit selection, requests send [`super::DEFAULT_WORKSPACE_ID`]
+    /// (`"workspace_default"`).
+    pub fn with_workspace(&self, workspace_id: &str) -> Result<Self> {
+        Ok(Self {
+            client: self.client.with_workspace(workspace_id)?,
+        })
+    }
+    /// Reset this client's `x-workspace-id` header to [`super::DEFAULT_WORKSPACE_ID`]
+    /// (`"workspace_default"`).
+    pub fn with_default_workspace(&self) -> Self {
+        Self {
+            client: self.client.with_default_workspace(),
+        }
+    }
+    /// The workspace identifier sent as `x-workspace-id` on this client's requests.
+    pub fn workspace_id(&self) -> &str {
+        self.client.workspace_id()
     }
     pub async fn query(
         &self,

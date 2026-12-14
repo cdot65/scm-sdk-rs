@@ -5,9 +5,11 @@ has now requested a separate 0.2.6 diagnostics release followed by CLI adoption.
 The 0.2.6 registry artifact is now [published and verified](releases/0.2.6/registry.json). Preserve original
 source/tag/registry receipts and historical GitHub history/releases. The owner
 requested 0.3.0 for the December 2026 specification adoption; the 0.3.0 registry
-artifact is now [published and verified](releases/0.3.0/registry.json). 0.4.0
-splits the generated models by product family and is also
-[published and verified](releases/0.4.0/registry.json). The desktop
+artifact is now [published and verified](releases/0.3.0/registry.json). 0.4.0 splits the generated models by product family and is also
+[published and verified](releases/0.4.0/registry.json). 0.5.0 adds AIRS
+management `x-workspace-id` workspace scoping and `ExceptionPatternsClient`;
+[its qualification](releases/0.5.0/README.md) is a candidate record until its
+registry artifact verifies. The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release initiation is manual from an explicitly approved commit and product version.

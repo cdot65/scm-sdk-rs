@@ -8,7 +8,11 @@ The source reset itself published no release. 0.4.0, which splits the generated
 models by product family, is the latest published release; its
 [registry verification](docs/releases/0.4.0/registry.json) binds the artifact.
 It was executed natively on Linux x86-64, macOS ARM64 and Windows x86-64
-([platform record](docs/releases/0.4.0/platforms.json)). Existing consumers retain their released pins until
+([platform record](docs/releases/0.4.0/platforms.json)).
+The current source prepares 0.5.0, adding AIRS management `x-workspace-id`
+workspace scoping (defaulting to `workspace_default`) and
+`ExceptionPatternsClient`; publication requires verification of the new
+registry artifact. Existing consumers retain their released pins until
 deliberately upgraded, including desktop =0.2.4.
 
 
@@ -29,8 +33,10 @@ at least 46/50, with each category at least 8/10. The five-attempt exception and
 recorded deficiencies follow the maintainer’s review policy. [Phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json) records the
 accepted reviews and exact source evidence.
 
-Crate version: **0.4.0**. It compiles each product's typed models only with
-that product ([release qualification](docs/releases/0.4.0/README.md)); a
+Crate version: **0.5.0**. It adds `x-workspace-id` workspace selection (defaulting
+to `workspace_default`) across workspace-scoped AIRS management clients and adds
+`ExceptionPatternsClient` (`POST /v1/mgmt/exceptionpattern`; [release qualification](docs/releases/0.5.0/README.md)).
+It retains the 0.4.0 split generated models by product family ([release qualification](docs/releases/0.4.0/README.md)); a
 scan-only build of the crate drops from about 10 seconds to under one. It
 retains the 0.3.0
 [December 2026 specification adoption](docs/spec-adoption-2026-12-plan.md): 70 operations
@@ -87,12 +93,12 @@ and remains live-unverified. Existing 0.2.0 APIs and G10 behavior are retained.
 
 ## Start here
 
-After the 0.4.0 registry artifact verifies, pin that release using the shorter
+After the 0.5.0 registry artifact verifies, pin that release using the shorter
 dependency alias. If publication is unverified, retain your existing released pin:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.4.0" }
+scm = { package = "scm-sdk", version = "=0.5.0" }
 ```
 
 The alias exposes `scm::airs::scan`, `scm::airs::management`, and the other product

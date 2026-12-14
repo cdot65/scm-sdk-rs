@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.5.0 — AIRS management workspace header and exception patterns
+
+Adds `x-workspace-id` workspace selection with a `"workspace_default"` fallback
+for workspace-scoped AIRS management resource clients, and adds
+`ExceptionPatternsClient` (`POST /v1/mgmt/exceptionpattern`).
+
+Not yet published. [Release qualification](docs/releases/0.5.0/README.md)
+records the candidate checks.
+
+### Changed
+
+- Workspace-scoped AIRS management resource clients (`ProfilesClient`,
+  `TopicsClient`, `ApiKeysClient`, `CustomerAppsClient`, `ScanLogsClient`, and
+  `ExceptionPatternsClient`) now send `x-workspace-id` on every request,
+  defaulting to `DEFAULT_WORKSPACE_ID` (`"workspace_default"`) when no explicit
+  workspace is selected.
+- Unscoped management clients (`DashboardClient`, `DeploymentProfilesClient`,
+  legacy `DlpProfilesClient`, `OAuthManagementClient`, and canonical
+  `DlpClient`) remain free of `x-workspace-id`.
+
+### Added
+
+- `airs::management::DEFAULT_WORKSPACE_ID` (`"workspace_default"`).
+- `with_workspace(&str) -> Result<Self>`, `with_default_workspace() -> Self`,
+  and `workspace_id() -> &str` on `ManagementClient`, `ProfilesClient`,
+  `TopicsClient`, `ApiKeysClient`, `CustomerAppsClient`, `ScanLogsClient`, and
+  `ExceptionPatternsClient`. Workspace identifiers are validated locally
+  (non-empty visible ASCII up to 256 bytes), marked sensitive on the wire, and
+  omitted from `Debug` formatting.
+- `airs::management::ExceptionPatternsClient` (and
+  `ManagementClient::exception_patterns()`) implementing
+  `POST /v1/mgmt/exceptionpattern`, plus typed redacted models
+  `CreateExceptionPatternRequest` and `ExceptionPattern` (also exported under
+  `airs::management::models` when `models-management` is enabled).
+
 ## 0.4.0 — Generated models split by product family
 
 The generated models were one 6.8 MB file that every build compiled in full.
