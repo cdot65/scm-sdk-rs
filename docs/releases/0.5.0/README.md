@@ -34,7 +34,13 @@ Source commit `ae8fddafa2a883a6fb934f6ea6e354e22fd424b2`.
 
 | Platform | Evidence | Result |
 | --- | --- | --- |
-| Linux x86-64 | Native. Clean package checks on Rust 1.99.0 and 1.89.0 ([1.99.0](package-qualification-1.99.0.json), [1.89.0](package-qualification-1.89.0.json)) and [7 check contexts](local-verification.json) (`1.99.0`: `default`, `minimal`, `models`, `management`, `all`; `1.89.0`: `management`, `all`) | Pass |
+| Linux x86-64 | Native. Clean package checks on Rust 1.99.0 and 1.89.0 ([1.99.0](package-qualification-1.99.0.json), [1.89.0](package-qualification-1.89.0.json)) and [24 check contexts](local-verification.json) | Pass |
+| Windows x86-64 (GNU) | Windows PE32+ executables run under Wine 11.23: 39 test programs, 567 tests ([platform record](platforms.json)) | Pass |
+| macOS ARM64 | Compile-only cross check ([cross-targets.json](cross-targets.json)); native execution pending macOS host | Compile-only pass |
+| Windows x86-64 (MSVC) | Compile-only cross check ([cross-targets.json](cross-targets.json)); native execution pending Windows host | Compile-only pass |
+
+[Platform record](platforms.json) has the per-run detail and what each kind of
+evidence does and does not show.
 
 Each clean package check ran 151 library tests with no default features, 232
 with all features, 16 doctests, seven offline examples inside the extracted
@@ -63,9 +69,13 @@ Also checked:
   (`src/airs/management/exception_pattern_models.rs`,
   `src/airs/management/exception_patterns.rs`), 11 changed, 0 removed, 184
   unchanged.
-- **Repository tests.** 600 Rust tests pass with all features on both Rust
-  1.99.0 and Rust 1.89.0 (+8 new contract tests over 0.4.0: 5 in
-  `management_workspace_contracts.rs` and 3 in
+- **Repository tests.** All 24 Linux check contexts pass (`1.89.0`: `all`,
+  `default`, `dlp`, `gateway`, `management`, `minimal`, `model-security`,
+  `red-team`, `scan`; `1.99.0`: `agentguard`, `all`, `default`, `dlp`,
+  `gateway`, `iam`, `management`, `minimal`, `model-security`, `models`,
+  `native-probes`, `realtime`, `red-team`, `scan`, `ws-transport`). 600 Rust
+  tests pass with all features on both Rust 1.99.0 and Rust 1.89.0 (+8 new
+  contract tests over 0.4.0: 5 in `management_workspace_contracts.rs` and 3 in
   `exception_patterns_contracts.rs`); 272 tests pass under `management` on both
   toolchains.
 - **Contracts and readset.** `tools/verify-contracts.py`,

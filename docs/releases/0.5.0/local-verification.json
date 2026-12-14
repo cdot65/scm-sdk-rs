@@ -6,7 +6,7 @@
   "scope": "Local execution of scripts/check-rust.py through scripts/check-rust-matrix.py --jobs 4 on one Linux x86-64 development host. Not fleet qualification, private-material admission or live-service evidence.",
   "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings; product examples where the runner defines them",
   "rustInputsSha256": "26609eaf26c427650539b15750df6a246282911e0eff32da623835747bc2a958",
-  "passed": 7,
+  "passed": 24,
   "failed": 0,
   "runs": [
     {
@@ -21,6 +21,36 @@
     },
     {
       "toolchain": "1.89.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "9d44016fa1e514253027be7c9977f1c7484175038c71e5a8734c430ac5d75e9a"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "dlp",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 221,
+      "receiptSha256": "8d20d54a5884feaeea422d5f65303fe052ef421e0c416d82197a6ef7a3c3b021"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "gateway",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 342,
+      "receiptSha256": "ce241ac109229d76bc4800a5260b65bdd7dd42ea6df34bf6137a0945c52e6180"
+    },
+    {
+      "toolchain": "1.89.0",
       "featureSet": "management",
       "hostTarget": "x86_64-unknown-linux-gnu",
       "passed": true,
@@ -28,6 +58,56 @@
       "commandsPassed": 7,
       "testsPassed": 272,
       "receiptSha256": "48a8958826079400532f42f8baa6d2424409649e32c883e5b120dc3591cb4d32"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "89fc75ef136e56d1b15b8dacfbdcc8cbb403560ebd3e3e29bcee8d504da5259e"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "model-security",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 217,
+      "receiptSha256": "af82158b5800f2de5e0ba7be97e9f9fb0cdbb00d24f78c3fc052efb620ee0db0"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "red-team",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 284,
+      "receiptSha256": "7957b155d8a9efc697359ef8fa177d54a1a3f90123bd0a9b64eafd8692481f39"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "scan",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 206,
+      "receiptSha256": "6e2813828e6471d4f7057986875dbe8a0414810713cd3d1a76e89924dd124a7c"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "agentguard",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 200,
+      "receiptSha256": "ed17a1ca2c9138b028806574ac50247a21b9c7468f46a4e7720b4ac0c2e87148"
     },
     {
       "toolchain": "1.99.0",
@@ -51,6 +131,36 @@
     },
     {
       "toolchain": "1.99.0",
+      "featureSet": "dlp",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 221,
+      "receiptSha256": "6006c6812a3be914536a1b2d2644bc54abd6323c9974f6ea0befadc195b77615"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "gateway",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 342,
+      "receiptSha256": "f944d78b5b55d41a1ff443708742075b5877da65ca4df443ae93beeb7867ef18"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 203,
+      "receiptSha256": "df12264ce41f9ec94015b4c61478ce5d82837c3acf5628d27e2d32db82eb4d8c"
+    },
+    {
+      "toolchain": "1.99.0",
       "featureSet": "management",
       "hostTarget": "x86_64-unknown-linux-gnu",
       "passed": true,
@@ -71,6 +181,16 @@
     },
     {
       "toolchain": "1.99.0",
+      "featureSet": "model-security",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 217,
+      "receiptSha256": "6532f2c8eb3cff7c24625ba09f2fef8653318abf97ae0cf35c4b9595ee8da602"
+    },
+    {
+      "toolchain": "1.99.0",
       "featureSet": "models",
       "hostTarget": "x86_64-unknown-linux-gnu",
       "passed": true,
@@ -78,6 +198,57 @@
       "commandsPassed": 6,
       "testsPassed": 207,
       "receiptSha256": "220ed2569e8fc09fe234b867fbb79354e38b639c3e56405fd0f3414fb1b80a25"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "native-probes",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 575,
+      "receiptSha256": "9811103b115e09d2e983b258b0ba9b6f23627be82fc98ffb026277bcc6544bb5"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "realtime",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 355,
+      "receiptSha256": "8f760200eea5eb49832cdd615544a457531b1ed2dc99db882935dce3e947a507"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "red-team",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 284,
+      "receiptSha256": "7f42033490ea22cc513e9d9998c4bef0845b481e2c1a57e179369a7c40d2be9e"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "scan",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 206,
+      "receiptSha256": "07f9134fb49a9611193871ed4960abbe208053cc578d32681cee39ad710ea8dc"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "ws-transport",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 364,
+      "receiptSha256": "bfbad8ac1c4f74a40e154a658a5205de21fcca77e6cee8e32ff44a68ec69978f"
     }
-  ]
+  ],
+  "rawReceipts": "Complete command output is in .local/checks/release-0.5.0/ on the host that ran them. It is not committed."
 }

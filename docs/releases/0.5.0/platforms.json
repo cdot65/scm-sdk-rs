@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "sourceCommit": "ae8fddafa2a883a6fb934f6ea6e354e22fd424b2",
+  "recordedOn": "2026-12-14",
+  "platforms": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "evidence": "native execution",
+      "host": "Linux x86-64 development host",
+      "summary": "Clean package checks on Rust 1.99.0 and 1.89.0, and 24 check-rust contexts.",
+      "records": [
+        "docs/releases/0.5.0/package-qualification-1.99.0.json",
+        "docs/releases/0.5.0/package-qualification-1.89.0.json",
+        "docs/releases/0.5.0/local-verification.json"
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-gnu",
+      "evidence": "Windows executables run under wine-11.23 on the Linux host; not a Windows machine",
+      "summary": "The library unit tests and every integration test program were cross-built with Rust 1.99.0 as PE32+ x86-64 executables, with every product and caller-transport feature and without the native HTTP, TLS and WebSocket transports, then executed under Wine. 39 programs, 567 tests passed, none failed.",
+      "features": "models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,tracing",
+      "programs": [
+        {
+          "program": "agentguard_contracts",
+          "exitCode": 0,
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "program": "configuration_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "dlp_adoption_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "dlp_contracts",
+          "exitCode": 0,
+          "passed": 17,
+          "failed": 0
+        },
+        {
+          "program": "exception_patterns_contracts",
+          "exitCode": 0,
+          "passed": 3,
+          "failed": 0
+        },
+        {
+          "program": "facade_contracts",
+          "exitCode": 0,
+          "passed": 3,
+          "failed": 0
+        },
+        {
+          "program": "g25_response_compatibility",
+          "exitCode": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "program": "gateway_contracts",
+          "exitCode": 0,
+          "passed": 11,
+          "failed": 0
+        },
+        {
+          "program": "gateway_control_contracts",
+          "exitCode": 0,
+          "passed": 22,
+          "failed": 0
+        },
+        {
+          "program": "gateway_diagnostics_api",
+          "exitCode": 0,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "program": "gateway_official_contracts",
+          "exitCode": 0,
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "program": "gateway_provision_contracts",
+          "exitCode": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "program": "gateway_runtime_contracts",
+          "exitCode": 0,
+          "passed": 14,
+          "failed": 0
+        },
+        {
+          "program": "helpers_contracts",
+          "exitCode": 0,
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "program": "iam_contracts",
+          "exitCode": 0,
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "program": "management_contracts",
+          "exitCode": 0,
+          "passed": 23,
+          "failed": 0
+        },
+        {
+          "program": "management_workspace_contracts",
+          "exitCode": 0,
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "program": "model_security_contracts",
+          "exitCode": 0,
+          "passed": 17,
+          "failed": 0
+        },
+        {
+          "program": "model_security_supply_chain_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "native_export_probes",
+          "exitCode": 0,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "program": "native_realtime",
+          "exitCode": 0,
+          "passed": 0,
+          "failed": 0
+        },
+        {
+          "program": "oauth_management_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "parser_qualification",
+          "exitCode": 0,
+          "passed": 9,
+          "failed": 0
+        },
+        {
+          "program": "portkey_access_contracts",
+          "exitCode": 0,
+          "passed": 8,
+          "failed": 0
+        },
+        {
+          "program": "portkey_mcp_tags_contracts",
+          "exitCode": 0,
+          "passed": 4,
+          "failed": 0
+        },
+        {
+          "program": "portkey_mcp_tags_models",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "realtime_contracts",
+          "exitCode": 0,
+          "passed": 11,
+          "failed": 0
+        },
+        {
+          "program": "red_team_contracts",
+          "exitCode": 0,
+          "passed": 29,
+          "failed": 0
+        },
+        {
+          "program": "red_team_management_contracts",
+          "exitCode": 0,
+          "passed": 13,
+          "failed": 0
+        },
+        {
+          "program": "red_team_management_fixtures",
+          "exitCode": 0,
+          "passed": 3,
+          "failed": 0
+        },
+        {
+          "program": "red_team_management_models",
+          "exitCode": 0,
+          "passed": 6,
+          "failed": 0
+        },
+        {
+          "program": "red_team_resources_contracts",
+          "exitCode": 0,
+          "passed": 21,
+          "failed": 0
+        },
+        {
+          "program": "red_team_vendor_models_generated",
+          "exitCode": 0,
+          "passed": 1,
+          "failed": 0
+        },
+        {
+          "program": "red_team_workspace_contracts",
+          "exitCode": 0,
+          "passed": 5,
+          "failed": 0
+        },
+        {
+          "program": "representative_clients",
+          "exitCode": 0,
+          "passed": 15,
+          "failed": 0
+        },
+        {
+          "program": "scan_contracts",
+          "exitCode": 0,
+          "passed": 7,
+          "failed": 0
+        },
+        {
+          "program": "schema_contracts",
+          "exitCode": 0,
+          "passed": 10,
+          "failed": 0
+        },
+        {
+          "program": "scm_sdk",
+          "exitCode": 0,
+          "passed": 222,
+          "failed": 0
+        },
+        {
+          "program": "typescript035_models",
+          "exitCode": 0,
+          "passed": 4,
+          "failed": 0
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Wine is not Windows; native Windows x86-64 (MSVC) execution with native HTTP, TLS and WebSocket transports is pending a Windows host run.",
+    "Native macOS ARM64 execution is pending a macOS host run; compile-only cross check passed for aarch64-apple-darwin.",
+    "Raw receipts and command output are retained on the hosts that produced them; this record holds their SHA-256 and outcomes."
+  ]
+}
