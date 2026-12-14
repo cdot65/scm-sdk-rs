@@ -6,6 +6,22 @@ The SDK's minimum Rust release is **1.89**. Current qualification also uses
 **1.99.0**. Toolchain selection is explicit; scripts do not change the installed
 default compiler.
 
+## 0.5.0 native checks
+
+The 0.5.0 release candidate was built and tested natively on three platforms
+([platform record](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.5.0/platforms.json)):
+
+| Target | Host | What ran |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` | Linux x86-64 | Clean package checks on Rust 1.99.0 and 1.89.0 (197 files), and 24 check contexts covering default, minimal, all (`600` tests on both toolchains), and each single feature (`272` management tests) |
+| `aarch64-apple-darwin` | Apple silicon Mac, macOS 27.2 | Eight check contexts (`all`, `default`, `minimal`, and `management`) and the clean package check, each on Rust 1.99.0 and 1.89.0, from a fresh clone. Both packaged archives are byte-identical to the Linux ones |
+| `x86_64-pc-windows-msvc` | Windows Server 2022, MSVC build tools 2022 | `cargo test` with every feature, including the native HTTP, TLS and WebSocket transports, on Rust 1.99.0 and 1.89.0 (599 tests), plus default (212) and minimal (185) features, Clippy, and the `spec_adoption` and `directional_profiles` offline examples on 1.99.0 |
+
+On Windows the repository's Python check scripts, formatting and rustdoc
+checks were not run; `cargo` was run directly. A supporting `x86_64-pc-windows-gnu`
+run executed 39 test programs (567 tests) under Wine, which is not Windows.
+These are offline checks; none establishes live service behavior.
+
 ## 0.4.0 native checks
 
 The 0.4.0 release candidate was built and tested natively on three platforms
@@ -42,8 +58,8 @@ Cross-compilation does not link or run a target executable. It establishes Rust
 source/type compatibility with the installed target standard library. Reqwest,
 native WebSocket framing/TCP/TLS, certificate loading, proxies and native
 cryptography are excluded from these cross-target checks. Apart from the 0.4.0
-native runs above, their Apple, Windows and ARM runtime behavior remains
-unqualified. Native GNU and musl
+and 0.5.0 native runs above, their Apple, Windows and ARM runtime behavior
+remains unqualified. Native GNU and musl
 execution remains bounded by the feature/compiler and loopback cases in their
 actual reports. Caller-provided
 `Transport` and `WebSocketConnector` implementations own their platform behavior.

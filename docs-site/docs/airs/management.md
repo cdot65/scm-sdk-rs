@@ -4,7 +4,7 @@ title: Security Management
 
 Enable the `management` Cargo feature and supply a `Client` authenticated with SCM OAuth. `ManagementClient::new` and every standalone subclient constructor reject another credential kind before authentication or network work. The immutable OAuth context supplies the tenant for legacy TSG routes. No management constructor reads environment variables or tenant files implicitly.
 
-The facade exposes `profiles`, `topics`, `api_keys`, `customer_apps`, `deployment_profiles`, legacy `dlp_profiles`, legacy `scan_logs`, `dashboard`, and token administration through `oauth`. This milestone implements the 56 non-DLP resource/dashboard methods in the frozen TypeScript 0.34.0 baseline. Token administration and canonical DLP have their own implementation and contract records.
+The facade exposes `profiles`, `topics`, `api_keys`, `customer_apps`, `deployment_profiles`, legacy `dlp_profiles`, legacy `scan_logs`, `exception_patterns`, `dashboard`, and token administration through `oauth`. This milestone implements the 56 non-DLP resource/dashboard methods in the frozen TypeScript 0.34.0 baseline plus `ExceptionPatternsClient::create` (`POST /v1/mgmt/exceptionpattern`). Token administration and canonical DLP have their own implementation and contract records.
 
 ## Directional profiles in 0.2.4
 
@@ -19,7 +19,37 @@ Pass the AIRS management base explicitly, commonly `https://api.apps.paloaltonet
 
 Canonical `ManagementClient::dlp(endpoint)` requires the separate DLP endpoint explicitly. The `management` feature always enables `dlp`; IAM remains independently selected with `iam`. It reuses the caller's admitted destination policy and OAuth identity; it never treats the management base as the DLP service. The legacy `dlp_profiles().list` remains `/v1/mgmt/dlpprofiles` on the management endpoint.
 
-All API requests, including injected transports, carry `service-name: api`, `User-Agent: PAN-AIRS/<crate-version>-rust-sdk`, and OAuth bearer authentication. The Rust User-Agent is a documented language/version difference from the baseline. JSON bodies carry `application/json`. Dashboard adds its tenant header; other management methods retain the caller's OAuth tenant-header setting. Credentials, queries, bodies, cursor values, and response contents are excluded from ordinary formatting.
+All API requests, including injected transports, carry `service-name: api`, `User-Agent: PAN-AIRS/<crate-version>-rust-sdk`, and OAuth bearer authentication. The Rust User-Agent is a documented language/version difference from the baseline. JSON bodies carry `application/json`. Dashboard adds its tenant header; other management methods retain the caller's OAuth tenant-header setting. Credentials, queries, bodies, cursor values, workspace identifiers, and response contents are excluded from ordinary formatting.
+
+## Workspace selection
+
+Since **0.5.0**, workspace-scoped AIRS management resource clients send `x-workspace-id` on every request, defaulting to `DEFAULT_WORKSPACE_ID` (`"workspace_default"`) when no explicit workspace is selected. Call `with_workspace(workspace_id)` on `ManagementClient` or any workspace-scoped standalone client to target a specific workspace, `with_default_workspace()` to return to `"workspace_default"`, and `workspace_id()` to inspect the effective value.
+
+```rust
+use scm::airs::management::{DEFAULT_WORKSPACE_ID, ManagementClient};
+
+let mgmt = ManagementClient::new(oauth_client)?;
+assert_eq!(mgmt.workspace_id(), DEFAULT_WORKSPACE_ID); // "workspace_default"
+
+let scoped = mgmt.with_workspace("ws_example_01")?;
+let profiles = scoped.profiles();       // sends x-workspace-id: ws_example_01
+let topics = scoped.topics();           // sends x-workspace-id: ws_example_01
+let patterns = scoped.exception_patterns(); // sends x-workspace-id: ws_example_01
+let dashboard = scoped.dashboard();     // never sends x-workspace-id
+```
+
+Workspace identifiers must be non-empty visible ASCII up to 256 bytes and are validated locally before authentication or transport. The header value is marked sensitive on the wire and omitted from ordinary `Debug` formatting.
+
+| Client | `x-workspace-id` behavior |
+| --- | --- |
+| `ProfilesClient`, `TopicsClient`, `ApiKeysClient`, `CustomerAppsClient`, `ScanLogsClient`, `ExceptionPatternsClient` | Scoped; always sends `x-workspace-id` (defaults to `"workspace_default"`). |
+| `DashboardClient`, `DeploymentProfilesClient`, legacy `DlpProfilesClient`, `OAuthManagementClient`, canonical `DlpClient` | Unscoped; never sends `x-workspace-id`, even when constructed from a workspace-scoped `ManagementClient`. |
+
+## Exception patterns
+
+Since **0.5.0**, `ManagementClient::exception_patterns()` (or standalone `ExceptionPatternsClient::new`) exposes `create(&CreateExceptionPatternRequest, Option<&RequestOptions>) -> Result<ExceptionPattern>` targeting `POST /v1/mgmt/exceptionpattern` with the client's `x-workspace-id` header (`"workspace_default"` by default).
+
+Required fields (`label`, `pattern`, open-ended `match_type`) and optional `performed_by` are validated non-blank before authentication or transport, extension collisions with known keys are rejected locally, and the POST is never automatically replayed (`RemoteOutcome::Unknown` on ambiguous transport or decode failures). `ExceptionPattern` preserves omission, explicit `null`, unknown fields, and unfamiliar future field types losslessly via `Optional`, `Patch`, and `Extensions`; both request and response types redact ordinary `Debug` formatting. Both models are also re-exported under `airs::management::models` when `models-management` is enabled.
 
 ## Lists and lookups
 
@@ -60,6 +90,6 @@ Legacy scan logs preserve mixed-case `pageNumber`/`pageSize`, filter/time query 
 
 ## Evidence
 
-`crates/scm-sdk/tests/management_contracts.rs` contains independently authored literal routes, queries, headers, request bodies, and response shapes from frozen `src/management/*.ts` and `src/models/mgmt-*.ts`. Every one of the 56 methods has a concrete fixture invocation, including the 22 dashboard typed/raw methods. Further tests cover helpers, pre-authentication rejection, truncation and incomplete lookup handling, endpoint isolation, query redaction, and no-replay uncertainty for all 15 mutation entry points.
+`crates/scm-sdk/tests/management_contracts.rs` contains independently authored literal routes, queries, headers, request bodies, and response shapes from frozen `src/management/*.ts` and `src/models/mgmt-*.ts`. Every one of the 56 methods has a concrete fixture invocation, including the 22 dashboard typed/raw methods. Further tests cover helpers, pre-authentication rejection, truncation and incomplete lookup handling, endpoint isolation, query redaction, and no-replay uncertainty for all 15 mutation entry points. `crates/scm-sdk/tests/management_workspace_contracts.rs` verifies `x-workspace-id` defaulting (`workspace_default`), workspace propagation and reset across `ManagementClient` and standalone scoped clients, exclusion of unscoped subclients (`dashboard`, `deployment_profiles`, `dlp_profiles`, `oauth`, and `dlp`), pagination preservation, validation, and redaction. `crates/scm-sdk/tests/exception_patterns_contracts.rs` verifies `POST /v1/mgmt/exceptionpattern` wire serialization, workspace scoping, pre-auth validation, lossless response round-tripping, no-replay uncertainty, and `Debug` redaction.
 
 `contracts/native-operation-mappings/management.json` maps each baseline method to its native source and named test. Implementation, offline contract checks, and live acceptance are separate records. No live service success is asserted by these offline fixtures.

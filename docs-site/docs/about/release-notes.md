@@ -9,6 +9,37 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.5.0 — AIRS management workspace header and exception patterns
+
+[Published crate](https://crates.io/crates/scm-sdk/0.5.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.5.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.5.0/registry.json)
+
+- **AIRS management workspace selection:** workspace-scoped AIRS management
+  resource clients (`ProfilesClient`, `TopicsClient`, `ApiKeysClient`,
+  `CustomerAppsClient`, `ScanLogsClient`, and `ExceptionPatternsClient`) now
+  send `x-workspace-id` on every request, defaulting to
+  `DEFAULT_WORKSPACE_ID` (`"workspace_default"`) when no explicit workspace is
+  selected. See [workspace selection](/airs/management#workspace-selection).
+- Adds `with_workspace(&str) -> Result<Self>`, `with_default_workspace() -> Self`,
+  and `workspace_id() -> &str` on `ManagementClient` and each workspace-scoped
+  subclient. Workspace identifiers are validated locally (non-empty visible
+  ASCII up to 256 bytes), marked sensitive on the wire, and omitted from `Debug`
+  formatting.
+- Unscoped clients (`DashboardClient`, `DeploymentProfilesClient`, legacy
+  `DlpProfilesClient`, `OAuthManagementClient`, and canonical `DlpClient`)
+  remain free of `x-workspace-id`, even when constructed from a
+  workspace-scoped `ManagementClient`.
+- **Exception patterns:** adds `airs::management::ExceptionPatternsClient`
+  (`ManagementClient::exception_patterns()`) implementing
+  `POST /v1/mgmt/exceptionpattern`, plus redacted, lossless
+  `CreateExceptionPatternRequest` and `ExceptionPattern` models (also exported
+  under `airs::management::models` when `models-management` is enabled). See
+  [exception patterns](/airs/management#exception-patterns).
+- Checked natively on Linux x86-64, macOS ARM64, and Windows x86-64 (MSVC),
+  plus Windows GNU executables under Wine; see
+  [platform support](/developer/platforms).
+
 ## 0.4.0 — Generated models split by product family
 
 [Published crate](https://crates.io/crates/scm-sdk/0.4.0) ·

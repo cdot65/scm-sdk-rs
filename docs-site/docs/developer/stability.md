@@ -2,16 +2,17 @@
 title: Stability and Compatibility
 ---
 
-The current Rust crate version is [**0.4.0**](https://crates.io/crates/scm-sdk/0.4.0).
-It splits the generated models by product family; a product feature now enables
-only its own models, which is the one breaking change from 0.3.0
-([model features](/getting-started/installation#model-features)). 0.3.0 adopted the
-December 2026 vendor specifications and 0.2.6 added validation diagnostics; see the
-[release notes](/about/release-notes). The
-[0.4.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.4.0/registry.json)
+The current Rust crate version is [**0.5.0**](https://crates.io/crates/scm-sdk/0.5.0).
+It adds `x-workspace-id` workspace selection (defaulting to `workspace_default`)
+across workspace-scoped AIRS management resource clients and adds
+`ExceptionPatternsClient` (`POST /v1/mgmt/exceptionpattern`). 0.4.0 split the
+generated models by product family ([model features](/getting-started/installation#model-features)),
+0.3.0 adopted the December 2026 vendor specifications, and 0.2.6 added
+validation diagnostics; see the [release notes](/about/release-notes). The
+[0.5.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.5.0/registry.json)
 records the verified archive and source identity. Publication remains separate
-from live acceptance; the operations added in 0.3.0 have not been run against a
-live tenant.
+from live acceptance; the operations added in 0.3.0 and 0.5.0 have not been run
+against a live tenant.
 The [access-policy family](/airs/access-policies) remains experimental/live-unverified;
 its Portkey key/control-plane contract is separate from SCM OAuth.
 
