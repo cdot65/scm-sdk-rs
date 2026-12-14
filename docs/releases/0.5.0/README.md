@@ -3,7 +3,8 @@
 0.5.0 adds `x-workspace-id` workspace selection (defaulting to
 `workspace_default`) across workspace-scoped AIRS management resource clients
 and adds `ExceptionPatternsClient` (`POST /v1/mgmt/exceptionpattern`).
-**0.5.0 is a candidate record and is not yet published or tagged.**
+**0.5.0 is published**; see [Published artifact](#published-artifact). The
+sections before it are the candidate record made before publication.
 
 These are new manual checks on development hosts. Old CI, protected
 private-material, fleet and live-service receipts remain historical and are not
@@ -88,5 +89,20 @@ Also checked:
 - On Windows, `scripts/check-rust.py` and `scripts/check-package.py` were not
   run because the host has no Git or Python; `cargo` was run directly, without
   the rustfmt and rustdoc steps.
-- Publication and immutable `v0.5.0` tag verification (manual release step
-  after PR approval and merge).
+- No Forgejo Actions runner executed on the release pull request head; all
+  qualification checks were run natively on development hosts.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.5.0
+on 2026-12-14. The archive downloaded from crates.io is byte-identical to the
+uploaded package, SHA-256
+`0e0379f4982402842f632fcee2cce8abc6c009cf9b56facbc9f53d53d66538f4`, and the
+registry reports the same checksum. The annotated Goshawks tag `v0.5.0` binds
+source `483f5ce29b91da94e866e6b1164cc7657e7a4d0f`, the merge of the reviewed
+pull request head `17f94c4239ce40fe3a48daa691df3f81c8d5760c`; the two have the
+same tree.
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 197 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the commit. [Publish output](publish.txt).
