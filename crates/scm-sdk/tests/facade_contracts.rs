@@ -456,6 +456,19 @@ async fn every_management_and_dlp_facade_accessor_preserves_shared_identity_and_
     )
     .await;
     assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
+    let request = dispatched(
+        &wire,
+        management.exception_patterns().create(
+            &CreateExceptionPatternRequest::new("facade-label", "facade-pattern", "exact"),
+            None,
+        ),
+        data,
+        "/v1/mgmt/exceptionpattern",
+        true,
+        false,
+    )
+    .await;
+    assert_eq!(request.headers()["x-workspace-id"], DEFAULT_WORKSPACE_ID);
     let body = serde_json::from_value(json!({"client_id":"client", "customer_app":"app"})).unwrap();
     let request = dispatched(
         &wire,

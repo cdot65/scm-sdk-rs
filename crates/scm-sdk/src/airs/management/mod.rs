@@ -1,8 +1,11 @@
 //! AIRS management, authenticated with immutable SCM OAuth service credentials.
+#[cfg(feature = "models-management")]
+mod exception_pattern_models;
 /// Typed contracts of this family. Enabled by `models-management`, by the product feature
 /// and by `models`.
 #[cfg(feature = "models-management")]
 pub mod models {
+    pub use super::exception_pattern_models::{CreateExceptionPatternRequest, ExceptionPattern};
     pub use crate::models::management::*;
 }
 #[cfg(feature = "management")]
@@ -11,6 +14,8 @@ mod api_keys;
 mod customer_apps;
 #[cfg(feature = "management")]
 mod dashboard;
+#[cfg(feature = "management")]
+mod exception_patterns;
 #[cfg(feature = "management")]
 mod inventory;
 #[cfg(feature = "management")]
@@ -31,6 +36,10 @@ pub use api_keys::{ApiKeyListAllOptions, ApiKeysClient};
 pub use customer_apps::{CustomerAppListAllOptions, CustomerAppsClient};
 #[cfg(feature = "management")]
 pub use dashboard::*;
+#[cfg(feature = "management")]
+pub use exception_pattern_models::{CreateExceptionPatternRequest, ExceptionPattern};
+#[cfg(feature = "management")]
+pub use exception_patterns::ExceptionPatternsClient;
 #[cfg(feature = "management")]
 pub use inventory::*;
 #[cfg(feature = "management")]
@@ -142,6 +151,13 @@ impl Scoped {
             )
             .await
     }
+    pub(super) async fn send_json<R: DeserializeOwned>(
+        &self,
+        request: RawRequest,
+        options: Option<&RequestOptions>,
+    ) -> Result<R> {
+        self.client.send_json(self.scope(request)?, options).await
+    }
 }
 
 /// Product resource clients share one identity, transport, session and destination policy.
@@ -158,8 +174,8 @@ impl ManagementClient {
     /// Enable `management`. The supplied endpoint is the AIRS management base;
     /// dashboard requests derive their tenant header from the same OAuth identity.
     /// Workspace-scoped resource clients (`profiles`, `topics`, `api_keys`,
-    /// `customer_apps`, and `scan_logs`) send `x-workspace-id` defaulting to
-    /// [`DEFAULT_WORKSPACE_ID`] (`"workspace_default"`).
+    /// `customer_apps`, `scan_logs`, and `exception_patterns`) send
+    /// `x-workspace-id` defaulting to [`DEFAULT_WORKSPACE_ID`] (`"workspace_default"`).
     ///
     /// ```no_run
     /// use scm_sdk::{Client, Result, airs::management::{ManagementClient, PaginationOptions}};
@@ -183,7 +199,7 @@ impl ManagementClient {
     }
     /// Select the workspace sent as `x-workspace-id` for workspace-scoped resource
     /// clients created from this facade (`profiles`, `topics`, `api_keys`,
-    /// `customer_apps`, and `scan_logs`).
+    /// `customer_apps`, `scan_logs`, and `exception_patterns`).
     ///
     /// Unscoped clients (`dashboard`, `deployment_profiles`, `dlp_profiles`, `oauth`,
     /// and canonical `dlp`) never carry `x-workspace-id`. The identifier must be a
@@ -255,6 +271,12 @@ impl ManagementClient {
     /// Access scan-log inventory with the management client's request bounds.
     pub fn scan_logs(&self) -> ScanLogsClient {
         ScanLogsClient {
+            client: self.client.clone(),
+        }
+    }
+    /// Access workspace-scoped exception patterns (`/v1/mgmt/exceptionpattern`).
+    pub fn exception_patterns(&self) -> ExceptionPatternsClient {
+        ExceptionPatternsClient {
             client: self.client.clone(),
         }
     }
