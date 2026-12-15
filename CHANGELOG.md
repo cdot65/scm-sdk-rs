@@ -6,8 +6,10 @@ Adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`), scope
 and tenant PRN helpers, typed redacted access-policy models, and
 `AIGatewayClient::iam_access_policies()`.
 
-Release candidate prepared for publication; [release qualification](docs/releases/0.6.0/README.md)
-records the candidate checks.
+Published on 2026-12-15. The [registry verification](docs/releases/0.6.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.6.0`. [Release qualification](docs/releases/0.6.0/README.md) records the
+candidate and publication checks.
 
 ### Added
 

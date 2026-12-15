@@ -149,7 +149,7 @@ async fn provision_scope_access(
 
 ## Releases & Qualification
 
-- **Latest release:** `0.6.0` — adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`), scope/tenant PRN helpers, and `AIGatewayClient::iam_access_policies()`. See [CHANGELOG.md](CHANGELOG.md) and [0.6.0 release qualification](docs/releases/0.6.0/README.md).
+- **Latest release:** `0.6.0` — adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`), scope/tenant PRN helpers, and `AIGatewayClient::iam_access_policies()`. See [CHANGELOG.md](CHANGELOG.md), [0.6.0 release qualification](docs/releases/0.6.0/README.md), and [registry verification](docs/releases/0.6.0/registry.json).
 - **Previous releases:** `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
 - **Qualification boundaries:** Offline contract suites, platform evidence ([PLATFORMS.md](docs/PLATFORMS.md)), dependency policy ([DEPENDENCIES.md](docs/DEPENDENCIES.md)), packaging verification ([PACKAGING.md](docs/PACKAGING.md)), live acceptance ([LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md)), stability ([STABILITY.md](docs/STABILITY.md)), and security ([SECURITY.md](docs/SECURITY.md)) are recorded separately.
 
