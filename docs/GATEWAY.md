@@ -21,8 +21,8 @@ independently constructed `RuntimeClient`; `inference()` and
 `runtime_resources()` return that client. Access before attachment returns a
 configuration error. Management OAuth is never copied into runtime or pricing.
 
-The facade exposes telemetry, workspaces, canonical IAM scopes, configs,
-guardrails/admin guardrails, providers, API keys, integrations/MCP integrations,
+The facade exposes telemetry, workspaces, canonical IAM scopes and access policies,
+configs, guardrails/admin guardrails, providers, API keys, integrations/MCP integrations,
 MCP servers, deployments, plugins, organisations, audit logs, usage/rate limits,
 log exports, and secret references. Each leaf also has a public constructor for
 narrower integrations. Public pricing remains a standalone client.

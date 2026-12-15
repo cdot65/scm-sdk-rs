@@ -36,7 +36,7 @@ Earlier GNU and cross-target receipts above retain their original source scope;
 they do not establish fresh native acceptance of this vendor update. The configured
 remote matrix records its actual host/compiler scope when it executes.
 
-## 0.3.0, 0.4.0 and 0.5.0 platform records
+## 0.3.0, 0.4.0, 0.5.0 and 0.6.0 platform records
 
 The table above is the historical boundary. Later releases keep their own
 records:
@@ -51,6 +51,11 @@ records:
   transports. macOS clean package archives are byte-identical to Linux on both
   Rust 1.99.0 and 1.89.0. Windows GNU test programs were also executed under
   Wine.
+- [0.6.0](releases/0.6.0/platforms.json): Linux x86-64 native execution
+  (including clean package checks on Rust 1.99.0 and 1.89.0) and compile-only
+  cross-target qualification across `x86_64-unknown-linux-gnu`,
+  `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, and
+  `x86_64-pc-windows-msvc`.
 
 Wine runs Windows executables on Linux. It is evidence that the Windows build
 passes its tests, not that a Windows machine was used.

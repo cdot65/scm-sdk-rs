@@ -7,15 +7,7 @@ use http::Method;
 
 /// SCM's scope-name path grammar. Errors never echo the supplied name.
 pub fn validate_scope_name(name: &str) -> Result<()> {
-    let mut bytes = name.bytes();
-    if !bytes
-        .next()
-        .is_some_and(|byte| byte.is_ascii_alphanumeric() || byte == b'_')
-        || !bytes.all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'.' | b'-'))
-    {
-        return Err(Error::new(ErrorKind::Validation));
-    }
-    crate::config::encode_segment(name).map(|_| ())
+    super::check_scope_name(name)
 }
 
 /// Tenant IAM scopes. Configure the client endpoint explicitly, including `/iam/v1`.

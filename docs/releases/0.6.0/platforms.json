@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "version": "0.6.0",
+  "sourceCommit": "791a732d6c723164ad26936d1bb40683a3aaeb8f",
+  "recordedOn": "2026-12-15",
+  "platforms": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "evidence": "native execution",
+      "host": "Linux x86-64 development host",
+      "summary": "Clean package checks on Rust 1.99.0 and 1.89.0, plus 9 check-rust contexts across Rust 1.99.0 and 1.89.0.",
+      "records": [
+        "docs/releases/0.6.0/package-qualification-1.99.0.json",
+        "docs/releases/0.6.0/package-qualification-1.89.0.json",
+        "docs/releases/0.6.0/local-verification.json"
+      ]
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "evidence": "compile-only (no native transports)",
+      "host": "Linux x86-64 development host",
+      "summary": "scripts/check-cross.py compile-only check on Rust 1.99.0 for minimal and transport-independent product features.",
+      "records": [
+        "docs/releases/0.6.0/cross-targets.json"
+      ]
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "evidence": "compile-only (no native transports)",
+      "host": "Linux x86-64 development host",
+      "summary": "scripts/check-cross.py compile-only check on Rust 1.99.0 for minimal and transport-independent product features.",
+      "records": [
+        "docs/releases/0.6.0/cross-targets.json"
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "evidence": "compile-only (no native transports)",
+      "host": "Linux x86-64 development host",
+      "summary": "scripts/check-cross.py compile-only check on Rust 1.99.0 for minimal and transport-independent product features.",
+      "records": [
+        "docs/releases/0.6.0/cross-targets.json"
+      ]
+    }
+  ]
+}

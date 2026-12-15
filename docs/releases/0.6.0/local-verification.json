@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "version": "0.6.0",
+  "sourceCommit": "791a732d6c723164ad26936d1bb40683a3aaeb8f",
+  "recordedOn": "2026-12-15",
+  "scope": "Local execution of scripts/check-rust.py through scripts/check-rust-matrix.py --jobs 4 on one Linux x86-64 development host. Not fleet qualification, private-material admission or live-service evidence.",
+  "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings",
+  "rustInputsSha256": "72b9c578c7333d755e2bf4e0cb3599e73dd2c947928d09d677c6ad93d1223405",
+  "passed": 9,
+  "failed": 0,
+  "runs": [
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "all",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 619,
+      "receiptSha256": "32152f86419deea4805ff2b341457e60f89bfb5ece3e34a94f3ad55d7ea99787"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "gateway",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 350,
+      "receiptSha256": "5789ea5c5f71c118eff375c8cbec028d49ab24f049a2c059a9df91a12400c7e5"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 211,
+      "receiptSha256": "a058d989e8bbc4f48d8b12bfc658e86ea22a98d60ef3f8b07c41bfc2a70d375c"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "all",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 619,
+      "receiptSha256": "721eb73e8c3bf818bc8a5ca712ee72f763e77439ef4ffc2230bc2f2a05b00595"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "41baa400ee5c823f5d5ab89935cbdec33f6696a138114214633dc460e9eab6b7"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "gateway",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 350,
+      "receiptSha256": "8a2e577449ebdf7b1d5225a464d14577fc621f98b77d9eac272ffc23a9f31f2b"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 211,
+      "receiptSha256": "cb95fd79df7c8cd384dc920d21659b9cee6b52f41ebe6e186e8c7acf9536ae31"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "3f2f84874bffa82edc66bd7df390ba0b500ace305606bdd91190ad66728d49f1"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "models",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 207,
+      "receiptSha256": "c624a0cf84515534725118924412fed7b56f055ebdee289f8343ef5474c5997a"
+    }
+  ],
+  "rawReceipts": "Complete command output is in .local/checks/ on the host that ran them. It is not committed."
+}

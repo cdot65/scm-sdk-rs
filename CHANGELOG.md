@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.6.0 — Shared IAM access policies and scope assignment
+
+Adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`), scope
+and tenant PRN helpers, typed redacted access-policy models, and
+`AIGatewayClient::iam_access_policies()`.
+
+Release candidate prepared for publication; [release qualification](docs/releases/0.6.0/README.md)
+records the candidate checks.
+
+### Added
+
+- `shared::iam::IamAccessPoliciesClient` implementing `list`
+  (`GET /access_policies` with optional `role` and `principal` filters), `get`
+  (`GET /access_policies/{id}`), `create` (`POST /access_policies`),
+  `assign_scope` (formats `prn:<tsg_id>::::<scope_name>` from OAuth
+  `AuthContext` and calls `create`), and `delete` (`DELETE /access_policies/{id}`).
+- `shared::iam::scope_resource_prn`, `shared::iam::tenant_resource_prn`, and
+  `shared::iam::validate_access_policy_id`.
+- Typed redacted models `IamAccessPolicyCreateRequest` (with `new`,
+  `for_scope`, `for_tenant`, `with_extension`), `IamAccessPolicyListOptions`,
+  `IamAccessPolicy`, and `IamAccessPolicyListResponse`, exported under both
+  `shared::iam` (`iam`) and `shared::iam::models` (`models-iam` / `models`).
+- `airs::gateway::AIGatewayClient::iam_access_policies()` reusing the facade's
+  admitted IAM endpoint and OAuth context.
+
+### Changed
+
+- Tidied `README.md`, `AGENTS.md`, and `CLAUDE.md` with clearer installation,
+  usage, and repository workflow instructions.
+
 ## 0.5.0 — AIRS management workspace header and exception patterns
 
 Adds `x-workspace-id` workspace selection with a `"workspace_default"` fallback
