@@ -7,8 +7,12 @@ slug: /overview
 
 `scm-sdk` is a community-maintained, native async Rust SDK for Strata Cloud Manager. **Prisma AIRS is the first implemented product family**, alongside shared DLP and IAM clients. NGFW and SASE are planned product areas; this release does not provide those clients.
 
-The current published release is **0.5.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
+The current published release is **0.6.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
 
+**0.6.0** adds [`shared::iam::IamAccessPoliciesClient`](/shared/iam#iam-access-policies)
+(`/iam/v1/access_policies`), scope/tenant PRN helpers, and
+`AIGatewayClient::iam_access_policies()` for assigning users and service
+accounts to scopes or tenant roots.
 **0.5.0** adds `x-workspace-id` workspace selection (defaulting to
 `workspace_default`) across workspace-scoped
 [AIRS management](/airs/management#workspace-selection) resource clients and
@@ -38,7 +42,7 @@ See the [release notes](/about/release-notes) for every change.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.5.0" }
+scm = { package = "scm-sdk", version = "=0.6.0" }
 ```
 
 Start with [installation](/getting-started/installation) and the [quick start](/getting-started/quick-start). Select optional product features as needed. Use the [API reference](/reference/api/) for client families and Rust API documentation.

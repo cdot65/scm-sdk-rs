@@ -2,9 +2,11 @@
 title: Identity and Access
 ---
 
-`shared::iam::IamScopesClient` owns the canonical SCM scope API. Enable `iam`
-and configure the client's endpoint explicitly, including `/iam/v1`. The frozen
-default service is `https://api.apps.paloaltonetworks.com/iam/v1`; the SDK does
+`shared::iam::IamScopesClient` owns the canonical SCM scope API and
+`shared::iam::IamAccessPoliciesClient` owns the canonical SCM IAM access-policy
+API (distinct from the Portkey control-plane `airs::gateway::AccessPoliciesClient`).
+Enable `iam` and configure the client's endpoint explicitly, including `/iam/v1`.
+The frozen default service is `https://api.apps.paloaltonetworks.com/iam/v1`; the SDK does
 not infer another origin from an AIRS endpoint. An endpoint selected with
 `Client::with_endpoint` must already be admitted by the caller's policy.
 
@@ -52,6 +54,54 @@ cancellation, validation before authentication, sanitized failures, and mutation
 replay prevention. Live acceptance has not been performed for this Rust SDK.
 DELETE retains the source's explicit experimental status: 404/405 is a service
 rejection, and automatic rollback must not assume deletion succeeded.
+
+## IAM access policies
+
+Since **0.6.0**, `shared::iam::IamAccessPoliciesClient` (also available via
+`AIGatewayClient::iam_access_policies()`) manages role assignments for users and
+service accounts against tenant or scope PRNs under `/iam/v1/access_policies`.
+It shares the same SCM OAuth authentication plane and `x-tsg-id` tenant header
+derivation as `IamScopesClient`.
+
+| Method | Contract |
+| --- | --- |
+| `list` | `GET /access_policies` with optional `role` and `principal` query filters |
+| `get` | `GET /access_policies/{id}` |
+| `create` | `POST /access_policies` with `principal`, `role`, and `resource` PRN |
+| `assign_scope` | Format `prn:<tsg_id>::::<scope_name>` from OAuth `AuthContext` and call `create` |
+| `delete` | `DELETE /access_policies/{id}` |
+
+Use `scope_resource_prn(tsg_id, scope_name)` or
+`IamAccessPolicyCreateRequest::for_scope` for named scopes
+(`prn:<tsg_id>::::<scope_name>`), and `tenant_resource_prn(tsg_id)` or
+`IamAccessPolicyCreateRequest::for_tenant` for tenant-root assignments
+(`prn:<tsg_id>::::`). `validate_access_policy_id` validates path identifiers
+before authentication or dispatch.
+
+```rust,no_run
+use scm_sdk::{
+    Client, Result,
+    shared::iam::IamAccessPoliciesClient,
+};
+
+async fn assign_user_to_scope(oauth_iam_client: Client) -> Result<()> {
+    let policies = IamAccessPoliciesClient::new(oauth_iam_client)?;
+    let _assigned = policies
+        .assign_scope("user@example.com", "view_only_admin", "ws_team_a1b2c3", None)
+        .await?;
+    Ok(())
+}
+```
+
+Models (`IamAccessPolicyCreateRequest`, `IamAccessPolicyListOptions`,
+`IamAccessPolicy`, `IamAccessPolicyListResponse`) are exported under both
+`shared::iam` (with `iam`) and `shared::iam::models` (with `models-iam` or
+`models`). Responses preserve omission, explicit `null`, unknown fields, and
+unfamiliar future field types losslessly via `Optional`, `Patch`, and
+`Extensions`; all request, option, and response types redact ordinary `Debug`
+formatting. Reads permit bounded safe retries; `create`, `assign_scope`, and
+`delete` never replay automatically and retain `RemoteOutcome::Unknown` on
+ambiguous failures.
 
 ## Management token administration
 
