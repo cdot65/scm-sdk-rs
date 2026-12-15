@@ -1,0 +1,37 @@
+{
+ "version": "0.6.0",
+ "source_commit": "4da516be8f76b77c487592137b536487247bc7d8",
+ "sha256": "1271ba91ce7a73aa1b7c4904170879f2d777f16a2b037106abe0e771a4ba5a1c",
+ "bytes": 1297638,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "791a732d6c723164ad26936d1bb40683a3aaeb8f",
+ "tested_proofs": [
+  "docs/releases/0.6.0/package-qualification-1.99.0.json",
+  "docs/releases/0.6.0/package-qualification-1.89.0.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "4da516be8f76b77c487592137b536487247bc7d8",
+  "reviewed_head": "404ea5a9661df4aad976017ea2924df2e8ca1db3",
+  "tree": "374e4c13803153a80ba557ced4bc97215a8d8603"
+ },
+ "published": true,
+ "registry": "crates.io",
+ "published_at": "2026-12-15T13:51:02.442242Z",
+ "registry_checksum": "1271ba91ce7a73aa1b7c4904170879f2d777f16a2b037106abe0e771a4ba5a1c",
+ "downloaded_bytes_identical": true,
+ "cargo_publish_exit_code": 0,
+ "platforms": "docs/releases/0.6.0/platforms.json",
+ "limitations": [
+  "No protected private-material scan was executed or historical acceptance relabeled.",
+  "No Forgejo Actions runner executed on the release pull request head; qualification checks were executed natively on a Linux x86-64 development host with compile-only cross-target checks for ARM64 Linux, macOS ARM64, and Windows MSVC as recorded in docs/releases/0.6.0/platforms.json."
+ ],
+ "annotated_tag": "v0.6.0",
+ "remote_tag_refs": {
+  "refs/tags/v0.6.0": "20f2292c89dec1430223f8516e1f9a7e86509fc3",
+  "refs/tags/v0.6.0^{}": "4da516be8f76b77c487592137b536487247bc7d8"
+ }
+}

@@ -3,7 +3,9 @@
 0.6.0 adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`),
 scope and tenant PRN helpers, typed redacted access-policy models, and
 `AIGatewayClient::iam_access_policies()`. It also tidies `README.md`,
-`AGENTS.md`, and `CLAUDE.md`.
+`AGENTS.md`, and `CLAUDE.md`. **0.6.0 is published**; see
+[Published artifact](#published-artifact). The sections before it are the
+candidate record made before publication.
 
 These are new manual checks on a Linux x86-64 development host. Old CI,
 protected private-material, fleet, and historical live-service receipts remain
@@ -76,3 +78,20 @@ Also checked:
 - Native macOS ARM64 and Windows x86-64 execution (only compile-only
   cross-target checks were run for those targets on 0.6.0).
 - No Forgejo Actions runner executed on the release pull request head.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.6.0
+on 2026-12-15. The archive downloaded from crates.io is byte-identical to the
+uploaded package, SHA-256
+`1271ba91ce7a73aa1b7c4904170879f2d777f16a2b037106abe0e771a4ba5a1c` (`1,297,638`
+bytes), and the registry reports the same checksum. The annotated Goshawks tag
+`v0.6.0` (`20f2292c89dec1430223f8516e1f9a7e86509fc3`) binds merge commit
+`4da516be8f76b77c487592137b536487247bc7d8` of reviewed pull request #18 head
+`404ea5a9661df4aad976017ea2924df2e8ca1db3`; the two have the exact same tree
+(`374e4c13803153a80ba557ced4bc97215a8d8603`).
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 199 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the merge commit.
+[Publish output](publish.txt).
