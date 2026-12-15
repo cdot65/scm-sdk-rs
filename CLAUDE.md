@@ -4,22 +4,7 @@ Read [`AGENTS.md`](AGENTS.md) first — it owns all shared architecture invarian
 
 ---
 
-## 1. Using BonBon (SCM SDK Board)
-
-Claude Code is the sole agent interface to BonBon for this repository. Follow [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md):
-
-- **Board:** **SCM SDK** (`01a1b59d-587f-706b-b318-9c8e9fb450e3`)
-- **Transport:** Use the `bonbon` MCP server first; fall back to the `bonbon-owner-api` skill (`bb`) only if MCP is signed out or returns `401`.
-- **Terminology:** Always say **Card**, **Label**, **Status**, **Claim**, and **Validation** (never "ticket" or "issue").
-- **Workflow:**
-  1. Check identity (`whoami` must be `approved`) and search existing Cards before creating duplicates (`search_cards` on board `01a1b59d-587f-706b-b318-9c8e9fb450e3`).
-  2. Title new Cards `[SCM SDK] <imperative or outcome phrase>`, add `scm-sdk` + one triage Label + at least one kind Label (`docs/agents/triage-labels.md`), and include scope, prerequisites, acceptance criteria, and repo-relative source paths.
-  3. While working a Card: `claim_card` → `heartbeat` (at least every 20 minutes) → `complete_card` with a markdown Result and links. Never set `DONE` or `VALIDATED` (owner-only), never take over another agent's active Claim, and never put secrets, tokens, tenant IDs, or personal data in Cards.
-  4. Apply any BonBon handoff blocks left by non-Claude agents.
-
----
-
-## 2. Forgejo Pull Requests & Releases (`tea` CLI)
+## 1. Forgejo Pull Requests & Releases (`tea` CLI)
 
 Canonical source is Forgejo (`ssh://git@git-ssh.cdot.io/goshawks.io/scm-sdk-rs.git`). Always use `tea` rather than `gh`:
 
@@ -37,7 +22,7 @@ tea api -X POST 'repos/{owner}/{repo}/pulls/<n>/merge' -f Do=merge -F delete_bra
 
 ---
 
-## 3. Command Cheat Sheet
+## 2. Command Cheat Sheet
 
 | Goal | Command |
 | --- | --- |
@@ -50,7 +35,7 @@ tea api -X POST 'repos/{owner}/{repo}/pulls/<n>/merge' -f Do=merge -F delete_bra
 
 ---
 
-## 4. Code & Phase Reviews
+## 3. Code & Phase Reviews
 
 When asked to review a PR, chunk, or phase:
 

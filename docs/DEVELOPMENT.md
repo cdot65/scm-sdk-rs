@@ -57,7 +57,7 @@ this new history. [Coverage](verification-coverage.json) keeps their assertions
 visible; [status](verification-status.json) lists blockers. Follow [PHASES.md](PHASES.md)
 for risk-based selection and honest evidence reuse. No local tooling check proves
 new-fleet, live-service or release acceptance. Keep credentials outside Git and
-log only sanitized identifiers/outcomes. BonBon policy is in `agents/issue-tracker.md`.
+log only sanitized identifiers/outcomes.
 
 The retained npm lock keeps all original URLs, including three Verdaccio tarballs.
 Generation1's local network failure remains historical evidence. The published
