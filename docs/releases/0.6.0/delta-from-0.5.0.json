@@ -1,0 +1,24 @@
+{
+  "from_version": "0.5.0",
+  "to_version": "0.6.0",
+  "previous_archive_sha256": "0e0379f4982402842f632fcee2cce8abc6c009cf9b56facbc9f53d53d66538f4",
+  "previous_archive_bytes": 1295254,
+  "candidate_archive_sha256": "4040a88fa8aa9556f4f264bc807866ea83fc3b730fbf64ef61fd11b2ce69a3fc",
+  "candidate_archive_bytes": 1297640,
+  "changed": [
+    ".cargo_vcs_info.json",
+    "Cargo.lock",
+    "Cargo.toml",
+    "Cargo.toml.orig",
+    "README.md",
+    "src/airs/gateway/mod.rs",
+    "src/shared/iam/mod.rs",
+    "src/shared/iam/scopes.rs"
+  ],
+  "added": [
+    "src/shared/iam/access_policies.rs",
+    "src/shared/iam/access_policy_models.rs"
+  ],
+  "removed": [],
+  "unchanged_count": 189
+}
