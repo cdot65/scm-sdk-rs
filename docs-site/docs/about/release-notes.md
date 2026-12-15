@@ -9,6 +9,33 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.6.0 — Shared IAM access policies and scope assignment
+
+[Published crate](https://crates.io/crates/scm-sdk/0.6.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.6.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.6.0/registry.json)
+
+- **Shared IAM access policies:** adds `shared::iam::IamAccessPoliciesClient`
+  (`/iam/v1/access_policies`) implementing `list` (`GET /access_policies` with
+  optional `role` and `principal` filters), `get` (`GET /access_policies/{id}`),
+  `create` (`POST /access_policies`), `assign_scope` (formats
+  `prn:<tsg_id>::::<scope_name>` from OAuth `AuthContext` and calls `create`),
+  and `delete` (`DELETE /access_policies/{id}`). See
+  [IAM access policies](/shared/iam#iam-access-policies).
+- Adds `scope_resource_prn`, `tenant_resource_prn`, and
+  `validate_access_policy_id`, plus redacted lossless models
+  `IamAccessPolicyCreateRequest` (`new`, `for_scope`, `for_tenant`,
+  `with_extension`), `IamAccessPolicyListOptions`, `IamAccessPolicy`, and
+  `IamAccessPolicyListResponse` (exported under both `shared::iam` and
+  `shared::iam::models`).
+- Adds `AIGatewayClient::iam_access_policies()` sharing the gateway facade's
+  admitted IAM endpoint and OAuth identity alongside `iam_scopes()`.
+- Tidies `README.md`, `AGENTS.md`, and `CLAUDE.md` with clear installation,
+  usage, and contributor workflow guides.
+- Checked natively on Linux x86-64 (Rust 1.99.0 and 1.89.0 clean package checks
+  and 9 check contexts) plus compile-only cross-target checks across ARM64 Linux,
+  macOS ARM64, and Windows MSVC; see [platform support](/developer/platforms).
+
 ## 0.5.0 — AIRS management workspace header and exception patterns
 
 [Published crate](https://crates.io/crates/scm-sdk/0.5.0) ·
