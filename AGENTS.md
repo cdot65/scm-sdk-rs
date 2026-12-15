@@ -1,7 +1,7 @@
 # AGENTS.md — SCM SDK Coding Agent Guide
 
 Shared instructions for every AI coding agent working in `goshawks.io/scm-sdk-rs`.
-If you are running in Claude Code, also read [`CLAUDE.md`](CLAUDE.md) for BonBon board and tool workflows.
+If you are running in Claude Code, also read [`CLAUDE.md`](CLAUDE.md) for Claude Code–specific workflows.
 
 ---
 
@@ -94,11 +94,3 @@ See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md), [`docs/PHASES.md`](docs/PHASES
 - **Credentials & tenant data:** Keep all tokens, secrets, tenant registrations, and live tenant/user identifiers strictly outside Git, packaged crates, tests, docs, and logs. Never mount production/registration needle values into ordinary PR jobs or run a candidate-provided scanner on them; see [`docs/PRIVATE_MATERIAL_ADMISSION.md`](docs/PRIVATE_MATERIAL_ADMISSION.md).
 - **Honest evidence:** Never relabel historical private scans, historical live runs, or offline contract tests as newly executed or live-verified. Pending assertions in [`docs/verification-coverage.json`](docs/verification-coverage.json) and [`docs/verification-status.json`](docs/verification-status.json) remain explicit blockers. `tools/current_source.py --static` checks source consistency only and grants no privileged authorization.
 - **Publishing:** Release publication to crates.io is manual from an approved, merged `main` commit and annotated `v<ver>` tag. Verify the published `.crate` bytes and SHA-256 against the qualified archive, and never overwrite an already-published version with different bytes. See [`docs/RELEASE.md`](docs/RELEASE.md).
-
----
-
-## 5. Issue Tracking (BonBon)
-
-- **Board:** **SCM SDK** (`01a1b59d-587f-706b-b318-9c8e9fb450e3`, `https://bonbon.goshawks.io`). GitHub/Forgejo Issues are not used for this project.
-- **Access boundary:** **Claude Code is the only BonBon interface.** Other agents never connect to BonBon directly — write the needed Card updates (Card title/ID, action, text) in your reply or handoff for a Claude Code session to apply.
-- **Policy:** Only the owner validates Cards (`DONE` / `VALIDATED`). Preserve other agents' Claims and keep secret or personal data out of Cards. See [`docs/agents/issue-tracker.md`](docs/agents/issue-tracker.md).
