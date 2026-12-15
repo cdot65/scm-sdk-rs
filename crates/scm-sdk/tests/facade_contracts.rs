@@ -336,6 +336,17 @@ async fn every_gateway_facade_accessor_dispatches_on_its_exact_credential_plane(
     .await;
     dispatched(
         &wire,
+        gateway
+            .iam_access_policies()
+            .list(&Default::default(), None),
+        "https://iam.facade.test",
+        "/access_policies",
+        true,
+        false,
+    )
+    .await;
+    dispatched(
+        &wire,
         gateway.inference().unwrap().list_models(&empty(), None),
         "https://runtime.facade.test",
         "/models",

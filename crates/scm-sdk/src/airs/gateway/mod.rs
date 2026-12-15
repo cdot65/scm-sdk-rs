@@ -136,6 +136,7 @@ pub struct AIGatewayClient {
     data: crate::Client,
     admin: crate::Client,
     iam: crate::shared::iam::IamScopesClient,
+    iam_access_policies: crate::shared::iam::IamAccessPoliciesClient,
     runtime: Option<RuntimeClient>,
     workspace: Option<common::WorkspaceId>,
 }
@@ -165,11 +166,14 @@ impl AIGatewayClient {
     ) -> crate::Result<Self> {
         let data = common::oauth(data)?;
         let admin = data.with_endpoint(admin_endpoint)?;
-        let iam = crate::shared::iam::IamScopesClient::new(data.with_endpoint(iam_endpoint)?)?;
+        let iam_client = data.with_endpoint(iam_endpoint)?;
+        let iam = crate::shared::iam::IamScopesClient::new(iam_client.clone())?;
+        let iam_access_policies = crate::shared::iam::IamAccessPoliciesClient::new(iam_client)?;
         Ok(Self {
             data,
             admin,
             iam,
+            iam_access_policies,
             runtime: None,
             workspace: None,
         })
@@ -230,6 +234,10 @@ impl AIGatewayClient {
     /// Access tenant scope operations at the explicitly selected IAM base.
     pub fn iam_scopes(&self) -> crate::shared::iam::IamScopesClient {
         self.iam.clone()
+    }
+    /// Access tenant IAM access policy operations at the explicitly selected IAM base.
+    pub fn iam_access_policies(&self) -> crate::shared::iam::IamAccessPoliciesClient {
+        self.iam_access_policies.clone()
     }
     /// Access workspace reads and explicit admin-plane provisioning workflows.
     pub fn workspaces(&self) -> AIGatewayWorkspacesClient {
