@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "version": "0.7.0",
+  "sourceCommit": "c52404d79d1b889617d6232d3529cac6f899affd",
+  "recordedOn": "2026-12-16",
+  "scope": "Local execution of scripts/check-rust.py through scripts/check-rust-matrix.py --jobs 4 on one Linux x86-64 development host (plus the 6-context iam/gateway/all matrix run on PR #22 commit d5a2fdd before the Cargo.toml version bump). Not fleet qualification, private-material admission or live-service evidence.",
+  "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings",
+  "rustInputsSha256": "d20db6486e0bb2e59c6f4c4497e26cd03d0d3b34c3e3562aaaf35d1d145993f8",
+  "passed": 5,
+  "failed": 0,
+  "runs": [
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 212,
+      "receiptSha256": "e036dbdb5dafd9f4189b869d98b49ce099a6a912c3b56f043735037b368a92af"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "37b7fab50a9150ecb1ad23b1c1e3e792b5a5e4446b3ed9b23312a0fa42b70a53"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 212,
+      "receiptSha256": "1a03d0295a7dbcec55a83650bc3255f13db57d1b28a33c2677c094af3c60e5c2"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "80671ee9dc2a26c2bf185ec9b8ce15a945d6ad5206d3696375065f4e2a30e9d5"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "models",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 207,
+      "receiptSha256": "5602656483fbeef5c19c7d9cf4c607998a5bab758b29fab4f35199e2ae3c8255"
+    }
+  ],
+  "rawReceipts": "Complete command output is in .local/checks/ on the host that ran them. It is not committed."
+}
