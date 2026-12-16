@@ -337,12 +337,18 @@ impl AIGatewayClient {
     /// Reach the Workspace Service at its own explicitly admitted endpoint.
     ///
     /// The client's destination policy must admit `endpoint`. The same OAuth
-    /// identity is used; the tenant routing header is not sent.
+    /// identity is used; the tenant routing header is not sent on Workspace
+    /// Service requests. This client's admitted IAM scope and access-policy
+    /// clients are attached automatically so [`WorkspaceServiceClient::provision`]
+    /// works without additional IAM configuration.
     pub fn workspace_service(
         &self,
         endpoint: crate::Endpoint,
     ) -> crate::Result<WorkspaceServiceClient> {
-        WorkspaceServiceClient::new(self.data.with_endpoint(endpoint)?)
+        let mut service = WorkspaceServiceClient::new(self.data.with_endpoint(endpoint)?)?;
+        service.iam = Some(self.iam.clone());
+        service.iam_access_policies = Some(self.iam_access_policies.clone());
+        Ok(service)
     }
     pub fn audit_logs(&self) -> AIGatewayAuditLogsClient {
         AIGatewayAuditLogsClient {

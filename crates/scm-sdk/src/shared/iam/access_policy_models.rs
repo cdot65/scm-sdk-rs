@@ -69,7 +69,7 @@ impl IamAccessPolicyCreateRequest {
         self
     }
     #[cfg(feature = "iam")]
-    pub(super) fn validate(&self) -> Result<()> {
+    pub(crate) fn validate(&self) -> Result<()> {
         validate_nonblank_field(&self.principal)?;
         validate_nonblank_field(&self.role)?;
         validate_nonblank_field(&self.resource)?;

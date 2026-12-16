@@ -7,7 +7,7 @@ use scm_sdk::{
     Client, Endpoint, Error, ErrorKind, Limits, RemoteOutcome, RequestOptions, Result, Secret,
     auth::{AuthContext, Authentication, TokenLease, TokenProvider},
     shared::iam::{
-        IamScopesClient,
+        IamScopeResourceType, IamScopesClient,
         models::{IamScopeCreateInput, IamScopeUpdateInput},
         validate_scope_name,
     },
@@ -125,9 +125,12 @@ fn client(wire: Arc<Wire>, provider: Arc<Provider>, limits: Limits) -> IamScopes
     )
     .unwrap()
 }
+const EXISTING_WS_ID: &str = "550e8400-e29b-41d4-a716-446655440000";
+const NEW_WS_ID: &str = "550e8400-e29b-41d4-a716-446655440001";
+
 fn scope() -> Value {
     json!({"name":"ws_fixture_a1b2c3","description":"kept description","resources":[
-        {"resource_type":"workspace","resource_id":"ws-existing","future_resource":true},
+        {"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID,"future_resource":true},
         {"resource_type":"other","resource_id":"other-id","metadata":[{"future":"retained"}]}],
         "tsg_id":"123456789","id":"ws_fixture_a1b2c3:123456789","future_scope":{"retained":true}})
 }
@@ -215,8 +218,9 @@ async fn list_and_get_retain_observed_unknown_fields_and_derive_tenant_header() 
 }
 
 #[tokio::test]
-async fn create_defaults_and_update_full_replacement_match_frozen_wire_bodies() {
+async fn create_defaults_and_update_full_replacement_preserve_metadata_omission_and_values() {
     let wire = Wire::new(vec![
+        Reply::Json(scope()),
         Reply::Json(scope()),
         Reply::Json(scope()),
         Reply::Json(scope()),
@@ -226,7 +230,24 @@ async fn create_defaults_and_update_full_replacement_match_frozen_wire_bodies() 
         .create(&create_input(json!({"name":"fixture"})), None)
         .await
         .unwrap();
-    client.create(&create_input(json!({"name":"fixture","resources":[{"resource_type":"workspace","resource_id":"ws-a"}]})),None).await.unwrap();
+    client
+        .create(
+            &create_input(
+                json!({"name":"fixture","resources":[{"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID}]}),
+            ),
+            None,
+        )
+        .await
+        .unwrap();
+    client
+        .create(
+            &create_input(
+                json!({"name":"fixture","resources":[{"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID,"metadata":[{"explicit":true}]}]}),
+            ),
+            None,
+        )
+        .await
+        .unwrap();
     client
         .update("fixture", &update_input(json!({})), None)
         .await
@@ -243,11 +264,19 @@ async fn create_defaults_and_update_full_replacement_match_frozen_wire_bodies() 
         Method::POST,
         "/scopes",
         Some(
-            json!({"name":"fixture","description":"","resources":[{"resource_type":"workspace","resource_id":"ws-a","metadata":[]}]}),
+            json!({"name":"fixture","description":"","resources":[{"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID}]}),
         ),
     );
     assert_wire(
         &requests[2],
+        Method::POST,
+        "/scopes",
+        Some(
+            json!({"name":"fixture","description":"","resources":[{"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID,"metadata":[{"explicit":true}]}]}),
+        ),
+    );
+    assert_wire(
+        &requests[3],
         Method::PUT,
         "/scopes/fixture",
         Some(json!({"name":"fixture","description":"","resources":[]})),
@@ -255,19 +284,20 @@ async fn create_defaults_and_update_full_replacement_match_frozen_wire_bodies() 
 }
 
 #[tokio::test]
-async fn bind_is_additive_and_idempotent_without_dropping_existing_metadata() {
+async fn bind_workspace_uses_airs_workspace_uuid_and_preserves_existing_metadata_without_injecting_empty()
+ {
     for already_bound in [false, true] {
         let mut initial = scope();
         if already_bound {
             initial["resources"]
                 .as_array_mut()
                 .unwrap()
-                .push(json!({"resource_type":"workspace","resource_id":"ws-new","metadata":[]}));
+                .push(json!({"resource_type":"airs_workspace","resource_id":NEW_WS_ID}));
         }
         let wire = Wire::new(vec![Reply::Json(initial), Reply::Json(scope())]);
         let client = client(wire.clone(), Provider::new(false), Limits::default());
         client
-            .bind_workspace("ws_fixture_a1b2c3", "ws-new", None)
+            .bind_workspace("ws_fixture_a1b2c3", NEW_WS_ID, None)
             .await
             .unwrap();
         let requests = wire.requests.lock().unwrap();
@@ -278,12 +308,92 @@ async fn bind_is_additive_and_idempotent_without_dropping_existing_metadata() {
             "/scopes/ws_fixture_a1b2c3",
             Some(
                 json!({"name":"ws_fixture_a1b2c3","description":"kept description","resources":[
-            {"resource_type":"workspace","resource_id":"ws-existing","metadata":[]},
+            {"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID},
             {"resource_type":"other","resource_id":"other-id","metadata":[{"future":"retained"}]},
-            {"resource_type":"workspace","resource_id":"ws-new","metadata":[]}]}),
+            {"resource_type":"airs_workspace","resource_id":NEW_WS_ID}]}),
             ),
         );
     }
+}
+
+#[tokio::test]
+async fn bind_and_unbind_resource_support_typed_and_custom_types_idempotently() {
+    assert_eq!(
+        IamScopeResourceType::AirsWorkspace.as_str(),
+        "airs_workspace"
+    );
+    assert_eq!(
+        IamScopeResourceType::from_wire("airs_workspace"),
+        IamScopeResourceType::AirsWorkspace
+    );
+    let custom = IamScopeResourceType::from_wire("future_resource_type");
+    assert_eq!(custom.as_str(), "future_resource_type");
+    assert!(!format!("{custom:?}").contains("future_resource_type"));
+
+    let wire = Wire::new(vec![
+        Reply::Json(scope()),
+        Reply::Json(scope()),
+        Reply::Json(scope()),
+        Reply::Json(scope()),
+        Reply::Json(scope()),
+        Reply::Json(scope()),
+    ]);
+    let client = client(wire.clone(), Provider::new(false), Limits::default());
+
+    client
+        .bind_resource("ws_fixture_a1b2c3", &custom, "custom-123", None)
+        .await
+        .unwrap();
+    client
+        .unbind_workspace("ws_fixture_a1b2c3", EXISTING_WS_ID, None)
+        .await
+        .unwrap();
+    // Unbinding an absent binding still succeeds idempotently without touching other resources.
+    client
+        .unbind_resource("ws_fixture_a1b2c3", "other", "not-present", None)
+        .await
+        .unwrap();
+
+    let requests = wire.requests.lock().unwrap();
+    assert_wire(
+        &requests[1],
+        Method::PUT,
+        "/scopes/ws_fixture_a1b2c3",
+        Some(json!({
+            "name": "ws_fixture_a1b2c3",
+            "description": "kept description",
+            "resources": [
+                {"resource_type": "airs_workspace", "resource_id": EXISTING_WS_ID},
+                {"resource_type": "other", "resource_id": "other-id", "metadata": [{"future": "retained"}]},
+                {"resource_type": "future_resource_type", "resource_id": "custom-123"}
+            ]
+        })),
+    );
+    assert_wire(
+        &requests[3],
+        Method::PUT,
+        "/scopes/ws_fixture_a1b2c3",
+        Some(json!({
+            "name": "ws_fixture_a1b2c3",
+            "description": "kept description",
+            "resources": [
+                {"resource_type": "other", "resource_id": "other-id", "metadata": [{"future": "retained"}]}
+            ]
+        })),
+    );
+    assert_wire(
+        &requests[5],
+        Method::PUT,
+        "/scopes/ws_fixture_a1b2c3",
+        Some(json!({
+            "name": "ws_fixture_a1b2c3",
+            "description": "kept description",
+            "resources": [
+                {"resource_type": "airs_workspace", "resource_id": EXISTING_WS_ID},
+                {"resource_type": "other", "resource_id": "other-id", "metadata": [{"future": "retained"}]}
+            ]
+        })),
+    );
 }
 
 #[tokio::test]
@@ -307,7 +417,7 @@ async fn experimental_delete_uses_exact_route_and_preserves_service_rejection() 
 }
 
 #[tokio::test]
-async fn invalid_names_inputs_and_workspace_slugs_fail_before_authentication_or_dispatch() {
+async fn invalid_names_inputs_and_workspace_ids_fail_before_authentication_or_dispatch() {
     let wire = Wire::new(vec![]);
     let provider = Provider::new(false);
     let client = client(wire.clone(), provider.clone(), Limits::default());
@@ -329,7 +439,11 @@ async fn invalid_names_inputs_and_workspace_slugs_fail_before_authentication_or_
                 .unwrap_err(),
             client.delete(name, None).await.unwrap_err(),
             client
-                .bind_workspace(name, "ws-good", None)
+                .bind_workspace(name, NEW_WS_ID, None)
+                .await
+                .unwrap_err(),
+            client
+                .unbind_workspace(name, NEW_WS_ID, None)
                 .await
                 .unwrap_err(),
         ] {
@@ -337,20 +451,60 @@ async fn invalid_names_inputs_and_workspace_slugs_fail_before_authentication_or_
             assert_eq!(error.remote_outcome(), RemoteOutcome::NotSent);
         }
     }
-    for slug in ["", "..", "ws/a", "ws a", "ws:a", "ws%2fa", "_leading"] {
-        assert_eq!(
+    // Legacy Gateway slugs and non-UUIDs are rejected locally for `airs_workspace`.
+    for bad_workspace_id in [
+        "",
+        "..",
+        "ws-good",
+        "ws-fixture-a1b2c3",
+        "ws/a",
+        "ws a",
+        "ws:a",
+        "550e8400-e29b-41d4-a716-44665544000",
+        "not-a-uuid-at-all",
+    ] {
+        for error in [
             client
-                .bind_workspace("good", slug, None)
+                .bind_workspace("good", bad_workspace_id, None)
                 .await
-                .unwrap_err()
-                .kind(),
-            ErrorKind::Validation
-        );
+                .unwrap_err(),
+            client
+                .bind_resource(
+                    "good",
+                    IamScopeResourceType::AirsWorkspace,
+                    bad_workspace_id,
+                    None,
+                )
+                .await
+                .unwrap_err(),
+            client
+                .unbind_workspace("good", bad_workspace_id, None)
+                .await
+                .unwrap_err(),
+        ] {
+            assert_eq!(error.kind(), ErrorKind::Validation);
+            assert_eq!(error.remote_outcome(), RemoteOutcome::NotSent);
+        }
+    }
+    for (bad_type, bad_id) in [
+        ("", "id-1"),
+        (" custom", "id-1"),
+        ("custom\n", "id-1"),
+        ("custom", ""),
+        ("custom", " id-1"),
+        ("custom", "id\t1"),
+    ] {
+        let error = client
+            .bind_resource("good", bad_type, bad_id, None)
+            .await
+            .unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Validation);
+        assert_eq!(error.remote_outcome(), RemoteOutcome::NotSent);
     }
     for value in [
         json!({"name":""}),
         json!({"name":"good","resources":[{"resource_type":"","resource_id":"ws-a"}]}),
-        json!({"name":"good","resources":[{"resource_type":"workspace","resource_id":"ws-a","unapproved":true}]}),
+        json!({"name":"good","resources":[{"resource_type":"airs_workspace","resource_id":EXISTING_WS_ID,"unapproved":true}]}),
     ] {
         assert_eq!(
             client
@@ -366,14 +520,14 @@ async fn invalid_names_inputs_and_workspace_slugs_fail_before_authentication_or_
 }
 
 #[tokio::test]
-async fn all_writes_and_bind_put_preserve_unknown_outcome_without_replay() {
-    for operation in ["create", "update", "delete", "bind"] {
+async fn all_writes_and_bind_unbind_put_preserve_unknown_outcome_without_replay() {
+    for operation in ["create", "update", "delete", "bind", "unbind"] {
         for response in [
             Reply::Failure,
             Reply::Http(503, json!({"message":"synthetic-private-body"})),
         ] {
             let mut replies = Vec::new();
-            if operation == "bind" {
+            if matches!(operation, "bind" | "unbind") {
                 replies.push(Reply::Json(scope()));
             }
             replies.push(response);
@@ -393,13 +547,24 @@ async fn all_writes_and_bind_put_preserve_unknown_outcome_without_replay() {
                     .await
                     .unwrap_err(),
                 "delete" => client.delete("good", Some(&options)).await.unwrap_err(),
+                "bind" => client
+                    .bind_workspace("good", NEW_WS_ID, Some(&options))
+                    .await
+                    .unwrap_err(),
                 _ => client
-                    .bind_workspace("good", "ws-new", Some(&options))
+                    .unbind_workspace("good", EXISTING_WS_ID, Some(&options))
                     .await
                     .unwrap_err(),
             };
             assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
-            assert_eq!(wire.count(), if operation == "bind" { 2 } else { 1 });
+            assert_eq!(
+                wire.count(),
+                if matches!(operation, "bind" | "unbind") {
+                    2
+                } else {
+                    1
+                }
+            );
             assert!(!format!("{error:?} {error}").contains("synthetic-private-body"));
         }
     }
@@ -410,7 +575,7 @@ async fn cancellation_after_scope_read_prevents_workspace_write() {
     let wire = Wire::new(vec![Reply::Json(scope()), Reply::Json(scope())]);
     let client = client(wire.clone(), Provider::new(true), Limits::default());
     let error = client
-        .bind_workspace("good", "ws-new", None)
+        .bind_workspace("good", NEW_WS_ID, None)
         .await
         .unwrap_err();
     assert_eq!(error.kind(), ErrorKind::Cancelled);
@@ -427,7 +592,7 @@ async fn bind_read_and_write_share_one_total_deadline() {
     limits.operation_timeout = Duration::from_secs(1);
     let client = client(wire.clone(), Provider::new(false), limits);
     let error = client
-        .bind_workspace("good", "ws-new", None)
+        .bind_workspace("good", NEW_WS_ID, None)
         .await
         .unwrap_err();
     assert_eq!(error.kind(), ErrorKind::Deadline);

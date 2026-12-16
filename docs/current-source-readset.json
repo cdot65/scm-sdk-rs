@@ -122,6 +122,7 @@
         "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
         "crates/scm-sdk/src/airs/gateway/mod.rs",
         "crates/scm-sdk/src/airs/gateway/providers.rs",
+        "crates/scm-sdk/src/airs/gateway/provision.rs",
         "crates/scm-sdk/src/airs/gateway/rate_limits.rs",
         "crates/scm-sdk/src/airs/gateway/runtime.rs",
         "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
@@ -170,6 +171,8 @@
         "crates/scm-sdk/src/validation/semantics.json",
         "crates/scm-sdk/src/validation/tests.rs",
         "crates/scm-sdk/tests/facade_contracts.rs",
+        "crates/scm-sdk/tests/gateway_provision_contracts.rs",
+        "crates/scm-sdk/tests/iam_contracts.rs",
         "crates/scm-sdk/tests/management_contracts.rs",
         "crates/scm-sdk/tests/red_team_contracts.rs",
         "crates/scm-sdk/tests/representative_clients.rs",
@@ -183,7 +186,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 438
+      "unchanged": 435
     },
     "rust_readset": {
       "added": [
@@ -264,6 +267,7 @@
         "crates/scm-sdk/src/airs/gateway/mcp_servers.rs",
         "crates/scm-sdk/src/airs/gateway/mod.rs",
         "crates/scm-sdk/src/airs/gateway/providers.rs",
+        "crates/scm-sdk/src/airs/gateway/provision.rs",
         "crates/scm-sdk/src/airs/gateway/rate_limits.rs",
         "crates/scm-sdk/src/airs/gateway/runtime.rs",
         "crates/scm-sdk/src/airs/gateway/usage_limits.rs",
@@ -312,6 +316,8 @@
         "crates/scm-sdk/src/validation/semantics.json",
         "crates/scm-sdk/src/validation/tests.rs",
         "crates/scm-sdk/tests/facade_contracts.rs",
+        "crates/scm-sdk/tests/gateway_provision_contracts.rs",
+        "crates/scm-sdk/tests/iam_contracts.rs",
         "crates/scm-sdk/tests/management_contracts.rs",
         "crates/scm-sdk/tests/red_team_contracts.rs",
         "crates/scm-sdk/tests/representative_clients.rs",
@@ -319,7 +325,7 @@
         "crates/scm-sdk/tests/typescript035_models.rs"
       ],
       "removed": [],
-      "unchanged": 116
+      "unchanged": 113
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -1980,7 +1986,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/mod.rs",
-      "sha256": "8cd0f477bb1b2ee29ec5f8d46d163009e82c11f5d405898d741de9e1b9fb8907"
+      "sha256": "5d38d80e18a08dfb9496d5f0ed47fade0dbd9bda67d49d25cbcbc4c17030200c"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
@@ -2004,7 +2010,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/provision.rs",
-      "sha256": "b67199ecc30da77a6ca54a68ef7bf1d415994fffb3cb640dbc6da5935024258c"
+      "sha256": "9544e81163e79395f963ee8a9b8b6b662875afffebc5ee67a4060306bf5461d1"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/rate_limits.rs",
@@ -2044,7 +2050,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
-      "sha256": "4cdefe718f8dbcab73aefd6abdf3e23134f36d914ccfc405dd47a2ff6d451b76"
+      "sha256": "0ae704f5d976377243d502370d265e3344613e532d869aaf8b5ea11b3579b885"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/workspaces.rs",
@@ -2552,15 +2558,15 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
-      "sha256": "0133d029ec42202f1e0088f2a2139fdb2b03bc07fee0858bd848022131dab1fc"
+      "sha256": "f56d58bde5b76e93f5a5170d7e0856df2229be31117c42139d8bdb884ef9dc07"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/mod.rs",
-      "sha256": "8dfd14622af750dd5c56ca1fa382720a66a0b3da704841aa1d25b53f072a61de"
+      "sha256": "09b3d0ca32a3e6e692ab1d3789082ddbf8386d46d0c4499dae573f7c32d7bd1d"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/scopes.rs",
-      "sha256": "d50530ddcc716a89be16107f084e27f557a740522276b9dcad3d075e170c9d08"
+      "sha256": "afe02f8177eb524991909fe8bf67f8365b7b263fde22ffe34bdb87f6cbfbc0a6"
     },
     {
       "path": "crates/scm-sdk/src/shared/mod.rs",
@@ -2632,7 +2638,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/facade_contracts.rs",
-      "sha256": "79819ffd8b814a0d39fd0786cc15e3d02a83fe4c04c48625a06eb9a339e63751"
+      "sha256": "e415b2c4ff4e051a1a17acc1e29ae8772549d5c0677e8a55ba6442e0ca683a27"
     },
     {
       "path": "crates/scm-sdk/tests/g25_response_compatibility.rs",
@@ -2656,7 +2662,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/gateway_provision_contracts.rs",
-      "sha256": "cbec9ade084e4d1625f4bc82fe4e506ce73dd7f509ea34da83fc84d4c8887b3f"
+      "sha256": "6e4b7c1213b6bd677d024feaeec4c751cdbb50f7f1c28d9b2bd551bc4b319fb2"
     },
     {
       "path": "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
@@ -2672,7 +2678,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/iam_contracts.rs",
-      "sha256": "d55aa11d359c6eb47da8f77b0b502a9c30899c9cf4a546e46d303400587c0ca4"
+      "sha256": "29048e92e85e7a9748bc0244c5d863c0ba4329e36471e282ee3b1965cfb89345"
     },
     {
       "path": "crates/scm-sdk/tests/management_contracts.rs",
@@ -3253,7 +3259,7 @@
   ],
   "rust_evidence_reuse": {
     "added_rust_inputs": 63,
-    "changed_rust_inputs": 65,
+    "changed_rust_inputs": 68,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -3426,7 +3432,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/mod.rs",
-      "sha256": "8cd0f477bb1b2ee29ec5f8d46d163009e82c11f5d405898d741de9e1b9fb8907"
+      "sha256": "5d38d80e18a08dfb9496d5f0ed47fade0dbd9bda67d49d25cbcbc4c17030200c"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
@@ -3450,7 +3456,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/provision.rs",
-      "sha256": "b67199ecc30da77a6ca54a68ef7bf1d415994fffb3cb640dbc6da5935024258c"
+      "sha256": "9544e81163e79395f963ee8a9b8b6b662875afffebc5ee67a4060306bf5461d1"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/rate_limits.rs",
@@ -3490,7 +3496,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/workspace_service.rs",
-      "sha256": "4cdefe718f8dbcab73aefd6abdf3e23134f36d914ccfc405dd47a2ff6d451b76"
+      "sha256": "0ae704f5d976377243d502370d265e3344613e532d869aaf8b5ea11b3579b885"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/workspaces.rs",
@@ -3998,15 +4004,15 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
-      "sha256": "0133d029ec42202f1e0088f2a2139fdb2b03bc07fee0858bd848022131dab1fc"
+      "sha256": "f56d58bde5b76e93f5a5170d7e0856df2229be31117c42139d8bdb884ef9dc07"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/mod.rs",
-      "sha256": "8dfd14622af750dd5c56ca1fa382720a66a0b3da704841aa1d25b53f072a61de"
+      "sha256": "09b3d0ca32a3e6e692ab1d3789082ddbf8386d46d0c4499dae573f7c32d7bd1d"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/scopes.rs",
-      "sha256": "d50530ddcc716a89be16107f084e27f557a740522276b9dcad3d075e170c9d08"
+      "sha256": "afe02f8177eb524991909fe8bf67f8365b7b263fde22ffe34bdb87f6cbfbc0a6"
     },
     {
       "path": "crates/scm-sdk/src/shared/mod.rs",
@@ -4078,7 +4084,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/facade_contracts.rs",
-      "sha256": "79819ffd8b814a0d39fd0786cc15e3d02a83fe4c04c48625a06eb9a339e63751"
+      "sha256": "e415b2c4ff4e051a1a17acc1e29ae8772549d5c0677e8a55ba6442e0ca683a27"
     },
     {
       "path": "crates/scm-sdk/tests/g25_response_compatibility.rs",
@@ -4102,7 +4108,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/gateway_provision_contracts.rs",
-      "sha256": "cbec9ade084e4d1625f4bc82fe4e506ce73dd7f509ea34da83fc84d4c8887b3f"
+      "sha256": "6e4b7c1213b6bd677d024feaeec4c751cdbb50f7f1c28d9b2bd551bc4b319fb2"
     },
     {
       "path": "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
@@ -4118,7 +4124,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/iam_contracts.rs",
-      "sha256": "d55aa11d359c6eb47da8f77b0b502a9c30899c9cf4a546e46d303400587c0ca4"
+      "sha256": "29048e92e85e7a9748bc0244c5d863c0ba4329e36471e282ee3b1965cfb89345"
     },
     {
       "path": "crates/scm-sdk/tests/management_contracts.rs",
