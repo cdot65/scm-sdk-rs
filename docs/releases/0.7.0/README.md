@@ -6,7 +6,9 @@ workspace UUID, omitting unset resource `metadata`), adds `IamScopeResourceType`
 and `bind_resource` / `unbind_workspace` / `unbind_resource`, aligns
 `AIGatewayWorkspacesClient::provision` to bind `workspace.id`, and adds a
 first-class 4-step `WorkspaceServiceClient::provision` workflow with stage-level
-recovery and safe rollback.
+recovery and safe rollback. **0.7.0 is published**; see
+[Published artifact](#published-artifact). The sections before it are the
+candidate record made before publication.
 
 These are new manual checks on a Linux x86-64 development host. Old CI,
 protected private-material, fleet, and historical live-service receipts remain
@@ -86,3 +88,20 @@ Also checked:
 - Native macOS ARM64 and Windows x86-64 execution (only compile-only
   cross-target checks were run for those targets on 0.7.0).
 - No Forgejo Actions runner executed on the release pull request head.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.7.0
+on 2026-12-16. The archive downloaded from crates.io matches the registry
+checksum, SHA-256
+`b7a9235ae451a554a9e59b5e8b06279b117454b53a781220e60afd9897c29157` (`1,301,432`
+bytes). The annotated Goshawks tag `v0.7.0`
+(`c052d94d226fa29dd46d682a144f973d51a5cae1`) binds merge commit
+`1ecad2c8f01a0516c9e4fccf30e887f0bf9e1ea8` of reviewed pull request #23; the
+merge commit and reviewed PR head have the exact same tree
+(`8cf089415f2a05c96fe91fa5763236cf87cf466b`).
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 199 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the merge commit.
+[Publish output](publish.txt).
