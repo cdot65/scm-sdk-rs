@@ -4,7 +4,7 @@ Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering 
 
 - **Documentation site:** https://cdot65.github.io/scm-sdk-rs/
 - **API reference:** https://docs.rs/scm-sdk
-- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.6.0**
+- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.7.0**
 - **Minimum Rust version:** `1.89.0` (qualified on `1.89.0` and `1.99.0`)
 
 Applications own their async Tokio runtime, credential storage, and destination policy. Project-owned `unsafe` code is forbidden (`#![forbid(unsafe_code)]`), ordinary `Debug`/`Display` formatting is redacted, and response models preserve omission, explicit `null`, and unknown fields losslessly.
@@ -19,7 +19,7 @@ Add `scm-sdk` to `Cargo.toml` (the short `scm` dependency alias is optional):
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.6.0", features = ["scan", "management", "iam"] }
+scm = { package = "scm-sdk", version = "=0.7.0", features = ["scan", "management", "iam"] }
 ```
 
 ### Cargo features
@@ -93,9 +93,9 @@ async fn create_exception(client_id: String, client_secret: Secret, tsg_id: Stri
 }
 ```
 
-### 3. Shared IAM scopes and scope role assignment (`iam`)
+### 3. Shared IAM scopes, workspace binding, and 4-step provisioning (`iam`, `gateway`)
 
-Create a scope with `IamScopesClient` and assign a user or service account a role (for example `"superuser"` or `"view_only_admin"`) on that scope with `IamAccessPoliciesClient::assign_scope`.
+Create a scope with `IamScopesClient`, bind a workspace UUID (`resource_type: "airs_workspace"`) with `bind_workspace`, and assign a user or service account a role (for example `"superuser"` or `"view_only_admin"`) with `IamAccessPoliciesClient::assign_scope` — or orchestrate all four steps end-to-end with `WorkspaceServiceClient::provision` (reached via `AIGatewayClient::workspace_service(endpoint)` or `WorkspaceServiceClient::new(client)?.with_iam_endpoint(iam)`).
 
 ```rust,no_run
 use scm_sdk::{
@@ -113,6 +113,7 @@ async fn provision_scope_access(
     client_id: String,
     client_secret: Secret,
     tsg_id: String,
+    workspace_uuid: &str,
 ) -> Result<()> {
     let issuer = Endpoint::parse(DEFAULT_TOKEN_ENDPOINT)?;
     let identity = AuthContext::new(issuer, client_id, 1, tsg_id)?;
@@ -126,6 +127,7 @@ async fn provision_scope_access(
         .description(Optional::Value("Team workspace scope".into()))
         .build()?;
     let scope = scopes.create(&input, None).await?;
+    let _bound = scopes.bind_workspace(&scope.name, workspace_uuid, None).await?;
 
     let policies = IamAccessPoliciesClient::new(base)?;
     let _assigned = policies
@@ -135,7 +137,7 @@ async fn provision_scope_access(
 }
 ```
 
-`AIGatewayClient` also exposes both `gateway.iam_scopes()` and `gateway.iam_access_policies()` using its admitted IAM endpoint.
+`AIGatewayClient` exposes `gateway.iam_scopes()`, `gateway.iam_access_policies()`, and `gateway.workspace_service(endpoint)` (with admitted IAM scopes and access policies wired automatically for 4-step provisioning; see [docs/PROVISIONING.md](docs/PROVISIONING.md)).
 
 ---
 
@@ -149,8 +151,8 @@ async fn provision_scope_access(
 
 ## Releases & Qualification
 
-- **Latest release:** `0.6.0` — adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`), scope/tenant PRN helpers, and `AIGatewayClient::iam_access_policies()`. See [CHANGELOG.md](CHANGELOG.md), [0.6.0 release qualification](docs/releases/0.6.0/README.md), and [registry verification](docs/releases/0.6.0/registry.json).
-- **Previous releases:** `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
+- **Latest release:** `0.7.0` — fixes IAM scope-to-workspace binding (`resource_type: "airs_workspace"` + workspace UUID, omitted unset `metadata`), adds `IamScopeResourceType` and `bind_resource` / `unbind_workspace` / `unbind_resource`, and adds 4-step `WorkspaceServiceClient::provision`. See [CHANGELOG.md](CHANGELOG.md) and [0.7.0 release qualification](docs/releases/0.7.0/README.md).
+- **Previous releases:** `0.6.0` ([qualification](docs/releases/0.6.0/README.md), [registry](docs/releases/0.6.0/registry.json)), `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
 - **Qualification boundaries:** Offline contract suites, platform evidence ([PLATFORMS.md](docs/PLATFORMS.md)), dependency policy ([DEPENDENCIES.md](docs/DEPENDENCIES.md)), packaging verification ([PACKAGING.md](docs/PACKAGING.md)), live acceptance ([LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md)), stability ([STABILITY.md](docs/STABILITY.md)), and security ([SECURITY.md](docs/SECURITY.md)) are recorded separately.
 
 ---

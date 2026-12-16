@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.7.0 — IAM `airs_workspace` binding and 4-step Workspace Service provisioning
+
+Fixes IAM scope-to-workspace binding to match the verified live SCM
+`PUT /iam/v1/scopes/{name}` contract (`resource_type: "airs_workspace"` +
+workspace UUID, omitting unset `metadata`), adds typed resource bind/unbind
+helpers, and adds a first-class 4-step `WorkspaceServiceClient::provision`
+workflow with stage-level recovery and safe rollback.
+
+Publication is established only by the verified
+[registry verification](docs/releases/0.7.0/registry.json); [release qualification](docs/releases/0.7.0/README.md)
+records the candidate checks.
+
+### Changed (breaking)
+
+- `shared::iam::IamScopesClient::bind_workspace(name, workspace_id, options)` now
+  binds `resource_type: "airs_workspace"` and validates `workspace_id` as a UUID
+  locally before authentication or dispatch (`ErrorKind::Validation`,
+  `RemoteOutcome::NotSent`). Legacy `"workspace"` bindings and Gateway slugs
+  (`ws-...`) are rejected by live SCM (`HTTP 400`).
+- `IamScopesClient::create` and `IamScopesClient::update` now preserve unset
+  resource `metadata` as omitted on the wire instead of injecting `"metadata": []`,
+  while preserving explicitly supplied `metadata` arrays verbatim.
+- `airs::gateway::AIGatewayWorkspacesClient::provision` now passes
+  `workspace.id` (UUID) instead of `workspace.slug` to
+  `IamScopesClient::bind_workspace` and verifies the returned binding receipt.
+
+### Added
+
+- `shared::iam::IamScopeResourceType` (`AirsWorkspace`, `Custom(String)`)
+  exported under both `shared::iam` (`iam`) and `shared::iam::models`
+  (`models-iam` / `models`), with `AIRS_WORKSPACE`, `from_wire`, `as_str`,
+  `AsRef<str>`, `From`, and redacted `Debug`.
+- `IamScopesClient::bind_resource`, `unbind_workspace`, and `unbind_resource`.
+- `airs::gateway::DEFAULT_WORKSPACE_SERVICE_ENDPOINT`
+  (`https://api.sase.paloaltonetworks.com/airs/workspace/v1`).
+- `WorkspaceServiceClient::with_iam_endpoint(endpoint)` and automatic IAM scope
+  + access-policy wiring inside `AIGatewayClient::workspace_service(endpoint)`.
+- `WorkspaceServiceClient::provision`, `WorkspaceProvisionRequest`,
+  `WorkspaceScopeRoleAssignment`, `WorkspaceProvisionOptions`,
+  `WorkspaceProvisionResult`, `WorkspaceProvisionRecovery`,
+  `WorkspaceProvisionError`, and `ProvisionStage::AssignAccessPolicies` covering
+  Steps 1–4 (`POST /iam/v1/scopes` -> `POST /airs/workspace/v1/workspaces` ->
+  `PUT /iam/v1/scopes/{name}` + receipt verification -> optional
+  `POST /iam/v1/access_policies`).
+
 ## 0.6.0 — Shared IAM access policies and scope assignment
 
 Adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`), scope
