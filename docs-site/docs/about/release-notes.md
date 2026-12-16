@@ -9,6 +9,34 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.7.0 — IAM `airs_workspace` binding and 4-step Workspace Service provisioning
+
+[Published crate](https://crates.io/crates/scm-sdk/0.7.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/registry.json)
+
+- **Breaking (`shared::iam`):** `IamScopesClient::bind_workspace(name, workspace_id, options)`
+  now binds `resource_type: "airs_workspace"` with a locally validated workspace
+  UUID instead of legacy `resource_type: "workspace"` + Gateway slug (which live
+  SCM rejects with `HTTP 400`). `create` and `update` preserve unset resource
+  `metadata` as omitted instead of injecting `"metadata": []`. See
+  [Identity and Access](/shared/iam).
+- **Added (`shared::iam`):** `IamScopeResourceType` (`AirsWorkspace`,
+  `Custom(String)`), `bind_resource`, `unbind_workspace`, and `unbind_resource`.
+- **4-step Workspace Service provisioning (`airs::gateway`):** adds
+  `DEFAULT_WORKSPACE_SERVICE_ENDPOINT`, `WorkspaceServiceClient::with_iam_endpoint`,
+  automatic IAM scope + access-policy wiring in
+  `AIGatewayClient::workspace_service(endpoint)`, and
+  `WorkspaceServiceClient::provision` (`WorkspaceProvisionRequest`,
+  `WorkspaceScopeRoleAssignment`, `WorkspaceProvisionOptions`,
+  `WorkspaceProvisionResult`, `WorkspaceProvisionRecovery`,
+  `WorkspaceProvisionError`, `ProvisionStage::AssignAccessPolicies`). Also aligns
+  `AIGatewayWorkspacesClient::provision` to pass `workspace.id` (UUID) and verify
+  the binding receipt. See [Provisioning Workflows](/core/provisioning).
+- Checked natively on Linux x86-64 (Rust 1.99.0 and 1.89.0 clean package checks
+  and matrix checks) plus compile-only cross-target checks across ARM64 Linux,
+  macOS ARM64, and Windows MSVC; see [platform support](/developer/platforms).
+
 ## 0.6.0 — Shared IAM access policies and scope assignment
 
 [Published crate](https://crates.io/crates/scm-sdk/0.6.0) ·

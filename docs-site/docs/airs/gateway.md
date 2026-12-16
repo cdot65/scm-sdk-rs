@@ -8,11 +8,12 @@ Gateway SCM management, runtime inference, and public pricing use separate
 credential planes. Applications own the async runtime and select all credentials,
 transports, and endpoints explicitly.
 
-| Plane | Frozen default | Authentication |
+| Plane | Default / reference endpoint | Authentication |
 | --- | --- | --- |
 | SCM data | `https://api.apps.paloaltonetworks.com/ai_gw/v2` | OAuth bearer and `x-tsg-id` |
 | SCM admin | `https://api.apps.paloaltonetworks.com/ai_gw/admin/v2` | OAuth bearer and `x-tsg-id` |
 | IAM | `https://api.apps.paloaltonetworks.com/iam/v1` | Shared OAuth bearer and `x-tsg-id` |
+| Workspace Service | `https://api.sase.paloaltonetworks.com/airs/workspace/v1` (`DEFAULT_WORKSPACE_SERVICE_ENDPOINT`) | Shared OAuth bearer (no `x-tsg-id`) |
 | Runtime | Explicit deployment endpoint | Separately supplied gateway key |
 | Public pricing | Explicit catalog endpoint | Public client without credentials |
 
@@ -39,7 +40,7 @@ narrower integrations. Public pricing remains a standalone client.
 | Addition | Details |
 | --- | --- |
 | `egress_allowlist()` → `AIGatewayEgressAllowlistClient` | Admin plane, `/egress-allowlist`: `list`, `create`, `get`, `update`, `delete` for the organisation-wide domain allowlist |
-| `workspace_service(endpoint)` → `WorkspaceServiceClient` | The Prisma AIRS Workspace Service on its own explicitly admitted host (`api.sase.paloaltonetworks.com/airs/workspace/v1` in production): `list`, `create`, `get`, `update`. Its workspace IDs are the `workspace_id` values the control plane expects |
+| `workspace_service(endpoint)` → `WorkspaceServiceClient` | The Prisma AIRS Workspace Service on its own explicitly admitted host (`DEFAULT_WORKSPACE_SERVICE_ENDPOINT`, `https://api.sase.paloaltonetworks.com/airs/workspace/v1`): `list`, `create`, `get`, `update`, and (since 0.7.0) 4-step `provision` with admitted IAM scope and access-policy clients attached automatically. Its workspace UUIDs are the `workspace_id` values expected by both IAM `airs_workspace` bindings and the gateway control plane |
 | `RuntimeClient::create_message` | Anthropic-format `POST /messages`; `stream: true` is rejected before sending because only the JSON response is specified |
 | `RuntimeClient::count_message_tokens` | `POST /messages/count_tokens` |
 | `RuntimeClient::create_decisions` | `POST /decisions` |
