@@ -8,9 +8,10 @@ workspace UUID, omitting unset `metadata`), adds typed resource bind/unbind
 helpers, and adds a first-class 4-step `WorkspaceServiceClient::provision`
 workflow with stage-level recovery and safe rollback.
 
-Publication is established only by the verified
-[registry verification](docs/releases/0.7.0/registry.json); [release qualification](docs/releases/0.7.0/README.md)
-records the candidate checks.
+Published on 2026-12-16. The [registry verification](docs/releases/0.7.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.7.0`. [Release qualification](docs/releases/0.7.0/README.md) records the
+candidate and publication checks.
 
 ### Changed (breaking)
 

@@ -1,0 +1,18 @@
+Command: cargo +1.99.0 publish -p scm-sdk --locked
+Source commit: 1ecad2c8f01a0516c9e4fccf30e887f0bf9e1ea8
+Published at: 2026-12-16T12:13:02.423466Z
+Exit code: 0
+
+    Updating crates.io index
+   Packaging scm-sdk v0.7.0
+    Packaged 199 files, 12.9MiB (1.2MiB compressed)
+   Verifying scm-sdk v0.7.0
+   Compiling scm-sdk v0.7.0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.14s
+   Uploading scm-sdk v0.7.0
+    Uploaded scm-sdk v0.7.0 to registry `crates-io`
+note: waiting for scm-sdk v0.7.0 to be available at registry `crates-io`
+help: you may press ctrl-c to skip waiting; the crate should be available shortly
+   Published scm-sdk v0.7.0 at registry `crates-io`
+
+Verified archive SHA-256: b7a9235ae451a554a9e59b5e8b06279b117454b53a781220e60afd9897c29157 (1,301,432 bytes)
