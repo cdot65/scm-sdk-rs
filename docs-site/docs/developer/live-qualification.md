@@ -16,9 +16,10 @@ compiled executable, Rust version, host target, and execution time.
 
 No formal source-bound live acceptance receipt has been recorded since 0.2.5.
 The operations added in 0.3.0 and 0.5.0 and the 0.2.6 and 0.4.0 changes have
-offline contract coverage only; 0.6.0 IAM scope and access-policy operations
-also passed an interactive live check with cleanup noted in the
-[0.6.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.6.0/README.md).
+offline contract coverage only; 0.6.0 and 0.7.0 IAM scope, Workspace Service
+binding (`resource_type: "airs_workspace"` + UUID), and access-policy workflows
+also passed interactive live checks noted in the
+[0.7.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/README.md).
 The receipts below describe the 0.2.5 runtime.
 
 

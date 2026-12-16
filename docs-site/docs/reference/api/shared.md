@@ -24,9 +24,13 @@ entry point, while these resources retain their canonical `dlp` namespace.
 
 ## IAM scopes and access policies
 
-`IamScopesClient` owns SCM IAM scope resources. The module also exposes
-`generate_workspace_scope_name` and `validate_scope_name` for workspace scope
-names.
+`IamScopesClient` owns SCM IAM scope resources (`list`, `get`, `create`,
+`update`, `bind_workspace`, `bind_resource`, `unbind_workspace`,
+`unbind_resource`, `delete`). Since **0.7.0**, `bind_workspace` and
+`unbind_workspace` target `IamScopeResourceType::AirsWorkspace`
+(`"airs_workspace"`) with a workspace UUID, and `IamScopeResourceType` is
+exported under both `shared::iam` and `shared::iam::models`. The module also
+exposes `generate_workspace_scope_name` and `validate_scope_name`.
 
 Since **0.6.0**, `IamAccessPoliciesClient` owns SCM IAM access policies
 (`/iam/v1/access_policies`), exposing `list`, `get`, `create`, `assign_scope`,
@@ -43,9 +47,9 @@ Cargo feature does not grant service permissions.
 
 ## Generated reference
 
-- [DLP module](https://docs.rs/scm-sdk/0.6.0/scm_sdk/dlp/index.html)
-- [Shared IAM module](https://docs.rs/scm-sdk/0.6.0/scm_sdk/shared/iam/index.html)
+- [DLP module](https://docs.rs/scm-sdk/0.7.0/scm_sdk/dlp/index.html)
+- [Shared IAM module](https://docs.rs/scm-sdk/0.7.0/scm_sdk/shared/iam/index.html)
 
-Hosted 0.6.0 rustdoc uses default features, so optional client signatures and
+Hosted 0.7.0 rustdoc uses default features, so optional client signatures and
 `dlp::models` / `shared::iam::models` require local documentation with
 `--all-features`; see the [API reference overview](./index.md).
