@@ -1,7 +1,13 @@
 use super::{common, models::official::*};
-use crate::{Client, Error, ErrorKind, RawRequest, RequestOptions, Result, vendor_contract::Pairs};
+use crate::{
+    Client, Endpoint, Error, ErrorKind, RawRequest, RequestOptions, Result, vendor_contract::Pairs,
+};
 use http::Method;
 const PATH: &str = "/workspaces";
+
+/// Production Prisma AIRS Workspace Service base URL.
+pub const DEFAULT_WORKSPACE_SERVICE_ENDPOINT: &str =
+    "https://api.sase.paloaltonetworks.com/airs/workspace/v1";
 
 /// Paging and name filters for workspace listing. Omitted values are not sent.
 #[derive(Clone, Default)]
@@ -26,7 +32,9 @@ crate::redaction::redacted_debug!(WorkspaceServiceListOptions);
 /// are the `workspace_id` values the gateway control plane expects.
 #[derive(Clone, Debug)]
 pub struct WorkspaceServiceClient {
-    client: Client,
+    pub(super) client: Client,
+    pub(super) iam: Option<crate::shared::iam::IamScopesClient>,
+    pub(super) iam_access_policies: Option<crate::shared::iam::IamAccessPoliciesClient>,
 }
 impl WorkspaceServiceClient {
     /// Use an OAuth client whose endpoint is the Workspace Service base.
@@ -44,7 +52,22 @@ impl WorkspaceServiceClient {
         client.require_auth(crate::engine::AuthKind::OAuth)?;
         Ok(Self {
             client: client.with_tsg_header(false)?,
+            iam: None,
+            iam_access_policies: None,
         })
+    }
+    /// Admit an IAM endpoint while preserving this client's identity, destination policy,
+    /// and session so [`Self::provision`] can orchestrate IAM scopes, workspace creation,
+    /// scope binding, and optional access-policy assignments.
+    pub fn with_iam_endpoint(mut self, endpoint: Endpoint) -> Result<Self> {
+        let iam_client = self.client.with_endpoint(endpoint)?;
+        self.iam = Some(crate::shared::iam::IamScopesClient::new(
+            iam_client.clone(),
+        )?);
+        self.iam_access_policies = Some(crate::shared::iam::IamAccessPoliciesClient::new(
+            iam_client,
+        )?);
+        Ok(self)
     }
     /// Borrow the Workspace Service client and its shared session.
     pub fn client(&self) -> &Client {

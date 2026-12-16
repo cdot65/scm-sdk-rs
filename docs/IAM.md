@@ -18,40 +18,58 @@ workspace-scoped authorization does not establish access to these resources.
 | --- | --- |
 | `list` | `GET /scopes`; return observed `count` and `items`, including unknown response fields |
 | `get` | `GET /scopes/{name}`; the display ID `name:tsg` is not a path key |
-| `create` | `POST /scopes`; omitted description/resources become `""`/`[]` |
-| `update` | `PUT /scopes/{name}`; full replacement, with the path name repeated in the body |
-| `bind_workspace` | Read, preserve existing bindings, append one missing workspace binding, then replace |
-| `delete` | Experimental `DELETE /scopes/{name}` inferred by the frozen SDK; live support unverified |
+| `create` | `POST /scopes`; omitted description/resources become `""`/`[]`; unset resource `metadata` stays omitted |
+| `update` | `PUT /scopes/{name}`; full replacement with path name repeated in body; unset resource `metadata` stays omitted |
+| `bind_workspace` | Read, preserve existing bindings/metadata, append one missing `airs_workspace` UUID binding, then replace |
+| `bind_resource` | Read, preserve existing bindings/metadata, append one missing `(resource_type, resource_id)` binding, then replace |
+| `unbind_workspace` | Read, remove an `airs_workspace` UUID binding while preserving other bindings/metadata, then replace |
+| `unbind_resource` | Read, remove a `(resource_type, resource_id)` binding while preserving other bindings/metadata, then replace |
+| `delete` | `DELETE /scopes/{name}`; deletes the scope (404/405 remains an explicit service rejection) |
 
 Names used as path keys follow the frozen grammar
 `[A-Za-z0-9_][A-Za-z0-9_.-]*`, within the shared identifier bound. Create retains
-the frozen request schema's nonempty body-name rule. Resource metadata omitted
-on writes becomes `[]`; provided metadata is preserved. Create-input extension
-fields are ignored because the frozen helper constructs an explicit write body.
-Resource-input extensions are subject to the source's strict write schema.
+the frozen request schema's nonempty body-name rule. Unset resource `metadata`
+remains omitted on writes (matching live SCM scope responses), while explicitly
+provided `metadata` arrays are preserved verbatim. Create-input extension
+fields are ignored because the helper constructs an explicit write body.
+Resource-input extensions remain subject to the strict write schema.
 
-`update` clears resources when they are omitted. `bind_workspace` preserves
-known resource bindings and metadata and does not append an identical workspace
-binding twice. As in the frozen helper, it still sends the PUT when the binding
+`update` clears resources when they are omitted. `bind_workspace` and
+`unbind_workspace` target `IamScopeResourceType::AirsWorkspace` (`"airs_workspace"`)
+with a workspace UUID (such as `Workspace.id` from `WorkspaceServiceClient` or
+`GatewayWorkspaceCreateResponse.id`). Live SCM rejects legacy
+`resource_type: "workspace"` (`HTTP 400: invalid resource_type: workspace`) and
+rejects non-UUID values such as Gateway slugs (`ws-...`) for `"airs_workspace"`.
+Accordingly, `bind_workspace`, `unbind_workspace`, and `bind_resource` /
+`unbind_resource` (when `resource_type == "airs_workspace"`) validate UUID syntax
+locally before authentication or network dispatch (`ErrorKind::Validation`,
+`RemoteOutcome::NotSent`). For other or future resource types, pass
+`IamScopeResourceType::Custom(...)` or a non-blank string to `bind_resource` /
+`unbind_resource`. `IamScopeResourceType` is exported from both `shared::iam`
+and `shared::iam::models` with redacted `Debug` formatting.
+
+`bind_workspace` and `bind_resource` preserve known resource bindings and
+metadata and do not append an identical `(resource_type, resource_id)` binding
+twice. As in the baseline helper, they still send the `PUT` when the binding
 already exists. Unrecognized response resource fields are not copied into the
-strict write schema. The workspace slug is validated before the initial GET;
-this deliberately prevents a failed-input workflow from starting network work.
+strict write schema.
 
-Both binding steps share one absolute deadline and cancellation token. Reads
+Both read-modify-write steps share one absolute deadline and cancellation token. Reads
 permit bounded safe retries; POST, PUT, and DELETE do not automatically replay,
 including a PUT whose intended result is idempotent. Cancellation or failure
 after dispatch can leave the remote mutation outcome unknown. Inspect server
-state before deciding whether to repeat a write. Binding is a read-modify-write
-workflow without an upstream transaction or conditional write; concurrent
-writers can overwrite each other's changes. It provides no snapshot guarantee.
+state before deciding whether to repeat a write. Binding and unbinding are
+read-modify-write workflows without an upstream transaction or conditional write;
+concurrent writers can overwrite each other's changes.
 
-The frozen IAM models derive from dated observed traffic, rather than a
-published OpenAPI specification. Independent credential-free tests cover all
-six methods, exact paths/headers/bodies, defaults, additive binding, deadlines,
+Independent credential-free contract tests in `crates/scm-sdk/tests/iam_contracts.rs`
+cover all scope methods, exact paths/headers/bodies, omitted vs. explicit metadata,
+additive binding and idempotent unbinding, typed/custom resource types, deadlines,
 cancellation, validation before authentication, sanitized failures, and mutation
-replay prevention. Live acceptance has not been performed for this Rust SDK.
-DELETE retains the source's explicit experimental status: 404/405 is a service
-rejection, and automatic rollback must not assume deletion succeeded.
+replay prevention. Controlled live verification on disposable test scopes confirmed
+`GET`, `POST`, `PUT` (`resource_type: "airs_workspace"` + UUID, as well as empty
+`resources: []`), and `DELETE /iam/v1/scopes/{name}`; automated rollback still avoids
+assuming deletion succeeded if a tenant rejects `DELETE`.
 
 ## IAM access policies
 
@@ -85,11 +103,12 @@ retries; `create`, `assign_scope`, and `delete` never replay automatically and r
 `RemoteOutcome::Unknown` on ambiguous transport or decode failures. Duplicate-policy
 409 rejections return `RemoteOutcome::Rejected` with the raw response body sanitized.
 
-`POST /access_policies` wire fields match live-observed service-account scope
-assignments (tested offline with synthetic fixtures in
-`crates/scm-sdk/tests/iam_access_policies_contracts.rs`). `GET /access_policies`,
-`GET /access_policies/{id}`, and `DELETE /access_policies/{id}` follow the documented
-PANW IAM v1 API and remain live-unverified.
+Offline synthetic contract tests live in
+`crates/scm-sdk/tests/iam_access_policies_contracts.rs`. Controlled live
+verification against disposable test scopes confirmed `POST /access_policies`
+(via `assign_scope` for both `superuser` and `view_only_admin`),
+`GET /access_policies/{id}`, filtered `GET /access_policies`, and
+`DELETE /access_policies/{id}`.
 
 ## Management token administration
 

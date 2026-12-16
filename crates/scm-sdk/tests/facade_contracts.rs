@@ -61,6 +61,7 @@ fn raw(wire: Arc<Wire>) -> Client {
         "https://admin.facade.test",
         "https://iam.facade.test",
         "https://dlp.facade.test",
+        "https://ws.facade.test",
     ]
     .map(|url| Endpoint::parse(url).unwrap());
     let context = AuthContext::new(
@@ -341,6 +342,39 @@ async fn every_gateway_facade_accessor_dispatches_on_its_exact_credential_plane(
             .list(&Default::default(), None),
         "https://iam.facade.test",
         "/access_policies",
+        true,
+        false,
+    )
+    .await;
+    let ws_service = gateway
+        .workspace_service(Endpoint::parse("https://ws.facade.test").unwrap())
+        .unwrap();
+    dispatched(
+        &wire,
+        ws_service.list(&WorkspaceServiceListOptions::default(), None),
+        "https://ws.facade.test",
+        "/workspaces",
+        false,
+        false,
+    )
+    .await;
+    // Facade-derived WorkspaceServiceClient inherits IAM automatically so provision()
+    // starts at the admitted IAM scope endpoint (with x-tsg-id) rather than Configuration error.
+    dispatched(
+        &wire,
+        async {
+            ws_service
+                .provision(
+                    &WorkspaceProvisionRequest::new("facade-ws")
+                        .with_scope_name("ws_facade_a1b2c3"),
+                    &WorkspaceProvisionOptions::default(),
+                    None,
+                )
+                .await
+                .map_err(|err| err.error().clone())
+        },
+        "https://iam.facade.test",
+        "/scopes",
         true,
         false,
     )

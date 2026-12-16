@@ -5,11 +5,12 @@ Gateway SCM management, runtime inference, and public pricing use separate
 credential planes. Applications own the async runtime and select all credentials,
 transports, and endpoints explicitly.
 
-| Plane | Frozen default | Authentication |
+| Plane | Default / reference endpoint | Authentication |
 | --- | --- | --- |
 | SCM data | `https://api.apps.paloaltonetworks.com/ai_gw/v2` | OAuth bearer and `x-tsg-id` |
 | SCM admin | `https://api.apps.paloaltonetworks.com/ai_gw/admin/v2` | OAuth bearer and `x-tsg-id` |
 | IAM | `https://api.apps.paloaltonetworks.com/iam/v1` | Shared OAuth bearer and `x-tsg-id` |
+| Workspace Service | `https://api.sase.paloaltonetworks.com/airs/workspace/v1` (`DEFAULT_WORKSPACE_SERVICE_ENDPOINT`) | Shared OAuth bearer (no `x-tsg-id`) |
 | Runtime | Explicit deployment endpoint | Separately supplied gateway key |
 | Public pricing | Explicit catalog endpoint | Public client without credentials |
 
@@ -21,11 +22,14 @@ independently constructed `RuntimeClient`; `inference()` and
 `runtime_resources()` return that client. Access before attachment returns a
 configuration error. Management OAuth is never copied into runtime or pricing.
 
-The facade exposes telemetry, workspaces, canonical IAM scopes and access policies,
-configs, guardrails/admin guardrails, providers, API keys, integrations/MCP integrations,
-MCP servers, deployments, plugins, organisations, audit logs, usage/rate limits,
-log exports, and secret references. Each leaf also has a public constructor for
-narrower integrations. Public pricing remains a standalone client.
+The facade exposes telemetry, workspaces, the Workspace Service (via
+`workspace_service(endpoint)` with the facade's admitted IAM scope and
+access-policy clients attached automatically), canonical IAM scopes and access
+policies, configs, guardrails/admin guardrails, providers, API keys,
+integrations/MCP integrations, MCP servers, deployments, plugins, organisations,
+audit logs, usage/rate limits, log exports, and secret references. Each leaf also
+has a public constructor for narrower integrations. Public pricing remains a
+standalone client.
 
 ## Telemetry contracts
 
@@ -67,11 +71,16 @@ explicit, including `cache-hit-trend` and plural `user-trends`.
 
 Workspace reads explicitly choose the data or admin plane. Omitting status
 retains the service's active-only behavior; archived rows require the archived
-filter. Workspace writes use the admin plane, and deletion archives the record.
-No authorization error triggers an automatic plane fallback. Direct workspace
-creation requires an existing IAM scope. The Phase 7 `provision` workflow creates
-or reuses that scope, creates the workspace and adds its IAM binding. Structured
-recovery preserves resources after uncertain writes; see [provisioning](PROVISIONING.md).
+filter. Direct workspace creation requires an existing IAM scope. For SCM-managed
+tenants, use `WorkspaceServiceClient::provision` (reached via
+`AIGatewayClient::workspace_service(endpoint)` or standalone
+`WorkspaceServiceClient::new(client)?.with_iam_endpoint(iam)`) to create or reuse
+an IAM scope, create the Workspace Service workspace, bind its UUID with
+`resource_type: "airs_workspace"`, and optionally assign scope access policies.
+`AIGatewayWorkspacesClient::provision` aligns with the same `airs_workspace` UUID
+binding on Gateway admin-plane workspaces (note that SCM-managed tenants reject
+Gateway admin workspace mutations with HTTP 403 `AB03`). Structured recovery
+preserves resources after uncertain writes; see [provisioning](PROVISIONING.md).
 This workflow remains excluded from the historical Phase 6 completion denominator.
 
 Config/provider/deployment creation returns its source receipt rather than an
