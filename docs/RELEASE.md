@@ -10,7 +10,10 @@ artifact is now [published and verified](releases/0.3.0/registry.json). 0.4.0 sp
 management `x-workspace-id` workspace scoping and `ExceptionPatternsClient` and
 is also [published and verified](releases/0.5.0/registry.json). 0.6.0 adds `shared::iam::IamAccessPoliciesClient` (`/iam/v1/access_policies`),
 scope/tenant PRN helpers, and `AIGatewayClient::iam_access_policies()` and is
-also [published and verified](releases/0.6.0/registry.json). The desktop
+also [published and verified](releases/0.6.0/registry.json). 0.7.0 fixes IAM
+scope-to-workspace binding (`airs_workspace` + workspace UUID), adds
+`IamScopeResourceType` / `bind_resource` / `unbind_workspace` / `unbind_resource`,
+and adds 4-step `WorkspaceServiceClient::provision` ([qualification](releases/0.7.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release initiation is manual from an explicitly approved commit and product version.
