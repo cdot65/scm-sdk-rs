@@ -19,11 +19,15 @@ pub use crate::scm_config::{
     JobPollOptions, ListOptions, ListPage, MoveDestination, RuleMoveRequest, Rulebase,
 };
 
+#[cfg(feature = "strata-identity")]
+pub mod identity;
 #[cfg(feature = "strata-incidents")]
 pub mod incidents;
 #[cfg(feature = "strata-objects")]
 pub mod objects;
 pub mod operations;
+#[cfg(feature = "strata-security")]
+pub mod security;
 #[cfg(feature = "strata-setup")]
 pub mod setup;
 
@@ -365,5 +369,115 @@ impl StrataClient {
     #[cfg(feature = "strata-objects")]
     pub fn tags(&self) -> objects::TagClient {
         objects::TagClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Security Rules (`/config/security/v1/security-rules`).
+    #[cfg(feature = "strata-security")]
+    pub fn security_rules(&self) -> security::SecurityRuleClient {
+        security::SecurityRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Decryption Rules (`/config/security/v1/decryption-rules`).
+    #[cfg(feature = "strata-security")]
+    pub fn decryption_rules(&self) -> security::DecryptionRuleClient {
+        security::DecryptionRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata App Override Rules (`/config/security/v1/app-override-rules`).
+    #[cfg(feature = "strata-security")]
+    pub fn app_override_rules(&self) -> security::AppOverrideRuleClient {
+        security::AppOverrideRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Authentication Rules (`/config/identity/v1/authentication-rules`).
+    #[cfg(feature = "strata-security")]
+    pub fn authentication_rules(&self) -> security::AuthenticationRuleClient {
+        security::AuthenticationRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Anti-Spyware Profiles (`/config/security/v1/anti-spyware-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn anti_spyware_profiles(&self) -> security::AntiSpywareProfileClient {
+        security::AntiSpywareProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Decryption Profiles (`/config/security/v1/decryption-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn decryption_profiles(&self) -> security::DecryptionProfileClient {
+        security::DecryptionProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata DNS Security Profiles (`/config/security/v1/dns-security-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn dns_security_profiles(&self) -> security::DnsSecurityProfileClient {
+        security::DnsSecurityProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata File Blocking Profiles (`/config/security/v1/file-blocking-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn file_blocking_profiles(&self) -> security::FileBlockingProfileClient {
+        security::FileBlockingProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata URL Access Profiles (`/config/security/v1/url-access-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn url_access_profiles(&self) -> security::UrlAccessProfileClient {
+        security::UrlAccessProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Custom URL Categories (`/config/security/v1/url-categories`).
+    #[cfg(feature = "strata-security")]
+    pub fn url_categories(&self) -> security::UrlCategoriesClient {
+        security::UrlCategoriesClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Vulnerability Protection Profiles (`/config/security/v1/vulnerability-protection-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn vulnerability_protection_profiles(
+        &self,
+    ) -> security::VulnerabilityProtectionProfileClient {
+        security::VulnerabilityProtectionProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata WildFire Antivirus Profiles (`/config/security/v1/wildfire-anti-virus-profiles`).
+    #[cfg(feature = "strata-security")]
+    pub fn wildfire_antivirus_profiles(&self) -> security::WildfireAntivirusProfileClient {
+        security::WildfireAntivirusProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Authentication Profiles (`/config/identity/v1/authentication-profiles`).
+    #[cfg(feature = "strata-identity")]
+    pub fn authentication_profiles(&self) -> identity::AuthenticationProfileClient {
+        identity::AuthenticationProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Kerberos Server Profiles (`/config/identity/v1/kerberos-server-profiles`).
+    #[cfg(feature = "strata-identity")]
+    pub fn kerberos_server_profiles(&self) -> identity::KerberosServerProfileClient {
+        identity::KerberosServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata LDAP Server Profiles (`/config/identity/v1/ldap-server-profiles`).
+    #[cfg(feature = "strata-identity")]
+    pub fn ldap_server_profiles(&self) -> identity::LdapServerProfileClient {
+        identity::LdapServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata RADIUS Server Profiles (`/config/identity/v1/radius-server-profiles`).
+    #[cfg(feature = "strata-identity")]
+    pub fn radius_server_profiles(&self) -> identity::RadiusServerProfileClient {
+        identity::RadiusServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata SAML Server Profiles (`/config/identity/v1/saml-server-profiles`).
+    #[cfg(feature = "strata-identity")]
+    pub fn saml_server_profiles(&self) -> identity::SamlServerProfileClient {
+        identity::SamlServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata TACACS+ Server Profiles (`/config/identity/v1/tacacs-server-profiles`).
+    #[cfg(feature = "strata-identity")]
+    pub fn tacacs_server_profiles(&self) -> identity::TacacsServerProfileClient {
+        identity::TacacsServerProfileClient::from_validated(self.client.clone())
     }
 }

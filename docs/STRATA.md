@@ -13,8 +13,8 @@ Enable the umbrella `strata` feature or individual domain features:
 | `strata-setup` | `DeviceClient`, `FolderClient`, `LabelClient`, `SnippetClient`, `VariableClient` | `models-strata-setup` |
 | `strata-incidents` | `IncidentsClient` (Unified Incident Framework) | `models-strata-incidents` |
 | `strata-objects` | Shared configuration objects (all 19 services) | `models-strata-objects` |
-| `strata-security` | Security policies & profiles (12 services; Issue #32) | `models-strata-security` |
-| `strata-identity` | Identity & authentication profiles (6 services; Issue #32) | `models-strata-identity` |
+| `strata-security` | Security policies & profiles (all 12 services) | `models-strata-security` |
+| `strata-identity` | Identity & authentication profiles (all 6 services) | `models-strata-identity` |
 | `strata-network` | Networking, tunnels, NAT, QoS, routing (30 services; Issues #33–#34) | `models-strata-network` |
 
 ## Client Construction & Authentication
@@ -80,6 +80,19 @@ All 19 SCM configuration object services are exposed on `StrataClient` under `st
 - `folder`/`snippet`-only CRUD + `list`/`list_all`/`fetch` (rejects `Container::Device` locally): `applications()`, `application_filters()`.
 - `hip_objects()` — extracts `folder`/`snippet`/`device` fields into query parameters on `PUT /{id}` per SCM wire contract.
 - `quarantined_devices()` — `create`, `list(host_id, serial_number)` (direct JSON array), and `delete(host_id)` (`DELETE ?host_id=...`).
+
+## Security Plane (`strata::security`)
+
+All 12 SCM security policy and profile services are exposed on `StrataClient` under `strata-security`:
+
+- Rulebase policies (`?position=pre|post` on create/update/list/fetch/delete + `move_rule` via `POST /{id}:move`): `security_rules()`, `decryption_rules()`, `app_override_rules()`, `authentication_rules()`.
+- Security profiles (`folder`/`snippet`/`device` CRUD + `list`/`list_all`/`fetch`): `anti_spyware_profiles()`, `decryption_profiles()`, `dns_security_profiles()`, `file_blocking_profiles()`, `url_access_profiles()`, `url_categories()`, `vulnerability_protection_profiles()`, `wildfire_antivirus_profiles()`.
+
+## Identity Plane (`strata::identity`)
+
+All 6 SCM identity server/authentication profile services are exposed on `StrataClient` under `strata-identity` (`folder`/`snippet`/`device` CRUD + `list`/`list_all`/`fetch`):
+
+- `authentication_profiles()`, `kerberos_server_profiles()`, `ldap_server_profiles()`, `radius_server_profiles()`, `saml_server_profiles()`, `tacacs_server_profiles()`.
 
 ## Incidents Plane (`strata::incidents`)
 

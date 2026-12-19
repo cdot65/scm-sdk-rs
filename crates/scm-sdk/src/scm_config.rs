@@ -880,6 +880,7 @@ pub(crate) async fn crud_move_rule(
 
 /// Reusable macro generating a typed Strata SCM CRUD client backed by shared
 /// validation, non-replayable writes, redacted `Debug`, and bounded pagination.
+#[allow(unused_macros)]
 macro_rules! strata_crud_client {
     (
         $(#[$meta:meta])*
@@ -1043,3 +1044,318 @@ macro_rules! strata_crud_client {
 }
 #[allow(unused_imports)]
 pub(crate) use strata_crud_client;
+
+#[allow(dead_code)]
+pub(crate) async fn crud_create_with_position<Req: Serialize, Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    body: &Req,
+    rulebase: Rulebase,
+    options: Option<&RequestOptions>,
+) -> Result<Resp> {
+    let request = RawRequest::new(Method::POST, endpoint)
+        .named(operation)
+        .query([("position".to_owned(), rulebase.as_str().to_owned())])
+        .json(body, client.limits().max_request_bytes)?;
+    client.send_json(request, options).await
+}
+
+#[allow(dead_code)]
+pub(crate) async fn crud_update_with_position<Req: Serialize, Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    id: &str,
+    body: &Req,
+    rulebase: Rulebase,
+    options: Option<&RequestOptions>,
+) -> Result<Resp> {
+    validate_object_id(id)?;
+    let mut payload = serde_json::to_value(body).map_err(|_| Error::new(ErrorKind::Validation))?;
+    if let Some(map) = payload.as_object_mut() {
+        map.remove("id");
+    }
+    let request = RawRequest::new(Method::PUT, endpoint)
+        .segment(id)?
+        .named(operation)
+        .query([("position".to_owned(), rulebase.as_str().to_owned())])
+        .json(&payload, client.limits().max_request_bytes)?;
+    client.send_json(request, options).await
+}
+
+#[allow(dead_code)]
+pub(crate) async fn crud_delete_with_position(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    id: &str,
+    rulebase: Rulebase,
+    options: Option<&RequestOptions>,
+) -> Result<()> {
+    validate_object_id(id)?;
+    let request = RawRequest::new(Method::DELETE, endpoint)
+        .segment(id)?
+        .named(operation)
+        .query([("position".to_owned(), rulebase.as_str().to_owned())]);
+    client.send_empty(request, options).await
+}
+
+#[allow(dead_code, clippy::too_many_arguments)]
+pub(crate) async fn crud_fetch_by_name_with_position<Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    name: &str,
+    container: &Container,
+    policy: ContainerPolicy,
+    rulebase: Rulebase,
+    options: Option<&RequestOptions>,
+) -> Result<Option<Resp>> {
+    validate_query_text(name)?;
+    policy.check(Some(container))?;
+    let (k, v) = container.query_pair();
+    let params = vec![
+        ("name".to_owned(), name.to_owned()),
+        (k.to_owned(), v.to_owned()),
+        ("position".to_owned(), rulebase.as_str().to_owned()),
+    ];
+    let request = RawRequest::read(endpoint).named(operation).query(params);
+    let raw: JsonValue = client.send_json(request, options).await?;
+    let value = raw.into_value();
+    if let Some(arr) = value.as_array() {
+        let chosen = arr
+            .iter()
+            .find(|item| item.get("name").and_then(serde_json::Value::as_str) == Some(name))
+            .cloned();
+        let Some(chosen) = chosen else {
+            return Ok(None);
+        };
+        return crate::json_decode::from_value(chosen)
+            .map(Some)
+            .map_err(|_| Error::new(ErrorKind::Decode));
+    }
+    let Some(obj) = value.as_object() else {
+        return Err(Error::new(ErrorKind::Decode));
+    };
+    if let Some(data) = obj.get("data").and_then(serde_json::Value::as_array) {
+        if data.is_empty() {
+            return Ok(None);
+        }
+        let chosen = data
+            .iter()
+            .find(|item| item.get("name").and_then(serde_json::Value::as_str) == Some(name))
+            .or_else(|| data.first())
+            .cloned()
+            .ok_or_else(|| Error::new(ErrorKind::Decode))?;
+        return crate::json_decode::from_value(chosen)
+            .map(Some)
+            .map_err(|_| Error::new(ErrorKind::Decode));
+    }
+    if obj.contains_key("id") || obj.contains_key("name") {
+        return crate::json_decode::from_value(value)
+            .map(Some)
+            .map_err(|_| Error::new(ErrorKind::Decode));
+    }
+    Err(Error::new(ErrorKind::Decode))
+}
+
+/// Reusable macro generating a rulebase-aware Strata SCM policy client with
+/// `?position=pre|post` support and `POST /{id}:move` reordering.
+#[allow(unused_macros)]
+macro_rules! strata_rulebase_client {
+    (
+        $(#[$meta:meta])*
+        pub struct $client_name:ident {
+            endpoint: $endpoint:expr,
+            op_prefix: $op_prefix:literal,
+            policy: $policy:expr,
+            create: $create_ty:ty,
+            update: $update_ty:ty,
+            response: $resp_ty:ty,
+        }
+    ) => {
+        $(#[$meta])*
+        #[derive(Clone)]
+        pub struct $client_name {
+            client: crate::Client,
+        }
+
+        impl std::fmt::Debug for $client_name {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.debug_struct(stringify!($client_name))
+                    .field("endpoint", self.client.endpoint())
+                    .finish_non_exhaustive()
+            }
+        }
+
+        impl $client_name {
+            /// Construct directly from a client pointed at the Strata API endpoint.
+            pub fn new(client: crate::Client) -> crate::Result<Self> {
+                client.require_auth(crate::engine::AuthKind::Strata)?;
+                Ok(Self { client })
+            }
+
+            pub(crate) fn from_validated(client: crate::Client) -> Self {
+                Self { client }
+            }
+
+            /// Create a new rule (`POST ?position=pre|post`). Never automatically replayed.
+            pub async fn create(
+                &self,
+                request: &$create_ty,
+                rulebase: crate::scm_config::Rulebase,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<$resp_ty> {
+                crate::scm_config::crud_create_with_position(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".create"),
+                    request,
+                    rulebase,
+                    options,
+                )
+                .await
+            }
+
+            /// Retrieve a rule by UUID (`GET /{id}`).
+            pub async fn get(
+                &self,
+                id: &str,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<$resp_ty> {
+                crate::scm_config::crud_get(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".get"),
+                    id,
+                    options,
+                )
+                .await
+            }
+
+            /// Update an existing rule (`PUT /{id}?position=pre|post`, stripping `id` from body).
+            pub async fn update(
+                &self,
+                id: &str,
+                request: &$update_ty,
+                rulebase: crate::scm_config::Rulebase,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<$resp_ty> {
+                crate::scm_config::crud_update_with_position(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".update"),
+                    id,
+                    request,
+                    rulebase,
+                    options,
+                )
+                .await
+            }
+
+            /// Delete a rule (`DELETE /{id}?position=pre|post`). Never automatically replayed.
+            pub async fn delete(
+                &self,
+                id: &str,
+                rulebase: crate::scm_config::Rulebase,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<()> {
+                crate::scm_config::crud_delete_with_position(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".delete"),
+                    id,
+                    rulebase,
+                    options,
+                )
+                .await
+            }
+
+            /// Reorder a rule (`POST /{id}:move`). Validates ID and move payload locally.
+            pub async fn move_rule(
+                &self,
+                id: &str,
+                request: &crate::scm_config::RuleMoveRequest,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<()> {
+                crate::scm_config::crud_move_rule(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".move"),
+                    id,
+                    request,
+                    options,
+                )
+                .await
+            }
+
+            /// List a single page of rules (defaults `position` to `Rulebase::Pre` if unset).
+            pub async fn list(
+                &self,
+                query: &crate::scm_config::ListOptions,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<crate::scm_config::ListPage<$resp_ty>> {
+                let mut normalized = query.clone();
+                if normalized.position.is_none() {
+                    normalized.position = Some(crate::scm_config::Rulebase::Pre);
+                }
+                crate::scm_config::crud_list_page_flexible(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".list"),
+                    &normalized,
+                    $policy,
+                    true,
+                    options,
+                )
+                .await
+            }
+
+            /// Paginate through all rules matching `query` (defaults `position` to `Rulebase::Pre`).
+            pub async fn list_all(
+                &self,
+                query: &crate::scm_config::ListOptions,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<Vec<$resp_ty>> {
+                let mut normalized = query.clone();
+                if normalized.position.is_none() {
+                    normalized.position = Some(crate::scm_config::Rulebase::Pre);
+                }
+                crate::scm_config::crud_list_all_flexible(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".list"),
+                    &normalized,
+                    $policy,
+                    true,
+                    options,
+                )
+                .await
+            }
+
+            /// Fetch a single rule by exact `name`, `container`, and `rulebase`.
+            pub async fn fetch(
+                &self,
+                name: &str,
+                container: &crate::scm_config::Container,
+                rulebase: crate::scm_config::Rulebase,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<Option<$resp_ty>> {
+                crate::scm_config::crud_fetch_by_name_with_position(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".fetch"),
+                    name,
+                    container,
+                    $policy,
+                    rulebase,
+                    options,
+                )
+                .await
+            }
+        }
+    };
+}
+#[allow(unused_imports)]
+pub(crate) use strata_rulebase_client;
