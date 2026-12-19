@@ -1,5 +1,75 @@
 # Changelog
 
+## [Unreleased]
+
+Adds top-level `scm_sdk::prisma_access` and `scm_sdk::strata` parent namespaces
+delivering 100% 1:1 service parity (93/93 services + Commit/Jobs) with pinned
+PyPI `pan-scm-sdk 0.15.1` (Apache-2.0), cross-checked against pinned official
+`PaloAltoNetworks/pan.dev` OpenAPI contracts (`contracts/vendor/pan-dev/fdd6556/`).
+Verified via offline synthetic HTTP contract suites and offline examples; no live
+Prisma Access or Strata tenant verification or crates.io publication has been
+performed yet.
+
+### Added
+
+- **Authentication & SCM config foundation:**
+  - `auth::Authentication::Bearer`, `ClientBuilder::bearer_token(Secret)`, and
+    `AuthKind::Strata` supporting both OAuth2 client-credentials and
+    caller-managed bearer tokens with redacted `Debug` formatting.
+  - Shared `scm_config` primitives (`Container`, `ListOptions`, `ListPage`,
+    `Rulebase`, `MoveDestination`, `RuleMoveRequest`, `JobPollOptions`,
+    `DEFAULT_STRATA_ENDPOINT`, `DEFAULT_SASE_ENDPOINT`,
+    `DEFAULT_STRATA_TOKEN_ENDPOINT`, `DEFAULT_STRATA_INSIGHTS_ENDPOINT`,
+    `DEFAULT_STRATA_REGION`, `HEADER_PANW_REGION`, `HEADER_PRISMA_TENANT`).
+  - Granular Cargo features: `prisma-access` (`prisma-access-deployment`,
+    `prisma-access-mobile-agent`, `prisma-access-insights`), `strata`
+    (`strata-operations`, `strata-setup`, `strata-objects`, `strata-security`,
+    `strata-identity`, `strata-network`, `strata-incidents`), and matching
+    `models-prisma-access*` / `models-strata*` model-only features.
+- **Prisma Access (`scm_sdk::prisma_access`, 18 services):**
+  - `PrismaAccessClient` facade with explicit SASE host opt-in
+    (`with_sase_endpoint` / `with_sase_client`) preserving caller
+    `DestinationPolicy`.
+  - `deployment` (6 services): `RemoteNetworksClient`, `ServiceConnectionsClient`,
+    `BandwidthAllocationsClient`, `BgpRoutingClient`, `InternalDnsServersClient`,
+    `NetworkLocationsClient`.
+  - `mobile_agent` (11 services): `AgentProfilesClient`, `AgentVersionsClient`,
+    `AuthSettingsClient` (with literal `/{name}:move`), all 5
+    `ForwardingProfile*Client` services, `GlobalSettingsClient`,
+    `InfrastructureSettingsClient`, `TunnelProfilesClient`.
+  - `insights` (1 service + generic query): `AlertsClient` (`list`, `get`,
+    `get_statistics`, `get_timeline`, `query`, and generic `query_resource`).
+- **Strata Cloud Manager (`scm_sdk::strata`, 75 services + Commit/Jobs):**
+  - `StrataClient` facade with top-level `commit`, `commit_and_wait`,
+    `list_jobs`, `get_job_status`, and `wait_for_job` helpers.
+  - `operations`: `OperationsClient`, `LocalConfigClient` (bounded XML download),
+    and `DeviceOperationsClient` (all 7 async job dispatch + `_and_wait` helpers).
+  - `setup` (5 services): `DeviceClient`, `FolderClient`, `LabelClient`,
+    `SnippetClient`, `VariableClient`.
+  - `incidents` (1 service): `IncidentsClient` (`search`, `search_raw`,
+    `get_details`).
+  - `objects` (19 services): all shared SCM objects including `FolderSnippet`-only
+    `ApplicationClient`/`ApplicationFiltersClient`, query-extracted `PUT` on
+    `HipObjectClient`, and direct-array/query-delete `QuarantinedDevicesClient`.
+  - `security` (12 services): all 4 rulebase clients (`?position=pre|post` +
+    `POST /{id}:move`) and all 8 security profile clients.
+  - `identity` (6 services): Authentication, Kerberos, LDAP, RADIUS, SAML, and
+    TACACS+ server profile clients.
+  - `network` (30 services): IKE/IPsec VPN (4), zones & protection (2), QoS
+    profiles & movable QoS rules (2), DNS proxy, NAT rules (`?position=pre|post`,
+    delete without position), PBF rules, all 9 interface clients, logical
+    routers, and all 9 BGP/OSPF/route-filter clients.
+- **Deterministic model generator, parity tooling, docs & offline examples:**
+  - Pinned contracts under `contracts/vendor/pan-scm-sdk/0.15.1/` and
+    `contracts/vendor/pan-dev/fdd6556/` with retained licenses and `NOTICE`.
+  - Stdlib-only `tools/generate_scm_models.py` (generating all 10 typed model
+    namespaces with redacted `Debug`, `Optional<T>`/`Patch<T>`, and
+    `Extensions<JsonValue>`) and `tools/verify_pan_scm_sdk_parity.py` asserting
+    93/93 (100%) service + Commit/Jobs parity.
+  - Offline runnable examples `crates/scm-sdk/examples/prisma_access.rs` and
+    `crates/scm-sdk/examples/strata_config.rs`, plus guides `docs/PRISMA_ACCESS.md`
+    and `docs/STRATA.md`.
+
 ## 0.7.0 — IAM `airs_workspace` binding and 4-step Workspace Service provisioning
 
 Fixes IAM scope-to-workspace binding to match the verified live SCM

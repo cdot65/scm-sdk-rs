@@ -15,7 +15,7 @@ Enable the umbrella `strata` feature or individual domain features:
 | `strata-objects` | Shared configuration objects (all 19 services) | `models-strata-objects` |
 | `strata-security` | Security policies & profiles (all 12 services) | `models-strata-security` |
 | `strata-identity` | Identity & authentication profiles (all 6 services) | `models-strata-identity` |
-| `strata-network` | Networking, tunnels, NAT, QoS, DNS, PBF, interfaces & routing (Part 1: 11 services; Part 2 in #34) | `models-strata-network` |
+| `strata-network` | Networking, VPN tunnels, zones, QoS, DNS, NAT, PBF, interfaces & routing (all 30 services) | `models-strata-network` |
 
 ## Client Construction & Authentication
 
@@ -96,11 +96,13 @@ All 6 SCM identity server/authentication profile services are exposed on `Strata
 
 ## Network Plane (`strata::network`)
 
-Part 1 (11 core networking, VPN, zone, QoS, DNS, NAT, and PBF services) is exposed on `StrataClient` under `strata-network` (`folder`/`snippet`/`device` container scope):
+All 30 SCM network configuration services are exposed on `StrataClient` under `strata-network` (`folder`/`snippet`/`device` container scope):
 
 - **VPN & Tunnels:** `ike_crypto_profiles()`, `ike_gateways()`, `ipsec_crypto_profiles()`, `ipsec_tunnels()`.
 - **Zones, QoS, DNS & PBF:** `security_zones()`, `zone_protection_profiles()`, `qos_profiles()`, `qos_rules()` (supports `move_rule` via `POST /{id}:move`), `dns_proxies()`, `pbf_rules()`.
 - **NAT Rules:** `nat_rules()` (`?position=pre|post` on create/update/list/fetch; `DELETE /{id}` without a position query parameter).
+- **Interfaces:** `aggregate_interfaces()`, `ethernet_interfaces()`, `layer2_subinterfaces()`, `layer3_subinterfaces()`, `loopback_interfaces()`, `tunnel_interfaces()`, `vlan_interfaces()`, `dhcp_interfaces()`, `interface_management_profiles()`.
+- **Logical Routers & Routing Profiles:** `logical_routers()`, `bgp_address_family_profiles()`, `bgp_auth_profiles()`, `bgp_filtering_profiles()`, `bgp_redistribution_profiles()`, `bgp_route_maps()`, `bgp_route_map_redistributions()`, `ospf_auth_profiles()`, `route_access_lists()`, `route_prefix_lists()`.
 
 ## Incidents Plane (`strata::incidents`)
 
@@ -114,4 +116,5 @@ Part 1 (11 core networking, VPN, zone, QoS, DNS, NAT, and PBF services) is expos
 - All generated models preserve unknown response fields (`Extensions<JsonValue>`), distinguish omitted vs. `null` vs. value (`Optional<T>` / `Patch<T>`), and redact ordinary `Debug` output.
 - Mutations (`POST`, `PUT`, `DELETE`) are never replayed automatically on ambiguous failures (`RemoteOutcome::Unknown`).
 - Validation errors fail locally before authentication or transport dispatch (`ErrorKind::Validation`, `RemoteOutcome::NotSent`).
-- **Evidence note:** Verified with offline synthetic HTTP contract tests (`crates/scm-sdk/tests/strata_foundation_contracts.rs`, `crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs`) against pinned `pan-scm-sdk 0.15.1` and `pan.dev` specs. Live tenant verification has not been executed for Strata endpoints.
+- **Offline example & parity check:** See [`crates/scm-sdk/examples/strata_config.rs`](../crates/scm-sdk/examples/strata_config.rs) (`cargo run --example strata_config --no-default-features --features strata`) and `python3 tools/verify_pan_scm_sdk_parity.py` (verifies 93/93 `pan-scm-sdk 0.15.1` services + Commit/Jobs).
+- **Evidence note:** Verified with offline synthetic HTTP contract tests (`strata_foundation_contracts.rs`, `strata_setup_ops_incidents_contracts.rs`, `strata_objects_contracts.rs`, `strata_security_identity_contracts.rs`, `strata_network_core_contracts.rs`, `strata_network_routing_interfaces_contracts.rs`) against pinned `pan-scm-sdk 0.15.1` and `pan.dev` specs. Live tenant verification has not been executed for Strata endpoints.

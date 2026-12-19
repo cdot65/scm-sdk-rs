@@ -417,6 +417,10 @@ async fn bandwidth_allocations_bgp_routing_service_connections_dns_and_locations
     );
     assert_eq!(reqs[6].method(), &Method::PUT);
     assert_eq!(reqs[6].url().path(), "/config/deployment/v1/bgp-routing");
+    assert_eq!(
+        reqs[7].url().path(),
+        "/config/deployment/v1/service-connections"
+    );
     assert!(
         reqs[7]
             .url()
@@ -424,6 +428,11 @@ async fn bandwidth_allocations_bgp_routing_service_connections_dns_and_locations
             .unwrap()
             .contains("folder=Service+Connections")
     );
+    assert_eq!(
+        reqs[12].url().path(),
+        "/config/deployment/v1/internal-dns-servers"
+    );
+    assert_eq!(reqs[17].url().path(), "/config/deployment/v1/locations");
 }
 
 #[tokio::test]

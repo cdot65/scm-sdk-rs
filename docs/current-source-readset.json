@@ -56,7 +56,9 @@
         "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md",
         "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
         "contracts/vendor/panw-ai-gateway/22c32c3/source.json",
+        "crates/scm-sdk/examples/prisma_access.rs",
         "crates/scm-sdk/examples/spec_adoption.rs",
+        "crates/scm-sdk/examples/strata_config.rs",
         "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
         "crates/scm-sdk/src/airs/gateway/official_contract.json",
         "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
@@ -244,6 +246,7 @@
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "crates/scm-sdk/tests/strata_network_core_contracts.rs",
+        "crates/scm-sdk/tests/strata_network_routing_interfaces_contracts.rs",
         "crates/scm-sdk/tests/strata_objects_contracts.rs",
         "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
         "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
@@ -352,7 +355,9 @@
     },
     "rust_readset": {
       "added": [
+        "crates/scm-sdk/examples/prisma_access.rs",
         "crates/scm-sdk/examples/spec_adoption.rs",
+        "crates/scm-sdk/examples/strata_config.rs",
         "crates/scm-sdk/src/airs/gateway/egress_allowlist.rs",
         "crates/scm-sdk/src/airs/gateway/official_contract.json",
         "crates/scm-sdk/src/airs/gateway/runtime_messages.rs",
@@ -540,6 +545,7 @@
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "crates/scm-sdk/tests/strata_network_core_contracts.rs",
+        "crates/scm-sdk/tests/strata_network_routing_interfaces_contracts.rs",
         "crates/scm-sdk/tests/strata_objects_contracts.rs",
         "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
         "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs"
@@ -916,6 +922,7 @@
       "crates/scm-sdk/examples/mcp_tags_live_uncertain_report.json",
       "crates/scm-sdk/examples/model_and_red_team.rs",
       "crates/scm-sdk/examples/pagination.rs",
+      "crates/scm-sdk/examples/prisma_access.rs",
       "crates/scm-sdk/examples/realtime.rs",
       "crates/scm-sdk/examples/red_team_dataplane.rs",
       "crates/scm-sdk/examples/red_team_management.rs",
@@ -923,6 +930,7 @@
       "crates/scm-sdk/examples/response_defaults.rs",
       "crates/scm-sdk/examples/scan.rs",
       "crates/scm-sdk/examples/spec_adoption.rs",
+      "crates/scm-sdk/examples/strata_config.rs",
       "crates/scm-sdk/src/airs/agentguard/client.rs",
       "crates/scm-sdk/src/airs/agentguard/mod.rs",
       "crates/scm-sdk/src/airs/gateway/access_policies.rs",
@@ -1262,6 +1270,7 @@
       "crates/scm-sdk/tests/schema_contracts.rs",
       "crates/scm-sdk/tests/strata_foundation_contracts.rs",
       "crates/scm-sdk/tests/strata_network_core_contracts.rs",
+      "crates/scm-sdk/tests/strata_network_routing_interfaces_contracts.rs",
       "crates/scm-sdk/tests/strata_objects_contracts.rs",
       "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
       "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
@@ -2399,7 +2408,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "49028449d6cb861fda5aef44f0e2d31cf0aba814250c222afdada5472eb6d3b3"
+      "sha256": "f9854c66a4f88667b79884711309977cb328e6f36a91cf91520dd477bf76a951"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -2450,6 +2459,10 @@
       "sha256": "07e3ced20af67ff1695f49d288d1c5a1b5e996a6274d78cfa0b1540611fa317f"
     },
     {
+      "path": "crates/scm-sdk/examples/prisma_access.rs",
+      "sha256": "a4d543df71abaf8fe7e2f387c3b97b187f44272dbe204ee9eaecf6bc5b4d30ac"
+    },
+    {
       "path": "crates/scm-sdk/examples/realtime.rs",
       "sha256": "bc00326b3852ea40653a4cae45030c4be024739d7a85011b53816c441d8a79fb"
     },
@@ -2476,6 +2489,10 @@
     {
       "path": "crates/scm-sdk/examples/spec_adoption.rs",
       "sha256": "86392ed1845ffba3c16b160ca1c36b97d21cd72f213f29d2b47c1c8b7f6c22a6"
+    },
+    {
+      "path": "crates/scm-sdk/examples/strata_config.rs",
+      "sha256": "ef66101df5747923a23413745eb8a50ec95bf3043965417ad523f6bfcd03ab23"
     },
     {
       "path": "crates/scm-sdk/src/airs/agentguard/client.rs",
@@ -3539,7 +3556,7 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "de23d64c282ca1788e3a697e26eddd09a90f36f6734cf0cfe53f69dfbaba49e3"
+      "sha256": "c3588cded00db98d2e085871b62da07de95b844684589c429fb34807a48d303c"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -3595,11 +3612,11 @@
     },
     {
       "path": "crates/scm-sdk/src/strata/mod.rs",
-      "sha256": "81500d00c579528e0469fc9a2d336ef6d211925ee002ed9a3c440a00ee687426"
+      "sha256": "8d123e7f404105ff97f6d0896312700be2686d81fc04a9b33e54f570e2d8d2e4"
     },
     {
       "path": "crates/scm-sdk/src/strata/network.rs",
-      "sha256": "4e9bc5ce9daea0acc9c13e974c14dffb633fb3e8c98fb50e2d564d3f4513f406"
+      "sha256": "7c76c4c538d9eb2d198c4fd652b832b25fa9554737c640444235f180ba48c784"
     },
     {
       "path": "crates/scm-sdk/src/strata/objects.rs",
@@ -3771,7 +3788,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
-      "sha256": "3e66aabcdd209a2254ca0d55fb23fc11d648e5f7625bc311aed371c48b21a6f3"
+      "sha256": "c7da971e858566aa865aebc81d5b7dada63e431a6422fe38d4b2a962684f2b40"
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
@@ -3779,7 +3796,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
-      "sha256": "5ab6ab74f0676ac69ccc153a069126922120efeca0c7cb53c2e42e7bc505a91a"
+      "sha256": "eb1a214c139bec141cbfa888912ddf1724ea60fac5211b9df46e653cc73942a2"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
@@ -3834,8 +3851,12 @@
       "sha256": "5d9e99e4bd54e50699061d237070bb0098d5a703177302da887e64f0430165d2"
     },
     {
+      "path": "crates/scm-sdk/tests/strata_network_routing_interfaces_contracts.rs",
+      "sha256": "8d5e97ddffc39cc55b78f0fbaba962cb9797b04321807bedea1c3baed4a808a9"
+    },
+    {
       "path": "crates/scm-sdk/tests/strata_objects_contracts.rs",
-      "sha256": "5dda0640302ee08da66bc8f04258b06bb525ba4f975001fca8caf1f656dd594c"
+      "sha256": "37eda9c4d6ab6976cd36500d77feda296aa0e3557113f5c9b7fff10075e0b2c2"
     },
     {
       "path": "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
@@ -3895,7 +3916,7 @@
     },
     {
       "path": "scripts/check-rust.py",
-      "sha256": "4bef2112596db5f43230c0ea01369abec57b04bfbd73040218cfc235198dd781"
+      "sha256": "761391a26db6a140c76b231912c257c4e7b404e828b751681d06238ee2eea667"
     },
     {
       "path": "scripts/check-tracing-stress.py",
@@ -4347,7 +4368,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 191,
+    "added_rust_inputs": 194,
     "changed_rust_inputs": 70,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -4369,7 +4390,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "49028449d6cb861fda5aef44f0e2d31cf0aba814250c222afdada5472eb6d3b3"
+      "sha256": "f9854c66a4f88667b79884711309977cb328e6f36a91cf91520dd477bf76a951"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -4420,6 +4441,10 @@
       "sha256": "07e3ced20af67ff1695f49d288d1c5a1b5e996a6274d78cfa0b1540611fa317f"
     },
     {
+      "path": "crates/scm-sdk/examples/prisma_access.rs",
+      "sha256": "a4d543df71abaf8fe7e2f387c3b97b187f44272dbe204ee9eaecf6bc5b4d30ac"
+    },
+    {
       "path": "crates/scm-sdk/examples/realtime.rs",
       "sha256": "bc00326b3852ea40653a4cae45030c4be024739d7a85011b53816c441d8a79fb"
     },
@@ -4446,6 +4471,10 @@
     {
       "path": "crates/scm-sdk/examples/spec_adoption.rs",
       "sha256": "86392ed1845ffba3c16b160ca1c36b97d21cd72f213f29d2b47c1c8b7f6c22a6"
+    },
+    {
+      "path": "crates/scm-sdk/examples/strata_config.rs",
+      "sha256": "ef66101df5747923a23413745eb8a50ec95bf3043965417ad523f6bfcd03ab23"
     },
     {
       "path": "crates/scm-sdk/src/airs/agentguard/client.rs",
@@ -5509,7 +5538,7 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "de23d64c282ca1788e3a697e26eddd09a90f36f6734cf0cfe53f69dfbaba49e3"
+      "sha256": "c3588cded00db98d2e085871b62da07de95b844684589c429fb34807a48d303c"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -5565,11 +5594,11 @@
     },
     {
       "path": "crates/scm-sdk/src/strata/mod.rs",
-      "sha256": "81500d00c579528e0469fc9a2d336ef6d211925ee002ed9a3c440a00ee687426"
+      "sha256": "8d123e7f404105ff97f6d0896312700be2686d81fc04a9b33e54f570e2d8d2e4"
     },
     {
       "path": "crates/scm-sdk/src/strata/network.rs",
-      "sha256": "4e9bc5ce9daea0acc9c13e974c14dffb633fb3e8c98fb50e2d564d3f4513f406"
+      "sha256": "7c76c4c538d9eb2d198c4fd652b832b25fa9554737c640444235f180ba48c784"
     },
     {
       "path": "crates/scm-sdk/src/strata/objects.rs",
@@ -5741,7 +5770,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
-      "sha256": "3e66aabcdd209a2254ca0d55fb23fc11d648e5f7625bc311aed371c48b21a6f3"
+      "sha256": "c7da971e858566aa865aebc81d5b7dada63e431a6422fe38d4b2a962684f2b40"
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
@@ -5749,7 +5778,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
-      "sha256": "5ab6ab74f0676ac69ccc153a069126922120efeca0c7cb53c2e42e7bc505a91a"
+      "sha256": "eb1a214c139bec141cbfa888912ddf1724ea60fac5211b9df46e653cc73942a2"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
@@ -5804,8 +5833,12 @@
       "sha256": "5d9e99e4bd54e50699061d237070bb0098d5a703177302da887e64f0430165d2"
     },
     {
+      "path": "crates/scm-sdk/tests/strata_network_routing_interfaces_contracts.rs",
+      "sha256": "8d5e97ddffc39cc55b78f0fbaba962cb9797b04321807bedea1c3baed4a808a9"
+    },
+    {
       "path": "crates/scm-sdk/tests/strata_objects_contracts.rs",
-      "sha256": "5dda0640302ee08da66bc8f04258b06bb525ba4f975001fca8caf1f656dd594c"
+      "sha256": "37eda9c4d6ab6976cd36500d77feda296aa0e3557113f5c9b7fff10075e0b2c2"
     },
     {
       "path": "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
@@ -5829,7 +5862,7 @@
     },
     {
       "path": "scripts/check-rust.py",
-      "sha256": "4bef2112596db5f43230c0ea01369abec57b04bfbd73040218cfc235198dd781"
+      "sha256": "761391a26db6a140c76b231912c257c4e7b404e828b751681d06238ee2eea667"
     },
     {
       "path": "scripts/evidence_common.py",

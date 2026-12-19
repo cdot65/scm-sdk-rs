@@ -21,17 +21,65 @@ pub use crate::scm_config::{
 
 #[cfg(feature = "strata-identity")]
 pub mod identity;
+#[cfg(all(not(feature = "strata-identity"), feature = "models-strata-identity"))]
+pub mod identity {
+    //! Native typed models for Strata Identity services.
+    pub mod models {
+        pub use crate::models::strata_identity::*;
+    }
+}
+
 #[cfg(feature = "strata-incidents")]
 pub mod incidents;
+#[cfg(all(not(feature = "strata-incidents"), feature = "models-strata-incidents"))]
+pub mod incidents {
+    //! Native typed models for Strata Incidents services.
+    pub mod models {
+        pub use crate::models::strata_incidents::*;
+    }
+}
+
 #[cfg(feature = "strata-network")]
 pub mod network;
+#[cfg(all(not(feature = "strata-network"), feature = "models-strata-network"))]
+pub mod network {
+    //! Native typed models for Strata Network services.
+    pub mod models {
+        pub use crate::models::strata_network::*;
+    }
+}
+
 #[cfg(feature = "strata-objects")]
 pub mod objects;
+#[cfg(all(not(feature = "strata-objects"), feature = "models-strata-objects"))]
+pub mod objects {
+    //! Native typed models for Strata Objects services.
+    pub mod models {
+        pub use crate::models::strata_objects::*;
+    }
+}
+
 pub mod operations;
+
 #[cfg(feature = "strata-security")]
 pub mod security;
+#[cfg(all(not(feature = "strata-security"), feature = "models-strata-security"))]
+pub mod security {
+    //! Native typed models for Strata Security services.
+    pub mod models {
+        pub use crate::models::strata_security::*;
+    }
+}
+
 #[cfg(feature = "strata-setup")]
 pub mod setup;
+#[cfg(all(not(feature = "strata-setup"), feature = "models-strata-setup"))]
+pub mod setup {
+    //! Native typed models for Strata Setup services.
+    pub mod models {
+        pub use crate::models::strata_setup::*;
+    }
+}
 
 #[cfg(any(
     feature = "strata-operations",
@@ -547,5 +595,119 @@ impl StrataClient {
     #[cfg(feature = "strata-network")]
     pub fn pbf_rules(&self) -> network::PbfRuleClient {
         network::PbfRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Aggregate Interfaces (`/config/network/v1/aggregate-interfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn aggregate_interfaces(&self) -> network::AggregateInterfaceClient {
+        network::AggregateInterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Ethernet Interfaces (`/config/network/v1/ethernet-interfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn ethernet_interfaces(&self) -> network::EthernetInterfaceClient {
+        network::EthernetInterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Layer 2 Subinterfaces (`/config/network/v1/layer2-subinterfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn layer2_subinterfaces(&self) -> network::Layer2SubinterfaceClient {
+        network::Layer2SubinterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Layer 3 Subinterfaces (`/config/network/v1/layer3-subinterfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn layer3_subinterfaces(&self) -> network::Layer3SubinterfaceClient {
+        network::Layer3SubinterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Loopback Interfaces (`/config/network/v1/loopback-interfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn loopback_interfaces(&self) -> network::LoopbackInterfaceClient {
+        network::LoopbackInterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Tunnel Interfaces (`/config/network/v1/tunnel-interfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn tunnel_interfaces(&self) -> network::TunnelInterfaceClient {
+        network::TunnelInterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata VLAN Interfaces (`/config/network/v1/vlan-interfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn vlan_interfaces(&self) -> network::VlanInterfaceClient {
+        network::VlanInterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata DHCP Interfaces (`/config/network/v1/dhcp-interfaces`).
+    #[cfg(feature = "strata-network")]
+    pub fn dhcp_interfaces(&self) -> network::DhcpInterfaceClient {
+        network::DhcpInterfaceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Interface Management Profiles (`/config/network/v1/interface-management-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn interface_management_profiles(&self) -> network::InterfaceManagementProfileClient {
+        network::InterfaceManagementProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Logical Routers (`/config/network/v1/logical-routers`).
+    #[cfg(feature = "strata-network")]
+    pub fn logical_routers(&self) -> network::LogicalRouterClient {
+        network::LogicalRouterClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata BGP Address Family Profiles (`/config/network/v1/bgp-address-family-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn bgp_address_family_profiles(&self) -> network::BgpAddressFamilyProfileClient {
+        network::BgpAddressFamilyProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata BGP Authentication Profiles (`/config/network/v1/bgp-auth-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn bgp_auth_profiles(&self) -> network::BgpAuthProfileClient {
+        network::BgpAuthProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata BGP Filtering Profiles (`/config/network/v1/bgp-filtering-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn bgp_filtering_profiles(&self) -> network::BgpFilteringProfileClient {
+        network::BgpFilteringProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata BGP Redistribution Profiles (`/config/network/v1/bgp-redistribution-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn bgp_redistribution_profiles(&self) -> network::BgpRedistributionProfileClient {
+        network::BgpRedistributionProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata BGP Route Maps (`/config/network/v1/bgp-route-maps`).
+    #[cfg(feature = "strata-network")]
+    pub fn bgp_route_maps(&self) -> network::BgpRouteMapClient {
+        network::BgpRouteMapClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata BGP Route Map Redistributions (`/config/network/v1/bgp-route-map-redistributions`).
+    #[cfg(feature = "strata-network")]
+    pub fn bgp_route_map_redistributions(&self) -> network::BgpRouteMapRedistributionClient {
+        network::BgpRouteMapRedistributionClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata OSPF Authentication Profiles (`/config/network/v1/ospf-auth-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn ospf_auth_profiles(&self) -> network::OspfAuthProfileClient {
+        network::OspfAuthProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Route Access Lists (`/config/network/v1/route-access-lists`).
+    #[cfg(feature = "strata-network")]
+    pub fn route_access_lists(&self) -> network::RouteAccessListClient {
+        network::RouteAccessListClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Route Prefix Lists (`/config/network/v1/route-prefix-lists`).
+    #[cfg(feature = "strata-network")]
+    pub fn route_prefix_lists(&self) -> network::RoutePrefixListClient {
+        network::RoutePrefixListClient::from_validated(self.client.clone())
     }
 }

@@ -7,10 +7,42 @@
 
 #[cfg(feature = "prisma-access-deployment")]
 pub mod deployment;
+#[cfg(all(
+    not(feature = "prisma-access-deployment"),
+    feature = "models-prisma-access-deployment"
+))]
+pub mod deployment {
+    //! Native typed models for Prisma Access Deployment services.
+    pub mod models {
+        pub use crate::models::prisma_access_deployment::*;
+    }
+}
+
 #[cfg(feature = "prisma-access-insights")]
 pub mod insights;
+#[cfg(all(
+    not(feature = "prisma-access-insights"),
+    feature = "models-prisma-access-insights"
+))]
+pub mod insights {
+    //! Native typed models for Prisma Access Insights services.
+    pub mod models {
+        pub use crate::models::prisma_access_insights::*;
+    }
+}
+
 #[cfg(feature = "prisma-access-mobile-agent")]
 pub mod mobile_agent;
+#[cfg(all(
+    not(feature = "prisma-access-mobile-agent"),
+    feature = "models-prisma-access-mobile-agent"
+))]
+pub mod mobile_agent {
+    //! Native typed models for Prisma Access Mobile Agent services.
+    pub mod models {
+        pub use crate::models::prisma_access_mobile_agent::*;
+    }
+}
 
 #[cfg(any(
     feature = "prisma-access-deployment",
