@@ -2,8 +2,16 @@
 title: Stability and Compatibility
 ---
 
-The current Rust crate version is [**0.8.0**](https://crates.io/crates/scm-sdk/0.8.0).
-It adds top-level [`scm_sdk::prisma_access`](/products/sase) (18 services across
+The current Rust crate version is [**0.9.0**](https://crates.io/crates/scm-sdk/0.9.0).
+It completes shared SCM [`shared::iam`](/shared/iam) (`IamClient`, service
+accounts with secret rotation, users, roles, custom roles, permissions,
+permission sets, and OAuth `userinfo`), adds
+[`shared::tenancy` and `shared::subscription`](/shared/tenancy-subscription),
+extends [`scm_sdk::prisma_access`](/products/sase) with ZTNA Connector v2.0
+(37 ops) and ADEM Telemetry v2 (13 ops), and adds top-level
+[`scm_sdk::prisma_browser`](/products/browser) covering 100% (79 paths / 126
+operations) of the Prisma Access Browser Management Console API (`/seb-api/v1/*`).
+0.8.0 added top-level [`scm_sdk::prisma_access`](/products/sase) (18 services across
 Deployment, Mobile Agent, and Insights) and [`scm_sdk::strata`](/products/ngfw)
 (75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity,
 Network, and Incidents) at 100% 1:1 service parity (93/93 services + Commit/Jobs)
@@ -22,14 +30,16 @@ management resource clients and `ExceptionPatternsClient`, 0.4.0 split the
 generated models by product family ([model features](/getting-started/installation#model-features)),
 0.3.0 adopted the December 2026 vendor specifications, and 0.2.6 added
 validation diagnostics; see the [release notes](/about/release-notes). The
-[0.8.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/registry.json)
+[0.9.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/registry.json)
 records the verified archive and source identity. Publication remains separate
 from formal live acceptance receipts; the operations added in 0.3.0 and 0.5.0
 have not been run against a live tenant, while 0.6.0/0.7.0 IAM and Workspace
-Service workflows and 0.8.0 Strata/Prisma Access read-only and disposable
-no-commit CRUD smoke probes passed interactive developer live checks recorded
-separately in the
-[0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md)
+Service workflows, 0.8.0 Strata/Prisma Access read-only and disposable
+no-commit CRUD smoke probes, and 0.9.0 IAM/Tenancy/Subscription/ZTNA and Prisma
+Access Browser read-only probes passed interactive developer live checks
+recorded separately in the
+[0.9.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/README.md),
+[0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md),
 and
 [0.7.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/README.md).
 The [access-policy family](/airs/access-policies) remains experimental/live-unverified;

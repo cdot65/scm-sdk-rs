@@ -4,7 +4,7 @@ import airsTheme from './src/css/prism-airs';
 
 const config: Config = {
   title: 'SCM SDK for Rust',
-  tagline: 'Native async Rust SDK for Strata Cloud Manager — Prisma AIRS, Prisma Access, and Strata Config & Operations',
+  tagline: 'Native async Rust SDK for Strata Cloud Manager — Prisma AIRS, Prisma Access, Prisma Access Browser, and Strata Config & Operations',
   favicon: 'img/brand-logo.png',
 
   future: {

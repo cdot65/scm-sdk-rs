@@ -9,6 +9,51 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.9.0 — Complete SCM IAM, Tenancy & Subscription, Prisma Access ZTNA/ADEM, and Prisma Access Browser
+
+[Published crate](https://crates.io/crates/scm-sdk/0.9.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/registry.json)
+
+- **Prisma Access Browser (`scm_sdk::prisma_browser`, feature `prisma-browser`):**
+  adds `PrismaBrowserClient` (and `PrismaAccessClient::browser()` /
+  `browser_at(ep)` with explicit SASE opt-in) covering **100% (79 paths / 126
+  operations)** of Palo Alto Networks' pinned `pan.dev` (`fdd6556`)
+  `PrismaAccess-Browser-Management-latest.yaml` Management Console API
+  (`/seb-api/v1/*`) across 13 subclients: Users, User Groups, Devices, Device
+  Groups, Applications, Application Groups, Application Tags, multipart
+  `BinaryFile` Assets, all 4 Policy planes (48 ops), User Requests, Evidences,
+  Integrations, and Configuration Management (including `text/plain`
+  `export_to_terraform`). Automatically attaches all 6 required
+  `x-prisma-browser-preview` headers. See
+  [Prisma Access Browser](/products/browser).
+- **Complete Shared SCM IAM (`scm_sdk::shared::iam`, feature `iam`):** adds
+  unified `IamClient` facade (and `AIGatewayClient::iam()`),
+  `IamServiceAccountsClient` (CRUD + secret rotation returning `Secret`),
+  `IamUsersClient`, `IamRolesClient`, `IamCustomRolesClient`,
+  `IamPermissionsClient`, `IamPermissionSetsClient`, `OAuthUserInfoClient`
+  (`GET /oauth2/userinfo`), typed `IamAccessPolicy::inherited_from`,
+  `custom_role_id`, `assign_scope_for_tenant`, and Bearer + OAuth compatibility.
+  See [Identity and Access](/shared/iam).
+- **Shared SCM Tenancy & Subscription (`shared::tenancy`, `shared::subscription`):**
+  adds `TenantServiceGroupsClient` (feature `tenancy`: TSG CRUD, hierarchy,
+  ancestors, children) and `InstancesClient` / `LicensesClient` (feature
+  `subscription`: instance onboarding/lifecycle and license inventory). See
+  [Tenancy & Subscription](/shared/tenancy-subscription).
+- **Prisma Access ZTNA Connector v2.0 & ADEM Telemetry v2 (`prisma_access::ztna`, `prisma_access::adem`):**
+  adds `ZtnaClient` (37 ops, feature `prisma-access-ztna`) and `AdemClient`
+  (13 ops, feature `prisma-access-adem`) with explicit SASE opt-in on
+  `PrismaAccessClient` (`ztna()` / `ztna_at()`, `adem()` / `adem_at()`). See
+  [Prisma Access (SASE)](/products/sase).
+- **Qualification:** checked natively on Linux x86-64 (Rust 1.99.0 and 1.89.0
+  clean package checks across 330 files + 16-context dual-toolchain matrix +
+  8-context `all`/`models` matrix) and compile-checked across ARM64 Linux,
+  macOS ARM64, and Windows MSVC (including `iam`, `tenancy`, `subscription`,
+  `prisma-access`, `prisma-browser`, and `strata`), plus ad-hoc live read-only
+  developer verification (19/19 IAM/Tenancy/Subscription/ZTNA probes and 23/23
+  Prisma Browser `/seb-api/v1/*` probes including `export_to_terraform`); see
+  [platform support](/developer/platforms).
+
 ## 0.8.0 — Prisma Access and Strata Cloud Manager parity (`pan-scm-sdk 0.15.1`)
 
 [Published crate](https://crates.io/crates/scm-sdk/0.8.0) ·

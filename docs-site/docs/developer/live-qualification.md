@@ -25,7 +25,12 @@ and 0.8.0 Strata Cloud Manager and Prisma Access read-only domain sweeps (~80
 endpoints) plus disposable no-commit CRUD lifecycles (`Tag`, `Address`,
 `IkeCryptoProfile`, `SecurityRule` with `:move`, and `NatRule`, 31/31 operations
 with `404` cleanup verification; see the
-[0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md)).
+[0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md)),
+and 0.9.0 read-only Rust SDK verification across extended `shared::iam`,
+`shared::tenancy`, `shared::subscription`, `prisma_access::ztna` (19/19 probes),
+and `prisma_browser` `/seb-api/v1/*` (23/23 probes including automatic preview
+headers, all 4 policy plane overviews, and `export_to_terraform` HCL output; see
+the [0.9.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/README.md)).
 The receipts below describe the 0.2.5 runtime.
 
 
