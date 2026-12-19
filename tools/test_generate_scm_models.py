@@ -135,6 +135,7 @@ class CodeGenerationTests(unittest.TestCase):
         self.assertIn("if !self.self_.is_unset()", code)
         # Builder & redacted Debug
         self.assertIn("pub struct SampleItemBuilder", code)
+        self.assertIn("<SampleItemBuilder as Default>::default()", code)
         self.assertIn('f.write_str("SampleItem([REDACTED])")', code)
         self.assertIn('f.write_str("SampleItemBuilder([REDACTED])")', code)
         # Enum invariants
@@ -207,6 +208,45 @@ class CodeGenerationTests(unittest.TestCase):
             first.write_text(first.read_text(encoding="utf-8") + "\n// drift\n", encoding="utf-8")
             drifted = gsm.check_domains(["deployment", "insights"], output_root=out_dir)
             self.assertEqual(drifted, [first])
+
+    def test_empty_marker_struct_and_default_field_builder_compile_cleanly(self):
+        module_spec = {
+            "python_module": "scm.models.test.edge",
+            "enums": {},
+            "models": {
+                "EmptyMarker": {
+                    "bases": [],
+                    "doc": "",
+                    "schema": {"type": "object", "properties": {}},
+                },
+                "HasDefaultField": {
+                    "bases": [],
+                    "doc": "",
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "default": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": None},
+                        },
+                    },
+                },
+            },
+        }
+        code = gsm.render_resource_module("test", "edge", module_spec)
+        # Empty marker skips unused KNOWN array
+        self.assertIn("pub struct EmptyMarker {", code)
+        self.assertIn("<HasDefaultFieldBuilder as Default>::default()", code)
+        self.assertIn("pub fn default(mut self, value: Patch<String>) -> Self {", code)
+
+    def test_cli_check_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc = gsm.main(["--domain", "insights", "--output", tmp, "--no-rustfmt"])
+            self.assertEqual(rc, 0)
+            rc_clean = gsm.main(["--domain", "insights", "--output", tmp, "--no-rustfmt", "--check"])
+            self.assertEqual(rc_clean, 0)
+            target = next(pathlib.Path(tmp).rglob("*.rs"))
+            target.write_text(target.read_text(encoding="utf-8") + "// tampered\n", encoding="utf-8")
+            rc_drift = gsm.main(["--domain", "insights", "--output", tmp, "--no-rustfmt", "--check"])
+            self.assertEqual(rc_drift, 1)
 
     def test_all_ten_domains_render_without_error_or_duplicate_type_names(self):
         with tempfile.TemporaryDirectory() as tmp:
