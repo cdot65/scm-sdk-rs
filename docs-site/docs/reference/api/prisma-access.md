@@ -1,0 +1,45 @@
+---
+title: Prisma Access (SASE)
+sidebar_position: 8
+slug: /reference/api/prisma-access
+---
+
+# Prisma Access (SASE)
+
+**Module:** `scm_sdk::prisma_access` · **Features:** `prisma-access` (or plane features `prisma-access-deployment`, `prisma-access-mobile-agent`, `prisma-access-insights`)
+
+`PrismaAccessClient::new(client)` wraps a configured SCM client authenticated
+via either OAuth2 client-credentials (`AuthContext` against
+`DEFAULT_STRATA_TOKEN_ENDPOINT`) or a caller-managed bearer token
+(`ClientBuilder::bearer_token`).
+
+| Plane | Feature | Accessors on `PrismaAccessClient` |
+| --- | --- | --- |
+| `deployment` (6 services) | `prisma-access-deployment` | `remote_networks()?` / `remote_networks_at(ep)?`, `service_connections()`, `bandwidth_allocations()`, `bgp_routing()`, `internal_dns_servers()`, `network_locations()` |
+| `mobile_agent` (11 services) | `prisma-access-mobile-agent` | `agent_profiles()`, `agent_versions()`, `auth_settings()`, `forwarding_profiles()`, `forwarding_profile_destinations()`, `forwarding_profile_regional_and_custom_proxies()`, `forwarding_profile_source_applications()`, `forwarding_profile_user_locations()`, `global_settings()`, `infrastructure_settings()`, `tunnel_profiles()` |
+| `insights` (1 service) | `prisma-access-insights` | `alerts()` (`list`, `get`, `get_statistics`, `get_timeline`, `query`, `query_resource`) |
+
+## Explicit SASE host opt-in
+
+Most Prisma Access configuration routes use `DEFAULT_STRATA_ENDPOINT`
+(`https://api.strata.paloaltonetworks.com`), whereas Remote Networks
+(`/sse/config/v1/remote-networks`) targets `DEFAULT_SASE_ENDPOINT`
+(`https://api.sase.paloaltonetworks.com`). Callers opt into the SASE origin
+explicitly via `.with_sase_endpoint(endpoint)` or `.with_sase_client(client)`
+with an admitting `DestinationPolicy`; calling `remote_networks()` without SASE
+opt-in returns a local validation error before any request is sent.
+
+Use `.with_region(...)` and `.with_tenant_id(...)` on `PrismaAccessClient` to
+set `X-PANW-Region` and `prisma-tenant` headers for Insights queries. See the
+[Prisma Access product guide](/products/sase) for full setup and usage examples.
+
+## Models and signatures
+
+When only model features (`models`, `models-prisma-access`, or
+`models-prisma-access-<plane>`) are enabled without client features, typed
+models remain available under `scm_sdk::prisma_access::<plane>::models`.
+
+See the [Prisma Access module](https://docs.rs/scm-sdk/0.8.0/scm_sdk/prisma_access/index.html).
+Hosted 0.8.0 rustdoc is built with default features; generate `--all-features`
+(or `--features prisma-access`) documentation locally using the
+[API reference instructions](./index.md).

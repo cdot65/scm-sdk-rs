@@ -5,10 +5,17 @@ slug: /overview
 
 # One SDK for Strata Cloud Manager
 
-`scm-sdk` is a community-maintained, native async Rust SDK for Strata Cloud Manager. **Prisma AIRS is the first implemented product family**, alongside shared DLP and IAM clients. NGFW and SASE are planned product areas; this release does not provide those clients.
+`scm-sdk` is a community-maintained, native async Rust SDK for Strata Cloud Manager covering **Prisma AIRS**, **Prisma Access (SASE)**, **Strata Cloud Manager configuration & operations (NGFW + SASE)**, and shared **DLP** and **IAM** services.
 
-The current published release is **0.7.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
+The current published release is **0.8.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
 
+**0.8.0** adds top-level [`scm_sdk::prisma_access`](/products/sase) (18 services
+across Deployment, Mobile Agent, and Insights) and [`scm_sdk::strata`](/products/ngfw)
+(75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity,
+Network, and Incidents) achieving 100% 1:1 service parity (93/93 services) with
+pinned `pan-scm-sdk 0.15.1`, plus bearer-token authentication
+(`ClientBuilder::bearer_token`), live wire-compatibility fixes, and offline
+examples.
 **0.7.0** fixes [`IamScopesClient::bind_workspace`](/shared/iam) to match live
 SCM (`resource_type: "airs_workspace"` + workspace UUID, preserving omitted
 `metadata`), adds `IamScopeResourceType`, `bind_resource`, `unbind_workspace`,
@@ -40,15 +47,15 @@ See the [release notes](/about/release-notes) for every change.
 | Area | What is available |
 | --- | --- |
 | [Prisma AIRS](/products/overview) | Runtime Security, security management, Model Security, AI Red Teaming, AI Gateway, and explicitly experimental clients. |
-| [Shared SCM services](/shared/oauth) | OAuth, [DLP](/shared/dlp), and [IAM](/shared/iam). |
-| [NGFW](/products/ngfw) | Planned; no client surface is advertised for this release. |
-| [SASE](/products/sase) | Planned; no client surface is advertised for this release. |
+| [Prisma Access (SASE)](/products/sase) | Deployment (Remote Networks, Service Connections, Bandwidth Allocations, BGP Routing, Internal DNS, Locations), Mobile Agent (11 services), and Insights (`AlertsClient` + generic `query_resource`). |
+| [Strata Config & NGFW](/products/ngfw) | Operations (Commit/Jobs, Local Config, Device Operations), Setup (5), Objects (19), Security (12), Identity (6), Network (30), and Incidents (1). |
+| [Shared SCM services](/shared/oauth) | OAuth / Bearer auth, [DLP](/shared/dlp), and [IAM](/shared/iam). |
 
 ## Build with Rust
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.7.0" }
+scm = { package = "scm-sdk", version = "=0.8.0" }
 ```
 
 Start with [installation](/getting-started/installation) and the [quick start](/getting-started/quick-start). Select optional product features as needed. Use the [API reference](/reference/api/) for client families and Rust API documentation.

@@ -6,6 +6,17 @@ The SDK's minimum Rust release is **1.89**. Current qualification also uses
 **1.99.0**. Toolchain selection is explicit; scripts do not change the installed
 default compiler.
 
+## 0.8.0 qualification checks
+
+The 0.8.0 release candidate was verified natively on Linux x86-64 and
+compile-checked across all four targets
+([platform record](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/platforms.json)):
+
+| Target | Host | What ran |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` | Linux x86-64 | Clean package checks on Rust 1.99.0 and 1.89.0 (321 files, including `prisma_access` and `strata_config` offline examples), plus 10 `check-rust-matrix` contexts (`minimal`, `default`, `prisma-access`, `strata`, `models`) on both toolchains |
+| `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-pc-windows-msvc` | Linux x86-64 (cross) | `scripts/check-cross.py` compile-only qualification for minimal and transport-independent product features (including `prisma-access` and `strata`) on Rust 1.99.0 |
+
 ## 0.7.0 qualification checks
 
 The 0.7.0 release candidate was verified natively on Linux x86-64 and
@@ -106,7 +117,7 @@ python3 scripts/check-cross.py --target aarch64-apple-darwin --output .local/che
 
 Omit `--target` to check all four; repeat it to select several. The checker runs
 `cargo check --lib --locked --offline --no-default-features` for minimal and for
-`models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,tracing`.
+`models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,prisma-access,strata,tracing`.
 It verifies the selected dependency trees exclude reqwest, tokio-websockets,
 rustls and AWS-LC. Reports preserve installed targets, actual compiler host,
 feature sets, commands and outcomes. The repository's full native gate separately

@@ -1,39 +1,111 @@
-# SASE
+---
+title: Prisma Access (SASE)
+---
 
-**Planned — no dedicated SASE API client ships in `scm-sdk` 0.7.0.**
+# Prisma Access (`scm_sdk::prisma_access`)
 
-Secure Access Service Edge is a future sibling product family within the SDK's
-Strata Cloud Manager scope. Its APIs will be evaluated independently from the
-existing AIRS clients.
+**Available in `scm-sdk` 0.8.0** — native async Rust clients for Palo Alto Networks
+Prisma Access SASE configuration and Insights telemetry APIs, achieving 100% 1:1
+parity (all 18 Prisma Access services) with pinned PyPI `pan-scm-sdk 0.15.1`
+(Apache-2.0) and cross-checked against pinned `PaloAltoNetworks/pan.dev` OpenAPI
+contracts.
 
-## Hostnames and product support
+## Cargo features
 
-Some implemented AIRS services use an
-`api.sase.paloaltonetworks.com` endpoint. The hostname identifies a service
-destination; it does not mean this crate implements SASE management APIs.
+```toml
+[dependencies]
+scm = { package = "scm-sdk", version = "=0.8.0", default-features = false, features = ["reqwest-transport", "prisma-access"] }
+tokio = { version = "1", features = ["macros", "rt"] }
+```
 
-There is currently no SASE Cargo feature, typed SASE resource module, or
-qualified SASE management workflow. Shared IAM and DLP capabilities remain
-available through their own modules.
+| Feature | Included Planes | Model-Only Feature |
+| --- | --- | --- |
+| `prisma-access` | `deployment`, `mobile_agent`, `insights` (all 18 services) | `models-prisma-access` |
+| `prisma-access-deployment` | `scm::prisma_access::deployment` (6 services) | `models-prisma-access-deployment` |
+| `prisma-access-mobile-agent` | `scm::prisma_access::mobile_agent` (11 services) | `models-prisma-access-mobile-agent` |
+| `prisma-access-insights` | `scm::prisma_access::insights` (`AlertsClient` + generic `query_resource`) | `models-prisma-access-insights` |
 
-## Path to support
+## Authentication & explicit SASE host opt-in
 
-A future SASE implementation needs a pinned API specification, a resource
-inventory, and verified authentication and tenant boundaries. Typed clients,
-pagination and mutation behavior, offline contract fixtures, and service
-qualification would follow that contract review.
+`PrismaAccessClient` accepts either OAuth2 client-credentials (`AuthContext`
+against `DEFAULT_STRATA_TOKEN_ENDPOINT`) or a caller-managed stateless bearer
+token (`ClientBuilder::bearer_token`).
 
-The shared Rust foundation can supply HTTP transport, OAuth, request limits,
-and cancellation. Product-specific endpoints and behavior still require their
-own implementation and review.
+Most Prisma Access configuration routes target `DEFAULT_STRATA_ENDPOINT`
+(`https://api.strata.paloaltonetworks.com`), whereas **Remote Networks**
+(`/sse/config/v1/remote-networks`) targets `DEFAULT_SASE_ENDPOINT`
+(`https://api.sase.paloaltonetworks.com`). To preserve caller
+`DestinationPolicy`, Remote Networks requires explicit `.with_sase_endpoint(...)`
+or `.with_sase_client(...)` opt-in:
 
-SASE will remain a peer of AIRS in the product model. Its public Rust namespace,
-initial resource set, and release schedule are not committed.
+```rust
+use scm::{
+    Client, Endpoint, OriginPolicy, Secret,
+    prisma_access::{
+        Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, ListOptions, PrismaAccessClient,
+    },
+};
+use std::sync::Arc;
 
-## Explore implemented services
+let strata = Endpoint::parse(DEFAULT_STRATA_ENDPOINT)?;
+let sase = Endpoint::parse(DEFAULT_SASE_ENDPOINT)?;
 
-- [Product overview](/products/overview)
-- [AIRS management](/airs/management)
-- [Shared DLP](/shared/dlp)
-- [Shared IAM](/shared/iam)
-- [Current Rust API reference](/reference/api/)
+let client = Client::builder(strata.clone())
+    .bearer_token(Secret::new(token)?)
+    .destination_policy(Arc::new(OriginPolicy::new(vec![strata, sase.clone()])))
+    .build()?;
+
+let pa = PrismaAccessClient::new(client)?
+    .with_sase_endpoint(sase)?
+    .with_region("americas")?
+    .with_tenant_id("1234567890")?;
+
+let remote_networks = pa
+    .remote_networks()?
+    .list(
+        &ListOptions::new().container(Container::folder("Remote Networks")?),
+        None,
+    )
+    .await?;
+```
+
+## Service planes
+
+### Deployment (`prisma_access::deployment` — 6 services)
+
+| Client | Accessor on `PrismaAccessClient` | Route |
+| --- | --- | --- |
+| `RemoteNetworksClient` | `pa.remote_networks()?` / `pa.remote_networks_at(ep)?` | `/sse/config/v1/remote-networks` (SASE host) |
+| `ServiceConnectionsClient` | `pa.service_connections()` | `/config/deployment/v1/service-connections` |
+| `BandwidthAllocationsClient` | `pa.bandwidth_allocations()` | `/config/deployment/v1/bandwidth-allocations` |
+| `BgpRoutingClient` | `pa.bgp_routing()` | `/config/deployment/v1/bgp-routing` |
+| `InternalDnsServersClient` | `pa.internal_dns_servers()` | `/config/deployment/v1/internal-dns-servers` |
+| `NetworkLocationsClient` | `pa.network_locations()` | `/config/deployment/v1/locations` |
+
+### Mobile Agent (`prisma_access::mobile_agent` — 11 services)
+
+Folder-scoped Mobile Agent routes operate under `"Mobile Users"` (`MOBILE_USERS_FOLDER`):
+
+- `pa.agent_profiles()` (`/config/mobile-agent/v1/agent-profiles`)
+- `pa.agent_versions()` (`/config/mobile-agent/v1/agent-versions`)
+- `pa.auth_settings()` (`/config/mobile-agent/v1/authentication-settings`, including `move_rule` via `POST /{name}:move`)
+- `pa.forwarding_profiles()` (`/config/mobile-agent/v1/forwarding-profiles`)
+- `pa.forwarding_profile_destinations()`, `pa.forwarding_profile_regional_and_custom_proxies()`, `pa.forwarding_profile_source_applications()`, `pa.forwarding_profile_user_locations()`
+- `pa.global_settings()` (`/config/mobile-agent/v1/global-settings`, singleton)
+- `pa.infrastructure_settings()` (`/config/mobile-agent/v1/infrastructure-settings`)
+- `pa.tunnel_profiles()` (`/config/mobile-agent/v1/tunnel-profiles`)
+
+### Insights (`prisma_access::insights`)
+
+`pa.alerts()` injects `X-PANW-Region` and `prisma-tenant` headers and provides:
+
+- `list(&AlertListOptions, options)` / `get(alert_id, options)`
+- `get_statistics(&AlertStatisticsOptions, options)` / `get_timeline(&AlertTimelineOptions, options)`
+- `query(&InsightsQueryRequest, options)` and generic `query_resource(resource_path, &InsightsQueryRequest, options)` for any Prisma Access Insights v3.0 query path.
+- `InsightsResponseHeader.query_input` is modeled as `Patch<TypedMap<JsonValue>>` to handle live Insights v3.0 responses that omit `header.queryInput` on unfiltered queries.
+
+## Examples & qualification
+
+- Offline runnable example: [examples/prisma_access.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.8.0/crates/scm-sdk/examples/prisma_access.rs)
+- See [Strata Config & NGFW](/products/ngfw) for the sibling 75-service SCM configuration namespace and [API Reference](/reference/api/prisma-access) for module details.
+- Verified with offline synthetic HTTP contract suites and ad-hoc developer read-only live smoke checks; formal multi-tenant live acceptance remains separate (see [Live Qualification](/developer/live-qualification)).

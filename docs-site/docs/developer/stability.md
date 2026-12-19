@@ -2,11 +2,17 @@
 title: Stability and Compatibility
 ---
 
-The current Rust crate version is [**0.7.0**](https://crates.io/crates/scm-sdk/0.7.0).
-It fixes [`IamScopesClient::bind_workspace`](/shared/iam) to match live SCM
+The current Rust crate version is [**0.8.0**](https://crates.io/crates/scm-sdk/0.8.0).
+It adds top-level [`scm_sdk::prisma_access`](/products/sase) (18 services across
+Deployment, Mobile Agent, and Insights) and [`scm_sdk::strata`](/products/ngfw)
+(75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity,
+Network, and Incidents) at 100% 1:1 service parity (93/93 services + Commit/Jobs)
+with pinned PyPI `pan-scm-sdk 0.15.1`, along with caller-managed bearer-token
+authentication (`ClientBuilder::bearer_token`) and live wire-compatibility fixes.
+0.7.0 fixed [`IamScopesClient::bind_workspace`](/shared/iam) to match live SCM
 (`resource_type: "airs_workspace"` + workspace UUID, preserving omitted
-`metadata`), adds `IamScopeResourceType`, `bind_resource`, `unbind_workspace`,
-and `unbind_resource`, and adds 4-step
+`metadata`), added `IamScopeResourceType`, `bind_resource`, `unbind_workspace`,
+and `unbind_resource`, and added 4-step
 [`WorkspaceServiceClient::provision`](/core/provisioning). 0.6.0 added
 [`shared::iam::IamAccessPoliciesClient`](/shared/iam#iam-access-policies)
 (`/iam/v1/access_policies`), scope and tenant PRN helpers, and
@@ -16,12 +22,15 @@ management resource clients and `ExceptionPatternsClient`, 0.4.0 split the
 generated models by product family ([model features](/getting-started/installation#model-features)),
 0.3.0 adopted the December 2026 vendor specifications, and 0.2.6 added
 validation diagnostics; see the [release notes](/about/release-notes). The
-[0.7.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/registry.json)
+[0.8.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/registry.json)
 records the verified archive and source identity. Publication remains separate
 from formal live acceptance receipts; the operations added in 0.3.0 and 0.5.0
-have not been run against a live tenant, while 0.6.0 and 0.7.0's IAM scope,
-Workspace Service binding, and access-policy workflows passed interactive live
-checks recorded in the
+have not been run against a live tenant, while 0.6.0/0.7.0 IAM and Workspace
+Service workflows and 0.8.0 Strata/Prisma Access read-only and disposable
+no-commit CRUD smoke probes passed interactive developer live checks recorded
+separately in the
+[0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md)
+and
 [0.7.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/README.md).
 The [access-policy family](/airs/access-policies) remains experimental/live-unverified;
 its Portkey key/control-plane contract is separate from SCM OAuth.
