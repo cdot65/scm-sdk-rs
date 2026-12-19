@@ -15,7 +15,7 @@ Enable the umbrella `strata` feature or individual domain features:
 | `strata-objects` | Shared configuration objects (all 19 services) | `models-strata-objects` |
 | `strata-security` | Security policies & profiles (all 12 services) | `models-strata-security` |
 | `strata-identity` | Identity & authentication profiles (all 6 services) | `models-strata-identity` |
-| `strata-network` | Networking, tunnels, NAT, QoS, routing (30 services; Issues #33–#34) | `models-strata-network` |
+| `strata-network` | Networking, tunnels, NAT, QoS, DNS, PBF, interfaces & routing (Part 1: 11 services; Part 2 in #34) | `models-strata-network` |
 
 ## Client Construction & Authentication
 
@@ -93,6 +93,14 @@ All 12 SCM security policy and profile services are exposed on `StrataClient` un
 All 6 SCM identity server/authentication profile services are exposed on `StrataClient` under `strata-identity` (`folder`/`snippet`/`device` CRUD + `list`/`list_all`/`fetch`):
 
 - `authentication_profiles()`, `kerberos_server_profiles()`, `ldap_server_profiles()`, `radius_server_profiles()`, `saml_server_profiles()`, `tacacs_server_profiles()`.
+
+## Network Plane (`strata::network`)
+
+Part 1 (11 core networking, VPN, zone, QoS, DNS, NAT, and PBF services) is exposed on `StrataClient` under `strata-network` (`folder`/`snippet`/`device` container scope):
+
+- **VPN & Tunnels:** `ike_crypto_profiles()`, `ike_gateways()`, `ipsec_crypto_profiles()`, `ipsec_tunnels()`.
+- **Zones, QoS, DNS & PBF:** `security_zones()`, `zone_protection_profiles()`, `qos_profiles()`, `qos_rules()` (supports `move_rule` via `POST /{id}:move`), `dns_proxies()`, `pbf_rules()`.
+- **NAT Rules:** `nat_rules()` (`?position=pre|post` on create/update/list/fetch; `DELETE /{id}` without a position query parameter).
 
 ## Incidents Plane (`strata::incidents`)
 

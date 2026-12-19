@@ -56,6 +56,9 @@ pub mod strata_identity;
 /// Pinned `pan-scm-sdk 0.15.1` Strata incidents model contracts.
 #[cfg(feature = "models-strata-incidents")]
 pub mod strata_incidents;
+/// Pinned `pan-scm-sdk 0.15.1` Strata network model contracts.
+#[cfg(feature = "models-strata-network")]
+pub mod strata_network;
 /// Pinned `pan-scm-sdk 0.15.1` Strata objects model contracts.
 #[cfg(feature = "models-strata-objects")]
 pub mod strata_objects;

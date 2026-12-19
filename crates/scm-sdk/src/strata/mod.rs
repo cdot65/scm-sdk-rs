@@ -23,6 +23,8 @@ pub use crate::scm_config::{
 pub mod identity;
 #[cfg(feature = "strata-incidents")]
 pub mod incidents;
+#[cfg(feature = "strata-network")]
+pub mod network;
 #[cfg(feature = "strata-objects")]
 pub mod objects;
 pub mod operations;
@@ -479,5 +481,71 @@ impl StrataClient {
     #[cfg(feature = "strata-identity")]
     pub fn tacacs_server_profiles(&self) -> identity::TacacsServerProfileClient {
         identity::TacacsServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata IKE Crypto Profiles (`/config/network/v1/ike-crypto-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn ike_crypto_profiles(&self) -> network::IkeCryptoProfileClient {
+        network::IkeCryptoProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata IKE Gateways (`/config/network/v1/ike-gateways`).
+    #[cfg(feature = "strata-network")]
+    pub fn ike_gateways(&self) -> network::IkeGatewayClient {
+        network::IkeGatewayClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata IPsec Crypto Profiles (`/config/network/v1/ipsec-crypto-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn ipsec_crypto_profiles(&self) -> network::IpsecCryptoProfileClient {
+        network::IpsecCryptoProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata IPsec Tunnels (`/config/network/v1/ipsec-tunnels`).
+    #[cfg(feature = "strata-network")]
+    pub fn ipsec_tunnels(&self) -> network::IpsecTunnelClient {
+        network::IpsecTunnelClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Security Zones (`/config/network/v1/zones`).
+    #[cfg(feature = "strata-network")]
+    pub fn security_zones(&self) -> network::SecurityZoneClient {
+        network::SecurityZoneClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Zone Protection Profiles (`/config/network/v1/zone-protection-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn zone_protection_profiles(&self) -> network::ZoneProtectionProfileClient {
+        network::ZoneProtectionProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata QoS Profiles (`/config/network/v1/qos-profiles`).
+    #[cfg(feature = "strata-network")]
+    pub fn qos_profiles(&self) -> network::QosProfileClient {
+        network::QosProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata QoS Policy Rules (`/config/network/v1/qos-policy-rules`).
+    #[cfg(feature = "strata-network")]
+    pub fn qos_rules(&self) -> network::QosRuleClient {
+        network::QosRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata DNS Proxies (`/config/network/v1/dns-proxies`).
+    #[cfg(feature = "strata-network")]
+    pub fn dns_proxies(&self) -> network::DnsProxyClient {
+        network::DnsProxyClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata NAT Rules (`/config/network/v1/nat-rules`).
+    #[cfg(feature = "strata-network")]
+    pub fn nat_rules(&self) -> network::NatRuleClient {
+        network::NatRuleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Policy-Based Forwarding Rules (`/config/network/v1/pbf-rules`).
+    #[cfg(feature = "strata-network")]
+    pub fn pbf_rules(&self) -> network::PbfRuleClient {
+        network::PbfRuleClient::from_validated(self.client.clone())
     }
 }
