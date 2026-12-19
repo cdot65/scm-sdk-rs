@@ -237,6 +237,8 @@
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
         "crates/scm-sdk/src/shared/iam/extended_clients.rs",
         "crates/scm-sdk/src/shared/iam/extended_models.rs",
+        "crates/scm-sdk/src/shared/subscription.rs",
+        "crates/scm-sdk/src/shared/tenancy.rs",
         "crates/scm-sdk/src/strata/identity.rs",
         "crates/scm-sdk/src/strata/incidents.rs",
         "crates/scm-sdk/src/strata/mod.rs",
@@ -266,6 +268,7 @@
         "crates/scm-sdk/tests/strata_objects_contracts.rs",
         "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
         "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
+        "crates/scm-sdk/tests/tenancy_subscription_contracts.rs",
         "tools/extract_pan_scm_sdk.py",
         "tools/generate_scm_models.py",
         "tools/spec-adoption-fixtures.mjs",
@@ -346,6 +349,7 @@
         "crates/scm-sdk/src/models/tests.rs",
         "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/shared/iam/scopes.rs",
+        "crates/scm-sdk/src/shared/mod.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
@@ -368,7 +372,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 432
+      "unchanged": 431
     },
     "rust_readset": {
       "added": [
@@ -540,6 +544,8 @@
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
         "crates/scm-sdk/src/shared/iam/extended_clients.rs",
         "crates/scm-sdk/src/shared/iam/extended_models.rs",
+        "crates/scm-sdk/src/shared/subscription.rs",
+        "crates/scm-sdk/src/shared/tenancy.rs",
         "crates/scm-sdk/src/strata/identity.rs",
         "crates/scm-sdk/src/strata/incidents.rs",
         "crates/scm-sdk/src/strata/mod.rs",
@@ -568,7 +574,8 @@
         "crates/scm-sdk/tests/strata_network_routing_interfaces_contracts.rs",
         "crates/scm-sdk/tests/strata_objects_contracts.rs",
         "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
-        "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs"
+        "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
+        "crates/scm-sdk/tests/tenancy_subscription_contracts.rs"
       ],
       "changed": [
         "Cargo.lock",
@@ -628,6 +635,7 @@
         "crates/scm-sdk/src/models/tests.rs",
         "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/shared/iam/scopes.rs",
+        "crates/scm-sdk/src/shared/mod.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
@@ -643,7 +651,7 @@
         "scripts/check-rust.py"
       ],
       "removed": [],
-      "unchanged": 111
+      "unchanged": 110
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -1243,6 +1251,8 @@
       "crates/scm-sdk/src/shared/iam/mod.rs",
       "crates/scm-sdk/src/shared/iam/scopes.rs",
       "crates/scm-sdk/src/shared/mod.rs",
+      "crates/scm-sdk/src/shared/subscription.rs",
+      "crates/scm-sdk/src/shared/tenancy.rs",
       "crates/scm-sdk/src/strata/identity.rs",
       "crates/scm-sdk/src/strata/incidents.rs",
       "crates/scm-sdk/src/strata/mod.rs",
@@ -1310,6 +1320,7 @@
       "crates/scm-sdk/tests/strata_objects_contracts.rs",
       "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
       "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
+      "crates/scm-sdk/tests/tenancy_subscription_contracts.rs",
       "crates/scm-sdk/tests/typescript035_models.rs"
     ]
   },
@@ -2496,7 +2507,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "745cca613fa9f5ced2b50a1ddcc9d20168dd5586307a54eea76739537d20f485"
+      "sha256": "d83e411b1198aa5e94001f522c6155cf2f1817c9222430fa021aa50c523fca4a"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -2972,7 +2983,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "923d516067f83b862ef5ea868be2e6ca9199e47818b6698ae38fdd67dc6b3470"
+      "sha256": "131a5335803843e9e405b18e369fd001f9ec1366447866b0bc57c6412585f5be"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -3696,7 +3707,15 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/mod.rs",
-      "sha256": "a27544ceccf0e9de7be137055c9ed4b89ec155c484d3a82e4426a58e38099f0f"
+      "sha256": "6248998f3654b5ad18b73428af9c754f4fe4609ac93737b6b8178422aecd232f"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/subscription.rs",
+      "sha256": "3499f9bf8a4285c2e5d15fa648aaec39496c3a3c58719c28c4194f82ebcd0a34"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/tenancy.rs",
+      "sha256": "b1072a9d20ab98947de6f0415e873e1c35bd7bb94898bc863f1f35cb66d4a811"
     },
     {
       "path": "crates/scm-sdk/src/strata/identity.rs",
@@ -3967,6 +3986,10 @@
       "sha256": "9bd5c5252ba16e8e12df6275726cb4dc6906ea024527b1a316885a4d4dea3c1d"
     },
     {
+      "path": "crates/scm-sdk/tests/tenancy_subscription_contracts.rs",
+      "sha256": "79bbd190905f5a40546b65375b47ebe277d68b97711b6f6a567b6c2976198a7e"
+    },
+    {
       "path": "crates/scm-sdk/tests/typescript035_models.rs",
       "sha256": "d39ebcb45898a4483907a0f631b147d883d9ba64ee57b9788ee996c5b01f65ce"
     },
@@ -3980,7 +4003,7 @@
     },
     {
       "path": "scripts/check-cross.py",
-      "sha256": "1c058fe6c5a7bb0fe246bbd734e52f9dac49055375bfb0274d25ad6d6f9af5d1"
+      "sha256": "363cd021e95cd7d6114730943dcfbe5a71c6197921dde2d1153d4ccb327169d5"
     },
     {
       "path": "scripts/check-dependencies.py",
@@ -4468,8 +4491,8 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 197,
-    "changed_rust_inputs": 70,
+    "added_rust_inputs": 200,
+    "changed_rust_inputs": 71,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -4490,7 +4513,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "745cca613fa9f5ced2b50a1ddcc9d20168dd5586307a54eea76739537d20f485"
+      "sha256": "d83e411b1198aa5e94001f522c6155cf2f1817c9222430fa021aa50c523fca4a"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -4966,7 +4989,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "923d516067f83b862ef5ea868be2e6ca9199e47818b6698ae38fdd67dc6b3470"
+      "sha256": "131a5335803843e9e405b18e369fd001f9ec1366447866b0bc57c6412585f5be"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -5690,7 +5713,15 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/mod.rs",
-      "sha256": "a27544ceccf0e9de7be137055c9ed4b89ec155c484d3a82e4426a58e38099f0f"
+      "sha256": "6248998f3654b5ad18b73428af9c754f4fe4609ac93737b6b8178422aecd232f"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/subscription.rs",
+      "sha256": "3499f9bf8a4285c2e5d15fa648aaec39496c3a3c58719c28c4194f82ebcd0a34"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/tenancy.rs",
+      "sha256": "b1072a9d20ab98947de6f0415e873e1c35bd7bb94898bc863f1f35cb66d4a811"
     },
     {
       "path": "crates/scm-sdk/src/strata/identity.rs",
@@ -5959,6 +5990,10 @@
     {
       "path": "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
       "sha256": "9bd5c5252ba16e8e12df6275726cb4dc6906ea024527b1a316885a4d4dea3c1d"
+    },
+    {
+      "path": "crates/scm-sdk/tests/tenancy_subscription_contracts.rs",
+      "sha256": "79bbd190905f5a40546b65375b47ebe277d68b97711b6f6a567b6c2976198a7e"
     },
     {
       "path": "crates/scm-sdk/tests/typescript035_models.rs",

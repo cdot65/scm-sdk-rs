@@ -149,7 +149,7 @@ impl RawRequest {
         );
         Ok(self)
     }
-    pub(crate) fn json<T: Serialize>(self, value: &T, limit: usize) -> Result<Self> {
+    pub(crate) fn json<T: Serialize + ?Sized>(self, value: &T, limit: usize) -> Result<Self> {
         let content_type = self
             .headers
             .get(http::header::CONTENT_TYPE)
@@ -228,6 +228,8 @@ impl BufferedResponse {
     feature = "gateway",
     feature = "dlp",
     feature = "iam",
+    feature = "tenancy",
+    feature = "subscription",
     feature = "model-security",
     feature = "red-team",
     feature = "agentguard",
@@ -256,6 +258,8 @@ pub(crate) enum AuthKind {
     OAuth,
     #[cfg(any(
         feature = "iam",
+        feature = "tenancy",
+        feature = "subscription",
         feature = "prisma-access-deployment",
         feature = "prisma-access-mobile-agent",
         feature = "prisma-access-insights",
@@ -528,6 +532,8 @@ impl Client {
         feature = "gateway",
         feature = "dlp",
         feature = "iam",
+        feature = "tenancy",
+        feature = "subscription",
         feature = "model-security",
         feature = "red-team",
         feature = "agentguard",
@@ -557,6 +563,8 @@ impl Client {
             AuthKind::OAuth => matches!(&self.inner.auth, Authentication::OAuth { .. }),
             #[cfg(any(
                 feature = "iam",
+                feature = "tenancy",
+                feature = "subscription",
                 feature = "prisma-access-deployment",
                 feature = "prisma-access-mobile-agent",
                 feature = "prisma-access-insights",
@@ -1529,7 +1537,7 @@ fn valid_metadata(value: &str) -> bool {
             .all(|v| v.is_ascii_alphanumeric() || matches!(v, b'-' | b'_' | b'.' | b':'))
 }
 
-pub(crate) fn serialize_bounded<T: Serialize>(value: &T, limit: usize) -> Result<Bytes> {
+pub(crate) fn serialize_bounded<T: Serialize + ?Sized>(value: &T, limit: usize) -> Result<Bytes> {
     // Stop recursive model/extension serialization before the native validator
     // receives a JSON value. The hard ceiling matches the validator's maximum.
     struct DepthFormatter<'a> {
