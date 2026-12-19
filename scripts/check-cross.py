@@ -13,7 +13,7 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGETS = ('x86_64-unknown-linux-gnu', 'aarch64-unknown-linux-gnu', 'aarch64-apple-darwin', 'x86_64-pc-windows-msvc')
-FEATURES = 'models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,tracing'
+FEATURES = 'models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,prisma-access,strata,tracing'
 FORBIDDEN = ('reqwest ', 'tokio-websockets ', 'rustls ', 'aws-lc-rs ')
 
 

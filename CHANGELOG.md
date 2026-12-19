@@ -1,14 +1,14 @@
 # Changelog
 
-## [Unreleased]
+## 0.8.0 — Prisma Access and Strata Cloud Manager parity (`pan-scm-sdk 0.15.1`)
 
 Adds top-level `scm_sdk::prisma_access` and `scm_sdk::strata` parent namespaces
 delivering 100% 1:1 service parity (93/93 services + Commit/Jobs) with pinned
 PyPI `pan-scm-sdk 0.15.1` (Apache-2.0), cross-checked against pinned official
 `PaloAltoNetworks/pan.dev` OpenAPI contracts (`contracts/vendor/pan-dev/fdd6556/`).
-Verified via offline synthetic HTTP contract suites and offline examples; no live
-Prisma Access or Strata tenant verification or crates.io publication has been
-performed yet.
+Candidate qualification is recorded in
+[0.8.0 release qualification](docs/releases/0.8.0/README.md); publication to
+crates.io is established only by a verified `docs/releases/0.8.0/registry.json`.
 
 ### Added
 
