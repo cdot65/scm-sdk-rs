@@ -1,9 +1,10 @@
 #![cfg(all(feature = "prisma-access", feature = "strata"))]
 
 use bytes::Bytes;
-use http::{HeaderMap, StatusCode};
+use futures_util::{future::BoxFuture, stream};
+use http::{HeaderMap, HeaderValue, Method, StatusCode};
 use scm_sdk::{
-    Client, Endpoint, ErrorKind, Limits, OriginPolicy, RemoteOutcome, Secret, Session,
+    Client, Endpoint, ErrorKind, Limits, OriginPolicy, RemoteOutcome, Result, Secret, Session,
     auth::{AuthContext, Authentication},
     prisma_access::{
         Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, DEFAULT_STRATA_REGION,
@@ -11,10 +12,9 @@ use scm_sdk::{
         RuleMoveRequest, Rulebase,
     },
     strata::{
-        JobPollOptions, StrataClient,
-        operations::models::candidate_push::CandidatePushRequestModel,
+        JobPollOptions, StrataClient, operations::models::candidate_push::CandidatePushRequestModel,
     },
-    transport::{Transport, TransportFuture, TransportRequest, TransportResponse},
+    transport::{Transport, TransportRequest, TransportResponse},
 };
 use std::{
     collections::VecDeque,
@@ -39,18 +39,30 @@ impl MockTransport {
             ),
         })
     }
-    fn recorded(&self) -> Vec<TransportRequest> {
-        self.requests.lock().unwrap().clone()
+    fn count(&self) -> usize {
+        self.requests.lock().unwrap().len()
     }
 }
 
 impl Transport for MockTransport {
-    fn send(&self, request: TransportRequest) -> TransportFuture<'_> {
-        self.requests.lock().unwrap().push(request);
-        let next = self.responses.lock().unwrap().pop_front();
+    fn send<'a>(&'a self, request: TransportRequest) -> BoxFuture<'a, Result<TransportResponse>> {
         Box::pin(async move {
-            let (status, body) = next.unwrap_or((StatusCode::INTERNAL_SERVER_ERROR, Bytes::new()));
-            Ok(TransportResponse::from_bytes(status, HeaderMap::new(), body))
+            self.requests.lock().unwrap().push(request);
+            let (status, body) = self
+                .responses
+                .lock()
+                .unwrap()
+                .pop_front()
+                .unwrap_or((StatusCode::INTERNAL_SERVER_ERROR, Bytes::new()));
+            let mut headers = HeaderMap::new();
+            if !body.is_empty() {
+                headers.insert("content-type", HeaderValue::from_static("application/json"));
+            }
+            Ok(TransportResponse::new(
+                status,
+                headers,
+                Box::pin(stream::iter([Ok(body)])),
+            ))
         })
     }
 }
@@ -66,10 +78,8 @@ fn bearer_client(
         .into_iter()
         .map(|u| Endpoint::parse(u).unwrap())
         .collect();
-    let limits = Limits {
-        max_retries,
-        ..Limits::default()
-    };
+    let mut limits = Limits::default();
+    limits.max_retries = max_retries;
     Client::builder(primary)
         .bearer_token(Secret::new("synthetic-bearer-token-12345").unwrap())
         .transport(transport)
@@ -82,7 +92,7 @@ fn bearer_client(
 fn oauth_client(transport: Arc<MockTransport>) -> Client {
     let issuer = Endpoint::parse(DEFAULT_STRATA_TOKEN_ENDPOINT).unwrap();
     let api = Endpoint::parse(DEFAULT_STRATA_ENDPOINT).unwrap();
-    let ctx = AuthContext::new(issuer.clone(), "client-id-synthetic", 1, "1234567890").unwrap();
+    let ctx = AuthContext::new(issuer, "client-id-synthetic", 1, "1234567890").unwrap();
     Client::builder(api)
         .oauth_credentials(ctx, Secret::new("synthetic-secret").unwrap(), false)
         .transport(transport)
@@ -189,7 +199,10 @@ fn container_list_options_and_rule_move_validate_locally() {
     assert!(RuleMoveRequest::before("").is_err());
     let mut bad_top = RuleMoveRequest::top();
     bad_top.destination_rule = Some("should-not-be-set".into());
-    assert_eq!(bad_top.validate().unwrap_err().kind(), ErrorKind::Validation);
+    assert_eq!(
+        bad_top.validate().unwrap_err().kind(),
+        ErrorKind::Validation
+    );
 }
 
 #[tokio::test]
@@ -219,7 +232,7 @@ async fn strata_commit_validates_locally_and_never_replays_on_ambiguous_failure(
     let err = strata.commit(&bad_req, None).await.unwrap_err();
     assert_eq!(err.kind(), ErrorKind::Validation);
     assert_eq!(err.remote_outcome(), RemoteOutcome::NotSent);
-    assert!(transport.recorded().is_empty());
+    assert_eq!(transport.count(), 0);
 
     // Valid commit hits POST /config/operations/v1/config-versions/candidate:push with Bearer header.
     let good_req = CandidatePushRequestModel::builder()
@@ -231,26 +244,24 @@ async fn strata_commit_validates_locally_and_never_replays_on_ambiguous_failure(
     let resp = strata.commit(&good_req, None).await.unwrap();
     assert!(resp.success);
     assert_eq!(resp.job_id, "1586");
-    let reqs = transport.recorded();
-    assert_eq!(reqs.len(), 1);
-    assert_eq!(reqs[0].method, http::Method::POST);
-    assert_eq!(
-        reqs[0].url.path(),
-        "/config/operations/v1/config-versions/candidate:push"
-    );
-    assert_eq!(
-        reqs[0].headers.get("authorization").unwrap(),
-        "Bearer synthetic-bearer-token-12345"
-    );
+    {
+        let reqs = transport.requests.lock().unwrap();
+        assert_eq!(reqs.len(), 1);
+        assert_eq!(reqs[0].method(), &Method::POST);
+        assert_eq!(
+            reqs[0].url().path(),
+            "/config/operations/v1/config-versions/candidate:push"
+        );
+        assert_eq!(
+            reqs[0].headers().get("authorization").unwrap(),
+            "Bearer synthetic-bearer-token-12345"
+        );
+    }
 
     // 503 on POST commit must NOT replay (max_retries=3) and must retain RemoteOutcome::Unknown.
     let err = strata.commit(&good_req, None).await.unwrap_err();
     assert_eq!(err.remote_outcome(), RemoteOutcome::Unknown);
-    assert_eq!(
-        transport.recorded().len(),
-        2,
-        "POST commit must never auto-replay"
-    );
+    assert_eq!(transport.count(), 2, "POST commit must never auto-replay");
 }
 
 #[tokio::test]
@@ -276,11 +287,13 @@ async fn strata_jobs_list_status_and_wait_for_job_lifecycle() {
             "uname": "admin"
         }]
     }"#;
-    let job_done = job_running.replace("\"ACT\"", "\"FIN\"").replace("\"PEND\"", "\"OK\"");
+    let job_done = job_running
+        .replace("\"ACT\"", "\"FIN\"")
+        .replace("\"PEND\"", "\"OK\"");
     let jobs_list = r#"{
         "data": [
-            {"id":"101","job_result":2,"job_status":2,"job_type":53,"parent_id":"100","status_str":"FIN","result_str":"OK","type_str":"CommitAndPush","owner":"a","uname":"a","percent":100,"details":"","start_ts":"2026-12-19T00:00:00Z","last_update":"2026-12-19T00:00:01Z","insert_ts":"2026-12-19T00:00:00Z"},
-            {"id":"102","job_result":2,"job_status":2,"job_type":53,"parent_id":"999","status_str":"FIN","result_str":"OK","type_str":"CommitAndPush","owner":"a","uname":"a","percent":100,"details":"","start_ts":"2026-12-19T00:00:00Z","last_update":"2026-12-19T00:00:01Z","insert_ts":"2026-12-19T00:00:00Z"}
+            {"id":"101","job_result":"2","job_status":"2","job_type":"53","parent_id":"100","status_str":"FIN","result_str":"OK","type_str":"CommitAndPush","uname":"a","percent":"100","start_ts":"2026-12-19T00:00:00Z"},
+            {"id":"102","job_result":"2","job_status":"2","job_type":"53","parent_id":"999","status_str":"FIN","result_str":"OK","type_str":"CommitAndPush","uname":"a","percent":"100","start_ts":"2026-12-19T00:00:00Z"}
         ],
         "limit": 50,
         "offset": 0,
@@ -290,6 +303,11 @@ async fn strata_jobs_list_status_and_wait_for_job_lifecycle() {
     let transport = MockTransport::new(vec![
         (StatusCode::OK, jobs_list),
         (StatusCode::OK, job_running),
+        (StatusCode::OK, &job_done),
+        (
+            StatusCode::OK,
+            r#"{"success":true,"job_id":"1586","message":"enqueued"}"#,
+        ),
         (StatusCode::OK, &job_done),
     ]);
     let client = bearer_client(
@@ -311,6 +329,7 @@ async fn strata_jobs_list_status_and_wait_for_job_lifecycle() {
         .await
         .unwrap();
     assert_eq!(list.data.len(), 1);
+    assert_eq!(list.total, 1);
     assert_eq!(list.data[0].id, "101");
 
     // wait_for_job polls ACT -> FIN.
@@ -320,6 +339,20 @@ async fn strata_jobs_list_status_and_wait_for_job_lifecycle() {
     let final_status = strata.wait_for_job("1586", &poll, None).await.unwrap();
     assert_eq!(final_status.data[0].status_str, "FIN");
     assert_eq!(final_status.data[0].result_str, "OK");
+
+    // commit_and_wait pushes and resolves the job.
+    let push_req = CandidatePushRequestModel::builder()
+        .folders(vec!["Prisma Access".into()])
+        .admin(vec!["admin@example.com".into()])
+        .description("sync commit".into())
+        .build()
+        .unwrap();
+    let (push_resp, waited) = strata
+        .commit_and_wait(&push_req, &poll, None)
+        .await
+        .unwrap();
+    assert!(push_resp.success);
+    assert_eq!(waited.unwrap().data[0].status_str, "FIN");
 
     // Session cancellation aborts wait_for_job before dispatching.
     let session = Session::new();
@@ -336,4 +369,136 @@ async fn strata_jobs_list_status_and_wait_for_job_lifecycle() {
         .await
         .unwrap_err();
     assert_eq!(err.kind(), ErrorKind::Cancelled);
+}
+
+#[tokio::test]
+async fn strata_foundation_edge_cases_timeout_validation_and_bearer_401() {
+    // JobPollOptions rejects zero durations.
+    assert_eq!(
+        JobPollOptions::new()
+            .timeout(Duration::ZERO)
+            .validate()
+            .unwrap_err()
+            .kind(),
+        ErrorKind::Validation
+    );
+    assert_eq!(
+        JobPollOptions::new()
+            .poll_interval(Duration::ZERO)
+            .validate()
+            .unwrap_err()
+            .kind(),
+        ErrorKind::Validation
+    );
+
+    // RuleMoveRequest serialization & extension collision guard.
+    let mv = RuleMoveRequest::after("rule-2")
+        .unwrap()
+        .with_rulebase(Rulebase::Post);
+    let json = serde_json::to_value(&mv).unwrap();
+    assert_eq!(json["destination"], "after");
+    assert_eq!(json["rulebase"], "post");
+    assert_eq!(json["destination_rule"], "rule-2");
+    let colliding = RuleMoveRequest::top().with_extension(
+        "destination",
+        scm_sdk::data::JsonValue::new(serde_json::json!("bad")),
+    );
+    assert_eq!(
+        colliding.validate().unwrap_err().kind(),
+        ErrorKind::Validation
+    );
+    assert!(serde_json::to_value(&colliding).is_err());
+
+    // Commit description > 255 chars and empty admin rejected locally.
+    let transport = MockTransport::new(vec![(
+        StatusCode::UNAUTHORIZED,
+        r#"{"error":"invalid_token"}"#,
+    )]);
+    let client = bearer_client(
+        DEFAULT_STRATA_ENDPOINT,
+        vec![DEFAULT_STRATA_ENDPOINT],
+        transport.clone(),
+        2,
+    );
+    let strata = StrataClient::new(client).unwrap();
+
+    let long_desc = CandidatePushRequestModel::builder()
+        .folders(vec!["All".into()])
+        .admin(vec!["admin@example.com".into()])
+        .description("x".repeat(256))
+        .build()
+        .unwrap();
+    assert_eq!(
+        strata.commit(&long_desc, None).await.unwrap_err().kind(),
+        ErrorKind::Validation
+    );
+
+    let no_admin = CandidatePushRequestModel::builder()
+        .folders(vec!["All".into()])
+        .admin(vec![])
+        .description("ok".into())
+        .build()
+        .unwrap();
+    assert_eq!(
+        strata.commit(&no_admin, None).await.unwrap_err().kind(),
+        ErrorKind::Validation
+    );
+
+    // list_jobs rejects 0 and >5000 locally.
+    assert_eq!(
+        strata
+            .list_jobs(Some(0), None, None, None)
+            .await
+            .unwrap_err()
+            .kind(),
+        ErrorKind::Validation
+    );
+    assert_eq!(
+        strata
+            .list_jobs(Some(5001), None, None, None)
+            .await
+            .unwrap_err()
+            .kind(),
+        ErrorKind::Validation
+    );
+    assert_eq!(transport.count(), 0);
+
+    // Bearer 401 never triggers refresh/replay on GET.
+    let err = strata.get_job_status("1586", None).await.unwrap_err();
+    assert_eq!(err.kind(), ErrorKind::Http);
+    assert_eq!(err.status(), Some(401));
+    assert_eq!(err.remote_outcome(), RemoteOutcome::Rejected);
+    assert_eq!(transport.count(), 1);
+
+    // wait_for_job times out cleanly with ErrorKind::Deadline when job never finishes.
+    let stuck = r#"{
+        "data": [{
+            "id": "1586", "details": "running", "insert_ts": "2026-12-19T00:00:00Z",
+            "job_result": "PEND", "job_status": "ACT", "job_type": "CommitAndPush",
+            "last_update": "2026-12-19T00:00:01Z", "owner": "a", "percent": "10",
+            "result_i": "0", "result_str": "PEND", "start_ts": "2026-12-19T00:00:00Z",
+            "status_i": "1", "status_str": "ACT", "type_i": "1",
+            "type_str": "CommitAndPush", "uname": "a"
+        }]
+    }"#;
+    let stuck_transport = MockTransport::new(vec![
+        (StatusCode::OK, stuck),
+        (StatusCode::OK, stuck),
+        (StatusCode::OK, stuck),
+    ]);
+    let stuck_client = bearer_client(
+        DEFAULT_STRATA_ENDPOINT,
+        vec![DEFAULT_STRATA_ENDPOINT],
+        stuck_transport,
+        0,
+    );
+    let stuck_strata = StrataClient::new(stuck_client).unwrap();
+    let short_poll = JobPollOptions::new()
+        .timeout(Duration::from_millis(15))
+        .poll_interval(Duration::from_millis(10));
+    let err = stuck_strata
+        .wait_for_job("1586", &short_poll, None)
+        .await
+        .unwrap_err();
+    assert_eq!(err.kind(), ErrorKind::Deadline);
 }

@@ -694,6 +694,10 @@ pub enum Authentication {
         provider: Arc<dyn TokenProvider>,
         tsg_header: Option<String>,
     },
+    /// Stateless pre-acquired bearer token; caller owns token refresh lifecycle.
+    Bearer {
+        token: Secret,
+    },
     RuntimeKey {
         api_key: Secret,
     },
@@ -720,6 +724,11 @@ impl Authentication {
     pub fn runtime_key(api_key: Secret) -> Result<Self> {
         validate_header_secret(api_key.expose())?;
         Ok(Self::RuntimeKey { api_key })
+    }
+    /// Stateless bearer token authentication without automatic OAuth refresh.
+    pub fn bearer(token: Secret) -> Result<Self> {
+        validate_bearer(token.expose())?;
+        Ok(Self::Bearer { token })
     }
 
     /// Attach protected headers after destination admission. Returns the OAuth
@@ -798,6 +807,14 @@ impl Authentication {
                 }
                 Ok(Some(lease.generation))
             }
+            Self::Bearer { token } => {
+                validate_bearer(token.expose())?;
+                headers.insert(
+                    AUTHORIZATION,
+                    sensitive_header(&format!("Bearer {}", token.expose()))?,
+                );
+                Ok(None)
+            }
             Self::RuntimeKey { api_key } => {
                 validate_header_secret(api_key.expose())?;
                 headers.insert("x-portkey-api-key", sensitive_header(api_key.expose())?);
@@ -827,6 +844,7 @@ impl fmt::Debug for Authentication {
                 .debug_struct("Authentication::OAuth")
                 .field("has_tenant_header", &tsg_header.is_some())
                 .finish_non_exhaustive(),
+            Self::Bearer { .. } => f.write_str("Authentication::Bearer([REDACTED])"),
             Self::RuntimeKey { .. } => f.write_str("Authentication::RuntimeKey([REDACTED])"),
         }
     }

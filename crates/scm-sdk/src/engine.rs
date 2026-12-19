@@ -230,7 +230,17 @@ impl BufferedResponse {
     feature = "iam",
     feature = "model-security",
     feature = "red-team",
-    feature = "agentguard"
+    feature = "agentguard",
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights",
+    feature = "strata-operations",
+    feature = "strata-setup",
+    feature = "strata-objects",
+    feature = "strata-security",
+    feature = "strata-identity",
+    feature = "strata-network",
+    feature = "strata-incidents"
 ))]
 pub(crate) enum AuthKind {
     #[cfg(feature = "scan")]
@@ -245,6 +255,19 @@ pub(crate) enum AuthKind {
         feature = "agentguard"
     ))]
     OAuth,
+    #[cfg(any(
+        feature = "prisma-access-deployment",
+        feature = "prisma-access-mobile-agent",
+        feature = "prisma-access-insights",
+        feature = "strata-operations",
+        feature = "strata-setup",
+        feature = "strata-objects",
+        feature = "strata-security",
+        feature = "strata-identity",
+        feature = "strata-network",
+        feature = "strata-incidents"
+    ))]
+    Strata,
     #[cfg(feature = "gateway")]
     Runtime,
     #[cfg(feature = "gateway")]
@@ -268,6 +291,7 @@ pub struct ClientBuilder {
     limits: Limits,
     session: Session,
     oauth: Option<(AuthContext, crate::Secret, bool)>,
+    bearer: Option<crate::Secret>,
     oauth_options: crate::auth::OAuthProviderOptions,
     validation: Option<crate::validation::ValidationLimits>,
 }
@@ -281,6 +305,7 @@ impl ClientBuilder {
             limits: Limits::default(),
             session: Session::new(),
             oauth: None,
+            bearer: None,
             oauth_options: crate::auth::OAuthProviderOptions::default(),
             validation: None,
         }
@@ -289,6 +314,15 @@ impl ClientBuilder {
     pub fn authentication(mut self, value: Authentication) -> Self {
         self.auth = value;
         self.oauth = None;
+        self.bearer = None;
+        self
+    }
+    /// Authenticate requests with a caller-managed stateless bearer token.
+    /// The token is validated during [`Self::build`] and never auto-refreshed.
+    pub fn bearer_token(mut self, token: crate::Secret) -> Self {
+        self.auth = Authentication::None;
+        self.oauth = None;
+        self.bearer = Some(token);
         self
     }
     /// Manage service credentials using this client's transport, destination policy,
@@ -301,6 +335,7 @@ impl ClientBuilder {
         tsg_header: bool,
     ) -> Self {
         self.auth = Authentication::None;
+        self.bearer = None;
         self.oauth = Some((context, secret, tsg_header));
         self
     }
@@ -355,8 +390,8 @@ impl ClientBuilder {
                 }
             }
         };
-        let auth = match self.oauth {
-            Some((context, secret, tsg_header)) => {
+        let auth = match (self.oauth, self.bearer) {
+            (Some((context, secret, tsg_header)), None) => {
                 let provider = OAuthProvider::new_with_options(
                     context,
                     secret,
@@ -367,7 +402,9 @@ impl ClientBuilder {
                 )?;
                 Authentication::oauth(Arc::new(provider), tsg_header)
             }
-            None => self.auth,
+            (None, Some(token)) => Authentication::bearer(token)?,
+            (None, None) => self.auth,
+            (Some(_), Some(_)) => return Err(Error::new(ErrorKind::Configuration)),
         };
         let permits = Arc::new(Semaphore::new(self.limits.max_concurrency));
         Ok(Client {
@@ -493,7 +530,17 @@ impl Client {
         feature = "iam",
         feature = "model-security",
         feature = "red-team",
-        feature = "agentguard"
+        feature = "agentguard",
+        feature = "prisma-access-deployment",
+        feature = "prisma-access-mobile-agent",
+        feature = "prisma-access-insights",
+        feature = "strata-operations",
+        feature = "strata-setup",
+        feature = "strata-objects",
+        feature = "strata-security",
+        feature = "strata-identity",
+        feature = "strata-network",
+        feature = "strata-incidents"
     ))]
     pub(crate) fn require_auth(&self, kind: AuthKind) -> Result<()> {
         let valid = match kind {
@@ -509,6 +556,22 @@ impl Client {
                 feature = "agentguard"
             ))]
             AuthKind::OAuth => matches!(&self.inner.auth, Authentication::OAuth { .. }),
+            #[cfg(any(
+                feature = "prisma-access-deployment",
+                feature = "prisma-access-mobile-agent",
+                feature = "prisma-access-insights",
+                feature = "strata-operations",
+                feature = "strata-setup",
+                feature = "strata-objects",
+                feature = "strata-security",
+                feature = "strata-identity",
+                feature = "strata-network",
+                feature = "strata-incidents"
+            ))]
+            AuthKind::Strata => matches!(
+                &self.inner.auth,
+                Authentication::OAuth { .. } | Authentication::Bearer { .. }
+            ),
             #[cfg(feature = "gateway")]
             AuthKind::Runtime => matches!(&self.inner.auth, Authentication::RuntimeKey { .. }),
             #[cfg(feature = "gateway")]
