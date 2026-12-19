@@ -9,6 +9,45 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.8.0 — Prisma Access and Strata Cloud Manager parity (`pan-scm-sdk 0.15.1`)
+
+[Published crate](https://crates.io/crates/scm-sdk/0.8.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/registry.json)
+
+- **Prisma Access (`scm_sdk::prisma_access`, 18 services):** adds `PrismaAccessClient`
+  with explicit SASE host opt-in (`with_sase_endpoint` / `with_sase_client`)
+  preserving caller `DestinationPolicy`, covering `deployment` (6 services),
+  `mobile_agent` (11 services), and `insights` (`AlertsClient` + generic
+  `query_resource`). See [Prisma Access (SASE)](/products/sase).
+- **Strata Cloud Manager (`scm_sdk::strata`, 75 services + Commit/Jobs):** adds
+  `StrataClient` with top-level `commit`, `commit_and_wait`, `list_jobs`,
+  `get_job_status`, and `wait_for_job`, covering `operations` (`OperationsClient`,
+  `LocalConfigClient`, `DeviceOperationsClient`), `setup` (5), `objects` (19),
+  `security` (12, with `?position=pre|post` and `POST /{id}:move`), `identity`
+  (6), `network` (30, including `QosRuleClient::move_rule` and `NatRuleClient`
+  `?position=pre|post`), and `incidents` (1). Achieves 100% 1:1 service parity
+  (93/93 services + Commit/Jobs) with pinned PyPI `pan-scm-sdk 0.15.1`,
+  cross-checked against pinned `PaloAltoNetworks/pan.dev` OpenAPI contracts. See
+  [Strata Config & NGFW](/products/ngfw).
+- **Authentication & granular features:** adds `auth::Authentication::Bearer`,
+  `ClientBuilder::bearer_token(Secret)`, `AuthKind::Strata`, and granular
+  `prisma-access*`, `strata*`, `models-prisma-access*`, and `models-strata*`
+  Cargo features.
+- **Live wire-compatibility refinements:** `ApplicationResponseModel.risk`
+  accepts both JSON integers and base-10 numeric strings while preserving
+  `pub risk: i64`; `InsightsResponseHeader.query_input` is modeled as
+  `Patch<TypedMap<JsonValue>>` to handle omitted `header.queryInput` on
+  unfiltered Insights v3.0 queries.
+- **Offline examples & verification:** adds `examples/prisma_access.rs` and
+  `examples/strata_config.rs`, deterministic generator
+  `tools/generate_scm_models.py`, and 93/93 parity verifier
+  `tools/verify_pan_scm_sdk_parity.py`. Checked natively on Linux x86-64 (Rust
+  1.99.0 and 1.89.0 clean package checks across 321 files + 10-context matrix)
+  and compile-checked across ARM64 Linux, macOS ARM64, and Windows MSVC
+  (including `prisma-access` and `strata`); see
+  [platform support](/developer/platforms).
+
 ## 0.7.0 — IAM `airs_workspace` binding and 4-step Workspace Service provisioning
 
 [Published crate](https://crates.io/crates/scm-sdk/0.7.0) ·

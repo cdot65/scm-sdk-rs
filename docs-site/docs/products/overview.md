@@ -1,12 +1,12 @@
 # Strata Cloud Manager products
 
-`scm-sdk` is organized around Strata Cloud Manager, with Prisma AIRS as the first
-implemented product umbrella. Shared DLP and IAM clients sit alongside AIRS so
-applications can use those services directly.
+`scm-sdk` is organized around Strata Cloud Manager, providing native async Rust
+clients for **Prisma AIRS**, **Prisma Access (SASE)**, **Strata Cloud Manager
+configuration & operations**, and shared **DLP** and **IAM** services.
 
 The crate is community-maintained and is not an official Palo Alto Networks SDK.
 
-## Available in 0.7.0
+## Available in 0.8.0
 
 | Area | Rust module | Cargo feature | Start here |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@ The crate is community-maintained and is not an official Palo Alto Networks SDK.
 | AIRS Red Teaming | `scm::airs::red_team` | `red-team` | [Red Teaming](/airs/red-team) |
 | AIRS Model Security | `scm::airs::model_security` | `model-security` | [Model Security](/airs/model-security) |
 | AI Gateway | `scm::airs::gateway` | `gateway` | [Gateway](/airs/gateway) |
+| Prisma Access (SASE) | `scm::prisma_access` | `prisma-access` *(or granular `prisma-access-*`)* | [Prisma Access (SASE)](/products/sase) |
+| Strata Config & NGFW | `scm::strata` | `strata` *(or granular `strata-*`)* | [Strata Config & NGFW](/products/ngfw) |
 | Shared DLP | `scm::dlp` | `dlp` | [DLP](/shared/dlp) |
 | Shared IAM | `scm::shared::iam` | `iam` | [IAM](/shared/iam) |
 
@@ -39,19 +41,10 @@ SDK functionality is retained when it is absent from a newer vendor document.
 Per-product documentation records relevant compatibility differences and live
 qualification limitations.
 
-## Planned product families
+## Parity baselines
 
-| Product family | SDK status |
-| --- | --- |
-| [NGFW](/products/ngfw) | Planned; no dedicated NGFW client or Cargo feature in 0.7.0. |
-| [SASE](/products/sase) | Planned; no dedicated SASE client or Cargo feature in 0.7.0. |
-
-These are sibling product families under the SCM scope. They are not nested
-under AIRS. Future client names, resource boundaries, and delivery dates remain
-undecided.
-
-An AIRS API hosted on an `api.sase.paloaltonetworks.com` hostname does not imply
-that the SDK implements SASE product management.
+- **Prisma AIRS:** Frozen `@cdot65/prisma-airs-sdk` `0.34.0` baseline (448 methods, 3,820 exports) plus separately pinned December 2026 vendor OpenAPI adoptions and live-verified IAM / Workspace Service updates.
+- **Prisma Access & Strata Cloud Manager:** 100% 1:1 service parity (93/93 services + Commit/Jobs) with pinned PyPI `pan-scm-sdk 0.15.1` (Apache-2.0), cross-checked against pinned `PaloAltoNetworks/pan.dev` OpenAPI contracts (`contracts/vendor/pan-dev/fdd6556/`).
 
 ## Start building
 

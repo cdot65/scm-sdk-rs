@@ -1,6 +1,6 @@
 ---
 title: Core client and policies
-sidebar_position: 8
+sidebar_position: 10
 slug: /reference/api/core
 ---
 
@@ -12,7 +12,7 @@ application's runtime.
 
 | Module or type | Responsibility |
 | --- | --- |
-| `auth` | `Authentication`, OAuth providers and caller-supplied `TokenProvider` implementations |
+| `auth` | `Authentication` (API key, OAuth2, caller-managed `Bearer`), OAuth providers and caller-supplied `TokenProvider` implementations |
 | `config` | `Endpoint`, `OriginPolicy`, `Limits`, `RequestOptions` and `Session` |
 | `transport` | `Transport` abstraction, request/response types and optional `ReqwestTransport` |
 | `error` | Typed errors and error classifications |
@@ -38,8 +38,8 @@ Errors and transport failures on writes may leave the remote outcome uncertain.
 
 ## Generated reference
 
-- [Client](https://docs.rs/scm-sdk/0.7.0/scm_sdk/struct.Client.html)
-- [Configuration](https://docs.rs/scm-sdk/0.7.0/scm_sdk/config/index.html)
-- [Authentication](https://docs.rs/scm-sdk/0.7.0/scm_sdk/auth/index.html)
-- [Transport](https://docs.rs/scm-sdk/0.7.0/scm_sdk/transport/index.html)
-- [Pagination](https://docs.rs/scm-sdk/0.7.0/scm_sdk/pagination/index.html)
+- [Client](https://docs.rs/scm-sdk/0.8.0/scm_sdk/struct.Client.html)
+- [Configuration](https://docs.rs/scm-sdk/0.8.0/scm_sdk/config/index.html)
+- [Authentication](https://docs.rs/scm-sdk/0.8.0/scm_sdk/auth/index.html)
+- [Transport](https://docs.rs/scm-sdk/0.8.0/scm_sdk/transport/index.html)
+- [Pagination](https://docs.rs/scm-sdk/0.8.0/scm_sdk/pagination/index.html)

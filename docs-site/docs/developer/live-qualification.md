@@ -16,10 +16,16 @@ compiled executable, Rust version, host target, and execution time.
 
 No formal source-bound live acceptance receipt has been recorded since 0.2.5.
 The operations added in 0.3.0 and 0.5.0 and the 0.2.6 and 0.4.0 changes have
-offline contract coverage only; 0.6.0 and 0.7.0 IAM scope, Workspace Service
-binding (`resource_type: "airs_workspace"` + UUID), and access-policy workflows
-also passed interactive live checks noted in the
-[0.7.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/README.md).
+offline contract coverage only. Interactive developer live checks — kept
+explicitly separate from formal live acceptance receipts — also exercised 0.6.0
+and 0.7.0 IAM scope, Workspace Service binding (`resource_type: "airs_workspace"`
++ UUID), and access-policy workflows (see the
+[0.7.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.7.0/README.md)),
+and 0.8.0 Strata Cloud Manager and Prisma Access read-only domain sweeps (~80
+endpoints) plus disposable no-commit CRUD lifecycles (`Tag`, `Address`,
+`IkeCryptoProfile`, `SecurityRule` with `:move`, and `NatRule`, 31/31 operations
+with `404` cleanup verification; see the
+[0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md)).
 The receipts below describe the 0.2.5 runtime.
 
 

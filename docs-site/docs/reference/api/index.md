@@ -7,7 +7,7 @@ slug: /reference/api/
 # Rust API reference
 
 `scm-sdk` exposes native async Rust clients under the crate name `scm_sdk`.
-This reference covers **0.7.0**, with Rust **1.89** as the minimum supported compiler.
+This reference covers **0.8.0**, with Rust **1.89** as the minimum supported compiler.
 
 | Area | Module | Feature |
 | --- | --- | --- |
@@ -17,6 +17,8 @@ This reference covers **0.7.0**, with Rust **1.89** as the minimum supported com
 | [Red Teaming](./red-teaming.md) | `scm_sdk::airs::red_team` | `red-team` |
 | [AI Gateway](./gateway.md) | `scm_sdk::airs::gateway` | `gateway` |
 | [Shared services](./shared.md) | `scm_sdk::dlp`, `scm_sdk::shared::iam` | `dlp`, `iam` |
+| [Prisma Access (SASE)](./prisma-access.md) | `scm_sdk::prisma_access` | `prisma-access` (or plane features) |
+| [Strata Config & NGFW](./strata.md) | `scm_sdk::strata` | `strata` (or plane features) |
 | [Core client](./core.md) | `scm_sdk` | Core types are always available |
 
 Paths here use `scm_sdk::`; with the dependency alias from the [installation guide](/getting-started/installation), use `scm::` instead.
@@ -24,10 +26,10 @@ Paths here use `scm_sdk::`; with the dependency alias from the [installation gui
 ## Choose the reference you need
 
 These pages explain client entry points, feature selection and behavior that
-matters when integrating the SDK. The [generated Rust documentation](https://docs.rs/scm-sdk/0.7.0/scm_sdk/)
+matters when integrating the SDK. The [generated Rust documentation](https://docs.rs/scm-sdk/0.8.0/scm_sdk/)
 provides signatures and type definitions for the features built by docs.rs.
 
-The hosted **0.7.0** documentation uses default features (`scan` and
+The hosted **0.8.0** documentation uses default features (`scan` and
 `reqwest-transport`). Optional family clients and their model namespaces are
 available by generating documentation from the SDK source checkout:
 
@@ -42,7 +44,7 @@ The SDK uses your application's async runtime.
 
 ```toml
 [dependencies]
-scm-sdk = { version = "=0.7.0", features = ["management", "model-security", "red-team", "gateway"] }
+scm-sdk = { version = "=0.8.0", features = ["management", "model-security", "red-team", "gateway", "prisma-access", "strata"] }
 ```
 
 Availability of an API method does not establish tenant permission or live
