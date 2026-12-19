@@ -877,3 +877,169 @@ pub(crate) async fn crud_move_rule(
         .json(body, client.limits().max_request_bytes)?;
     client.send_empty(request, options).await
 }
+
+/// Reusable macro generating a typed Strata SCM CRUD client backed by shared
+/// validation, non-replayable writes, redacted `Debug`, and bounded pagination.
+macro_rules! strata_crud_client {
+    (
+        $(#[$meta:meta])*
+        pub struct $client_name:ident {
+            endpoint: $endpoint:expr,
+            op_prefix: $op_prefix:literal,
+            policy: $policy:expr,
+            allow_position: $allow_position:expr,
+            create: $create_ty:ty,
+            update: $update_ty:ty,
+            response: $resp_ty:ty,
+        }
+    ) => {
+        $(#[$meta])*
+        #[derive(Clone)]
+        pub struct $client_name {
+            client: crate::Client,
+        }
+
+        impl std::fmt::Debug for $client_name {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.debug_struct(stringify!($client_name))
+                    .field("endpoint", self.client.endpoint())
+                    .finish_non_exhaustive()
+            }
+        }
+
+        impl $client_name {
+            /// Construct directly from a client pointed at the Strata API endpoint.
+            pub fn new(client: crate::Client) -> crate::Result<Self> {
+                client.require_auth(crate::engine::AuthKind::Strata)?;
+                Ok(Self { client })
+            }
+
+            pub(crate) fn from_validated(client: crate::Client) -> Self {
+                Self { client }
+            }
+
+            /// Create a new resource (`POST`). Never automatically replayed.
+            pub async fn create(
+                &self,
+                request: &$create_ty,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<$resp_ty> {
+                crate::scm_config::crud_create(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".create"),
+                    request,
+                    options,
+                )
+                .await
+            }
+
+            /// Retrieve a resource by UUID (`GET /{id}`).
+            pub async fn get(
+                &self,
+                id: &str,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<$resp_ty> {
+                crate::scm_config::crud_get(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".get"),
+                    id,
+                    options,
+                )
+                .await
+            }
+
+            /// Update an existing resource by UUID (`PUT /{id}`, stripping read-only `id` from body).
+            pub async fn update(
+                &self,
+                id: &str,
+                request: &$update_ty,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<$resp_ty> {
+                crate::scm_config::crud_update(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".update"),
+                    id,
+                    request,
+                    options,
+                )
+                .await
+            }
+
+            /// Delete a resource by UUID (`DELETE /{id}`). Never automatically replayed.
+            pub async fn delete(
+                &self,
+                id: &str,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<()> {
+                crate::scm_config::crud_delete(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".delete"),
+                    id,
+                    options,
+                )
+                .await
+            }
+
+            /// List a single page of resources matching `query`.
+            pub async fn list(
+                &self,
+                query: &crate::scm_config::ListOptions,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<crate::scm_config::ListPage<$resp_ty>> {
+                crate::scm_config::crud_list_page_flexible(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".list"),
+                    query,
+                    $policy,
+                    $allow_position,
+                    options,
+                )
+                .await
+            }
+
+            /// Paginate through all resources matching `query`.
+            pub async fn list_all(
+                &self,
+                query: &crate::scm_config::ListOptions,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<Vec<$resp_ty>> {
+                crate::scm_config::crud_list_all_flexible(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".list"),
+                    query,
+                    $policy,
+                    $allow_position,
+                    options,
+                )
+                .await
+            }
+
+            /// Fetch a single resource by exact `name` within `container`.
+            pub async fn fetch(
+                &self,
+                name: &str,
+                container: &crate::scm_config::Container,
+                options: Option<&crate::RequestOptions>,
+            ) -> crate::Result<Option<$resp_ty>> {
+                crate::scm_config::crud_fetch_by_name(
+                    &self.client,
+                    $endpoint,
+                    concat!($op_prefix, ".fetch"),
+                    name,
+                    Some(container),
+                    $policy,
+                    options,
+                )
+                .await
+            }
+        }
+    };
+}
+#[allow(unused_imports)]
+pub(crate) use strata_crud_client;

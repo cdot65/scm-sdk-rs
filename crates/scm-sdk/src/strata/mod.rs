@@ -21,6 +21,8 @@ pub use crate::scm_config::{
 
 #[cfg(feature = "strata-incidents")]
 pub mod incidents;
+#[cfg(feature = "strata-objects")]
+pub mod objects;
 pub mod operations;
 #[cfg(feature = "strata-setup")]
 pub mod setup;
@@ -249,5 +251,119 @@ impl StrataClient {
             self.region.clone(),
             self.tenant_id.clone(),
         )
+    }
+
+    /// Access Strata Addresses (`/config/objects/v1/addresses`).
+    #[cfg(feature = "strata-objects")]
+    pub fn addresses(&self) -> objects::AddressClient {
+        objects::AddressClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Address Groups (`/config/objects/v1/address-groups`).
+    #[cfg(feature = "strata-objects")]
+    pub fn address_groups(&self) -> objects::AddressGroupClient {
+        objects::AddressGroupClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Custom Applications (`/config/objects/v1/applications`).
+    #[cfg(feature = "strata-objects")]
+    pub fn applications(&self) -> objects::ApplicationClient {
+        objects::ApplicationClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Application Filters (`/config/objects/v1/application-filters`).
+    #[cfg(feature = "strata-objects")]
+    pub fn application_filters(&self) -> objects::ApplicationFiltersClient {
+        objects::ApplicationFiltersClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Application Groups (`/config/objects/v1/application-groups`).
+    #[cfg(feature = "strata-objects")]
+    pub fn application_groups(&self) -> objects::ApplicationGroupClient {
+        objects::ApplicationGroupClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Auto Tag Actions (`/config/objects/v1/auto-tag-actions`).
+    #[cfg(feature = "strata-objects")]
+    pub fn auto_tag_actions(&self) -> objects::AutoTagActionsClient {
+        objects::AutoTagActionsClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Dynamic User Groups (`/config/objects/v1/dynamic-user-groups`).
+    #[cfg(feature = "strata-objects")]
+    pub fn dynamic_user_groups(&self) -> objects::DynamicUserGroupClient {
+        objects::DynamicUserGroupClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata External Dynamic Lists (`/config/objects/v1/external-dynamic-lists`).
+    #[cfg(feature = "strata-objects")]
+    pub fn external_dynamic_lists(&self) -> objects::ExternalDynamicListsClient {
+        objects::ExternalDynamicListsClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata HIP Objects (`/config/objects/v1/hip-objects`).
+    #[cfg(feature = "strata-objects")]
+    pub fn hip_objects(&self) -> objects::HipObjectClient {
+        objects::HipObjectClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata HIP Profiles (`/config/objects/v1/hip-profiles`).
+    #[cfg(feature = "strata-objects")]
+    pub fn hip_profiles(&self) -> objects::HipProfileClient {
+        objects::HipProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata HTTP Server Profiles (`/config/objects/v1/http-server-profiles`).
+    #[cfg(feature = "strata-objects")]
+    pub fn http_server_profiles(&self) -> objects::HttpServerProfileClient {
+        objects::HttpServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Log Forwarding Profiles (`/config/objects/v1/log-forwarding-profiles`).
+    #[cfg(feature = "strata-objects")]
+    pub fn log_forwarding_profiles(&self) -> objects::LogForwardingProfileClient {
+        objects::LogForwardingProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Quarantined Devices (`/config/objects/v1/quarantined-devices`).
+    #[cfg(feature = "strata-objects")]
+    pub fn quarantined_devices(&self) -> objects::QuarantinedDevicesClient {
+        objects::QuarantinedDevicesClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Regions (`/config/objects/v1/regions`).
+    #[cfg(feature = "strata-objects")]
+    pub fn regions(&self) -> objects::RegionClient {
+        objects::RegionClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Schedules (`/config/objects/v1/schedules`).
+    #[cfg(feature = "strata-objects")]
+    pub fn schedules(&self) -> objects::ScheduleClient {
+        objects::ScheduleClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Services (`/config/objects/v1/services`).
+    #[cfg(feature = "strata-objects")]
+    pub fn services(&self) -> objects::ServiceClient {
+        objects::ServiceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Service Groups (`/config/objects/v1/service-groups`).
+    #[cfg(feature = "strata-objects")]
+    pub fn service_groups(&self) -> objects::ServiceGroupClient {
+        objects::ServiceGroupClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Syslog Server Profiles (`/config/objects/v1/syslog-server-profiles`).
+    #[cfg(feature = "strata-objects")]
+    pub fn syslog_server_profiles(&self) -> objects::SyslogServerProfileClient {
+        objects::SyslogServerProfileClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Tags (`/config/objects/v1/tags`).
+    #[cfg(feature = "strata-objects")]
+    pub fn tags(&self) -> objects::TagClient {
+        objects::TagClient::from_validated(self.client.clone())
     }
 }

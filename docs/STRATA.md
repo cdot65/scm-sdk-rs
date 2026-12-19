@@ -12,7 +12,7 @@ Enable the umbrella `strata` feature or individual domain features:
 | `strata-operations` | `OperationsClient` (Commit/Jobs), `LocalConfigClient`, `DeviceOperationsClient` | `models-strata-operations` |
 | `strata-setup` | `DeviceClient`, `FolderClient`, `LabelClient`, `SnippetClient`, `VariableClient` | `models-strata-setup` |
 | `strata-incidents` | `IncidentsClient` (Unified Incident Framework) | `models-strata-incidents` |
-| `strata-objects` | Shared configuration objects (19 services; Issue #31) | `models-strata-objects` |
+| `strata-objects` | Shared configuration objects (all 19 services) | `models-strata-objects` |
 | `strata-security` | Security policies & profiles (12 services; Issue #32) | `models-strata-security` |
 | `strata-identity` | Identity & authentication profiles (6 services; Issue #32) | `models-strata-identity` |
 | `strata-network` | Networking, tunnels, NAT, QoS, routing (30 services; Issues #33–#34) | `models-strata-network` |
@@ -71,6 +71,15 @@ When OAuth2 is configured on `Client`, `tenant_id` is automatically populated fr
 | `LabelClient` | `strata.labels()` | `/config/setup/v1/labels` | Full CRUD + `list`/`list_all`/`fetch` (handles single-element array responses on `PUT`). |
 | `SnippetClient` | `strata.snippets()` | `/config/setup/v1/snippets` | Full CRUD + `list`/`list_all`/`fetch`. |
 | `VariableClient` | `strata.variables()` | `/config/setup/v1/variables` | Full CRUD + container-scoped `list`/`list_all`/`fetch(name, container)` (`folder`, `snippet`, or `device`). |
+
+## Objects Plane (`strata::objects`)
+
+All 19 SCM configuration object services are exposed on `StrataClient` under `strata-objects`:
+
+- Standard `folder`/`snippet`/`device` CRUD + `list`/`list_all`/`fetch`: `addresses()`, `address_groups()`, `application_groups()`, `auto_tag_actions()`, `dynamic_user_groups()`, `external_dynamic_lists()`, `hip_profiles()`, `http_server_profiles()`, `log_forwarding_profiles()`, `regions()`, `schedules()`, `services()`, `service_groups()`, `syslog_server_profiles()`, `tags()`.
+- `folder`/`snippet`-only CRUD + `list`/`list_all`/`fetch` (rejects `Container::Device` locally): `applications()`, `application_filters()`.
+- `hip_objects()` — extracts `folder`/`snippet`/`device` fields into query parameters on `PUT /{id}` per SCM wire contract.
+- `quarantined_devices()` — `create`, `list(host_id, serial_number)` (direct JSON array), and `delete(host_id)` (`DELETE ?host_id=...`).
 
 ## Incidents Plane (`strata::incidents`)
 
