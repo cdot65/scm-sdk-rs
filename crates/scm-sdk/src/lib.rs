@@ -38,6 +38,8 @@ pub mod strata;
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
     feature = "prisma-access-insights",
+    feature = "prisma-access-ztna",
+    feature = "prisma-access-adem",
     feature = "strata-operations",
     feature = "strata-setup",
     feature = "strata-objects",
