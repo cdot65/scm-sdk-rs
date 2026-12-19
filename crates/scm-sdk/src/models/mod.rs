@@ -50,8 +50,14 @@ pub mod red_team_management;
 #[cfg(feature = "models-scan")]
 pub mod scan;
 pub mod shared;
+/// Pinned `pan-scm-sdk 0.15.1` Strata incidents model contracts.
+#[cfg(feature = "models-strata-incidents")]
+pub mod strata_incidents;
 /// Pinned `pan-scm-sdk 0.15.1` Strata operations model contracts.
 #[cfg(feature = "models-strata-operations")]
 pub mod strata_operations;
+/// Pinned `pan-scm-sdk 0.15.1` Strata setup model contracts.
+#[cfg(feature = "models-strata-setup")]
+pub mod strata_setup;
 #[cfg(test)]
 mod tests;

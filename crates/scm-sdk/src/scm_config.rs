@@ -583,6 +583,23 @@ pub(crate) async fn crud_put_singleton<Req: Serialize, Resp: DeserializeOwned>(
 }
 
 #[allow(dead_code)]
+pub(crate) async fn send_single_or_first<Resp: DeserializeOwned>(
+    client: &Client,
+    request: RawRequest,
+    options: Option<&RequestOptions>,
+) -> Result<Resp> {
+    let raw: JsonValue = client.send_json(request, options).await?;
+    let value = raw.into_value();
+    if let serde_json::Value::Array(mut arr) = value {
+        let Some(first) = arr.drain(..).next() else {
+            return Err(Error::new(ErrorKind::Decode));
+        };
+        return crate::json_decode::from_value(first).map_err(|_| Error::new(ErrorKind::Decode));
+    }
+    crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))
+}
+
+#[allow(dead_code)]
 pub(crate) async fn send_optional_json<Resp: DeserializeOwned>(
     client: &Client,
     request: RawRequest,
@@ -777,6 +794,20 @@ pub(crate) async fn crud_list_page_flexible<Resp: DeserializeOwned>(
             offset: None,
             limit: None,
             total: Some(total),
+            extensions: Extensions::new(),
+        });
+    }
+    if let Some(obj) = value.as_object()
+        && !obj.contains_key("data")
+        && (obj.contains_key("id") || obj.contains_key("name"))
+    {
+        let single: Resp =
+            crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))?;
+        return Ok(ListPage {
+            data: vec![single],
+            offset: None,
+            limit: None,
+            total: Some(1),
             extensions: Extensions::new(),
         });
     }

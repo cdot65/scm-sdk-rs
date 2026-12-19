@@ -1,0 +1,87 @@
+# Strata Cloud Manager (`scm_sdk::strata`)
+
+Parent-level Rust SDK namespace for Palo Alto Networks Strata Cloud Manager (SCM) configuration, operations, and incidents APIs, derived from pinned `pan-scm-sdk 0.15.1` (Apache-2.0) and cross-checked against official `PaloAltoNetworks/pan.dev` OpenAPI contracts (`contracts/vendor/pan-dev/fdd6556/`).
+
+## Cargo Features
+
+Enable the umbrella `strata` feature or individual domain features:
+
+| Feature | Included Plane | Model Feature |
+| --- | --- | --- |
+| `strata` | All Strata planes (`operations`, `setup`, `objects`, `security`, `identity`, `network`, `incidents`) | All Strata model features |
+| `strata-operations` | `OperationsClient` (Commit/Jobs), `LocalConfigClient`, `DeviceOperationsClient` | `models-strata-operations` |
+| `strata-setup` | `DeviceClient`, `FolderClient`, `LabelClient`, `SnippetClient`, `VariableClient` | `models-strata-setup` |
+| `strata-incidents` | `IncidentsClient` (Unified Incident Framework) | `models-strata-incidents` |
+| `strata-objects` | Shared configuration objects (19 services; Issue #31) | `models-strata-objects` |
+| `strata-security` | Security policies & profiles (12 services; Issue #32) | `models-strata-security` |
+| `strata-identity` | Identity & authentication profiles (6 services; Issue #32) | `models-strata-identity` |
+| `strata-network` | Networking, tunnels, NAT, QoS, routing (30 services; Issues #33–#34) | `models-strata-network` |
+
+## Client Construction & Authentication
+
+`StrataClient` accepts either OAuth2 client-credentials (`AuthContext` against `DEFAULT_STRATA_TOKEN_ENDPOINT`) or a caller-managed bearer token (`ClientBuilder::bearer_token`).
+
+```rust
+use scm_sdk::{
+    Client, Endpoint, OriginPolicy, Secret,
+    strata::{DEFAULT_STRATA_ENDPOINT, StrataClient},
+};
+use std::sync::Arc;
+
+let strata_ep = Endpoint::parse(DEFAULT_STRATA_ENDPOINT)?;
+let client = Client::builder(strata_ep.clone())
+    .bearer_token(Secret::new(token)?)
+    .destination_policy(Arc::new(OriginPolicy::new(vec![strata_ep])))
+    .build()?;
+
+let strata = StrataClient::new(client)?
+    .with_region("americas")?
+    .with_tenant_id("1234567890")?;
+```
+
+When OAuth2 is configured on `Client`, `tenant_id` is automatically populated from `AuthContext::tsg_id()`.
+
+## Operations Plane (`strata::operations`)
+
+- **Commit & Jobs (`strata.operations()` + top-level convenience methods on `StrataClient`):**
+  - `commit(&CandidatePushRequestModel, options)` — `POST /config/operations/v1/config-versions/candidate:push` (non-replayable; validates folders, admins, and 1–255 char description locally).
+  - `commit_and_wait(&CandidatePushRequestModel, &JobPollOptions, options)` — pushes candidate config and polls until `status_str == "FIN"`.
+  - `list_jobs(limit, offset, parent_id, options)` — `GET /config/operations/v1/jobs` with optional client-side `parent_id` filtering.
+  - `get_job_status(job_id, options)` / `wait_for_job(job_id, &JobPollOptions, options)` — `GET /config/operations/v1/jobs/{job_id}` honoring timeout (`ErrorKind::Deadline`) and `Session` cancellation (`ErrorKind::Cancelled`).
+- **Local Config (`strata.local_config()`):**
+  - `list_versions(device_serial, options)` — `GET /operations/v1/local-config/versions?device=...` (validates 14–15 digit serial locally).
+  - `download(device_serial, version, options)` — `GET /operations/v1/local-config/download?device=...&version=...` returning bounded `bytes::Bytes` enforcing `Limits::max_response_bytes`.
+- **Device Operations (`strata.device_operations()`):**
+  - `get_job_status(job_id, options)` and `wait_for_job(job_id, &JobPollOptions, options)` (`GET /operations/v1/device/jobs/{job_id}`).
+  - All 7 non-replayable async dispatch methods + `_and_wait` bounded polling counterparts (locally validating 1–5 device serial numbers of 14–15 ASCII digits):
+    - `route_table` (`/operations/v1/jobs/route-table`)
+    - `fib_table` (`/operations/v1/jobs/fib-table`)
+    - `dns_proxy` (`/operations/v1/jobs/dns-proxy`)
+    - `device_interfaces` (`/operations/v1/jobs/device-interfaces`)
+    - `device_rules` (`/operations/v1/jobs/device-rules`)
+    - `bgp_policy_export` (`/operations/v1/jobs/bgp-policy-export`)
+    - `logging_service_status` (`/operations/v1/jobs/logging-service-forwarding-status`)
+
+## Setup Plane (`strata::setup`)
+
+| Client | Accessor on `StrataClient` | Route | Contract Notes |
+| --- | --- | --- | --- |
+| `DeviceClient` | `strata.devices()` | `/config/setup/v1/devices` | `get`, `update`, `list`, `list_all`, `fetch` (no create/delete; decodes both `{...}` and single-element `[{...}]` responses). |
+| `FolderClient` | `strata.folders()` | `/config/setup/v1/folders` | Full CRUD + `list`/`list_all`/`fetch`; manage folder snippet associations via `snippets` on `FolderUpdateModel`. |
+| `LabelClient` | `strata.labels()` | `/config/setup/v1/labels` | Full CRUD + `list`/`list_all`/`fetch` (handles single-element array responses on `PUT`). |
+| `SnippetClient` | `strata.snippets()` | `/config/setup/v1/snippets` | Full CRUD + `list`/`list_all`/`fetch`. |
+| `VariableClient` | `strata.variables()` | `/config/setup/v1/variables` | Full CRUD + container-scoped `list`/`list_all`/`fetch(name, container)` (`folder`, `snippet`, or `device`). |
+
+## Incidents Plane (`strata::incidents`)
+
+`strata.incidents()` returns `IncidentsClient`, injecting `X-PANW-Region` and `prisma-tenant` headers on every request:
+
+- `search(&IncidentSearchOptions, options)` / `search_raw(&IncidentSearchRequestModel, options)` — `POST /incidents/v1/search`.
+- `get_details(incident_id, options)` — `GET /incidents/v1/details/{incident_id}` with local path-traversal validation.
+
+## Safety & Verification Status
+
+- All generated models preserve unknown response fields (`Extensions<JsonValue>`), distinguish omitted vs. `null` vs. value (`Optional<T>` / `Patch<T>`), and redact ordinary `Debug` output.
+- Mutations (`POST`, `PUT`, `DELETE`) are never replayed automatically on ambiguous failures (`RemoteOutcome::Unknown`).
+- Validation errors fail locally before authentication or transport dispatch (`ErrorKind::Validation`, `RemoteOutcome::NotSent`).
+- **Evidence note:** Verified with offline synthetic HTTP contract tests (`crates/scm-sdk/tests/strata_foundation_contracts.rs`, `crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs`) against pinned `pan-scm-sdk 0.15.1` and `pan.dev` specs. Live tenant verification has not been executed for Strata endpoints.

@@ -42,7 +42,9 @@ impl MockTransport {
             responses: Mutex::new(
                 responses
                     .into_iter()
-                    .map(|(status, body)| (status, Bytes::from(body.to_owned()), "application/json"))
+                    .map(|(status, body)| {
+                        (status, Bytes::from(body.to_owned()), "application/json")
+                    })
                     .collect(),
             ),
         })
@@ -64,12 +66,11 @@ impl Transport for MockTransport {
     fn send<'a>(&'a self, request: TransportRequest) -> BoxFuture<'a, Result<TransportResponse>> {
         Box::pin(async move {
             self.requests.lock().unwrap().push(request);
-            let (status, body, ct) = self
-                .responses
-                .lock()
-                .unwrap()
-                .pop_front()
-                .unwrap_or((StatusCode::INTERNAL_SERVER_ERROR, Bytes::new(), "application/json"));
+            let (status, body, ct) = self.responses.lock().unwrap().pop_front().unwrap_or((
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Bytes::new(),
+                "application/json",
+            ));
             let mut headers = HeaderMap::new();
             if !body.is_empty() {
                 headers.insert("content-type", HeaderValue::from_static(ct));
@@ -141,7 +142,10 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         // 3. Label: create, get, update (1-element array), list, delete
         (StatusCode::CREATED, r#"{"id":"l-1","name":"prod"}"#),
         (StatusCode::OK, r#"{"id":"l-1","name":"prod"}"#),
-        (StatusCode::OK, r#"[{"id":"l-1","name":"prod","description":"Production"}]"#),
+        (
+            StatusCode::OK,
+            r#"[{"id":"l-1","name":"prod","description":"Production"}]"#,
+        ),
         (
             StatusCode::OK,
             r#"{"data":[{"id":"l-1","name":"prod"}],"limit":200,"offset":0,"total":1}"#,
@@ -150,7 +154,10 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         // 4. Snippet: create, get, update, list, delete
         (StatusCode::CREATED, r#"{"id":"s-1","name":"base-sec"}"#),
         (StatusCode::OK, r#"{"id":"s-1","name":"base-sec"}"#),
-        (StatusCode::OK, r#"{"id":"s-1","name":"base-sec","description":"Hardened"}"#),
+        (
+            StatusCode::OK,
+            r#"{"id":"s-1","name":"base-sec","description":"Hardened"}"#,
+        ),
         (
             StatusCode::OK,
             r#"{"data":[{"id":"s-1","name":"base-sec"}],"limit":200,"offset":0,"total":1}"#,
@@ -195,8 +202,18 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         .unwrap();
     let upd_dev = dev.update("012345678901234", &dev_upd, None).await.unwrap();
     assert_eq!(upd_dev.display_name, Patch::Value("NYC Core".into()));
-    assert_eq!(dev.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
-    assert_eq!(dev.fetch("fw-nyc-01", None).await.unwrap().unwrap().id, "012345678901234");
+    assert_eq!(
+        dev.list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
+    assert_eq!(
+        dev.fetch("fw-nyc-01", None).await.unwrap().unwrap().id,
+        "012345678901234"
+    );
 
     // 2. Folders
     let folders = strata.folders();
@@ -215,12 +232,23 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         .build()
         .unwrap();
     let _ = folders.update("f-1", &f_u, None).await.unwrap();
-    assert_eq!(folders.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        folders
+            .list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
     folders.delete("f-1", None).await.unwrap();
 
     // 3. Labels
     let labels = strata.labels();
-    let l_c = LabelCreateModel::builder().name("prod".into()).build().unwrap();
+    let l_c = LabelCreateModel::builder()
+        .name("prod".into())
+        .build()
+        .unwrap();
     let _ = labels.create(&l_c, None).await.unwrap();
     let _ = labels.get("l-1", None).await.unwrap();
     let l_u = LabelUpdateModel::builder()
@@ -231,12 +259,23 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         .unwrap();
     let upd_l = labels.update("l-1", &l_u, None).await.unwrap();
     assert_eq!(upd_l.description, Patch::Value("Production".into()));
-    assert_eq!(labels.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        labels
+            .list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
     labels.delete("l-1", None).await.unwrap();
 
     // 4. Snippets
     let snippets = strata.snippets();
-    let s_c = SnippetCreateModel::builder().name("base-sec".into()).build().unwrap();
+    let s_c = SnippetCreateModel::builder()
+        .name("base-sec".into())
+        .build()
+        .unwrap();
     let _ = snippets.create(&s_c, None).await.unwrap();
     let _ = snippets.get("s-1", None).await.unwrap();
     let s_u = SnippetUpdateModel::builder()
@@ -246,7 +285,15 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         .build()
         .unwrap();
     let _ = snippets.update("s-1", &s_u, None).await.unwrap();
-    assert_eq!(snippets.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        snippets
+            .list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
     snippets.delete("s-1", None).await.unwrap();
 
     // 5. Variables
@@ -291,7 +338,10 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
 
     let reqs = transport.requests.lock().unwrap();
     assert_eq!(reqs.len(), 25);
-    assert_eq!(reqs[0].url().path(), "/config/setup/v1/devices/012345678901234");
+    assert_eq!(
+        reqs[0].url().path(),
+        "/config/setup/v1/devices/012345678901234"
+    );
     let dev_put: serde_json::Value = serde_json::from_slice(reqs[1].body()).unwrap();
     assert!(dev_put.get("id").is_none());
     assert_eq!(reqs[4].url().path(), "/config/setup/v1/folders");
@@ -335,18 +385,28 @@ async fn local_config_validates_serial_downloads_xml_and_enforces_response_byte_
     assert_eq!(downloaded, xml);
 
     // Oversized XML download rejected by Limits::max_response_bytes.
-    let too_big = lc.download("012345678901234", "101", None).await.unwrap_err();
+    let too_big = lc
+        .download("012345678901234", "101", None)
+        .await
+        .unwrap_err();
     assert_eq!(too_big.kind(), ErrorKind::Limit);
 
     let reqs = transport.requests.lock().unwrap();
     assert_eq!(reqs[0].url().path(), "/operations/v1/local-config/versions");
     assert_eq!(reqs[1].url().path(), "/operations/v1/local-config/download");
-    assert!(reqs[1].url().query().unwrap().contains("device=012345678901234"));
+    assert!(
+        reqs[1]
+            .url()
+            .query()
+            .unwrap()
+            .contains("device=012345678901234")
+    );
     assert!(reqs[1].url().query().unwrap().contains("version=100"));
 }
 
 #[tokio::test]
-async fn device_operations_validates_serials_dispatches_all_seven_jobs_polls_and_is_non_replayable() {
+async fn device_operations_validates_serials_dispatches_all_seven_jobs_polls_and_is_non_replayable()
+{
     let running_job = r#"{"jobId":"job-rt-1","progress":50,"state":"running","request":{"command":"route-table","devices":["012345678901234"]},"results":[]}"#;
     let done_job = r#"{"jobId":"job-rt-1","progress":100,"state":"complete","request":{"command":"route-table","devices":["012345678901234"]},"results":[{"device":"012345678901234","state":"complete","created_ts":"2026-12-19T00:00:00Z","updated_ts":"2026-12-19T00:00:05Z","details":{"msg":"ok"}}]}"#;
     let transport = MockTransport::new(vec![
@@ -379,9 +439,15 @@ async fn device_operations_validates_serials_dispatches_all_seven_jobs_polls_and
     assert_eq!(zero_err.kind(), ErrorKind::Validation);
     assert_eq!(zero_err.remote_outcome(), RemoteOutcome::NotSent);
     let six = vec!["012345678901234".to_owned(); 6];
-    assert_eq!(ops.route_table(&six, None).await.unwrap_err().kind(), ErrorKind::Validation);
     assert_eq!(
-        ops.route_table(&["bad-serial".into()], None).await.unwrap_err().kind(),
+        ops.route_table(&six, None).await.unwrap_err().kind(),
+        ErrorKind::Validation
+    );
+    assert_eq!(
+        ops.route_table(&["bad-serial".into()], None)
+            .await
+            .unwrap_err()
+            .kind(),
         ErrorKind::Validation
     );
     assert_eq!(transport.count(), 0);
@@ -390,15 +456,33 @@ async fn device_operations_validates_serials_dispatches_all_seven_jobs_polls_and
     let poll = JobPollOptions::new()
         .poll_interval(Duration::from_millis(1))
         .timeout(Duration::from_secs(2));
-    let final_status = ops.route_table_and_wait(&serials, &poll, None).await.unwrap();
+    let final_status = ops
+        .route_table_and_wait(&serials, &poll, None)
+        .await
+        .unwrap();
     assert_eq!(final_status.state, "complete");
 
     assert_eq!(ops.fib_table(&serials, None).await.unwrap().job_id, "job-2");
     assert_eq!(ops.dns_proxy(&serials, None).await.unwrap().job_id, "job-3");
-    assert_eq!(ops.device_interfaces(&serials, None).await.unwrap().job_id, "job-4");
-    assert_eq!(ops.device_rules(&serials, None).await.unwrap().job_id, "job-5");
-    assert_eq!(ops.bgp_policy_export(&serials, None).await.unwrap().job_id, "job-6");
-    assert_eq!(ops.logging_service_status(&serials, None).await.unwrap().job_id, "job-7");
+    assert_eq!(
+        ops.device_interfaces(&serials, None).await.unwrap().job_id,
+        "job-4"
+    );
+    assert_eq!(
+        ops.device_rules(&serials, None).await.unwrap().job_id,
+        "job-5"
+    );
+    assert_eq!(
+        ops.bgp_policy_export(&serials, None).await.unwrap().job_id,
+        "job-6"
+    );
+    assert_eq!(
+        ops.logging_service_status(&serials, None)
+            .await
+            .unwrap()
+            .job_id,
+        "job-7"
+    );
 
     // Non-replayable POST check
     let before = transport.count();
@@ -410,7 +494,10 @@ async fn device_operations_validates_serials_dispatches_all_seven_jobs_polls_and
     let short_poll = JobPollOptions::new()
         .poll_interval(Duration::from_millis(20))
         .timeout(Duration::from_millis(5));
-    let timeout_err = ops.route_table_and_wait(&serials, &short_poll, None).await.unwrap_err();
+    let timeout_err = ops
+        .route_table_and_wait(&serials, &short_poll, None)
+        .await
+        .unwrap_err();
     assert_eq!(timeout_err.kind(), ErrorKind::Deadline);
 
     // Session cancellation check
@@ -437,9 +524,15 @@ async fn device_operations_validates_serials_dispatches_all_seven_jobs_polls_and
     assert_eq!(reqs[1].url().path(), "/operations/v1/device/jobs/job-rt-1");
     assert_eq!(reqs[3].url().path(), "/operations/v1/jobs/fib-table");
     assert_eq!(reqs[4].url().path(), "/operations/v1/jobs/dns-proxy");
-    assert_eq!(reqs[5].url().path(), "/operations/v1/jobs/device-interfaces");
+    assert_eq!(
+        reqs[5].url().path(),
+        "/operations/v1/jobs/device-interfaces"
+    );
     assert_eq!(reqs[6].url().path(), "/operations/v1/jobs/device-rules");
-    assert_eq!(reqs[7].url().path(), "/operations/v1/jobs/bgp-policy-export");
+    assert_eq!(
+        reqs[7].url().path(),
+        "/operations/v1/jobs/bgp-policy-export"
+    );
     assert_eq!(
         reqs[8].url().path(),
         "/operations/v1/jobs/logging-service-forwarding-status"
@@ -488,9 +581,15 @@ async fn incidents_client_injects_headers_searches_and_gets_details() {
     assert_eq!(reqs[0].method(), &Method::POST);
     assert_eq!(reqs[0].url().path(), "/incidents/v1/search");
     assert_eq!(reqs[0].headers().get(HEADER_PANW_REGION).unwrap(), "europe");
-    assert_eq!(reqs[0].headers().get(HEADER_PRISMA_TENANT).unwrap(), "9876543210");
+    assert_eq!(
+        reqs[0].headers().get(HEADER_PRISMA_TENANT).unwrap(),
+        "9876543210"
+    );
     assert_eq!(reqs[1].method(), &Method::GET);
     assert_eq!(reqs[1].url().path(), "/incidents/v1/details/inc-001");
     assert_eq!(reqs[1].headers().get(HEADER_PANW_REGION).unwrap(), "europe");
-    assert_eq!(reqs[1].headers().get(HEADER_PRISMA_TENANT).unwrap(), "9876543210");
+    assert_eq!(
+        reqs[1].headers().get(HEADER_PRISMA_TENANT).unwrap(),
+        "9876543210"
+    );
 }
