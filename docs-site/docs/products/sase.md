@@ -4,26 +4,27 @@ title: Prisma Access (SASE)
 
 # Prisma Access (`scm_sdk::prisma_access`)
 
-**Available in `scm-sdk` 0.8.0** — native async Rust clients for Palo Alto Networks
-Prisma Access SASE configuration and Insights telemetry APIs, achieving 100% 1:1
-parity (all 18 Prisma Access services) with pinned PyPI `pan-scm-sdk 0.15.1`
-(Apache-2.0) and cross-checked against pinned `PaloAltoNetworks/pan.dev` OpenAPI
-contracts.
+**Available in `scm-sdk` 0.9.0** — native async Rust clients for Palo Alto Networks
+Prisma Access SASE configuration, Insights telemetry, ZTNA Connector v2.0 (37
+ops), and ADEM Telemetry v2 (13 ops) APIs, backed by pinned `pan-scm-sdk 0.15.1`
+and `PaloAltoNetworks/pan.dev` (`fdd6556`) OpenAPI contracts.
 
 ## Cargo features
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.8.0", default-features = false, features = ["reqwest-transport", "prisma-access"] }
+scm = { package = "scm-sdk", version = "=0.9.0", default-features = false, features = ["reqwest-transport", "prisma-access"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
 | Feature | Included Planes | Model-Only Feature |
 | --- | --- | --- |
-| `prisma-access` | `deployment`, `mobile_agent`, `insights` (all 18 services) | `models-prisma-access` |
+| `prisma-access` | `deployment`, `mobile_agent`, `insights`, `ztna`, `adem` | `models-prisma-access` |
 | `prisma-access-deployment` | `scm::prisma_access::deployment` (6 services) | `models-prisma-access-deployment` |
 | `prisma-access-mobile-agent` | `scm::prisma_access::mobile_agent` (11 services) | `models-prisma-access-mobile-agent` |
 | `prisma-access-insights` | `scm::prisma_access::insights` (`AlertsClient` + generic `query_resource`) | `models-prisma-access-insights` |
+| `prisma-access-ztna` | `scm::prisma_access::ztna` (`ZtnaClient`, 37 ZTNA Connector v2.0 endpoints) | `models-prisma-access-ztna` |
+| `prisma-access-adem` | `scm::prisma_access::adem` (`AdemClient`, 13 ADEM Telemetry v2 endpoints) | `models-prisma-access-adem` |
 
 ## Authentication & explicit SASE host opt-in
 
@@ -104,8 +105,29 @@ Folder-scoped Mobile Agent routes operate under `"Mobile Users"` (`MOBILE_USERS_
 - `query(&InsightsQueryRequest, options)` and generic `query_resource(resource_path, &InsightsQueryRequest, options)` for any Prisma Access Insights v3.0 query path.
 - `InsightsResponseHeader.query_input` is modeled as `Patch<TypedMap<JsonValue>>` to handle live Insights v3.0 responses that omit `header.queryInput` on unfiltered queries.
 
+### ZTNA Connector v2.0 (`prisma_access::ztna` — 37 operations, added in 0.9.0)
+
+`pa.ztna()?` / `pa.ztna_at(ep)?` (requiring explicit SASE opt-in) exposes all 37
+ZTNA Connector v2.0 endpoints on `https://api.sase.paloaltonetworks.com`:
+
+- `tenant()` (status, onboard), `connectors()` (CRUD + token/cert/actions),
+  `connector_groups()`, `applications()`, `application_groups()`, `pools()`, and
+  `site_services()`.
+
+### ADEM Telemetry v2 (`prisma_access::adem` — 13 operations, added in 0.9.0)
+
+`pa.adem()?` / `pa.adem_at(ep)?` (requiring explicit SASE opt-in) exposes all 13
+ADEM Telemetry v2 endpoints across `users()`, `endpoints()`, `applications()`,
+`insights()`, `tests()`, and `experience_scores()`.
+
+### Prisma Access Browser convenience (`pa.browser()?`, added in 0.9.0)
+
+When `prisma-browser` is also enabled, `pa.browser()?` and `pa.browser_at(ep)?`
+return [`PrismaBrowserClient`](/products/browser) sharing the admitted SASE
+origin and credentials.
+
 ## Examples & qualification
 
-- Offline runnable example: [examples/prisma_access.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.8.0/crates/scm-sdk/examples/prisma_access.rs)
-- See [Strata Config & NGFW](/products/ngfw) for the sibling 75-service SCM configuration namespace and [API Reference](/reference/api/prisma-access) for module details.
+- Offline runnable example: [examples/prisma_access.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.9.0/crates/scm-sdk/examples/prisma_access.rs)
+- See [Prisma Access Browser](/products/browser), [Strata Config & NGFW](/products/ngfw), and [API Reference](/reference/api/prisma-access).
 - Verified with offline synthetic HTTP contract suites and ad-hoc developer read-only live smoke checks; formal multi-tenant live acceptance remains separate (see [Live Qualification](/developer/live-qualification)).

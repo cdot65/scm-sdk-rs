@@ -1,8 +1,9 @@
 # Installation
 
 `scm-sdk` is a native async Rust SDK for Strata Cloud Manager covering Prisma
-AIRS, Prisma Access (SASE), Strata Config & Operations (NGFW + SASE), and shared
-DLP and IAM services. Use Cargo to install it; your application does not need
+AIRS, Prisma Access (SASE, ZTNA, ADEM), Prisma Access Browser, Strata Config &
+Operations (NGFW + SASE), and shared IAM, Tenancy, Subscription, and DLP
+services. Use Cargo to install it; your application does not need
 Node.js or any Python/TypeScript SDK.
 
 ## Requirements
@@ -20,7 +21,7 @@ Use the `scm` dependency alias so imports begin with `scm::`:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.8.0" }
+scm = { package = "scm-sdk", version = "=0.9.0" }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -36,7 +37,7 @@ Add the features your application uses:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.8.0", features = ["management", "red-team", "model-security"] }
+scm = { package = "scm-sdk", version = "=0.9.0", features = ["management", "red-team", "model-security"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -52,8 +53,11 @@ HTTP transport alongside the three selected product clients.
 | `model-security` | AIRS Model Security clients. |
 | `gateway` | AI Gateway clients; also enables `iam`. |
 | `dlp` | Shared DLP clients. |
-| `iam` | Shared IAM clients. |
-| `prisma-access` | Prisma Access SASE clients (`deployment`, `mobile_agent`, `insights`; 18 services). Granular: `prisma-access-deployment`, `prisma-access-mobile-agent`, `prisma-access-insights`. |
+| `iam` | Full shared IAM clients (`IamClient`, scopes, access policies, service accounts + rotation, users, roles, custom roles, permissions, permission sets, OAuth `userinfo`). |
+| `tenancy` | Shared SCM Tenancy Service Groups (`shared::tenancy`). |
+| `subscription` | Shared SCM Subscription Instances & Licenses (`shared::subscription`). |
+| `prisma-access` | Prisma Access SASE clients (`deployment`, `mobile_agent`, `insights`, `ztna`, `adem`). Granular: `prisma-access-deployment`, `prisma-access-mobile-agent`, `prisma-access-insights`, `prisma-access-ztna`, `prisma-access-adem`. |
+| `prisma-browser` | Prisma Access Browser Management Console (`prisma_browser`, 13 subclients, 126 operations, plus `PrismaAccessClient::browser()`). |
 | `strata` | Strata Cloud Manager clients (`operations`, `setup`, `objects`, `security`, `identity`, `network`, `incidents`; 75 services + Commit/Jobs). Granular: `strata-operations`, `strata-setup`, `strata-objects`, `strata-security`, `strata-identity`, `strata-network`, `strata-incidents`. |
 | `models` | Typed models of every product, without their clients. |
 | `models-<family>` | One product family's typed models without its client; see below. |
@@ -65,7 +69,7 @@ HTTP transport alongside the three selected product clients.
 For a Red Teaming application that does not need scanning:
 
 ```toml
-scm = { package = "scm-sdk", version = "=0.8.0", default-features = false, features = ["reqwest-transport", "red-team"] }
+scm = { package = "scm-sdk", version = "=0.9.0", default-features = false, features = ["reqwest-transport", "red-team"] }
 ```
 
 Disabling `reqwest-transport` means supplying your own HTTP transport. HTTP and
@@ -87,7 +91,10 @@ models also have their own feature:
 | `models-agentguard` | `airs::agentguard::models` | `agentguard` |
 | `models-dlp` | `dlp::models` | `dlp`, and `management` through `dlp` |
 | `models-iam` | `shared::iam::models` | `iam`, and `gateway` through `iam` |
+| `models-tenancy` | `shared::tenancy::models` | `tenancy` |
+| `models-subscription` | `shared::subscription::models` | `subscription` |
 | `models-prisma-access` *(or granular `models-prisma-access-*`)* | `prisma_access::<domain>::models` | `prisma-access` *(or matching granular feature)* |
+| `models-prisma-browser` | `prisma_browser::models` | `prisma-browser` |
 | `models-strata` *(or granular `models-strata-*`)* | `strata::<domain>::models` | `strata` *(or matching granular feature)* |
 | `models-core` | `shared::models` | Every feature above |
 | `models` | All of the above | — |

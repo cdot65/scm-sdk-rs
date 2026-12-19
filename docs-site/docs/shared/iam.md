@@ -118,6 +118,30 @@ formatting. Reads permit bounded safe retries; `create`, `assign_scope`, and
 `delete` never replay automatically and retain `RemoteOutcome::Unknown` on
 ambiguous failures.
 
+## Complete SCM IAM client (`IamClient`, added in 0.9.0)
+
+Since **0.9.0**, `shared::iam::IamClient` (also accessible via
+`AIGatewayClient::iam()`) unifies the full SCM IAM plane backed by pinned
+`pan.dev` (`fdd6556`) `scm/iam/*` and `scm/auth/AuthService.yaml` OpenAPI
+specifications on `DEFAULT_SASE_IAM_ENDPOINT` (`https://api.sase.paloaltonetworks.com/iam/v1`)
+or `DEFAULT_IAM_ENDPOINT` (`https://api.apps.paloaltonetworks.com/iam/v1`),
+accepting either SCM OAuth2 or caller-managed bearer tokens:
+
+| Subclient | Accessor on `IamClient` | Coverage |
+| --- | --- | --- |
+| `IamScopesClient` | `iam.scopes()` | Scope CRUD + `bind_workspace` / `bind_resource` / `unbind_*` |
+| `IamAccessPoliciesClient` | `iam.access_policies()` | Access policies CRUD + `assign_scope`, `assign_scope_for_tenant`, `custom_role_id`, typed `inherited_from` |
+| `IamServiceAccountsClient` | `iam.service_accounts()` | Service account CRUD + secret rotation returning `Secret` |
+| `IamUsersClient` | `iam.users()` | User listing, lookup, and management |
+| `IamRolesClient` | `iam.roles()` | Built-in role catalog (`list`, `get`) |
+| `IamCustomRolesClient` | `iam.custom_roles()` | Custom role CRUD |
+| `IamPermissionsClient` | `iam.permissions()` | Permission catalog (`list` with service filter, `get`) |
+| `IamPermissionSetsClient` | `iam.permission_sets()` | Permission set catalog (`list`, `get`) |
+| `OAuthUserInfoClient` | `iam.userinfo(auth_ep)?` | `GET /oauth2/userinfo` against explicitly admitted `DEFAULT_AUTH_ENDPOINT` |
+
+See also [Tenancy & Subscription](/shared/tenancy-subscription) for the sibling
+shared SCM Tenancy Service Group and Subscription/Licensing planes.
+
 ## Management token administration
 
 `airs::management::OAuthManagementClient` administers application tokens using

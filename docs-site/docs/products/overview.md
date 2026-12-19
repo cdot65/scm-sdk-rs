@@ -1,12 +1,13 @@
 # Strata Cloud Manager products
 
 `scm-sdk` is organized around Strata Cloud Manager, providing native async Rust
-clients for **Prisma AIRS**, **Prisma Access (SASE)**, **Strata Cloud Manager
-configuration & operations**, and shared **DLP** and **IAM** services.
+clients for **Prisma AIRS**, **Prisma Access (SASE, ZTNA, ADEM)**, **Prisma
+Access Browser**, **Strata Cloud Manager configuration & operations**, and
+shared **IAM**, **Tenancy**, **Subscription**, and **DLP** services.
 
 The crate is community-maintained and is not an official Palo Alto Networks SDK.
 
-## Available in 0.8.0
+## Available in 0.9.0
 
 | Area | Rust module | Cargo feature | Start here |
 | --- | --- | --- | --- |
@@ -16,9 +17,11 @@ The crate is community-maintained and is not an official Palo Alto Networks SDK.
 | AIRS Model Security | `scm::airs::model_security` | `model-security` | [Model Security](/airs/model-security) |
 | AI Gateway | `scm::airs::gateway` | `gateway` | [Gateway](/airs/gateway) |
 | Prisma Access (SASE) | `scm::prisma_access` | `prisma-access` *(or granular `prisma-access-*`)* | [Prisma Access (SASE)](/products/sase) |
+| Prisma Access Browser | `scm::prisma_browser` | `prisma-browser` | [Prisma Access Browser](/products/browser) |
 | Strata Config & NGFW | `scm::strata` | `strata` *(or granular `strata-*`)* | [Strata Config & NGFW](/products/ngfw) |
 | Shared DLP | `scm::dlp` | `dlp` | [DLP](/shared/dlp) |
 | Shared IAM | `scm::shared::iam` | `iam` | [IAM](/shared/iam) |
+| Shared Tenancy & Subscription | `scm::shared::tenancy`, `scm::shared::subscription` | `tenancy`, `subscription` | [Tenancy & Subscription](/shared/tenancy-subscription) |
 
 Runtime scanning supports synchronous scans, asynchronous batches, and result
 and report queries. Management, Red Teaming, Model Security, and Gateway each
