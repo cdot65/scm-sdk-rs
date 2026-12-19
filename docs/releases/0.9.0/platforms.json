@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.0",
+  "sourceCommit": "5e3f8bb058608cdf60bcae792437a60c3ad316b8",
+  "recordedOn": "2026-12-19",
+  "platforms": [
+    {
+      "target": "x86_64-unknown-linux-gnu",
+      "evidence": "native execution",
+      "host": "Linux x86-64 development host",
+      "summary": "Clean package checks on Rust 1.99.0 and 1.89.0, plus 16 check-rust-matrix contexts (minimal, default, iam, tenancy, subscription, prisma-access, prisma-browser, strata) across Rust 1.99.0 and 1.89.0.",
+      "records": [
+        "docs/releases/0.9.0/package-qualification-1.99.0.json",
+        "docs/releases/0.9.0/package-qualification-1.89.0.json",
+        "docs/releases/0.9.0/local-verification.json"
+      ]
+    },
+    {
+      "target": "aarch64-unknown-linux-gnu",
+      "evidence": "compile-only (no native transports)",
+      "host": "Linux x86-64 development host",
+      "summary": "scripts/check-cross.py compile-only check on Rust 1.99.0 for minimal and transport-independent product features (including iam, tenancy, subscription, prisma-access, prisma-browser, and strata).",
+      "records": [
+        "docs/releases/0.9.0/cross-targets.json"
+      ]
+    },
+    {
+      "target": "aarch64-apple-darwin",
+      "evidence": "compile-only (no native transports)",
+      "host": "Linux x86-64 development host",
+      "summary": "scripts/check-cross.py compile-only check on Rust 1.99.0 for minimal and transport-independent product features (including iam, tenancy, subscription, prisma-access, prisma-browser, and strata).",
+      "records": [
+        "docs/releases/0.9.0/cross-targets.json"
+      ]
+    },
+    {
+      "target": "x86_64-pc-windows-msvc",
+      "evidence": "compile-only (no native transports)",
+      "host": "Linux x86-64 development host",
+      "summary": "scripts/check-cross.py compile-only check on Rust 1.99.0 for minimal and transport-independent product features (including iam, tenancy, subscription, prisma-access, prisma-browser, and strata).",
+      "records": [
+        "docs/releases/0.9.0/cross-targets.json"
+      ]
+    }
+  ]
+}

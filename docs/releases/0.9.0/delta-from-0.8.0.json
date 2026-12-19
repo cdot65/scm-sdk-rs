@@ -1,0 +1,40 @@
+{
+  "from_version": "0.8.0",
+  "to_version": "0.9.0",
+  "previous_archive_sha256": "9f3b62de670a5a6b19b455a42904cdebd757173a05cef3bfde9334d87b05df58",
+  "previous_archive_bytes": 1586812,
+  "candidate_archive_sha256": "9b28cb1ea027a9ac2c7e6982c2b132d6d8600c415b44f212c3979312a3a9b4d0",
+  "candidate_archive_bytes": 1623929,
+  "changed": [
+    ".cargo_vcs_info.json",
+    "Cargo.lock",
+    "Cargo.toml",
+    "Cargo.toml.orig",
+    "README.md",
+    "src/airs/gateway/mod.rs",
+    "src/engine.rs",
+    "src/lib.rs",
+    "src/multipart.rs",
+    "src/prisma_access/mod.rs",
+    "src/shared/iam/access_policies.rs",
+    "src/shared/iam/access_policy_models.rs",
+    "src/shared/iam/mod.rs",
+    "src/shared/iam/scopes.rs",
+    "src/shared/mod.rs"
+  ],
+  "added_count": 9,
+  "added": [
+    "src/prisma_access/adem.rs",
+    "src/prisma_access/ztna.rs",
+    "src/prisma_browser/clients.rs",
+    "src/prisma_browser/mod.rs",
+    "src/prisma_browser/models_impl.rs",
+    "src/shared/iam/extended_clients.rs",
+    "src/shared/iam/extended_models.rs",
+    "src/shared/subscription.rs",
+    "src/shared/tenancy.rs"
+  ],
+  "removed_count": 0,
+  "removed": [],
+  "unchanged_count": 306
+}

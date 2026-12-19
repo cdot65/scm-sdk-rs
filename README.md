@@ -1,10 +1,10 @@
 # SCM SDK for Rust (`scm-sdk`)
 
-Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering **Prisma AIRS** (Scanning, Management, Model Security, Red Team, AI Gateway, AgentGuard), **Prisma Access** (Deployment, Mobile Agent, Insights), **Strata Cloud Manager** configuration & operations (Operations, Setup, Objects, Security, Identity, Network, Incidents), and shared **DLP** and **IAM** services.
+Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering **Prisma AIRS** (Scanning, Management, Model Security, Red Team, AI Gateway, AgentGuard), **Prisma Access** (Deployment, Mobile Agent, Insights, ZTNA Connector v2.0, ADEM Telemetry v2), **Prisma Access Browser** (Management Console `/seb-api/v1`, 126 operations), **Strata Cloud Manager** configuration & operations (Operations, Setup, Objects, Security, Identity, Network, Incidents), and shared **IAM**, **Tenancy**, **Subscription**, and **DLP** services.
 
 - **Documentation site:** https://cdot65.github.io/scm-sdk-rs/
 - **API reference:** https://docs.rs/scm-sdk
-- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.8.0**
+- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.9.0** (candidate; latest published: `0.8.0`)
 - **Minimum Rust version:** `1.89.0` (qualified on `1.89.0` and `1.99.0`)
 
 Applications own their async Tokio runtime, credential storage, and destination policy. Project-owned `unsafe` code is forbidden (`#![forbid(unsafe_code)]`), ordinary `Debug`/`Display` formatting is redacted, and response models preserve omission, explicit `null`, and unknown fields losslessly.
@@ -19,7 +19,7 @@ Add `scm-sdk` to `Cargo.toml` (the short `scm` dependency alias is optional):
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.8.0", features = ["scan", "management", "iam"] }
+scm = { package = "scm-sdk", version = "=0.9.0", features = ["scan", "management", "iam"] }
 ```
 
 ### Cargo features
@@ -31,17 +31,20 @@ Default features enable `scan` and `reqwest-transport`. Every product family com
 | `scan` *(default)* | AIRS Runtime Scanning (`airs::scan`) |
 | `reqwest-transport` *(default)* | Built-in `reqwest` HTTPS/HTTP2 transport |
 | `management` | AIRS Management (`airs::management`, includes `dlp`) |
-| `iam` | Shared SCM IAM scopes and access policies (`shared::iam`) |
+| `iam` | Shared SCM IAM (`shared::iam`: `IamClient`, Scopes, Access Policies, Service Accounts + rotation, Users, Roles, Custom Roles, Permissions, Permission Sets, OAuth `userinfo`) |
+| `tenancy` | Shared SCM Tenancy Service Groups (`shared::tenancy`: TSG CRUD, hierarchy, ancestors, children) |
+| `subscription` | Shared SCM Subscription & Licensing (`shared::subscription`: Instances, Licenses) |
 | `dlp` | Shared Enterprise DLP (`dlp`) |
 | `gateway` | AI Gateway control/data/admin/runtime clients (`airs::gateway`, includes `iam`) |
 | `model-security` | AIRS Model Security data/management & supply chain (`airs::model_security`) |
 | `red-team` | AIRS Red Team data/management planes (`airs::red_team`) |
 | `agentguard` | Experimental AgentGuard client (`airs::agentguard`) |
-| `prisma-access` | Prisma Access SASE parent namespace (`prisma_access`: `deployment`, `mobile_agent`, `insights`; 18 services) — granular: `prisma-access-deployment`, `prisma-access-mobile-agent`, `prisma-access-insights` |
+| `prisma-access` | Prisma Access SASE parent namespace (`prisma_access`: `deployment`, `mobile_agent`, `insights`, `ztna`, `adem`) — granular: `prisma-access-deployment`, `prisma-access-mobile-agent`, `prisma-access-insights`, `prisma-access-ztna`, `prisma-access-adem` |
+| `prisma-browser` | Prisma Access Browser Management Console (`prisma_browser`: 13 subclients, 79 paths / 126 operations on `/seb-api/v1/*`, plus `PrismaAccessClient::browser()`) |
 | `strata` | Strata Cloud Manager parent namespace (`strata`: `operations`, `setup`, `objects`, `security`, `identity`, `network`, `incidents`; 75 services + Commit/Jobs) — granular: `strata-operations`, `strata-setup`, `strata-objects`, `strata-security`, `strata-identity`, `strata-network`, `strata-incidents` |
 | `realtime` / `ws-transport` | Realtime WebSocket API / built-in native WebSocket connector |
 | `tracing` | Optional fixed-metadata `tracing` spans (never logs payloads/secrets) |
-| `models` / `models-<family>` | Typed model contracts without client code (`models-scan`, `models-management`, `models-iam`, `models-dlp`, `models-gateway`, `models-model-security`, `models-red-team`, `models-agentguard`, `models-prisma-access*`, `models-strata*`) |
+| `models` / `models-<family>` | Typed model contracts without client code (`models-scan`, `models-management`, `models-iam`, `models-tenancy`, `models-subscription`, `models-dlp`, `models-gateway`, `models-model-security`, `models-red-team`, `models-agentguard`, `models-prisma-access*`, `models-prisma-browser`, `models-strata*`) |
 
 ---
 
@@ -141,9 +144,9 @@ async fn provision_scope_access(
 
 `AIGatewayClient` exposes `gateway.iam_scopes()`, `gateway.iam_access_policies()`, and `gateway.workspace_service(endpoint)` (with admitted IAM scopes and access policies wired automatically for 4-step provisioning; see [docs/PROVISIONING.md](docs/PROVISIONING.md)).
 
-### 4. Prisma Access & Strata Cloud Manager (`prisma-access`, `strata`)
+### 4. Prisma Access, Prisma Access Browser & Strata Cloud Manager (`prisma-access`, `prisma-browser`, `strata`)
 
-`PrismaAccessClient` (18 services across Deployment, Mobile Agent, and Insights) and `StrataClient` (75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity, Network, and Incidents) accept either OAuth2 client-credentials (`DEFAULT_STRATA_TOKEN_ENDPOINT`) or a caller-managed stateless bearer token (`ClientBuilder::bearer_token`).
+`PrismaAccessClient` (Deployment, Mobile Agent, Insights, ZTNA Connector v2.0, and ADEM Telemetry v2, plus convenience `.browser()` / `.browser_at()`), `PrismaBrowserClient` (all 79 paths / 126 Management Console operations on `/seb-api/v1/*`), and `StrataClient` (75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity, Network, and Incidents) accept either OAuth2 client-credentials (`DEFAULT_STRATA_TOKEN_ENDPOINT`) or a caller-managed stateless bearer token (`ClientBuilder::bearer_token`).
 
 ```rust,no_run
 use scm_sdk::{
@@ -181,22 +184,22 @@ async fn inspect_sase(token: String) -> Result<()> {
 }
 ```
 
-See [examples/prisma_access.rs](crates/scm-sdk/examples/prisma_access.rs), [examples/strata_config.rs](crates/scm-sdk/examples/strata_config.rs), [docs/PRISMA_ACCESS.md](docs/PRISMA_ACCESS.md), and [docs/STRATA.md](docs/STRATA.md).
+See [examples/prisma_access.rs](crates/scm-sdk/examples/prisma_access.rs), [examples/strata_config.rs](crates/scm-sdk/examples/strata_config.rs), [docs/PRISMA_ACCESS.md](docs/PRISMA_ACCESS.md), [docs/PRISMA_BROWSER.md](docs/PRISMA_BROWSER.md), [docs/TENANCY_AND_SUBSCRIPTION.md](docs/TENANCY_AND_SUBSCRIPTION.md), and [docs/STRATA.md](docs/STRATA.md).
 
 ---
 
 ## Guides & Reference
 
 - **Getting started:** [Foundation](docs/FOUNDATION.md), [Configuration](docs/CONFIGURATION.md), [OAuth](docs/OAUTH.md), [Errors](docs/ERRORS.md), [Models](docs/MODELS.md)
-- **Product planes:** [Prisma Access](docs/PRISMA_ACCESS.md), [Strata Cloud Manager](docs/STRATA.md), [Scanning](docs/SCANNING.md), [Management](docs/MANAGEMENT.md), [IAM](docs/IAM.md), [DLP](docs/DLP.md), [Model Security](docs/MODEL_SECURITY.md), [Red Team](docs/RED_TEAM.md), [Red Team Resources](docs/RED_TEAM_RESOURCES.md), [AI Gateway](docs/GATEWAY.md), [Gateway Controls](docs/GATEWAY_CONTROL.md), [Gateway Runtime](docs/GATEWAY_RUNTIME.md), [AgentGuard](docs/AGENTGUARD.md), [Realtime](docs/REALTIME.md)
+- **Product planes:** [Prisma Access](docs/PRISMA_ACCESS.md), [Prisma Access Browser](docs/PRISMA_BROWSER.md), [Strata Cloud Manager](docs/STRATA.md), [IAM](docs/IAM.md), [Tenancy & Subscription](docs/TENANCY_AND_SUBSCRIPTION.md), [Scanning](docs/SCANNING.md), [Management](docs/MANAGEMENT.md), [DLP](docs/DLP.md), [Model Security](docs/MODEL_SECURITY.md), [Red Team](docs/RED_TEAM.md), [Red Team Resources](docs/RED_TEAM_RESOURCES.md), [AI Gateway](docs/GATEWAY.md), [Gateway Controls](docs/GATEWAY_CONTROL.md), [Gateway Runtime](docs/GATEWAY_RUNTIME.md), [AgentGuard](docs/AGENTGUARD.md), [Realtime](docs/REALTIME.md)
 - **Shared mechanics:** [Validation](docs/VALIDATION.md), [Pagination](docs/PAGINATION.md), [Streaming](docs/STREAMING.md), [Provisioning & Recovery](docs/PROVISIONING.md), [Observability](docs/OBSERVABILITY.md), [Response Defaults](docs/RESPONSE_DEFAULTS.md)
 
 ---
 
 ## Releases & Qualification
 
-- **Latest release:** `0.8.0` — adds top-level `scm_sdk::prisma_access` (18 services across Deployment, Mobile Agent, and Insights) and `scm_sdk::strata` (75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity, Network, and Incidents) achieving 100% 1:1 service parity (93/93 services) with pinned `pan-scm-sdk 0.15.1`, plus bearer-token authentication (`ClientBuilder::bearer_token`), live wire-compatibility fixes, and offline examples. See [CHANGELOG.md](CHANGELOG.md), [0.8.0 release qualification](docs/releases/0.8.0/README.md), and [registry verification](docs/releases/0.8.0/registry.json).
-- **Previous releases:** `0.7.0` ([qualification](docs/releases/0.7.0/README.md), [registry](docs/releases/0.7.0/registry.json)), `0.6.0` ([qualification](docs/releases/0.6.0/README.md), [registry](docs/releases/0.6.0/registry.json)), `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
+- **Current release candidate:** `0.9.0` — completes full SCM `shared::iam` (`IamClient`, service accounts + rotation, users, roles, custom roles, permissions, permission sets, OAuth `userinfo`), adds `shared::tenancy` (TSGs) and `shared::subscription` (Instances, Licenses), extends `prisma_access` with ZTNA Connector v2.0 (37 ops) and ADEM Telemetry v2 (13 ops), and adds top-level `scm_sdk::prisma_browser` covering 100% (79 paths / 126 operations) of `PrismaAccess-Browser-Management-latest.yaml` (`/seb-api/v1/*`). See [CHANGELOG.md](CHANGELOG.md) and [0.9.0 release qualification](docs/releases/0.9.0/README.md).
+- **Previous releases:** `0.8.0` ([qualification](docs/releases/0.8.0/README.md), [registry](docs/releases/0.8.0/registry.json)), `0.7.0` ([qualification](docs/releases/0.7.0/README.md), [registry](docs/releases/0.7.0/registry.json)), `0.6.0` ([qualification](docs/releases/0.6.0/README.md), [registry](docs/releases/0.6.0/registry.json)), `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
 - **Qualification boundaries:** Offline contract suites, platform evidence ([PLATFORMS.md](docs/PLATFORMS.md)), dependency policy ([DEPENDENCIES.md](docs/DEPENDENCIES.md)), packaging verification ([PACKAGING.md](docs/PACKAGING.md)), live acceptance ([LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md)), stability ([STABILITY.md](docs/STABILITY.md)), and security ([SECURITY.md](docs/SECURITY.md)) are recorded separately.
 
 ---

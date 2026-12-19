@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.0",
+  "sourceCommit": "5e3f8bb058608cdf60bcae792437a60c3ad316b8",
+  "recordedOn": "2026-12-19",
+  "scope": "Local execution of scripts/check-rust.py through scripts/check-rust-matrix.py --jobs 4 on one Linux x86-64 development host across 16 contexts (minimal, default, iam, tenancy, subscription, prisma-access, prisma-browser, strata on Rust 1.89.0 and 1.99.0), complemented by 8-context all/models/prisma-access/prisma-browser matrix on PR #57 and clean --all-features package tests on both toolchains in package-qualification-*.json. Not fleet qualification, private-material admission or live-service evidence.",
+  "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings (plus executing prisma_access and strata_config examples)",
+  "rustInputsSha256": "15ab40411b061e17eebdfd634e65760dc5817302e57cadcef9de8c24c9e34c81",
+  "passed": 16,
+  "failed": 0,
+  "runs": [
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "ef6e4347d620ac1afb9c31be0ebe10d39016e7dc02f85e53cdbe72a37c8ce7cd"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "c753baca7f2189e89d77d0cec51960c54c3fb6c7c62521b39b8ed67b69c5d397"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 219,
+      "receiptSha256": "4e2dc3904bc005bb0af1c7667c6f0930ffd92dd1288a16fb70176f0ecca72404"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "tenancy",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 192,
+      "receiptSha256": "9e5e7c0529461283b4f002bd59ece203dd6490b172f7ba0e96ca85df36d88862"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "subscription",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 192,
+      "receiptSha256": "ac8761a82808d30be64748fd8ba40593fdb7e8859d5afbe580fb9ddc47b2f8a4"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "prisma-access",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 204,
+      "receiptSha256": "1bbc21db1303a3673f9bb481e6c8138c77c153a871b7ee2394e73c87be6c9732"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "prisma-browser",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 198,
+      "receiptSha256": "f7669e4645d0060d89e5f1ece78a62a3a5baa10ccdb4ec7b159bcfbb8f77c5cb"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "strata",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 207,
+      "receiptSha256": "9e1f7af611239778345081258e258fb8a958c482781da24bf5f3ce220b93b205"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "b9bc9af4b3c7ad778f56282a0730a0f345110762fc93c5a071ceb471eb8d860a"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "b3afbb7b307e5090133cda3b7864cff9a2b818628b6c00ec826c1d35d88139c5"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "iam",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 219,
+      "receiptSha256": "4a50699b468e3e10197eeaca65bcfb94dc296c56a2c6bcd0037487ccc497b498"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "tenancy",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 192,
+      "receiptSha256": "c244564056c32ef6c8b7cafc905a7a2dd2c9e0570e849930dbc755351318cee1"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "subscription",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 192,
+      "receiptSha256": "098a7f775e6d6b003595e15cbdd12d0ba6099c894ae0c6726037522cae5798cd"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "prisma-access",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 204,
+      "receiptSha256": "b2c4e3857458503f20e51b85e7ea3ba23e403470dc40322b7cfb984513f0ac5e"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "prisma-browser",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 198,
+      "receiptSha256": "b9c528c8909473646fc2c4718d0cca5bb80fcf87fd01d3209dacfac50d1081f2"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "strata",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 207,
+      "receiptSha256": "0f4190598dc34245b7c0f5d7e900da0ad6eb4c201d8baf0aeaae177faaf93e01"
+    }
+  ]
+}
