@@ -1,0 +1,136 @@
+//! Prisma Access parent-level SDK namespace (`deployment`, `mobile_agent`, `insights`).
+//!
+//! Covers Prisma Access–specific SASE configuration and telemetry APIs while
+//! sharing core authentication, transport, destination policy, and redaction
+//! guarantees with [`crate::strata`], [`crate::airs`], [`crate::dlp`], and
+//! [`crate::shared`].
+
+#[cfg(any(
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights"
+))]
+pub use crate::scm_config::{
+    Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, DEFAULT_STRATA_INSIGHTS_ENDPOINT,
+    DEFAULT_STRATA_REGION, DEFAULT_STRATA_TOKEN_ENDPOINT, HEADER_PANW_REGION, HEADER_PRISMA_TENANT,
+    ListOptions, ListPage, MoveDestination, RuleMoveRequest, Rulebase,
+};
+
+#[cfg(any(
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights"
+))]
+use crate::{Client, Endpoint, Result};
+
+/// Parent-level Prisma Access client facade.
+///
+/// Accepts either OAuth2 client-credentials (`AuthContext` against
+/// [`DEFAULT_STRATA_TOKEN_ENDPOINT`]) or a caller-managed stateless bearer token
+/// ([`crate::ClientBuilder::bearer_token`]).
+///
+/// Services targeting `https://api.sase.paloaltonetworks.com` (such as Remote
+/// Networks) require explicit opt-in via [`Self::with_sase_endpoint`] or
+/// [`Self::with_sase_client`] so caller [`crate::config::DestinationPolicy`] is
+/// never bypassed implicitly.
+#[cfg(any(
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights"
+))]
+#[derive(Clone)]
+pub struct PrismaAccessClient {
+    client: Client,
+    sase_client: Option<Client>,
+    region: String,
+    tenant_id: Option<String>,
+}
+
+#[cfg(any(
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights"
+))]
+impl std::fmt::Debug for PrismaAccessClient {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PrismaAccessClient")
+            .field("endpoint", self.client.endpoint())
+            .field("has_sase_client", &self.sase_client.is_some())
+            .field("region", &self.region)
+            .field("has_tenant_id", &self.tenant_id.is_some())
+            .finish_non_exhaustive()
+    }
+}
+
+#[cfg(any(
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights"
+))]
+impl PrismaAccessClient {
+    /// Construct a Prisma Access client bound to the caller's Strata endpoint and auth.
+    ///
+    /// Automatically derives `tenant_id` from [`Client::oauth_context`] when OAuth2 is used.
+    pub fn new(client: Client) -> Result<Self> {
+        client.require_auth(crate::engine::AuthKind::Strata)?;
+        let tenant_id = client.oauth_context().map(|ctx| ctx.tsg_id().to_owned());
+        Ok(Self {
+            client,
+            sase_client: None,
+            region: DEFAULT_STRATA_REGION.to_owned(),
+            tenant_id,
+        })
+    }
+
+    /// Admit an explicit SASE endpoint (for example [`DEFAULT_SASE_ENDPOINT`]) using
+    /// the primary client's authentication, transport, session, and destination policy.
+    pub fn with_sase_endpoint(mut self, endpoint: Endpoint) -> Result<Self> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        self.sase_client = Some(scoped);
+        Ok(self)
+    }
+
+    /// Attach an independently constructed SASE client (validated for Strata/SASE auth).
+    pub fn with_sase_client(mut self, sase_client: Client) -> Result<Self> {
+        sase_client.require_auth(crate::engine::AuthKind::Strata)?;
+        self.sase_client = Some(sase_client);
+        Ok(self)
+    }
+
+    /// Set the `X-PANW-Region` routing header used by Prisma Access Insights (default: `"americas"`).
+    pub fn with_region(mut self, region: impl Into<String>) -> Result<Self> {
+        let region = region.into();
+        crate::scm_config::validate_region(&region)?;
+        self.region = region;
+        Ok(self)
+    }
+
+    /// Override or supply the numeric TSG ID sent in `prisma-tenant` headers
+    /// (required for Insights when using stateless bearer authentication).
+    pub fn with_tenant_id(mut self, tsg_id: impl Into<String>) -> Result<Self> {
+        let tsg_id = tsg_id.into();
+        crate::scm_config::validate_tenant_id(&tsg_id)?;
+        self.tenant_id = Some(tsg_id);
+        Ok(self)
+    }
+
+    /// Borrow the underlying primary Strata API client.
+    pub fn client(&self) -> &Client {
+        &self.client
+    }
+
+    /// Borrow the configured SASE API client, when explicitly enabled.
+    pub fn sase_client(&self) -> Option<&Client> {
+        self.sase_client.as_ref()
+    }
+
+    /// Active `X-PANW-Region` header value.
+    pub fn region(&self) -> &str {
+        &self.region
+    }
+
+    /// Active numeric TSG ID used for `prisma-tenant` headers, if known.
+    pub fn tenant_id(&self) -> Option<&str> {
+        self.tenant_id.as_deref()
+    }
+}

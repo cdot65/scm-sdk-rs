@@ -28,7 +28,25 @@ pub mod dlp;
 #[cfg(feature = "models-core")]
 mod models;
 #[cfg(feature = "models-core")]
+pub mod prisma_access;
+#[cfg(feature = "models-core")]
 pub mod shared;
+#[cfg(feature = "models-core")]
+pub mod strata;
+
+#[cfg(any(
+    feature = "prisma-access-deployment",
+    feature = "prisma-access-mobile-agent",
+    feature = "prisma-access-insights",
+    feature = "strata-operations",
+    feature = "strata-setup",
+    feature = "strata-objects",
+    feature = "strata-security",
+    feature = "strata-identity",
+    feature = "strata-network",
+    feature = "strata-incidents"
+))]
+mod scm_config;
 
 #[cfg(any(feature = "dlp", feature = "red-team", feature = "gateway"))]
 mod multipart;
