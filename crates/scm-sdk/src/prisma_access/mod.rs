@@ -9,6 +9,8 @@
 pub mod deployment;
 #[cfg(feature = "prisma-access-insights")]
 pub mod insights;
+#[cfg(feature = "prisma-access-mobile-agent")]
+pub mod mobile_agent;
 
 #[cfg(any(
     feature = "prisma-access-deployment",
@@ -202,5 +204,81 @@ impl PrismaAccessClient {
             self.region.clone(),
             self.tenant_id.clone(),
         )
+    }
+
+    /// Access GlobalProtect Agent Profiles (`/config/mobile-agent/v1/agent-profiles`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn agent_profiles(&self) -> mobile_agent::AgentProfilesClient {
+        mobile_agent::AgentProfilesClient::from_validated(self.client.clone())
+    }
+
+    /// Access read-only GlobalProtect Agent Versions (`/config/mobile-agent/v1/agent-versions`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn agent_versions(&self) -> mobile_agent::AgentVersionsClient {
+        mobile_agent::AgentVersionsClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Authentication Settings (`/config/mobile-agent/v1/authentication-settings`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn auth_settings(&self) -> mobile_agent::AuthSettingsClient {
+        mobile_agent::AuthSettingsClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Forwarding Profiles (`/config/mobile-agent/v1/forwarding-profiles`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn forwarding_profiles(&self) -> mobile_agent::ForwardingProfilesClient {
+        mobile_agent::ForwardingProfilesClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Forwarding Profile Destinations (`/config/mobile-agent/v1/forwarding-profile-destinations`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn forwarding_profile_destinations(
+        &self,
+    ) -> mobile_agent::ForwardingProfileDestinationsClient {
+        mobile_agent::ForwardingProfileDestinationsClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Forwarding Profile Regional and Custom Proxies.
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn forwarding_profile_regional_and_custom_proxies(
+        &self,
+    ) -> mobile_agent::ForwardingProfileRegionalAndCustomProxiesClient {
+        mobile_agent::ForwardingProfileRegionalAndCustomProxiesClient::from_validated(
+            self.client.clone(),
+        )
+    }
+
+    /// Access GlobalProtect Forwarding Profile Source Applications.
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn forwarding_profile_source_applications(
+        &self,
+    ) -> mobile_agent::ForwardingProfileSourceApplicationsClient {
+        mobile_agent::ForwardingProfileSourceApplicationsClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Forwarding Profile User Locations.
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn forwarding_profile_user_locations(
+        &self,
+    ) -> mobile_agent::ForwardingProfileUserLocationsClient {
+        mobile_agent::ForwardingProfileUserLocationsClient::from_validated(self.client.clone())
+    }
+
+    /// Access singleton GlobalProtect Global Settings (`/config/mobile-agent/v1/global-settings`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn global_settings(&self) -> mobile_agent::GlobalSettingsClient {
+        mobile_agent::GlobalSettingsClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Infrastructure Settings (`/config/mobile-agent/v1/infrastructure-settings`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn infrastructure_settings(&self) -> mobile_agent::InfrastructureSettingsClient {
+        mobile_agent::InfrastructureSettingsClient::from_validated(self.client.clone())
+    }
+
+    /// Access GlobalProtect Tunnel Profiles (`/config/mobile-agent/v1/tunnel-profiles`).
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn tunnel_profiles(&self) -> mobile_agent::TunnelProfilesClient {
+        mobile_agent::TunnelProfilesClient::from_validated(self.client.clone())
     }
 }

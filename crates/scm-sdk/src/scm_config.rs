@@ -583,6 +583,23 @@ pub(crate) async fn crud_put_singleton<Req: Serialize, Resp: DeserializeOwned>(
 }
 
 #[allow(dead_code)]
+pub(crate) async fn send_optional_json<Resp: DeserializeOwned>(
+    client: &Client,
+    request: RawRequest,
+    options: Option<&RequestOptions>,
+) -> Result<Option<Resp>> {
+    let bytes = client.send_bytes(request, options).await?;
+    if bytes.iter().all(u8::is_ascii_whitespace) {
+        return Ok(None);
+    }
+    let value =
+        crate::json_decode::from_slice(&bytes).map_err(|_| Error::new(ErrorKind::Decode))?;
+    crate::json_decode::from_value(value)
+        .map(Some)
+        .map_err(|_| Error::new(ErrorKind::Decode))
+}
+
+#[allow(dead_code)]
 pub(crate) async fn crud_fetch_by_name<Resp: DeserializeOwned>(
     client: &Client,
     endpoint: &str,
@@ -602,6 +619,21 @@ pub(crate) async fn crud_fetch_by_name<Resp: DeserializeOwned>(
     let request = RawRequest::read(endpoint).named(operation).query(params);
     let raw: JsonValue = client.send_json(request, options).await?;
     let value = raw.into_value();
+    if let Some(arr) = value.as_array() {
+        if arr.is_empty() {
+            return Ok(None);
+        }
+        let chosen = arr
+            .iter()
+            .find(|item| item.get("name").and_then(serde_json::Value::as_str) == Some(name))
+            .cloned();
+        let Some(chosen) = chosen else {
+            return Ok(None);
+        };
+        return crate::json_decode::from_value(chosen)
+            .map(Some)
+            .map_err(|_| Error::new(ErrorKind::Decode));
+    }
     let Some(obj) = value.as_object() else {
         return Err(Error::new(ErrorKind::Decode));
     };
@@ -720,6 +752,83 @@ pub(crate) async fn crud_list_all<Resp: DeserializeOwned>(
 }
 
 #[allow(dead_code)]
+pub(crate) async fn crud_list_page_flexible<Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    query: &ListOptions,
+    policy: ContainerPolicy,
+    allow_position: bool,
+    options: Option<&RequestOptions>,
+) -> Result<ListPage<Resp>> {
+    let params = query.to_query_pairs(policy, allow_position)?;
+    let mut request = RawRequest::read(endpoint).named(operation);
+    if !params.is_empty() {
+        request = request.query(params);
+    }
+    let raw: JsonValue = client.send_json(request, options).await?;
+    let value = raw.into_value();
+    if value.is_array() {
+        let items: Vec<Resp> =
+            crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))?;
+        let total = items.len() as u64;
+        return Ok(ListPage {
+            data: items,
+            offset: None,
+            limit: None,
+            total: Some(total),
+            extensions: Extensions::new(),
+        });
+    }
+    crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))
+}
+
+#[allow(dead_code)]
+pub(crate) async fn crud_list_all_flexible<Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    query: &ListOptions,
+    policy: ContainerPolicy,
+    allow_position: bool,
+    options: Option<&RequestOptions>,
+) -> Result<Vec<Resp>> {
+    let page_limit = query.limit.unwrap_or(200);
+    let mut offset = query.offset.unwrap_or(0);
+    let mut collected = Vec::new();
+    for _ in 0..MAX_PAGES {
+        let mut page_query = query.clone();
+        page_query.limit = Some(page_limit);
+        page_query.offset = Some(offset);
+        let page: ListPage<Resp> = crud_list_page_flexible(
+            client,
+            endpoint,
+            operation,
+            &page_query,
+            policy,
+            allow_position,
+            options,
+        )
+        .await?;
+        let unpaginated = page.limit.is_none() && page.offset.is_none();
+        let count = page.data.len();
+        collected.extend(page.data);
+        if unpaginated || count == 0 || (count as u32) < page_limit {
+            return Ok(collected);
+        }
+        if let Some(total) = page.total
+            && collected.len() as u64 >= total
+        {
+            return Ok(collected);
+        }
+        offset = offset
+            .checked_add(count as u32)
+            .ok_or_else(|| Error::new(ErrorKind::Limit))?;
+    }
+    Err(Error::new(ErrorKind::Limit))
+}
+
+#[allow(dead_code)]
 pub(crate) async fn crud_move_rule(
     client: &Client,
     endpoint: &str,
@@ -730,9 +839,9 @@ pub(crate) async fn crud_move_rule(
 ) -> Result<()> {
     validate_object_id(id_or_name)?;
     body.validate()?;
-    let segment = format!("{id_or_name}:move");
-    let request = RawRequest::new(Method::POST, endpoint)
-        .segment(&segment)?
+    let encoded = crate::config::encode_segment(id_or_name)?;
+    let path = format!("{endpoint}/{encoded}:move");
+    let request = RawRequest::new(Method::POST, path)
         .named(operation)
         .json(body, client.limits().max_request_bytes)?;
     client.send_empty(request, options).await
