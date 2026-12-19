@@ -162,6 +162,7 @@ pub struct IamAccessPolicy {
     pub resource: Optional<String>,
     pub principal_type: Patch<String>,
     pub principal_display_name: Patch<String>,
+    pub inherited_from: Patch<String>,
     pub extensions: Extensions<JsonValue>,
 }
 crate::redaction::redacted_debug!(IamAccessPolicy);
@@ -201,6 +202,7 @@ impl<'de> Deserialize<'de> for IamAccessPolicy {
         let resource = take_optional(&mut raw, "resource");
         let principal_type = take_patch(&mut raw, "principal_type");
         let principal_display_name = take_patch(&mut raw, "principal_display_name");
+        let inherited_from = take_patch(&mut raw, "inherited_from");
         let extensions = raw
             .into_iter()
             .map(|(key, value)| (key, JsonValue::new(value)))
@@ -212,6 +214,7 @@ impl<'de> Deserialize<'de> for IamAccessPolicy {
             resource,
             principal_type,
             principal_display_name,
+            inherited_from,
             extensions,
         })
     }
@@ -229,6 +232,7 @@ impl Serialize for IamAccessPolicy {
                 "principal_display_name",
                 !self.principal_display_name.is_unset(),
             ),
+            ("inherited_from", !self.inherited_from.is_unset()),
         ];
         if present
             .iter()
@@ -256,6 +260,9 @@ impl Serialize for IamAccessPolicy {
         }
         if !self.principal_display_name.is_unset() {
             map.serialize_entry("principal_display_name", &self.principal_display_name)?;
+        }
+        if !self.inherited_from.is_unset() {
+            map.serialize_entry("inherited_from", &self.inherited_from)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;

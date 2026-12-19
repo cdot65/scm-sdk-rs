@@ -68,10 +68,13 @@ impl IamAccessPoliciesClient {
     /// }
     /// ```
     pub fn new(client: Client) -> Result<Self> {
-        client.require_auth(crate::engine::AuthKind::OAuth)?;
         Ok(Self {
-            client: client.with_tsg_header(true)?,
+            client: super::scope_iam_client(client)?,
         })
+    }
+
+    pub(super) fn from_scoped(client: Client) -> Self {
+        Self { client }
     }
 
     /// Borrow the IAM client scoped to the immutable OAuth tenant.
@@ -136,6 +139,23 @@ impl IamAccessPoliciesClient {
             .oauth_context()
             .ok_or_else(|| Error::new(ErrorKind::Configuration))?
             .tsg_id();
+        let request = IamAccessPolicyCreateRequest::for_scope(tsg_id, scope_name, principal, role)?;
+        self.create(&request, options).await
+    }
+
+    /// Assign `role` to `principal` on `scope_name` within an explicitly supplied `tsg_id`.
+    ///
+    /// Works with both OAuth2 and caller-managed bearer tokens. Formats `resource`
+    /// as `prn:<tsg_id>::::<scope_name>` and sends `POST /access_policies`.
+    /// This mutation is never automatically replayed.
+    pub async fn assign_scope_for_tenant(
+        &self,
+        tsg_id: &str,
+        principal: &str,
+        role: &str,
+        scope_name: &str,
+        options: Option<&RequestOptions>,
+    ) -> Result<IamAccessPolicy> {
         let request = IamAccessPolicyCreateRequest::for_scope(tsg_id, scope_name, principal, role)?;
         self.create(&request, options).await
     }

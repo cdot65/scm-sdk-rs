@@ -32,10 +32,12 @@ impl IamScopesClient {
     /// }
     /// ```
     pub fn new(client: Client) -> Result<Self> {
-        client.require_auth(crate::engine::AuthKind::OAuth)?;
         Ok(Self {
-            client: client.with_tsg_header(true)?,
+            client: super::scope_iam_client(client)?,
         })
+    }
+    pub(super) fn from_scoped(client: Client) -> Self {
+        Self { client }
     }
     /// Borrow the IAM client scoped to the immutable OAuth tenant.
     pub fn client(&self) -> &Client {

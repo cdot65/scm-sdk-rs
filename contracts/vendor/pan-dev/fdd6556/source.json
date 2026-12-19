@@ -4,14 +4,35 @@
   "commit": "fdd65562876f0843458a729bf30c6c4bef69fb88",
   "committedAt": "2026-12-16",
   "retrievedAt": "2026-12-19",
-  "scope": "Official PaloAltoNetworks/pan.dev OpenAPI specifications for Prisma Access (deployment, mobile agent, Insights v3.0) and Strata Cloud Manager (setup, objects, security, identity, network, operations, incidents) pinned alongside pan-scm-sdk 0.15.1 for contract verification and drift auditing.",
+  "scope": "Official PaloAltoNetworks/pan.dev OpenAPI specifications for Prisma Access (deployment, mobile agent, Insights v3.0, ZTNA Connector v2.0, ADEM Telemetry v2) and Strata Cloud Manager (setup, objects, security, identity, network, operations, incidents, IAM, tenancy, subscription, auth) pinned for contract verification and SDK generation.",
   "files": {
+    "openapi-specs/access/adem/New-ADEM-Spec.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
+      "sha256": "bb9f36ad5894c89eef99f8c7f5defb18c80a297c78e43fad94fdf455bfe57505",
+      "gitBlobSha1": "843f34ac5b24d917d8415706f54dcaec4dbb29a1",
+      "bytes": 120091,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/access/adem/New-ADEM-Spec.yaml"
+    },
     "openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml": {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
       "sha256": "e8874338a2ff22d9bbd6ccb9c154fb2b136481b21ff73f3d73ce1cdeeca1a560",
       "gitBlobSha1": "d015de6b485d2b76cf2a281330bbfac08ba64651",
       "bytes": 142339,
       "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml"
+    },
+    "openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml",
+      "sha256": "bc8d2e8ed6d469d16e5995d7591076a1d6c0554ade4c89f5d90730e4e288dc91",
+      "gitBlobSha1": "dc2b1ac7acd8703f7be82210c2cd431af6d5d0fe",
+      "bytes": 92610,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml"
+    },
+    "openapi-specs/scm/auth/AuthService.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
+      "sha256": "cb7d3373fe212a19aafa1e2e0bd92fa620a1f36e70b202a1e4dae22d496508ca",
+      "gitBlobSha1": "09cbddf9beae337770df26f51db29fbd2c2db97d",
+      "bytes": 5472,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/auth/AuthService.yaml"
     },
     "openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml": {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
@@ -96,6 +117,76 @@
       "gitBlobSha1": "f4c9396c6ad3ff01c7c7e50ba16b614fad55ab1b",
       "bytes": 90177,
       "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+    },
+    "openapi-specs/scm/iam/AccessPolicies.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/AccessPolicies.yaml",
+      "sha256": "01a5668fe59159577c66bbcfa14b2648e7b6083093a5b7383bcaf4177f9ab60b",
+      "gitBlobSha1": "b8707940e8ef1ef1b78125a993d42b3a6e329822",
+      "bytes": 9619,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/AccessPolicies.yaml"
+    },
+    "openapi-specs/scm/iam/CustomRoles.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/CustomRoles.yaml",
+      "sha256": "388a2a960eb7ca6f5b0faf8026046e21866e137217da3c2c4250733584fbb20d",
+      "gitBlobSha1": "ce122c887cb667fe48602ce734a900ac3c0e7536",
+      "bytes": 10580,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/CustomRoles.yaml"
+    },
+    "openapi-specs/scm/iam/PermissionSets.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/PermissionSets.yaml",
+      "sha256": "12f340a54fed802163b214c7155f45348177a10f3e375b7a8dd58aa8a1ed6a05",
+      "gitBlobSha1": "cb79de2531af302ac6378f05e387506243ddd9f2",
+      "bytes": 4638,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/PermissionSets.yaml"
+    },
+    "openapi-specs/scm/iam/Permissions.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Permissions.yaml",
+      "sha256": "402d614b00e5f70746394b70edc369f452c7eb9f4e69f6679bad29b6842c5414",
+      "gitBlobSha1": "dcb4714ced2f77f03671b83a9d6f601b02688ef0",
+      "bytes": 4309,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/Permissions.yaml"
+    },
+    "openapi-specs/scm/iam/Roles.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Roles.yaml",
+      "sha256": "1e2feb1375285da33eec122692b4672aade13d37ffa6522880210cc9358e93bb",
+      "gitBlobSha1": "1d0dcb05e5fd7d2bca6e6bc2458f5b7fc0c38d76",
+      "bytes": 4263,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/Roles.yaml"
+    },
+    "openapi-specs/scm/iam/ServiceAccounts.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/ServiceAccounts.yaml",
+      "sha256": "3e25d8e1b25707df23c0819821e6eb0dc03cf3b30187c6dfed2100d93927ff9e",
+      "gitBlobSha1": "b3877121433af2c176dab42f3acffdc817b653cf",
+      "bytes": 7410,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/ServiceAccounts.yaml"
+    },
+    "openapi-specs/scm/iam/UserAccounts.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/UserAccounts.yaml",
+      "sha256": "7b50809908945044828ee7e32de748dfab41c9a91788798278697850c0920819",
+      "gitBlobSha1": "a02aba1514094f1e037de03fce8bb87fb698365c",
+      "bytes": 3528,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/iam/UserAccounts.yaml"
+    },
+    "openapi-specs/scm/subscription/Instance.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Instance.yaml",
+      "sha256": "31115324707458378c5637df2d4d0da7db3a7984bdc316ff0003657795ab4093",
+      "gitBlobSha1": "5c868a0b2c64bfa2fcf61746b7df4e3a6851d525",
+      "bytes": 12770,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/subscription/Instance.yaml"
+    },
+    "openapi-specs/scm/subscription/Licenses.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Licenses.yaml",
+      "sha256": "b472a028c948aff76fbc60f81e4c227a9c876ca8da1e7c9ee3868eb51c09e69f",
+      "gitBlobSha1": "db880aa9ea93ec4d89e5bb6f48912027bc6805ca",
+      "bytes": 2964,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/subscription/Licenses.yaml"
+    },
+    "openapi-specs/scm/tenancy/TenantServiceGroup.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/tenancy/TenantServiceGroup.yaml",
+      "sha256": "643fe444313bd18a5d0e052ea20e3e143cf2f15f786963389af02c8ae295fa41",
+      "gitBlobSha1": "c118e4c0cf01859483889f556910210b88c574af",
+      "bytes": 24544,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/tenancy/TenantServiceGroup.yaml"
     }
   },
   "license": "MIT",
