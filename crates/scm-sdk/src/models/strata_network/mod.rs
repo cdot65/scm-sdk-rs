@@ -1,0 +1,33 @@
+//! Generated strata::network model modules from pinned pan-scm-sdk 0.15.1.
+//! Regenerate with `python3 tools/generate_scm_models.py`; see package NOTICE.
+pub mod aggregate_interface;
+pub mod bgp_address_family_profile;
+pub mod bgp_auth_profile;
+pub mod bgp_filtering_profile;
+pub mod bgp_redistribution_profile;
+pub mod bgp_route_map;
+pub mod bgp_route_map_redistribution;
+pub mod dhcp_interface;
+pub mod dns_proxy;
+pub mod ethernet_interface;
+pub mod ike_crypto_profile;
+pub mod ike_gateway;
+pub mod interface_common;
+pub mod interface_management_profile;
+pub mod ipsec_crypto_profile;
+pub mod ipsec_tunnel;
+pub mod layer2_subinterface;
+pub mod layer3_subinterface;
+pub mod logical_router;
+pub mod loopback_interface;
+pub mod nat_rules;
+pub mod ospf_auth_profile;
+pub mod pbf_rule;
+pub mod qos_profile;
+pub mod qos_rule;
+pub mod route_access_list;
+pub mod route_prefix_list;
+pub mod security_zone;
+pub mod tunnel_interface;
+pub mod vlan_interface;
+pub mod zone_protection_profile;

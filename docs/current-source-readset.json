@@ -137,6 +137,38 @@
         "crates/scm-sdk/src/models/strata_identity/tacacs_server_profiles.rs",
         "crates/scm-sdk/src/models/strata_incidents/incidents.rs",
         "crates/scm-sdk/src/models/strata_incidents/mod.rs",
+        "crates/scm-sdk/src/models/strata_network/aggregate_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_address_family_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_auth_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_filtering_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_redistribution_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_route_map.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_route_map_redistribution.rs",
+        "crates/scm-sdk/src/models/strata_network/dhcp_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/dns_proxy.rs",
+        "crates/scm-sdk/src/models/strata_network/ethernet_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/ike_crypto_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/ike_gateway.rs",
+        "crates/scm-sdk/src/models/strata_network/interface_common.rs",
+        "crates/scm-sdk/src/models/strata_network/interface_management_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/ipsec_crypto_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/ipsec_tunnel.rs",
+        "crates/scm-sdk/src/models/strata_network/layer2_subinterface.rs",
+        "crates/scm-sdk/src/models/strata_network/layer3_subinterface.rs",
+        "crates/scm-sdk/src/models/strata_network/logical_router.rs",
+        "crates/scm-sdk/src/models/strata_network/loopback_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/mod.rs",
+        "crates/scm-sdk/src/models/strata_network/nat_rules.rs",
+        "crates/scm-sdk/src/models/strata_network/ospf_auth_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/pbf_rule.rs",
+        "crates/scm-sdk/src/models/strata_network/qos_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/qos_rule.rs",
+        "crates/scm-sdk/src/models/strata_network/route_access_list.rs",
+        "crates/scm-sdk/src/models/strata_network/route_prefix_list.rs",
+        "crates/scm-sdk/src/models/strata_network/security_zone.rs",
+        "crates/scm-sdk/src/models/strata_network/tunnel_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/vlan_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/zone_protection_profile.rs",
         "crates/scm-sdk/src/models/strata_objects/address.rs",
         "crates/scm-sdk/src/models/strata_objects/address_group.rs",
         "crates/scm-sdk/src/models/strata_objects/application.rs",
@@ -191,6 +223,7 @@
         "crates/scm-sdk/src/strata/identity.rs",
         "crates/scm-sdk/src/strata/incidents.rs",
         "crates/scm-sdk/src/strata/mod.rs",
+        "crates/scm-sdk/src/strata/network.rs",
         "crates/scm-sdk/src/strata/objects.rs",
         "crates/scm-sdk/src/strata/operations.rs",
         "crates/scm-sdk/src/strata/security.rs",
@@ -210,6 +243,7 @@
         "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
+        "crates/scm-sdk/tests/strata_network_core_contracts.rs",
         "crates/scm-sdk/tests/strata_objects_contracts.rs",
         "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
         "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
@@ -399,6 +433,38 @@
         "crates/scm-sdk/src/models/strata_identity/tacacs_server_profiles.rs",
         "crates/scm-sdk/src/models/strata_incidents/incidents.rs",
         "crates/scm-sdk/src/models/strata_incidents/mod.rs",
+        "crates/scm-sdk/src/models/strata_network/aggregate_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_address_family_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_auth_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_filtering_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_redistribution_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_route_map.rs",
+        "crates/scm-sdk/src/models/strata_network/bgp_route_map_redistribution.rs",
+        "crates/scm-sdk/src/models/strata_network/dhcp_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/dns_proxy.rs",
+        "crates/scm-sdk/src/models/strata_network/ethernet_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/ike_crypto_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/ike_gateway.rs",
+        "crates/scm-sdk/src/models/strata_network/interface_common.rs",
+        "crates/scm-sdk/src/models/strata_network/interface_management_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/ipsec_crypto_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/ipsec_tunnel.rs",
+        "crates/scm-sdk/src/models/strata_network/layer2_subinterface.rs",
+        "crates/scm-sdk/src/models/strata_network/layer3_subinterface.rs",
+        "crates/scm-sdk/src/models/strata_network/logical_router.rs",
+        "crates/scm-sdk/src/models/strata_network/loopback_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/mod.rs",
+        "crates/scm-sdk/src/models/strata_network/nat_rules.rs",
+        "crates/scm-sdk/src/models/strata_network/ospf_auth_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/pbf_rule.rs",
+        "crates/scm-sdk/src/models/strata_network/qos_profile.rs",
+        "crates/scm-sdk/src/models/strata_network/qos_rule.rs",
+        "crates/scm-sdk/src/models/strata_network/route_access_list.rs",
+        "crates/scm-sdk/src/models/strata_network/route_prefix_list.rs",
+        "crates/scm-sdk/src/models/strata_network/security_zone.rs",
+        "crates/scm-sdk/src/models/strata_network/tunnel_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/vlan_interface.rs",
+        "crates/scm-sdk/src/models/strata_network/zone_protection_profile.rs",
         "crates/scm-sdk/src/models/strata_objects/address.rs",
         "crates/scm-sdk/src/models/strata_objects/address_group.rs",
         "crates/scm-sdk/src/models/strata_objects/application.rs",
@@ -453,6 +519,7 @@
         "crates/scm-sdk/src/strata/identity.rs",
         "crates/scm-sdk/src/strata/incidents.rs",
         "crates/scm-sdk/src/strata/mod.rs",
+        "crates/scm-sdk/src/strata/network.rs",
         "crates/scm-sdk/src/strata/objects.rs",
         "crates/scm-sdk/src/strata/operations.rs",
         "crates/scm-sdk/src/strata/security.rs",
@@ -472,6 +539,7 @@
         "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
+        "crates/scm-sdk/tests/strata_network_core_contracts.rs",
         "crates/scm-sdk/tests/strata_objects_contracts.rs",
         "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
         "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs"
@@ -1034,6 +1102,38 @@
       "crates/scm-sdk/src/models/strata_identity/tacacs_server_profiles.rs",
       "crates/scm-sdk/src/models/strata_incidents/incidents.rs",
       "crates/scm-sdk/src/models/strata_incidents/mod.rs",
+      "crates/scm-sdk/src/models/strata_network/aggregate_interface.rs",
+      "crates/scm-sdk/src/models/strata_network/bgp_address_family_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/bgp_auth_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/bgp_filtering_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/bgp_redistribution_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/bgp_route_map.rs",
+      "crates/scm-sdk/src/models/strata_network/bgp_route_map_redistribution.rs",
+      "crates/scm-sdk/src/models/strata_network/dhcp_interface.rs",
+      "crates/scm-sdk/src/models/strata_network/dns_proxy.rs",
+      "crates/scm-sdk/src/models/strata_network/ethernet_interface.rs",
+      "crates/scm-sdk/src/models/strata_network/ike_crypto_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/ike_gateway.rs",
+      "crates/scm-sdk/src/models/strata_network/interface_common.rs",
+      "crates/scm-sdk/src/models/strata_network/interface_management_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/ipsec_crypto_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/ipsec_tunnel.rs",
+      "crates/scm-sdk/src/models/strata_network/layer2_subinterface.rs",
+      "crates/scm-sdk/src/models/strata_network/layer3_subinterface.rs",
+      "crates/scm-sdk/src/models/strata_network/logical_router.rs",
+      "crates/scm-sdk/src/models/strata_network/loopback_interface.rs",
+      "crates/scm-sdk/src/models/strata_network/mod.rs",
+      "crates/scm-sdk/src/models/strata_network/nat_rules.rs",
+      "crates/scm-sdk/src/models/strata_network/ospf_auth_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/pbf_rule.rs",
+      "crates/scm-sdk/src/models/strata_network/qos_profile.rs",
+      "crates/scm-sdk/src/models/strata_network/qos_rule.rs",
+      "crates/scm-sdk/src/models/strata_network/route_access_list.rs",
+      "crates/scm-sdk/src/models/strata_network/route_prefix_list.rs",
+      "crates/scm-sdk/src/models/strata_network/security_zone.rs",
+      "crates/scm-sdk/src/models/strata_network/tunnel_interface.rs",
+      "crates/scm-sdk/src/models/strata_network/vlan_interface.rs",
+      "crates/scm-sdk/src/models/strata_network/zone_protection_profile.rs",
       "crates/scm-sdk/src/models/strata_objects/address.rs",
       "crates/scm-sdk/src/models/strata_objects/address_group.rs",
       "crates/scm-sdk/src/models/strata_objects/application.rs",
@@ -1103,6 +1203,7 @@
       "crates/scm-sdk/src/strata/identity.rs",
       "crates/scm-sdk/src/strata/incidents.rs",
       "crates/scm-sdk/src/strata/mod.rs",
+      "crates/scm-sdk/src/strata/network.rs",
       "crates/scm-sdk/src/strata/objects.rs",
       "crates/scm-sdk/src/strata/operations.rs",
       "crates/scm-sdk/src/strata/security.rs",
@@ -1160,6 +1261,7 @@
       "crates/scm-sdk/tests/scan_contracts.rs",
       "crates/scm-sdk/tests/schema_contracts.rs",
       "crates/scm-sdk/tests/strata_foundation_contracts.rs",
+      "crates/scm-sdk/tests/strata_network_core_contracts.rs",
       "crates/scm-sdk/tests/strata_objects_contracts.rs",
       "crates/scm-sdk/tests/strata_security_identity_contracts.rs",
       "crates/scm-sdk/tests/strata_setup_ops_incidents_contracts.rs",
@@ -2933,7 +3035,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "036defdaa99ea17b8be3129639a705ac6a748f3cb950b21571e49e3c04146fe0"
+      "sha256": "6b00bb378f564c381db5f6fb5bea3a7762a25b2949739ce6d3d4b26e58ce7b13"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -3090,6 +3192,134 @@
     {
       "path": "crates/scm-sdk/src/models/strata_incidents/mod.rs",
       "sha256": "789e9feb0ac217629994724a307c0db3e66881c95e94a594b971d14d7e408153"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/aggregate_interface.rs",
+      "sha256": "9e4b26b90bd0c52eaa93876ea2e0ded0d625b797028879ff1f863990d4665b39"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_address_family_profile.rs",
+      "sha256": "ae508e787fb0c1d3cfcdb8c48e15f89c1c8c020a22f6c42a0fce5499537367c6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_auth_profile.rs",
+      "sha256": "c8fe940d328d26a43dfac6c3a03c76ba6d563e8af7896c1137698256fe419e37"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_filtering_profile.rs",
+      "sha256": "5d20a15057a6cc983358a9d5eca8b2c44037b27e5ce6bd72a36d2e7bdb1f8233"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_redistribution_profile.rs",
+      "sha256": "127dc3ccce4d53b21c4ecee00491bbfb1dbd3c86f46d711724e8f0c69062538e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_route_map.rs",
+      "sha256": "65a72cc811462c8f68e0aa3d86d79b663c899bd5f31c3637ff0203994c50b7c2"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_route_map_redistribution.rs",
+      "sha256": "df23255e8f1ecfef6734148936b9205e9355e5d80740f6a699ef31c5ada0dfe9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/dhcp_interface.rs",
+      "sha256": "06ca592865e8aaee8b3021317157e322b86ffc80d809f1ba4728a3d2b1b924ef"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/dns_proxy.rs",
+      "sha256": "a2a94b0d6c85e953f2199b0c74e00dd2f2c78229b27c0eded6c02231544b0eba"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ethernet_interface.rs",
+      "sha256": "5fccedbb5cf4a6bf333185ded1c9286714f6f3057af272284319beea61413067"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ike_crypto_profile.rs",
+      "sha256": "a5b68d6fb4877348efb925c3914becc8206ad0f4a20e8cd9ed435dc380094159"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ike_gateway.rs",
+      "sha256": "f876b7f892dce198ff23cd31718ea25d99f618634680be36260f5d10991300d5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/interface_common.rs",
+      "sha256": "7dd544c752d00f429448a7bc912e0a2a06603b3bccbc36501b9843a10f9eb04b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/interface_management_profile.rs",
+      "sha256": "12e2965cae6840c9578b839f1b426e22907fc8e61c2974e64506817950122b1a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ipsec_crypto_profile.rs",
+      "sha256": "6ca5f3148ec8cb0f1e47bc06ff11aa556466d02d2e84557e22f286c2b381bcce"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ipsec_tunnel.rs",
+      "sha256": "7e6c7c1550e5bf1f94d29255b5eec29690d21063d10bbab686e216d22b781bad"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/layer2_subinterface.rs",
+      "sha256": "07ca7f55a671d0b8c8907382451d96469f5c9cea49c0644791e7344bd39a7ec5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/layer3_subinterface.rs",
+      "sha256": "c04ed4b320e2b38b113db96f4bc010b7467cda1315fa36d9d6b75f1484556334"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/logical_router.rs",
+      "sha256": "6158a9ceb9cbcb538ffe231605be69f619690a9ab7d3cd2064ba48e5d110e1f5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/loopback_interface.rs",
+      "sha256": "8988a2b9f522dc2a1d7ab579a9009f72c43833ca3ceb7c84bc0c597d4e94b6c1"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/mod.rs",
+      "sha256": "002d6aeeb31bd2e7a907bfd70bd40def9990dcaf1a90f2b73327bb07e41c907b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/nat_rules.rs",
+      "sha256": "26e257cb932b6900278416f76ff4365051b249ab4bdec7bcb079329007148b4b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ospf_auth_profile.rs",
+      "sha256": "17c848cfbbffbe226c60931f43a75c9291951761b45ed35e6e7dafa4a7328575"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/pbf_rule.rs",
+      "sha256": "02fab70210b8e500319881affce5bf42bfbac441d697813d9330a4d70ba05589"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/qos_profile.rs",
+      "sha256": "547f8e1cf3d553cc9d04c0045dba8acf9a403d1cac7f0dc96768d4c16b81d566"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/qos_rule.rs",
+      "sha256": "e6e3442e78c75769c4abdb0b2f5d1288fb6740b13415af12e780dc6f6a6f7ad5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/route_access_list.rs",
+      "sha256": "2cd39162f39f64d00c508f505b402032e453190bc27e0cebbcf8f8b4d88be5bb"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/route_prefix_list.rs",
+      "sha256": "846a2579ed5d9008be440ae505eb6d1156c17d59b6f688bfcbd505ffa39d9dfd"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/security_zone.rs",
+      "sha256": "1c977d1718c53f416dde9b78f0a46678e8a0e8f4ef49b2533bd2b2e5aef1af3c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/tunnel_interface.rs",
+      "sha256": "6bdc2bd02d0aa99f4ab37f9ac9ed19283036362e97815f3f8a76e54e0ae6a73c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/vlan_interface.rs",
+      "sha256": "f41ce84000dcb9f67f91192f8e079128e9956acf94bfce49f49953245056409f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/zone_protection_profile.rs",
+      "sha256": "01ae5bd653174a776a0e108abccf63cfa3b781dff1e7fdd879aaf3dc887e0b7d"
     },
     {
       "path": "crates/scm-sdk/src/models/strata_objects/address.rs",
@@ -3365,7 +3595,11 @@
     },
     {
       "path": "crates/scm-sdk/src/strata/mod.rs",
-      "sha256": "012749f46e193290f7443eedb5e49808a0dac50c4b42b280c1956689dd249a51"
+      "sha256": "81500d00c579528e0469fc9a2d336ef6d211925ee002ed9a3c440a00ee687426"
+    },
+    {
+      "path": "crates/scm-sdk/src/strata/network.rs",
+      "sha256": "4e9bc5ce9daea0acc9c13e974c14dffb633fb3e8c98fb50e2d564d3f4513f406"
     },
     {
       "path": "crates/scm-sdk/src/strata/objects.rs",
@@ -3594,6 +3828,10 @@
     {
       "path": "crates/scm-sdk/tests/strata_foundation_contracts.rs",
       "sha256": "923e85c6472ceb07d5994ec9a9a8cc54c05f5dbe8ec70b83113ea3988ca49a28"
+    },
+    {
+      "path": "crates/scm-sdk/tests/strata_network_core_contracts.rs",
+      "sha256": "5d9e99e4bd54e50699061d237070bb0098d5a703177302da887e64f0430165d2"
     },
     {
       "path": "crates/scm-sdk/tests/strata_objects_contracts.rs",
@@ -4109,7 +4347,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 157,
+    "added_rust_inputs": 191,
     "changed_rust_inputs": 70,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -4767,7 +5005,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "036defdaa99ea17b8be3129639a705ac6a748f3cb950b21571e49e3c04146fe0"
+      "sha256": "6b00bb378f564c381db5f6fb5bea3a7762a25b2949739ce6d3d4b26e58ce7b13"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -4924,6 +5162,134 @@
     {
       "path": "crates/scm-sdk/src/models/strata_incidents/mod.rs",
       "sha256": "789e9feb0ac217629994724a307c0db3e66881c95e94a594b971d14d7e408153"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/aggregate_interface.rs",
+      "sha256": "9e4b26b90bd0c52eaa93876ea2e0ded0d625b797028879ff1f863990d4665b39"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_address_family_profile.rs",
+      "sha256": "ae508e787fb0c1d3cfcdb8c48e15f89c1c8c020a22f6c42a0fce5499537367c6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_auth_profile.rs",
+      "sha256": "c8fe940d328d26a43dfac6c3a03c76ba6d563e8af7896c1137698256fe419e37"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_filtering_profile.rs",
+      "sha256": "5d20a15057a6cc983358a9d5eca8b2c44037b27e5ce6bd72a36d2e7bdb1f8233"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_redistribution_profile.rs",
+      "sha256": "127dc3ccce4d53b21c4ecee00491bbfb1dbd3c86f46d711724e8f0c69062538e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_route_map.rs",
+      "sha256": "65a72cc811462c8f68e0aa3d86d79b663c899bd5f31c3637ff0203994c50b7c2"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/bgp_route_map_redistribution.rs",
+      "sha256": "df23255e8f1ecfef6734148936b9205e9355e5d80740f6a699ef31c5ada0dfe9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/dhcp_interface.rs",
+      "sha256": "06ca592865e8aaee8b3021317157e322b86ffc80d809f1ba4728a3d2b1b924ef"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/dns_proxy.rs",
+      "sha256": "a2a94b0d6c85e953f2199b0c74e00dd2f2c78229b27c0eded6c02231544b0eba"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ethernet_interface.rs",
+      "sha256": "5fccedbb5cf4a6bf333185ded1c9286714f6f3057af272284319beea61413067"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ike_crypto_profile.rs",
+      "sha256": "a5b68d6fb4877348efb925c3914becc8206ad0f4a20e8cd9ed435dc380094159"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ike_gateway.rs",
+      "sha256": "f876b7f892dce198ff23cd31718ea25d99f618634680be36260f5d10991300d5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/interface_common.rs",
+      "sha256": "7dd544c752d00f429448a7bc912e0a2a06603b3bccbc36501b9843a10f9eb04b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/interface_management_profile.rs",
+      "sha256": "12e2965cae6840c9578b839f1b426e22907fc8e61c2974e64506817950122b1a"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ipsec_crypto_profile.rs",
+      "sha256": "6ca5f3148ec8cb0f1e47bc06ff11aa556466d02d2e84557e22f286c2b381bcce"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ipsec_tunnel.rs",
+      "sha256": "7e6c7c1550e5bf1f94d29255b5eec29690d21063d10bbab686e216d22b781bad"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/layer2_subinterface.rs",
+      "sha256": "07ca7f55a671d0b8c8907382451d96469f5c9cea49c0644791e7344bd39a7ec5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/layer3_subinterface.rs",
+      "sha256": "c04ed4b320e2b38b113db96f4bc010b7467cda1315fa36d9d6b75f1484556334"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/logical_router.rs",
+      "sha256": "6158a9ceb9cbcb538ffe231605be69f619690a9ab7d3cd2064ba48e5d110e1f5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/loopback_interface.rs",
+      "sha256": "8988a2b9f522dc2a1d7ab579a9009f72c43833ca3ceb7c84bc0c597d4e94b6c1"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/mod.rs",
+      "sha256": "002d6aeeb31bd2e7a907bfd70bd40def9990dcaf1a90f2b73327bb07e41c907b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/nat_rules.rs",
+      "sha256": "26e257cb932b6900278416f76ff4365051b249ab4bdec7bcb079329007148b4b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/ospf_auth_profile.rs",
+      "sha256": "17c848cfbbffbe226c60931f43a75c9291951761b45ed35e6e7dafa4a7328575"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/pbf_rule.rs",
+      "sha256": "02fab70210b8e500319881affce5bf42bfbac441d697813d9330a4d70ba05589"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/qos_profile.rs",
+      "sha256": "547f8e1cf3d553cc9d04c0045dba8acf9a403d1cac7f0dc96768d4c16b81d566"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/qos_rule.rs",
+      "sha256": "e6e3442e78c75769c4abdb0b2f5d1288fb6740b13415af12e780dc6f6a6f7ad5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/route_access_list.rs",
+      "sha256": "2cd39162f39f64d00c508f505b402032e453190bc27e0cebbcf8f8b4d88be5bb"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/route_prefix_list.rs",
+      "sha256": "846a2579ed5d9008be440ae505eb6d1156c17d59b6f688bfcbd505ffa39d9dfd"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/security_zone.rs",
+      "sha256": "1c977d1718c53f416dde9b78f0a46678e8a0e8f4ef49b2533bd2b2e5aef1af3c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/tunnel_interface.rs",
+      "sha256": "6bdc2bd02d0aa99f4ab37f9ac9ed19283036362e97815f3f8a76e54e0ae6a73c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/vlan_interface.rs",
+      "sha256": "f41ce84000dcb9f67f91192f8e079128e9956acf94bfce49f49953245056409f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/strata_network/zone_protection_profile.rs",
+      "sha256": "01ae5bd653174a776a0e108abccf63cfa3b781dff1e7fdd879aaf3dc887e0b7d"
     },
     {
       "path": "crates/scm-sdk/src/models/strata_objects/address.rs",
@@ -5199,7 +5565,11 @@
     },
     {
       "path": "crates/scm-sdk/src/strata/mod.rs",
-      "sha256": "012749f46e193290f7443eedb5e49808a0dac50c4b42b280c1956689dd249a51"
+      "sha256": "81500d00c579528e0469fc9a2d336ef6d211925ee002ed9a3c440a00ee687426"
+    },
+    {
+      "path": "crates/scm-sdk/src/strata/network.rs",
+      "sha256": "4e9bc5ce9daea0acc9c13e974c14dffb633fb3e8c98fb50e2d564d3f4513f406"
     },
     {
       "path": "crates/scm-sdk/src/strata/objects.rs",
@@ -5428,6 +5798,10 @@
     {
       "path": "crates/scm-sdk/tests/strata_foundation_contracts.rs",
       "sha256": "923e85c6472ceb07d5994ec9a9a8cc54c05f5dbe8ec70b83113ea3988ca49a28"
+    },
+    {
+      "path": "crates/scm-sdk/tests/strata_network_core_contracts.rs",
+      "sha256": "5d9e99e4bd54e50699061d237070bb0098d5a703177302da887e64f0430165d2"
     },
     {
       "path": "crates/scm-sdk/tests/strata_objects_contracts.rs",

@@ -101,10 +101,7 @@ fn strata_client(transport: Arc<MockTransport>, max_retries: u32) -> StrataClien
 
 fn lifetime_hours_map(hours: i64) -> TypedMap<JsonValue> {
     let mut map = TypedMap::new();
-    map.insert(
-        "hours".to_owned(),
-        JsonValue::new(serde_json::json!(hours)),
-    );
+    map.insert("hours".to_owned(), JsonValue::new(serde_json::json!(hours)));
     map
 }
 
@@ -150,7 +147,10 @@ async fn nat_rules_enforce_position_queries_and_no_position_on_delete() {
     let created = nat.create(&req, Rulebase::Post, None).await.unwrap();
     assert_eq!(created.id, "nat-1");
     assert_eq!(
-        created.extensions.get("extra_wire").and_then(|v| v.as_str()),
+        created
+            .extensions
+            .get("extra_wire")
+            .and_then(|v| v.as_value().as_str()),
         Some("kept")
     );
 
@@ -268,7 +268,10 @@ async fn qos_rules_support_crud_and_literal_move_endpoint() {
     let move_req = RuleMoveRequest::before("qos-0")
         .unwrap()
         .with_rulebase(Rulebase::Pre);
-    let bad_move = qos.move_rule("../escape", &move_req, None).await.unwrap_err();
+    let bad_move = qos
+        .move_rule("../escape", &move_req, None)
+        .await
+        .unwrap_err();
     assert_eq!(bad_move.kind(), ErrorKind::Validation);
     assert_eq!(bad_move.remote_outcome(), RemoteOutcome::NotSent);
     assert_eq!(transport.count(), 0);
@@ -284,7 +287,7 @@ async fn qos_rules_support_crud_and_literal_move_endpoint() {
         created
             .extensions
             .get("future_flag")
-            .and_then(|v| v.as_bool()),
+            .and_then(|v| v.as_value().as_bool()),
         Some(true)
     );
 
@@ -354,8 +357,7 @@ async fn qos_rules_support_crud_and_literal_move_endpoint() {
 async fn ike_and_ipsec_vpn_services_round_trip_and_redact_secrets() {
     let ike_crypto_json = r#"{"id":"ikec-1","name":"ike-aes256","hash":["sha256"],"encryption":["aes-256-cbc"],"dh_group":["group14"]}"#;
     let ike_gw_json = r#"{"id":"ikegw-1","name":"branch-gw","authentication":{"pre_shared_key":{"key":"super-secret-ike-psk"}},"protocol":{},"peer_address":{"ip":"198.51.100.10"}}"#;
-    let ipsec_crypto_json =
-        r#"{"id":"ipsecc-1","name":"ipsec-aes256","lifetime":{"hours":1}}"#;
+    let ipsec_crypto_json = r#"{"id":"ipsecc-1","name":"ipsec-aes256","lifetime":{"hours":1}}"#;
     let ipsec_tun_json = r#"{"id":"tun-1","name":"branch-tunnel","auto_key":{"ike_gateway":[{"name":"branch-gw"}],"ipsec_crypto_profile":"ipsec-aes256"}}"#;
 
     let transport = MockTransport::new(vec![
@@ -399,7 +401,11 @@ async fn ike_and_ipsec_vpn_services_round_trip_and_redact_secrets() {
         .await
         .unwrap();
     assert_eq!(created_ikec.id, "ikec-1");
-    strata.ike_crypto_profiles().get("ikec-1", None).await.unwrap();
+    strata
+        .ike_crypto_profiles()
+        .get("ikec-1", None)
+        .await
+        .unwrap();
     let upd_ikec = IKECryptoProfileUpdateModel::builder()
         .id("ikec-1".to_owned())
         .name("ike-aes256".to_owned())
@@ -609,7 +615,10 @@ async fn zone_qos_dns_and_pbf_services_round_trip_all_routes() {
         (StatusCode::OK, r#"{"id":"dns-1","name":"branch-dns"}"#),
         (StatusCode::OK, ""),
         // PbfRule: create, update, list, delete, 503 non-replay
-        (StatusCode::CREATED, r#"{"id":"pbf-1","name":"direct-saas"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"pbf-1","name":"direct-saas"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"pbf-1","name":"direct-saas"}"#),
         (
             StatusCode::OK,
@@ -632,7 +641,9 @@ async fn zone_qos_dns_and_pbf_services_round_trip_all_routes() {
         .unwrap();
     assert_eq!(zone.id, "zone-1");
     assert_eq!(
-        zone.extensions.get("wire_ext").and_then(|v| v.as_str()),
+        zone.extensions
+            .get("wire_ext")
+            .and_then(|v| v.as_value().as_str()),
         Some("z")
     );
     strata
@@ -663,7 +674,11 @@ async fn zone_qos_dns_and_pbf_services_round_trip_all_routes() {
         .await
         .unwrap()
         .unwrap();
-    strata.security_zones().delete("zone-1", None).await.unwrap();
+    strata
+        .security_zones()
+        .delete("zone-1", None)
+        .await
+        .unwrap();
 
     // ZoneProtectionProfile
     strata
