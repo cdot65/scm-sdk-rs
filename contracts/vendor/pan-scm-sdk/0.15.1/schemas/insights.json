@@ -1,0 +1,801 @@
+{
+  "domain": "insights",
+  "enum_count": 0,
+  "model_count": 8,
+  "module_count": 2,
+  "modules": {
+    "alerts": {
+      "enums": {},
+      "models": {
+        "Alert": {
+          "bases": [],
+          "doc": "Alert response model.",
+          "schema": {
+            "description": "Alert response model.",
+            "properties": {
+              "age": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Age"
+              },
+              "alert_id": {
+                "default": null,
+                "title": "Alert Id",
+                "type": "string"
+              },
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Category"
+              },
+              "clear_reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Clear Reason"
+              },
+              "code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Code"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Folder"
+              },
+              "message": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Message"
+              },
+              "primary_impacted_objects": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Primary Impacted Objects"
+              },
+              "raised_time": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Raised Time"
+              },
+              "resource_context": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Resource Context"
+              },
+              "severity": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Severity"
+              },
+              "severity_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Severity Id"
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Source"
+              },
+              "state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "State"
+              },
+              "updated_time": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Updated Time"
+              }
+            },
+            "title": "Alert",
+            "type": "object"
+          }
+        },
+        "AlertFilter": {
+          "bases": [],
+          "doc": "Alert filter parameters.",
+          "schema": {
+            "description": "Alert filter parameters.",
+            "properties": {
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Category"
+              },
+              "end_time": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "End Time"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Folder"
+              },
+              "max_results": {
+                "anyOf": [
+                  {
+                    "maximum": 1000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": 100,
+                "title": "Max Results"
+              },
+              "severity": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Severity"
+              },
+              "start_time": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Start Time"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Status"
+              }
+            },
+            "title": "AlertFilter",
+            "type": "object"
+          }
+        },
+        "AlertQuery": {
+          "bases": [],
+          "doc": "Full alert query specification.",
+          "schema": {
+            "$defs": {
+              "AlertQueryFilter": {
+                "description": "Filter specification for alert queries.",
+                "properties": {
+                  "operator": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": "AND",
+                    "title": "Operator"
+                  },
+                  "rules": {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "title": "Rules",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "rules"
+                ],
+                "title": "AlertQueryFilter",
+                "type": "object"
+              },
+              "AlertQueryProperty": {
+                "description": "Property specification for alert queries.",
+                "properties": {
+                  "alias": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Alias"
+                  },
+                  "function": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Function"
+                  },
+                  "property": {
+                    "title": "Property",
+                    "type": "string"
+                  },
+                  "sort": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Sort"
+                  }
+                },
+                "required": [
+                  "property"
+                ],
+                "title": "AlertQueryProperty",
+                "type": "object"
+              }
+            },
+            "description": "Full alert query specification.",
+            "properties": {
+              "count": {
+                "anyOf": [
+                  {
+                    "maximum": 1000,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": 100,
+                "title": "Count"
+              },
+              "filter": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/AlertQueryFilter"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              },
+              "histogram": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Histogram"
+              },
+              "properties": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/AlertQueryProperty"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Properties"
+              }
+            },
+            "title": "AlertQuery",
+            "type": "object"
+          }
+        },
+        "AlertQueryFilter": {
+          "bases": [],
+          "doc": "Filter specification for alert queries.",
+          "schema": {
+            "description": "Filter specification for alert queries.",
+            "properties": {
+              "operator": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": "AND",
+                "title": "Operator"
+              },
+              "rules": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Rules",
+                "type": "array"
+              }
+            },
+            "required": [
+              "rules"
+            ],
+            "title": "AlertQueryFilter",
+            "type": "object"
+          }
+        },
+        "AlertQueryProperty": {
+          "bases": [],
+          "doc": "Property specification for alert queries.",
+          "schema": {
+            "description": "Property specification for alert queries.",
+            "properties": {
+              "alias": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Alias"
+              },
+              "function": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Function"
+              },
+              "property": {
+                "title": "Property",
+                "type": "string"
+              },
+              "sort": {
+                "anyOf": [
+                  {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Sort"
+              }
+            },
+            "required": [
+              "property"
+            ],
+            "title": "AlertQueryProperty",
+            "type": "object"
+          }
+        },
+        "AlertStatistic": {
+          "bases": [],
+          "doc": "Alert statistic response model.",
+          "schema": {
+            "additionalProperties": true,
+            "description": "Alert statistic response model.",
+            "properties": {
+              "category": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Category"
+              },
+              "count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Count"
+              },
+              "severity": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Severity"
+              },
+              "severity_id": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Severity Id"
+              },
+              "state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "State"
+              }
+            },
+            "title": "AlertStatistic",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.insights.alerts"
+    },
+    "common": {
+      "enums": {},
+      "models": {
+        "InsightsResponse": {
+          "bases": [],
+          "doc": "Full response structure from Insights API.",
+          "schema": {
+            "$defs": {
+              "InsightsResponseHeader": {
+                "description": "Response header from Insights API.",
+                "properties": {
+                  "cache_operation": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cache Operation"
+                  },
+                  "createdAt": {
+                    "title": "Createdat",
+                    "type": "string"
+                  },
+                  "dataCount": {
+                    "title": "Datacount",
+                    "type": "integer"
+                  },
+                  "fieldList": {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "title": "Fieldlist",
+                    "type": "array"
+                  },
+                  "isResourceDataOverridden": {
+                    "title": "Isresourcedataoverridden",
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "queryInput": {
+                    "additionalProperties": true,
+                    "title": "Queryinput",
+                    "type": "object"
+                  },
+                  "requestId": {
+                    "title": "Requestid",
+                    "type": "string"
+                  },
+                  "status": {
+                    "additionalProperties": true,
+                    "title": "Status",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "createdAt",
+                  "dataCount",
+                  "requestId",
+                  "queryInput",
+                  "isResourceDataOverridden",
+                  "fieldList",
+                  "status",
+                  "name"
+                ],
+                "title": "InsightsResponseHeader",
+                "type": "object"
+              }
+            },
+            "description": "Full response structure from Insights API.",
+            "properties": {
+              "data": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Data",
+                "type": "array"
+              },
+              "header": {
+                "$ref": "#/$defs/InsightsResponseHeader"
+              }
+            },
+            "required": [
+              "header",
+              "data"
+            ],
+            "title": "InsightsResponse",
+            "type": "object"
+          }
+        },
+        "InsightsResponseHeader": {
+          "bases": [],
+          "doc": "Response header from Insights API.",
+          "schema": {
+            "description": "Response header from Insights API.",
+            "properties": {
+              "cache_operation": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Cache Operation"
+              },
+              "createdAt": {
+                "title": "Createdat",
+                "type": "string"
+              },
+              "dataCount": {
+                "title": "Datacount",
+                "type": "integer"
+              },
+              "fieldList": {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "title": "Fieldlist",
+                "type": "array"
+              },
+              "isResourceDataOverridden": {
+                "title": "Isresourcedataoverridden",
+                "type": "boolean"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "queryInput": {
+                "additionalProperties": true,
+                "title": "Queryinput",
+                "type": "object"
+              },
+              "requestId": {
+                "title": "Requestid",
+                "type": "string"
+              },
+              "status": {
+                "additionalProperties": true,
+                "title": "Status",
+                "type": "object"
+              }
+            },
+            "required": [
+              "createdAt",
+              "dataCount",
+              "requestId",
+              "queryInput",
+              "isResourceDataOverridden",
+              "fieldList",
+              "status",
+              "name"
+            ],
+            "title": "InsightsResponseHeader",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.insights.common"
+    }
+  },
+  "namespace": "prisma_access",
+  "schema_version": 1,
+  "source": "pan-scm-sdk",
+  "source_version": "0.15.1"
+}

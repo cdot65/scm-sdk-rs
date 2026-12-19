@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/PaloAltoNetworks/pan.dev",
+  "commit": "fdd65562876f0843458a729bf30c6c4bef69fb88",
+  "committedAt": "2026-12-16",
+  "retrievedAt": "2026-12-19",
+  "scope": "Official PaloAltoNetworks/pan.dev OpenAPI specifications for Prisma Access (deployment, mobile agent, Insights v3.0) and Strata Cloud Manager (setup, objects, security, identity, network, operations, incidents) pinned alongside pan-scm-sdk 0.15.1 for contract verification and drift auditing.",
+  "files": {
+    "openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
+      "sha256": "e8874338a2ff22d9bbd6ccb9c154fb2b136481b21ff73f3d73ce1cdeeca1a560",
+      "gitBlobSha1": "d015de6b485d2b76cf2a281330bbfac08ba64651",
+      "bytes": 142339,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml"
+    },
+    "openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
+      "sha256": "7e11dd05e28fbafc7c556e1ac5478cbd9cb6d1175d6a5c031234abb32e49fed8",
+      "gitBlobSha1": "50705a9ec0a357908627d7a2597b48f5d1dedc1d",
+      "bytes": 23095,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml"
+    },
+    "openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
+      "sha256": "a2100bd9f0d1ae61536ee9c13c5ab6cbf9fc44e4df9d1ce42874760314df5929",
+      "gitBlobSha1": "f3ef68d20404fc2720e8af8362d157adce8a1370",
+      "bytes": 54743,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml"
+    },
+    "openapi-specs/scm/config/sase/deployment/deployment-services.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/deployment/deployment-services.yaml",
+      "sha256": "b7792a6b040d55f07e96c33160a7fd425b8f894c5272b1c47b3f6684a1390ab1",
+      "gitBlobSha1": "ea43f1c4cbf70227c0111bac2b3bb951370be507",
+      "bytes": 81703,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+    },
+    "openapi-specs/scm/config/sase/identity/identity-services.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/identity/identity-services.yaml",
+      "sha256": "8d5f97f2df9e8c73422e5cfad38d4672d7ee9249da835e29aeec91da0b3f784c",
+      "gitBlobSha1": "b2363f15a2a8f76e3e403f93028bb2e6d00a58c2",
+      "bytes": 180222,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/identity/identity-services.yaml"
+    },
+    "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml",
+      "sha256": "ce73e15c1daf5d7fafad3981779a2dc34bfdc16710a7fe91e8b899ecad65e841",
+      "gitBlobSha1": "064bd5811be606f971fbaca8c51cb4e8fdedaaa2",
+      "bytes": 105321,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+    },
+    "openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml",
+      "sha256": "ffb558d5f0a70521d0f30d3b37c1a146ea84c8e57521e000632b3862fe2d132b",
+      "gitBlobSha1": "e0758e8bf468ad315399ecc4a29f8ec73dfcfedb",
+      "bytes": 84233,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml"
+    },
+    "openapi-specs/scm/config/sase/network/network-services.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/network-services.yaml",
+      "sha256": "98b617a266c4a2305f5f85c2c54786eab4e81d91806bf02c9107112aae7846fe",
+      "gitBlobSha1": "178f64e991112e9cd0a38bfa2eca5884d10e7a1b",
+      "bytes": 622487,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/network/network-services.yaml"
+    },
+    "openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml",
+      "sha256": "234ee6b6e906e27c2fab51d0a077315174568d4d210f527e7ce7575a483696dc",
+      "gitBlobSha1": "bd72b6519837f94035b249b6e0a37c55474bb215",
+      "bytes": 79964,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml"
+    },
+    "openapi-specs/scm/config/sase/objects/objects_R3.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/objects/objects_R3.yaml",
+      "sha256": "9b39e965a902c5f47ada994489f96fa1e3252d1337d3744aa2131ea6c5e9956b",
+      "gitBlobSha1": "ff6bef03c4ac6dbebbf4184aaa3fc7f30cd11fc5",
+      "bytes": 273068,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+    },
+    "openapi-specs/scm/config/sase/operations/operations.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/operations/operations.yaml",
+      "sha256": "3857ff5223b4048e2e76187aba12e0f7299ddd2c630f08d17fa2fd41684f98cf",
+      "gitBlobSha1": "1e2741f297097d086f304812e6349bfdf3a0f65a",
+      "bytes": 55922,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/operations/operations.yaml"
+    },
+    "openapi-specs/scm/config/sase/security/security-services.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/security/security-services.yaml",
+      "sha256": "f4b67008bc58387a77762239afc04ca74342e63bd083d772310aca886f94c048",
+      "gitBlobSha1": "e7c3c984feb26259e5d6cd2a302c1dd8bad95b7d",
+      "bytes": 267867,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/security/security-services.yaml"
+    },
+    "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml",
+      "sha256": "d9d77c939eecdd60ea72497f95d8041a7f3be6045d3c48905cb1440006c21a32",
+      "gitBlobSha1": "f4c9396c6ad3ff01c7c7e50ba16b614fad55ab1b",
+      "bytes": 90177,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+    }
+  },
+  "license": "MIT",
+  "licensePath": "contracts/vendor/pan-dev/fdd6556/LICENSE",
+  "licenseSha256": "283becab2c1c86d362454c471582b3788c9f5bf1cefdddfc275ba660a6257558",
+  "redistributed": true,
+  "usedForGeneration": true
+}

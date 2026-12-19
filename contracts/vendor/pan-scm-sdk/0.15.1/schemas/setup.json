@@ -1,0 +1,3668 @@
+{
+  "domain": "setup",
+  "enum_count": 0,
+  "model_count": 23,
+  "module_count": 5,
+  "modules": {
+    "device": {
+      "enums": {},
+      "models": {
+        "DeviceBaseModel": {
+          "bases": [],
+          "doc": "Base model for Device resources containing common fields.\n\nAttributes:\n    name: Device name.\n    display_name: Display name for the device.\n    serial_number: Device serial number.\n    family: Device family (e.g., 'vm').\n    model: Device model (e.g., 'PA-VM').\n    folder: Folder name containing the device.\n    hostname: Device hostname.\n    type: Device type (e.g., 'on-prem').\n    device_only: True if device-only entry.\n    is_connected: Connection status.\n    description: Device description.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Base model for Device resources containing common fields.\n\nAttributes:\n    name: Device name.\n    display_name: Display name for the device.\n    serial_number: Device serial number.\n    family: Device family (e.g., 'vm').\n    model: Device model (e.g., 'PA-VM').\n    folder: Folder name containing the device.\n    hostname: Device hostname.\n    type: Device type (e.g., 'on-prem').\n    device_only: True if device-only entry.\n    is_connected: Connection status.\n    description: Device description.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device description.",
+                "title": "Description"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if device-only entry.",
+                "title": "Device Only"
+              },
+              "displayName": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the device.",
+                "title": "Displayname"
+              },
+              "family": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device family (e.g., 'vm').",
+                "title": "Family"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Folder name containing the device.",
+                "title": "Folder"
+              },
+              "hostname": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device hostname.",
+                "title": "Hostname"
+              },
+              "isConnected": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Connection status.",
+                "title": "Isconnected"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Labels assigned to the device.",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device name.",
+                "title": "Name"
+              },
+              "serialNumber": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number.",
+                "title": "Serialnumber"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Snippets associated with the device.",
+                "title": "Snippets"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device type (e.g., 'on-prem').",
+                "title": "Type"
+              }
+            },
+            "title": "DeviceBaseModel",
+            "type": "object"
+          }
+        },
+        "DeviceCreateModel": {
+          "bases": [
+            "DeviceBaseModel"
+          ],
+          "doc": "Model for creating new Device resources.\n\nInherits all fields from DeviceBaseModel without additional fields.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for creating new Device resources.\n\nInherits all fields from DeviceBaseModel without additional fields.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device description.",
+                "title": "Description"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if device-only entry.",
+                "title": "Device Only"
+              },
+              "displayName": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the device.",
+                "title": "Displayname"
+              },
+              "family": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device family (e.g., 'vm').",
+                "title": "Family"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Folder name containing the device.",
+                "title": "Folder"
+              },
+              "hostname": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device hostname.",
+                "title": "Hostname"
+              },
+              "isConnected": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Connection status.",
+                "title": "Isconnected"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Labels assigned to the device.",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device name.",
+                "title": "Name"
+              },
+              "serialNumber": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number.",
+                "title": "Serialnumber"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Snippets associated with the device.",
+                "title": "Snippets"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device type (e.g., 'on-prem').",
+                "title": "Type"
+              }
+            },
+            "title": "DeviceCreateModel",
+            "type": "object"
+          }
+        },
+        "DeviceLicenseModel": {
+          "bases": [],
+          "doc": "Model for a license entry in available_licenses or installed_licenses.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for a license entry in available_licenses or installed_licenses.",
+            "properties": {
+              "authcode": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Authorization code for the license, if present.",
+                "title": "Authcode"
+              },
+              "expired": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether the license is expired (yes/no).",
+                "title": "Expired"
+              },
+              "expires": {
+                "description": "Expiration date (YYYY-MM-DD).",
+                "title": "Expires",
+                "type": "string"
+              },
+              "feature": {
+                "description": "Feature name for the license.",
+                "title": "Feature",
+                "type": "string"
+              },
+              "issued": {
+                "description": "Issued date (YYYY-MM-DD).",
+                "title": "Issued",
+                "type": "string"
+              }
+            },
+            "required": [
+              "feature",
+              "expires",
+              "issued"
+            ],
+            "title": "DeviceLicenseModel",
+            "type": "object"
+          }
+        },
+        "DeviceListResponseModel": {
+          "bases": [],
+          "doc": "Model for the paginated response from GET /devices.",
+          "schema": {
+            "$defs": {
+              "DeviceLicenseModel": {
+                "additionalProperties": false,
+                "description": "Model for a license entry in available_licenses or installed_licenses.",
+                "properties": {
+                  "authcode": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Authorization code for the license, if present.",
+                    "title": "Authcode"
+                  },
+                  "expired": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Whether the license is expired (yes/no).",
+                    "title": "Expired"
+                  },
+                  "expires": {
+                    "description": "Expiration date (YYYY-MM-DD).",
+                    "title": "Expires",
+                    "type": "string"
+                  },
+                  "feature": {
+                    "description": "Feature name for the license.",
+                    "title": "Feature",
+                    "type": "string"
+                  },
+                  "issued": {
+                    "description": "Issued date (YYYY-MM-DD).",
+                    "title": "Issued",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "feature",
+                  "expires",
+                  "issued"
+                ],
+                "title": "DeviceLicenseModel",
+                "type": "object"
+              },
+              "DeviceResponseModel": {
+                "additionalProperties": true,
+                "description": "Model for Device responses from the API.\n\nAttributes:\n    id: Unique device identifier (serial number).\n    connected_since: ISO timestamp when connected.\n    last_disconnect_time: ISO timestamp when last disconnected.\n    last_device_update_time: ISO timestamp of last device update.\n    last_das_update_time: ISO timestamp of last DAS update.\n    deactivate_wait_hrs: Deactivation wait hours.\n    deactivated_by: Who deactivated the device.\n    to_be_deactivated_at: Scheduled deactivation time.\n    dev_cert_detail: Device certificate detail.\n    dev_cert_expiry_date: Device certificate expiry (epoch).\n    app_version: App version.\n    app_release_date: App release date.\n    av_release_date: Antivirus release date.\n    anti_virus_version: Antivirus version.\n    threat_version: Threat version.\n    threat_release_date: Threat release date.\n    wf_ver: WildFire version.\n    wf_release_date: WildFire release date.\n    iot_version: IoT version.\n    iot_release_date: IoT release date.\n    gp_client_verion: GlobalProtect client version.\n    gp_data_version: GlobalProtect data version.\n    log_db_version: Log DB version.\n    software_version: Software version.\n    uptime: Device uptime.\n    mac_address: MAC address.\n    ip_address: IPv4 address.\n    ipV6_address: IPv6 address.\n    url_db_ver: URL DB version.\n    url_db_type: URL DB type.\n    license_match: License match status.\n    available_licenses: List of available licenses.\n    installed_licenses: List of installed licenses.\n    ha_state: HA state.\n    ha_peer_state: HA peer state.\n    ha_peer_serial: HA peer serial number.\n    vm_state: VM state.",
+                "properties": {
+                  "anti_virus_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Antivirus version.",
+                    "title": "Anti Virus Version"
+                  },
+                  "app_release_date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "App release date.",
+                    "title": "App Release Date"
+                  },
+                  "app_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "App version.",
+                    "title": "App Version"
+                  },
+                  "av_release_date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Antivirus release date.",
+                    "title": "Av Release Date"
+                  },
+                  "availableLicenses": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/DeviceLicenseModel"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "List of available licenses.",
+                    "title": "Availablelicenses"
+                  },
+                  "connectedSince": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "ISO timestamp when connected.",
+                    "title": "Connectedsince"
+                  },
+                  "deactivate_wait_hrs": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Deactivation wait hours.",
+                    "title": "Deactivate Wait Hrs"
+                  },
+                  "deactivated_by": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Who deactivated the device.",
+                    "title": "Deactivated By"
+                  },
+                  "description": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device description.",
+                    "title": "Description"
+                  },
+                  "dev_cert_detail": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device certificate detail.",
+                    "title": "Dev Cert Detail"
+                  },
+                  "dev_cert_expiry_date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device certificate expiry (epoch).",
+                    "title": "Dev Cert Expiry Date"
+                  },
+                  "device_only": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "True if device-only entry.",
+                    "title": "Device Only"
+                  },
+                  "displayName": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Display name for the device.",
+                    "title": "Displayname"
+                  },
+                  "family": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device family (e.g., 'vm').",
+                    "title": "Family"
+                  },
+                  "folder": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Folder name containing the device.",
+                    "title": "Folder"
+                  },
+                  "gp_client_verion": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "GlobalProtect client version.",
+                    "title": "Gp Client Verion"
+                  },
+                  "gp_data_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "GlobalProtect data version.",
+                    "title": "Gp Data Version"
+                  },
+                  "ha_peer_serial": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "HA peer serial number.",
+                    "title": "Ha Peer Serial"
+                  },
+                  "ha_peer_state": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "HA peer state.",
+                    "title": "Ha Peer State"
+                  },
+                  "ha_state": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "HA state.",
+                    "title": "Ha State"
+                  },
+                  "hostname": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device hostname.",
+                    "title": "Hostname"
+                  },
+                  "id": {
+                    "description": "Unique device identifier (serial number).",
+                    "title": "Id",
+                    "type": "string"
+                  },
+                  "installedLicenses": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "$ref": "#/$defs/DeviceLicenseModel"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "List of installed licenses.",
+                    "title": "Installedlicenses"
+                  },
+                  "iot_release_date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "IoT release date.",
+                    "title": "Iot Release Date"
+                  },
+                  "iot_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "IoT version.",
+                    "title": "Iot Version"
+                  },
+                  "ipV6_address": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "IPv6 address.",
+                    "title": "Ipv6 Address"
+                  },
+                  "ip_address": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "IPv4 address.",
+                    "title": "Ip Address"
+                  },
+                  "isConnected": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Connection status.",
+                    "title": "Isconnected"
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Labels assigned to the device.",
+                    "title": "Labels"
+                  },
+                  "last_das_update_time": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "ISO timestamp of last DAS update.",
+                    "title": "Last Das Update Time"
+                  },
+                  "last_device_update_time": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "ISO timestamp of last device update.",
+                    "title": "Last Device Update Time"
+                  },
+                  "last_disconnect_time": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "ISO timestamp when last disconnected.",
+                    "title": "Last Disconnect Time"
+                  },
+                  "license_match": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "License match status.",
+                    "title": "License Match"
+                  },
+                  "log_db_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Log DB version.",
+                    "title": "Log Db Version"
+                  },
+                  "mac_address": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "MAC address.",
+                    "title": "Mac Address"
+                  },
+                  "model": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device model (e.g., 'PA-VM').",
+                    "title": "Model"
+                  },
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device name.",
+                    "title": "Name"
+                  },
+                  "serialNumber": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device serial number.",
+                    "title": "Serialnumber"
+                  },
+                  "snippets": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Snippets associated with the device.",
+                    "title": "Snippets"
+                  },
+                  "software_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Software version.",
+                    "title": "Software Version"
+                  },
+                  "threat_release_date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Threat release date.",
+                    "title": "Threat Release Date"
+                  },
+                  "threat_version": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Threat version.",
+                    "title": "Threat Version"
+                  },
+                  "to_be_deactivated_at": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Scheduled deactivation time.",
+                    "title": "To Be Deactivated At"
+                  },
+                  "type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device type (e.g., 'on-prem').",
+                    "title": "Type"
+                  },
+                  "uptime": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Device uptime.",
+                    "title": "Uptime"
+                  },
+                  "url_db_type": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "URL DB type.",
+                    "title": "Url Db Type"
+                  },
+                  "url_db_ver": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "URL DB version.",
+                    "title": "Url Db Ver"
+                  },
+                  "vm_state": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "VM state.",
+                    "title": "Vm State"
+                  },
+                  "wf_release_date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "WildFire release date.",
+                    "title": "Wf Release Date"
+                  },
+                  "wf_ver": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "WildFire version.",
+                    "title": "Wf Ver"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "title": "DeviceResponseModel",
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Model for the paginated response from GET /devices.",
+            "properties": {
+              "data": {
+                "description": "List of device objects.",
+                "items": {
+                  "$ref": "#/$defs/DeviceResponseModel"
+                },
+                "title": "Data",
+                "type": "array"
+              },
+              "limit": {
+                "description": "Max number of devices returned.",
+                "title": "Limit",
+                "type": "integer"
+              },
+              "offset": {
+                "description": "Offset for pagination.",
+                "title": "Offset",
+                "type": "integer"
+              },
+              "total": {
+                "description": "Total number of devices available.",
+                "title": "Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "data",
+              "limit",
+              "offset",
+              "total"
+            ],
+            "title": "DeviceListResponseModel",
+            "type": "object"
+          }
+        },
+        "DeviceResponseModel": {
+          "bases": [
+            "DeviceBaseModel"
+          ],
+          "doc": "Model for Device responses from the API.\n\nAttributes:\n    id: Unique device identifier (serial number).\n    connected_since: ISO timestamp when connected.\n    last_disconnect_time: ISO timestamp when last disconnected.\n    last_device_update_time: ISO timestamp of last device update.\n    last_das_update_time: ISO timestamp of last DAS update.\n    deactivate_wait_hrs: Deactivation wait hours.\n    deactivated_by: Who deactivated the device.\n    to_be_deactivated_at: Scheduled deactivation time.\n    dev_cert_detail: Device certificate detail.\n    dev_cert_expiry_date: Device certificate expiry (epoch).\n    app_version: App version.\n    app_release_date: App release date.\n    av_release_date: Antivirus release date.\n    anti_virus_version: Antivirus version.\n    threat_version: Threat version.\n    threat_release_date: Threat release date.\n    wf_ver: WildFire version.\n    wf_release_date: WildFire release date.\n    iot_version: IoT version.\n    iot_release_date: IoT release date.\n    gp_client_verion: GlobalProtect client version.\n    gp_data_version: GlobalProtect data version.\n    log_db_version: Log DB version.\n    software_version: Software version.\n    uptime: Device uptime.\n    mac_address: MAC address.\n    ip_address: IPv4 address.\n    ipV6_address: IPv6 address.\n    url_db_ver: URL DB version.\n    url_db_type: URL DB type.\n    license_match: License match status.\n    available_licenses: List of available licenses.\n    installed_licenses: List of installed licenses.\n    ha_state: HA state.\n    ha_peer_state: HA peer state.\n    ha_peer_serial: HA peer serial number.\n    vm_state: VM state.",
+          "schema": {
+            "$defs": {
+              "DeviceLicenseModel": {
+                "additionalProperties": false,
+                "description": "Model for a license entry in available_licenses or installed_licenses.",
+                "properties": {
+                  "authcode": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Authorization code for the license, if present.",
+                    "title": "Authcode"
+                  },
+                  "expired": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Whether the license is expired (yes/no).",
+                    "title": "Expired"
+                  },
+                  "expires": {
+                    "description": "Expiration date (YYYY-MM-DD).",
+                    "title": "Expires",
+                    "type": "string"
+                  },
+                  "feature": {
+                    "description": "Feature name for the license.",
+                    "title": "Feature",
+                    "type": "string"
+                  },
+                  "issued": {
+                    "description": "Issued date (YYYY-MM-DD).",
+                    "title": "Issued",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "feature",
+                  "expires",
+                  "issued"
+                ],
+                "title": "DeviceLicenseModel",
+                "type": "object"
+              }
+            },
+            "additionalProperties": true,
+            "description": "Model for Device responses from the API.\n\nAttributes:\n    id: Unique device identifier (serial number).\n    connected_since: ISO timestamp when connected.\n    last_disconnect_time: ISO timestamp when last disconnected.\n    last_device_update_time: ISO timestamp of last device update.\n    last_das_update_time: ISO timestamp of last DAS update.\n    deactivate_wait_hrs: Deactivation wait hours.\n    deactivated_by: Who deactivated the device.\n    to_be_deactivated_at: Scheduled deactivation time.\n    dev_cert_detail: Device certificate detail.\n    dev_cert_expiry_date: Device certificate expiry (epoch).\n    app_version: App version.\n    app_release_date: App release date.\n    av_release_date: Antivirus release date.\n    anti_virus_version: Antivirus version.\n    threat_version: Threat version.\n    threat_release_date: Threat release date.\n    wf_ver: WildFire version.\n    wf_release_date: WildFire release date.\n    iot_version: IoT version.\n    iot_release_date: IoT release date.\n    gp_client_verion: GlobalProtect client version.\n    gp_data_version: GlobalProtect data version.\n    log_db_version: Log DB version.\n    software_version: Software version.\n    uptime: Device uptime.\n    mac_address: MAC address.\n    ip_address: IPv4 address.\n    ipV6_address: IPv6 address.\n    url_db_ver: URL DB version.\n    url_db_type: URL DB type.\n    license_match: License match status.\n    available_licenses: List of available licenses.\n    installed_licenses: List of installed licenses.\n    ha_state: HA state.\n    ha_peer_state: HA peer state.\n    ha_peer_serial: HA peer serial number.\n    vm_state: VM state.",
+            "properties": {
+              "anti_virus_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Antivirus version.",
+                "title": "Anti Virus Version"
+              },
+              "app_release_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "App release date.",
+                "title": "App Release Date"
+              },
+              "app_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "App version.",
+                "title": "App Version"
+              },
+              "av_release_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Antivirus release date.",
+                "title": "Av Release Date"
+              },
+              "availableLicenses": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/DeviceLicenseModel"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "List of available licenses.",
+                "title": "Availablelicenses"
+              },
+              "connectedSince": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO timestamp when connected.",
+                "title": "Connectedsince"
+              },
+              "deactivate_wait_hrs": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Deactivation wait hours.",
+                "title": "Deactivate Wait Hrs"
+              },
+              "deactivated_by": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Who deactivated the device.",
+                "title": "Deactivated By"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device description.",
+                "title": "Description"
+              },
+              "dev_cert_detail": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device certificate detail.",
+                "title": "Dev Cert Detail"
+              },
+              "dev_cert_expiry_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device certificate expiry (epoch).",
+                "title": "Dev Cert Expiry Date"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if device-only entry.",
+                "title": "Device Only"
+              },
+              "displayName": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the device.",
+                "title": "Displayname"
+              },
+              "family": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device family (e.g., 'vm').",
+                "title": "Family"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Folder name containing the device.",
+                "title": "Folder"
+              },
+              "gp_client_verion": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "GlobalProtect client version.",
+                "title": "Gp Client Verion"
+              },
+              "gp_data_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "GlobalProtect data version.",
+                "title": "Gp Data Version"
+              },
+              "ha_peer_serial": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "HA peer serial number.",
+                "title": "Ha Peer Serial"
+              },
+              "ha_peer_state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "HA peer state.",
+                "title": "Ha Peer State"
+              },
+              "ha_state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "HA state.",
+                "title": "Ha State"
+              },
+              "hostname": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device hostname.",
+                "title": "Hostname"
+              },
+              "id": {
+                "description": "Unique device identifier (serial number).",
+                "title": "Id",
+                "type": "string"
+              },
+              "installedLicenses": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/DeviceLicenseModel"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "List of installed licenses.",
+                "title": "Installedlicenses"
+              },
+              "iot_release_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "IoT release date.",
+                "title": "Iot Release Date"
+              },
+              "iot_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "IoT version.",
+                "title": "Iot Version"
+              },
+              "ipV6_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "IPv6 address.",
+                "title": "Ipv6 Address"
+              },
+              "ip_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "IPv4 address.",
+                "title": "Ip Address"
+              },
+              "isConnected": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Connection status.",
+                "title": "Isconnected"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Labels assigned to the device.",
+                "title": "Labels"
+              },
+              "last_das_update_time": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO timestamp of last DAS update.",
+                "title": "Last Das Update Time"
+              },
+              "last_device_update_time": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO timestamp of last device update.",
+                "title": "Last Device Update Time"
+              },
+              "last_disconnect_time": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "ISO timestamp when last disconnected.",
+                "title": "Last Disconnect Time"
+              },
+              "license_match": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "License match status.",
+                "title": "License Match"
+              },
+              "log_db_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Log DB version.",
+                "title": "Log Db Version"
+              },
+              "mac_address": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "MAC address.",
+                "title": "Mac Address"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device name.",
+                "title": "Name"
+              },
+              "serialNumber": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number.",
+                "title": "Serialnumber"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Snippets associated with the device.",
+                "title": "Snippets"
+              },
+              "software_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Software version.",
+                "title": "Software Version"
+              },
+              "threat_release_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Threat release date.",
+                "title": "Threat Release Date"
+              },
+              "threat_version": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Threat version.",
+                "title": "Threat Version"
+              },
+              "to_be_deactivated_at": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Scheduled deactivation time.",
+                "title": "To Be Deactivated At"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device type (e.g., 'on-prem').",
+                "title": "Type"
+              },
+              "uptime": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device uptime.",
+                "title": "Uptime"
+              },
+              "url_db_type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "URL DB type.",
+                "title": "Url Db Type"
+              },
+              "url_db_ver": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "URL DB version.",
+                "title": "Url Db Ver"
+              },
+              "vm_state": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "VM state.",
+                "title": "Vm State"
+              },
+              "wf_release_date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "WildFire release date.",
+                "title": "Wf Release Date"
+              },
+              "wf_ver": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "WildFire version.",
+                "title": "Wf Ver"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "title": "DeviceResponseModel",
+            "type": "object"
+          }
+        },
+        "DeviceUpdateModel": {
+          "bases": [],
+          "doc": "Request body for PUT /config/setup/v1/devices/{id}.\n\nMatches the upstream `devices-put` schema exactly: only the writable fields\nplus `id` (which is carried in the URL, not the payload).",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Request body for PUT /config/setup/v1/devices/{id}.\n\nMatches the upstream `devices-put` schema exactly: only the writable fields\nplus `id` (which is carried in the URL, not the payload).",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device description.",
+                "title": "Description"
+              },
+              "displayName": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the device.",
+                "title": "Displayname"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Folder containing the device.",
+                "title": "Folder"
+              },
+              "id": {
+                "description": "Unique device identifier (serial number).",
+                "title": "Id",
+                "type": "string"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Labels assigned to the device.",
+                "title": "Labels"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Snippets associated with the device.",
+                "title": "Snippets"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "title": "DeviceUpdateModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.setup.device"
+    },
+    "folder": {
+      "enums": {},
+      "models": {
+        "FolderBaseModel": {
+          "bases": [],
+          "doc": "Base model for Folder resources containing common fields.\n\nAttributes:\n    name: The name of the folder.\n    parent: The name of the parent folder (not the UUID). Empty string for root folders.\n    description: Optional description of the folder.\n    labels: Optional list of labels to apply to the folder.\n    snippets: Optional list of snippet IDs associated with the folder.\n    display_name: Display name for the folder/device, if present.\n    model: Device model, if present (e.g., 'PA-VM').\n    serial_number: Device serial number, if present.\n    type: Type of folder or device (e.g., 'on-prem', 'container', 'cloud').\n    device_only: True if this is a device-only entry.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Base model for Folder resources containing common fields.\n\nAttributes:\n    name: The name of the folder.\n    parent: The name of the parent folder (not the UUID). Empty string for root folders.\n    description: Optional description of the folder.\n    labels: Optional list of labels to apply to the folder.\n    snippets: Optional list of snippet IDs associated with the folder.\n    display_name: Display name for the folder/device, if present.\n    model: Device model, if present (e.g., 'PA-VM').\n    serial_number: Device serial number, if present.\n    type: Type of folder or device (e.g., 'on-prem', 'container', 'cloud').\n    device_only: True if this is a device-only entry.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the folder",
+                "title": "Description"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if this is a device-only entry.",
+                "title": "Device Only"
+              },
+              "display_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the folder/device, if present.",
+                "title": "Display Name"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the folder",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model, if present (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "description": "The name of the folder",
+                "title": "Name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The name of the parent folder (not the ID). Empty string for root folders.",
+                "title": "Parent",
+                "type": "string"
+              },
+              "serial_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number, if present.",
+                "title": "Serial Number"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of snippet IDs associated with the folder",
+                "title": "Snippets"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Type of folder or device (e.g., 'on-prem', 'container', 'cloud').",
+                "title": "Type"
+              }
+            },
+            "required": [
+              "name",
+              "parent"
+            ],
+            "title": "FolderBaseModel",
+            "type": "object"
+          }
+        },
+        "FolderCreateModel": {
+          "bases": [
+            "FolderBaseModel"
+          ],
+          "doc": "Model for creating new Folder resources.\n\nInherits all fields from FolderBaseModel without additional fields.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for creating new Folder resources.\n\nInherits all fields from FolderBaseModel without additional fields.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the folder",
+                "title": "Description"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if this is a device-only entry.",
+                "title": "Device Only"
+              },
+              "display_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the folder/device, if present.",
+                "title": "Display Name"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the folder",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model, if present (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "description": "The name of the folder",
+                "title": "Name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The name of the parent folder (not the ID). Empty string for root folders.",
+                "title": "Parent",
+                "type": "string"
+              },
+              "serial_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number, if present.",
+                "title": "Serial Number"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of snippet IDs associated with the folder",
+                "title": "Snippets"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Type of folder or device (e.g., 'on-prem', 'container', 'cloud').",
+                "title": "Type"
+              }
+            },
+            "required": [
+              "name",
+              "parent"
+            ],
+            "title": "FolderCreateModel",
+            "type": "object"
+          }
+        },
+        "FolderResponseModel": {
+          "bases": [
+            "FolderBaseModel"
+          ],
+          "doc": "Model for Folder responses from the API.\n\nAttributes:\n    id: The unique identifier of the folder.",
+          "schema": {
+            "description": "Model for Folder responses from the API.\n\nAttributes:\n    id: The unique identifier of the folder.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the folder",
+                "title": "Description"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if this is a device-only entry.",
+                "title": "Device Only"
+              },
+              "display_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the folder/device, if present.",
+                "title": "Display Name"
+              },
+              "id": {
+                "description": "The unique identifier of the folder",
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the folder",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model, if present (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "description": "The name of the folder",
+                "title": "Name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The name of the parent folder (not the ID). Empty string for root folders.",
+                "title": "Parent",
+                "type": "string"
+              },
+              "serial_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number, if present.",
+                "title": "Serial Number"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of snippet IDs associated with the folder",
+                "title": "Snippets"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Type of folder or device (e.g., 'on-prem', 'container', 'cloud').",
+                "title": "Type"
+              }
+            },
+            "required": [
+              "name",
+              "parent",
+              "id"
+            ],
+            "title": "FolderResponseModel",
+            "type": "object"
+          }
+        },
+        "FolderUpdateModel": {
+          "bases": [
+            "FolderBaseModel"
+          ],
+          "doc": "Model for updating existing Folder resources.\n\nAttributes:\n    id: The unique identifier of the folder to update.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for updating existing Folder resources.\n\nAttributes:\n    id: The unique identifier of the folder to update.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the folder",
+                "title": "Description"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "True if this is a device-only entry.",
+                "title": "Device Only"
+              },
+              "display_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Display name for the folder/device, if present.",
+                "title": "Display Name"
+              },
+              "id": {
+                "description": "The unique identifier of the folder",
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the folder",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model, if present (e.g., 'PA-VM').",
+                "title": "Model"
+              },
+              "name": {
+                "description": "The name of the folder",
+                "title": "Name",
+                "type": "string"
+              },
+              "parent": {
+                "description": "The name of the parent folder (not the ID). Empty string for root folders.",
+                "title": "Parent",
+                "type": "string"
+              },
+              "serial_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number, if present.",
+                "title": "Serial Number"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of snippet IDs associated with the folder",
+                "title": "Snippets"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Type of folder or device (e.g., 'on-prem', 'container', 'cloud').",
+                "title": "Type"
+              }
+            },
+            "required": [
+              "name",
+              "parent",
+              "id"
+            ],
+            "title": "FolderUpdateModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.setup.folder"
+    },
+    "label": {
+      "enums": {},
+      "models": {
+        "LabelBaseModel": {
+          "bases": [],
+          "doc": "Base model for Label resources per OpenAPI spec.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Base model for Label resources per OpenAPI spec.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the label",
+                "title": "Description"
+              },
+              "name": {
+                "description": "The name of the label",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "LabelBaseModel",
+            "type": "object"
+          }
+        },
+        "LabelCreateModel": {
+          "bases": [
+            "LabelBaseModel"
+          ],
+          "doc": "Model for creating new Label resources.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for creating new Label resources.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the label",
+                "title": "Description"
+              },
+              "name": {
+                "description": "The name of the label",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "LabelCreateModel",
+            "type": "object"
+          }
+        },
+        "LabelResponseModel": {
+          "bases": [
+            "LabelBaseModel"
+          ],
+          "doc": "Model for Label responses from the API.",
+          "schema": {
+            "description": "Model for Label responses from the API.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the label",
+                "title": "Description"
+              },
+              "id": {
+                "description": "The unique identifier of the label",
+                "examples": [
+                  "123e4567-e89b-12d3-a456-426655440000"
+                ],
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the label",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "id"
+            ],
+            "title": "LabelResponseModel",
+            "type": "object"
+          }
+        },
+        "LabelUpdateModel": {
+          "bases": [
+            "LabelBaseModel"
+          ],
+          "doc": "Model for updating existing Label resources.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for updating existing Label resources.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the label",
+                "title": "Description"
+              },
+              "id": {
+                "description": "The unique identifier of the label",
+                "examples": [
+                  "123e4567-e89b-12d3-a456-426655440000"
+                ],
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the label",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "id"
+            ],
+            "title": "LabelUpdateModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.setup.label"
+    },
+    "snippet": {
+      "enums": {},
+      "models": {
+        "FolderReference": {
+          "bases": [],
+          "doc": "Reference to a folder that a snippet is applied to.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Reference to a folder that a snippet is applied to.",
+            "properties": {
+              "id": {
+                "description": "The UUID of the folder",
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the folder",
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "title": "FolderReference",
+            "type": "object"
+          }
+        },
+        "SnippetBaseModel": {
+          "bases": [],
+          "doc": "Base model for Snippet resources containing common fields.\n\nAttributes:\n    name: The name of the snippet.\n    description: Optional description of the snippet.\n    labels: Optional list of labels to apply to the snippet.\n    enable_prefix: Whether to enable prefix for the snippet.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Base model for Snippet resources containing common fields.\n\nAttributes:\n    name: The name of the snippet.\n    description: Optional description of the snippet.\n    labels: Optional list of labels to apply to the snippet.\n    enable_prefix: Whether to enable prefix for the snippet.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the snippet",
+                "title": "Description"
+              },
+              "enable_prefix": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether to enable prefix for this snippet",
+                "title": "Enable Prefix"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the snippet",
+                "title": "Labels"
+              },
+              "name": {
+                "description": "The name of the snippet",
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "SnippetBaseModel",
+            "type": "object"
+          }
+        },
+        "SnippetCreateModel": {
+          "bases": [
+            "SnippetBaseModel"
+          ],
+          "doc": "Model for creating new Snippet resources.\n\nInherits all fields from SnippetBaseModel without additional fields.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for creating new Snippet resources.\n\nInherits all fields from SnippetBaseModel without additional fields.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the snippet",
+                "title": "Description"
+              },
+              "enable_prefix": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether to enable prefix for this snippet",
+                "title": "Enable Prefix"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the snippet",
+                "title": "Labels"
+              },
+              "name": {
+                "description": "The name of the snippet",
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "title": "SnippetCreateModel",
+            "type": "object"
+          }
+        },
+        "SnippetResponseModel": {
+          "bases": [
+            "SnippetBaseModel"
+          ],
+          "doc": "Model for Snippet responses from the API.\n\nAttributes:\n    id: The unique identifier of the snippet.\n    type: The type of snippet (predefined, custom, or readonly).\n    display_name: The display name of the snippet.\n    last_update: Timestamp of the last update.\n    created_in: Timestamp of when the snippet was created.\n    folders: Folders the snippet is applied to.\n    shared_in: Sharing scope of the snippet.",
+          "schema": {
+            "$defs": {
+              "FolderReference": {
+                "additionalProperties": false,
+                "description": "Reference to a folder that a snippet is applied to.",
+                "properties": {
+                  "id": {
+                    "description": "The UUID of the folder",
+                    "format": "uuid",
+                    "title": "Id",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "The name of the folder",
+                    "title": "Name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "title": "FolderReference",
+                "type": "object"
+              }
+            },
+            "description": "Model for Snippet responses from the API.\n\nAttributes:\n    id: The unique identifier of the snippet.\n    type: The type of snippet (predefined, custom, or readonly).\n    display_name: The display name of the snippet.\n    last_update: Timestamp of the last update.\n    created_in: Timestamp of when the snippet was created.\n    folders: Folders the snippet is applied to.\n    shared_in: Sharing scope of the snippet.",
+            "properties": {
+              "created_in": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Timestamp of when the snippet was created",
+                "title": "Created In"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the snippet",
+                "title": "Description"
+              },
+              "display_name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The display name of the snippet",
+                "title": "Display Name"
+              },
+              "enable_prefix": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether to enable prefix for this snippet",
+                "title": "Enable Prefix"
+              },
+              "folders": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/FolderReference"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Folders the snippet is applied to",
+                "title": "Folders"
+              },
+              "id": {
+                "description": "The unique identifier of the snippet",
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the snippet",
+                "title": "Labels"
+              },
+              "last_update": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Timestamp of the last update",
+                "title": "Last Update"
+              },
+              "name": {
+                "description": "The name of the snippet",
+                "title": "Name",
+                "type": "string"
+              },
+              "shared_in": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Sharing scope of the snippet (e.g., 'local')",
+                "title": "Shared In"
+              },
+              "type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "predefined",
+                      "custom",
+                      "readonly"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The type of snippet (predefined, custom, or readonly)",
+                "title": "Type"
+              }
+            },
+            "required": [
+              "name",
+              "id"
+            ],
+            "title": "SnippetResponseModel",
+            "type": "object"
+          }
+        },
+        "SnippetUpdateModel": {
+          "bases": [
+            "SnippetBaseModel"
+          ],
+          "doc": "Model for updating existing Snippet resources.\n\nAttributes:\n    id: The unique identifier of the snippet to update.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for updating existing Snippet resources.\n\nAttributes:\n    id: The unique identifier of the snippet to update.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the snippet",
+                "title": "Description"
+              },
+              "enable_prefix": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether to enable prefix for this snippet",
+                "title": "Enable Prefix"
+              },
+              "id": {
+                "description": "The unique identifier of the snippet",
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Optional list of labels to apply to the snippet",
+                "title": "Labels"
+              },
+              "name": {
+                "description": "The name of the snippet",
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "id"
+            ],
+            "title": "SnippetUpdateModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.setup.snippet"
+    },
+    "variable": {
+      "enums": {},
+      "models": {
+        "VariableBaseModel": {
+          "bases": [],
+          "doc": "Base model for Variable resources per OpenAPI spec.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Base model for Variable resources per OpenAPI spec.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the variable",
+                "title": "Description"
+              },
+              "device": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The device in which the variable is defined",
+                "title": "Device"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The folder in which the variable is defined",
+                "title": "Folder"
+              },
+              "name": {
+                "description": "The name of the variable",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The snippet in which the variable is defined",
+                "title": "Snippet"
+              },
+              "type": {
+                "description": "The variable type",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "description": "The value of the variable",
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "value"
+            ],
+            "title": "VariableBaseModel",
+            "type": "object"
+          }
+        },
+        "VariableCreateModel": {
+          "bases": [
+            "VariableBaseModel"
+          ],
+          "doc": "Model for creating new Variable resources.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for creating new Variable resources.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the variable",
+                "title": "Description"
+              },
+              "device": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The device in which the variable is defined",
+                "title": "Device"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The folder in which the variable is defined",
+                "title": "Folder"
+              },
+              "name": {
+                "description": "The name of the variable",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The snippet in which the variable is defined",
+                "title": "Snippet"
+              },
+              "type": {
+                "description": "The variable type",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "description": "The value of the variable",
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "value"
+            ],
+            "title": "VariableCreateModel",
+            "type": "object"
+          }
+        },
+        "VariableResponseModel": {
+          "bases": [
+            "VariableBaseModel"
+          ],
+          "doc": "Model for Variable responses from the API.",
+          "schema": {
+            "description": "Model for Variable responses from the API.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the variable",
+                "title": "Description"
+              },
+              "device": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The device in which the variable is defined",
+                "title": "Device"
+              },
+              "device_only": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether the variable is only applicable to devices",
+                "title": "Device Only"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The folder in which the variable is defined",
+                "title": "Folder"
+              },
+              "id": {
+                "description": "The unique identifier of the variable",
+                "examples": [
+                  "123e4567-e89b-12d3-a456-426655440000"
+                ],
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "labels": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Labels assigned to the variable",
+                "title": "Labels"
+              },
+              "model": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device model information",
+                "title": "Model"
+              },
+              "name": {
+                "description": "The name of the variable",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              },
+              "overridden": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Is the variable overridden?",
+                "title": "Overridden"
+              },
+              "parent": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The parent folder or container",
+                "title": "Parent"
+              },
+              "serial_number": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Device serial number",
+                "title": "Serial Number"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The snippet in which the variable is defined",
+                "title": "Snippet"
+              },
+              "snippets": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Snippets associated with the variable",
+                "title": "Snippets"
+              },
+              "type": {
+                "description": "The variable type",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "description": "The value of the variable",
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "value",
+              "id"
+            ],
+            "title": "VariableResponseModel",
+            "type": "object"
+          }
+        },
+        "VariableUpdateModel": {
+          "bases": [
+            "VariableBaseModel"
+          ],
+          "doc": "Model for updating existing Variable resources.",
+          "schema": {
+            "additionalProperties": false,
+            "description": "Model for updating existing Variable resources.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "An optional description of the variable",
+                "title": "Description"
+              },
+              "device": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The device in which the variable is defined",
+                "title": "Device"
+              },
+              "folder": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The folder in which the variable is defined",
+                "title": "Folder"
+              },
+              "id": {
+                "description": "The unique identifier of the variable",
+                "format": "uuid",
+                "title": "Id",
+                "type": "string"
+              },
+              "name": {
+                "description": "The name of the variable",
+                "maxLength": 63,
+                "title": "Name",
+                "type": "string"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "maxLength": 64,
+                    "pattern": "^[a-zA-Z0-9\\-_. ]+$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "The snippet in which the variable is defined",
+                "title": "Snippet"
+              },
+              "type": {
+                "description": "The variable type",
+                "title": "Type",
+                "type": "string"
+              },
+              "value": {
+                "description": "The value of the variable",
+                "title": "Value",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "value",
+              "id"
+            ],
+            "title": "VariableUpdateModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.setup.variable"
+    }
+  },
+  "namespace": "strata",
+  "schema_version": 1,
+  "source": "pan-scm-sdk",
+  "source_version": "0.15.1"
+}

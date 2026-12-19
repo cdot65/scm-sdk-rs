@@ -1,0 +1,1713 @@
+{
+  "matched": [
+    {
+      "domain": "deployment",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/deployment/v1/bandwidth-allocations"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/deployment/v1/bandwidth-allocations",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BandwidthAllocationsClient"
+    },
+    {
+      "domain": "deployment",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/deployment/v1/bgp-routing"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/deployment/v1/bgp-routing",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpRoutingClient"
+    },
+    {
+      "domain": "deployment",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/deployment/v1/internal-dns-servers",
+        "/config/deployment/v1/internal-dns-servers/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/deployment/v1/internal-dns-servers",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "InternalDnsServersClient"
+    },
+    {
+      "domain": "deployment",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/deployment/v1/locations"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/deployment/v1/locations",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "NetworkLocationsClient"
+    },
+    {
+      "domain": "deployment",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.sase.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/sse/config/v1/remote-networks",
+        "/sse/config/v1/remote-networks/{id}",
+        "/sse/config/v1/remote-networks:query"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/sse/config/v1/remote-networks",
+      "pan_scm_sdk_origin": "https://api.sase.paloaltonetworks.com",
+      "service": "RemoteNetworksClient"
+    },
+    {
+      "domain": "deployment",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/deployment/v1/service-connections",
+        "/config/deployment/v1/service-connections/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/deployment/deployment-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/deployment/v1/service-connections",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ServiceConnectionsClient"
+    },
+    {
+      "domain": "identity",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/authentication-profiles",
+        "/config/identity/v1/authentication-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/authentication-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AuthenticationProfileClient"
+    },
+    {
+      "domain": "identity",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/kerberos-server-profiles",
+        "/config/identity/v1/kerberos-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/kerberos-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "KerberosServerProfileClient"
+    },
+    {
+      "domain": "identity",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/ldap-server-profiles",
+        "/config/identity/v1/ldap-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/ldap-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "LdapServerProfileClient"
+    },
+    {
+      "domain": "identity",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/radius-server-profiles",
+        "/config/identity/v1/radius-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/radius-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "RadiusServerProfileClient"
+    },
+    {
+      "domain": "identity",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/saml-server-profiles",
+        "/config/identity/v1/saml-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/saml-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "SamlServerProfileClient"
+    },
+    {
+      "domain": "identity",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/tacacs-server-profiles",
+        "/config/identity/v1/tacacs-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/tacacs-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "TacacsServerProfileClient"
+    },
+    {
+      "domain": "incidents",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/incidents/v1/details/{incident-id}",
+        "/incidents/v1/search"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/incidents/v1",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "IncidentsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/agent-profiles"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/agent-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AgentProfilesClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/agent-versions"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/agent-versions",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AgentVersionsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/authentication-settings",
+        "/config/mobile-agent/v1/authentication-settings/{name}:move"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/authentication-settings",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AuthSettingsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/forwarding-profile-destinations",
+        "/config/mobile-agent/v1/forwarding-profile-destinations/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/forwarding-profile-destinations",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ForwardingProfileDestinationsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies",
+        "/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ForwardingProfileRegionalAndCustomProxiesClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/forwarding-profile-source-applications",
+        "/config/mobile-agent/v1/forwarding-profile-source-applications/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/forwarding-profile-source-applications",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ForwardingProfileSourceApplicationsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/forwarding-profile-user-locations",
+        "/config/mobile-agent/v1/forwarding-profile-user-locations/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/forwarding-profile-user-locations",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ForwardingProfileUserLocationsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/forwarding-profiles",
+        "/config/mobile-agent/v1/forwarding-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/forwarding-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ForwardingProfilesClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/global-settings"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/global-settings",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "GlobalSettingsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/infrastructure-settings"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/infrastructure-settings",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "InfrastructureSettingsClient"
+    },
+    {
+      "domain": "mobile_agent",
+      "namespace": "prisma_access",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/mobile-agent/v1/tunnel-profiles"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/mobile-agent/v1/tunnel-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "TunnelProfilesClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/aggregate-interfaces",
+        "/config/network/v1/aggregate-interfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/aggregate-interfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AggregateInterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/bgp-address-family-profiles",
+        "/config/network/v1/bgp-address-family-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/bgp-address-family-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpAddressFamilyProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/bgp-auth-profiles",
+        "/config/network/v1/bgp-auth-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/bgp-auth-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpAuthProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/bgp-filtering-profiles",
+        "/config/network/v1/bgp-filtering-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/bgp-filtering-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpFilteringProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/bgp-redistribution-profiles",
+        "/config/network/v1/bgp-redistribution-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/bgp-redistribution-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpRedistributionProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/bgp-route-maps",
+        "/config/network/v1/bgp-route-maps/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/bgp-route-maps",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpRouteMapClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/bgp-route-map-redistributions",
+        "/config/network/v1/bgp-route-map-redistributions/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/bgp-route-map-redistributions",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "BgpRouteMapRedistributionClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/dhcp-interfaces",
+        "/config/network/v1/dhcp-interfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/dhcp-interfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DhcpInterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/dns-proxies",
+        "/config/network/v1/dns-proxies/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/dns-proxies",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DnsProxyClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/ethernet-interfaces",
+        "/config/network/v1/ethernet-interfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/ethernet-interfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "EthernetInterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/ike-crypto-profiles",
+        "/config/network/v1/ike-crypto-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/ike-crypto-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "IkeCryptoProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/ike-gateways",
+        "/config/network/v1/ike-gateways/{id}",
+        "/config/network/v1/ike-gateways:generate-ppk"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/ike-gateways",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "IkeGatewayClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/interface-management-profiles",
+        "/config/network/v1/interface-management-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/interface-management-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "InterfaceManagementProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/ipsec-crypto-profiles",
+        "/config/network/v1/ipsec-crypto-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/ipsec-crypto-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "IpsecCryptoProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/ipsec-tunnels",
+        "/config/network/v1/ipsec-tunnels/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/ipsec-tunnels",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "IpsecTunnelClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/layer2-subinterfaces",
+        "/config/network/v1/layer2-subinterfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/layer2-subinterfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "Layer2SubinterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/layer3-subinterfaces",
+        "/config/network/v1/layer3-subinterfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/layer3-subinterfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "Layer3SubinterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/logical-routers",
+        "/config/network/v1/logical-routers/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/logical-routers",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "LogicalRouterClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/loopback-interfaces",
+        "/config/network/v1/loopback-interfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/loopback-interfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "LoopbackInterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/nat-rules",
+        "/config/network/v1/nat-rules/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/nat-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "NatRuleClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/ospf-auth-profiles",
+        "/config/network/v1/ospf-auth-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/ospf-auth-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "OspfAuthProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/pbf-rules",
+        "/config/network/v1/pbf-rules/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/pbf-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "PbfRuleClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/qos-profiles",
+        "/config/network/v1/qos-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/qos-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "QosProfileClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/qos-policy-rules",
+        "/config/network/v1/qos-policy-rules/{id}",
+        "/config/network/v1/qos-policy-rules/{id}:move"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/qos-policy-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "QosRuleClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/route-access-lists",
+        "/config/network/v1/route-access-lists/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/route-access-lists",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "RouteAccessListClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/route-prefix-lists",
+        "/config/network/v1/route-prefix-lists/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/route-prefix-lists",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "RoutePrefixListClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/zones",
+        "/config/network/v1/zones/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/zones",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "SecurityZoneClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/tunnel-interfaces",
+        "/config/network/v1/tunnel-interfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/tunnel-interfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "TunnelInterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/vlan-interfaces",
+        "/config/network/v1/vlan-interfaces/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/vlan-interfaces",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "VlanInterfaceClient"
+    },
+    {
+      "domain": "network",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/network/v1/zone-protection-profiles",
+        "/config/network/v1/zone-protection-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/network/network-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/network/v1/zone-protection-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ZoneProtectionProfileClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/addresses",
+        "/config/objects/v1/addresses/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/addresses",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AddressClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/address-groups",
+        "/config/objects/v1/address-groups/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/address-groups",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AddressGroupClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/applications",
+        "/config/objects/v1/applications/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/applications",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ApplicationClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/application-filters",
+        "/config/objects/v1/application-filters/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/application-filters",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ApplicationFiltersClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/application-groups",
+        "/config/objects/v1/application-groups/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/application-groups",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ApplicationGroupClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/auto-tag-actions"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/auto-tag-actions",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AutoTagActionsClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/dynamic-user-groups",
+        "/config/objects/v1/dynamic-user-groups/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/dynamic-user-groups",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DynamicUserGroupClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/external-dynamic-lists",
+        "/config/objects/v1/external-dynamic-lists/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/external-dynamic-lists",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ExternalDynamicListsClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/hip-objects",
+        "/config/objects/v1/hip-objects/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/hip-objects",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "HipObjectClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/hip-profiles",
+        "/config/objects/v1/hip-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/hip-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "HipProfileClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/http-server-profiles",
+        "/config/objects/v1/http-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/http-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "HttpServerProfileClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/log-forwarding-profiles",
+        "/config/objects/v1/log-forwarding-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/log-forwarding-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "LogForwardingProfileClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/quarantined-devices"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/quarantined-devices",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "QuarantinedDevicesClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/regions",
+        "/config/objects/v1/regions/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/regions",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "RegionClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/schedules",
+        "/config/objects/v1/schedules/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/schedules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ScheduleClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/services",
+        "/config/objects/v1/services/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/services",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ServiceClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/service-groups",
+        "/config/objects/v1/service-groups/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/service-groups",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "ServiceGroupClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/syslog-server-profiles",
+        "/config/objects/v1/syslog-server-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/syslog-server-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "SyslogServerProfileClient"
+    },
+    {
+      "domain": "objects",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/objects/v1/tags",
+        "/config/objects/v1/tags/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/objects/objects_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/objects/v1/tags",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "TagClient"
+    },
+    {
+      "domain": "operations",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/operations/v1/device/jobs/{id}",
+        "/operations/v1/jobs/bgp-policy-export",
+        "/operations/v1/jobs/device-interfaces",
+        "/operations/v1/jobs/device-rules",
+        "/operations/v1/jobs/dns-proxy",
+        "/operations/v1/jobs/fib-table",
+        "/operations/v1/jobs/logging-service-forwarding-status",
+        "/operations/v1/jobs/route-table",
+        "/operations/v1/local-config/download",
+        "/operations/v1/local-config/versions"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
+        "openapi-specs/scm/config/sase/operations/operations.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/operations/v1",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DeviceOperationsClient"
+    },
+    {
+      "domain": "operations",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/operations/v1/local-config/download",
+        "/operations/v1/local-config/versions"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
+        "openapi-specs/scm/config/sase/operations/operations.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/operations/v1/local-config",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "LocalConfigClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/anti-spyware-profiles",
+        "/config/security/v1/anti-spyware-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/anti-spyware-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AntiSpywareProfileClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/app-override-rules",
+        "/config/security/v1/app-override-rules/{id}",
+        "/config/security/v1/app-override-rules/{id}:move"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/app-override-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AppOverrideRuleClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/identity/v1/authentication-rules",
+        "/config/identity/v1/authentication-rules/{id}",
+        "/config/identity/v1/authentication-rules/{id}:move"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/identity/identity-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/identity/v1/authentication-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "AuthenticationRuleClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/decryption-profiles",
+        "/config/security/v1/decryption-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/decryption-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DecryptionProfileClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/decryption-rules",
+        "/config/security/v1/decryption-rules/{id}",
+        "/config/security/v1/decryption-rules/{id}:move"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/decryption-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DecryptionRuleClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/dns-security-profiles",
+        "/config/security/v1/dns-security-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/dns-security-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DnsSecurityProfileClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/file-blocking-profiles",
+        "/config/security/v1/file-blocking-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/file-blocking-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "FileBlockingProfileClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/security-rules",
+        "/config/security/v1/security-rules/{id}",
+        "/config/security/v1/security-rules/{id}:move"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/security-rules",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "SecurityRuleClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/url-access-profiles",
+        "/config/security/v1/url-access-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/url-access-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "UrlAccessProfileClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/url-categories",
+        "/config/security/v1/url-categories/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/url-categories",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "UrlCategoriesClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/vulnerability-protection-profiles",
+        "/config/security/v1/vulnerability-protection-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/vulnerability-protection-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "VulnerabilityProtectionProfileClient"
+    },
+    {
+      "domain": "security",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/security/v1/wildfire-anti-virus-profiles",
+        "/config/security/v1/wildfire-anti-virus-profiles/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/security/security-services.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/security/v1/wildfire-anti-virus-profiles",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "WildfireAntivirusProfileClient"
+    },
+    {
+      "domain": "setup",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/setup/v1/devices",
+        "/config/setup/v1/devices/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/setup/v1/devices",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "DeviceClient"
+    },
+    {
+      "domain": "setup",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/setup/v1/folders",
+        "/config/setup/v1/folders/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/setup/v1/folders",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "FolderClient"
+    },
+    {
+      "domain": "setup",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/setup/v1/labels",
+        "/config/setup/v1/labels/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/setup/v1/labels",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "LabelClient"
+    },
+    {
+      "domain": "setup",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/setup/v1/snippets",
+        "/config/setup/v1/snippets/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/setup/v1/snippets",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "SnippetClient"
+    },
+    {
+      "domain": "setup",
+      "namespace": "strata",
+      "pan_dev_origins": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "pan_dev_paths": [
+        "/config/setup/v1/variables",
+        "/config/setup/v1/variables/{id}"
+      ],
+      "pan_dev_specs": [
+        "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml"
+      ],
+      "pan_scm_sdk_endpoint": "/config/setup/v1/variables",
+      "pan_scm_sdk_origin": "https://api.strata.paloaltonetworks.com",
+      "service": "VariableClient"
+    }
+  ],
+  "not_in_pan_dev_subset": [
+    {
+      "domain": "insights",
+      "namespace": "prisma_access",
+      "pan_scm_sdk_base_url": "https://api.strata.paloaltonetworks.com/insights/v3.0",
+      "pan_scm_sdk_endpoint": "/insights/v3.0/resource/query/prisma_sase_external_alerts_current",
+      "reason": "not_in_pinned_pan_dev_subset",
+      "service": "AlertsClient"
+    }
+  ],
+  "pan_dev_commit": "fdd6556",
+  "pan_dev_specs": {
+    "openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml": {
+      "path_count": 32,
+      "servers": [
+        "https://api.sase.paloaltonetworks.com"
+      ],
+      "title": "Palo Alto Networks 3.0 APIs",
+      "version": "3.0"
+    },
+    "openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml": {
+      "path_count": 2,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com"
+      ],
+      "title": "Unified Incident Framework APIs",
+      "version": "3.0.0"
+    },
+    "openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml": {
+      "path_count": 10,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/operations/v1"
+      ],
+      "title": "Operations and Troubleshooting",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/deployment/deployment-services.yaml": {
+      "path_count": 19,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/deployment/v1",
+        "https://api.sase.paloaltonetworks.com/sse/config/v1"
+      ],
+      "title": "Network Deployment",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/identity/identity-services.yaml": {
+      "path_count": 40,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/identity/v1",
+        "https://api.sase.paloaltonetworks.com/sse/config/v1"
+      ],
+      "title": "Identity Services",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml": {
+      "path_count": 19,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/mobile-agent/v1",
+        "https://api.sase.paloaltonetworks.com/sse/config/v1/mobile-agent"
+      ],
+      "title": "GlobalProtect",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml": {
+      "path_count": 2,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/network/v1",
+        "https://api.sase.paloaltonetworks.com/sase/config/v1"
+      ],
+      "title": "Logical Routers",
+      "version": "1.0.0"
+    },
+    "openapi-specs/scm/config/sase/network/network-services.yaml": {
+      "path_count": 103,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/network/v1",
+        "https://api.sase.paloaltonetworks.com/sse/config/v1"
+      ],
+      "title": "Network Services",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml": {
+      "path_count": 12,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/network/v1",
+        "https://api.sase.paloaltonetworks.com/sase/config/v1"
+      ],
+      "title": "VR Routing Profiles",
+      "version": "1.0.0"
+    },
+    "openapi-specs/scm/config/sase/objects/objects_R3.yaml": {
+      "path_count": 40,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/objects/v1",
+        "https://api.sase.paloaltonetworks.com/sse/config/v1"
+      ],
+      "title": "Objects",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/operations/operations.yaml": {
+      "path_count": 10,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/operations/v1"
+      ],
+      "title": "Operations and Troubleshooting",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/security/security-services.yaml": {
+      "path_count": 48,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/security/v1",
+        "https://api.sase.paloaltonetworks.com/sse/config/v1"
+      ],
+      "title": "Security Services",
+      "version": "2.0.0"
+    },
+    "openapi-specs/scm/config/sase/setup/config-setup_R3.yaml": {
+      "path_count": 29,
+      "servers": [
+        "https://api.strata.paloaltonetworks.com/config/setup/v1"
+      ],
+      "title": "Configuration Setup",
+      "version": "2.0.0"
+    }
+  },
+  "pan_scm_sdk_version": "0.15.1",
+  "path_drift": [],
+  "path_matched_origin_drift": [],
+  "schema_version": 1,
+  "summary": {
+    "exact_origin_and_path_matched": 92,
+    "not_in_pan_dev_subset": 1,
+    "pan_dev_specs_audited": 13,
+    "pan_dev_total_full_paths": 639,
+    "path_drift": 0,
+    "path_matched_origin_drift": 0,
+    "total_services": 93
+  }
+}
