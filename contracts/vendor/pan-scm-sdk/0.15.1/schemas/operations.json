@@ -1,0 +1,1089 @@
+{
+  "domain": "operations",
+  "enum_count": 0,
+  "model_count": 14,
+  "module_count": 4,
+  "modules": {
+    "candidate_push": {
+      "enums": {},
+      "models": {
+        "CandidatePushRequestModel": {
+          "bases": [],
+          "doc": "Represents a commit request for Palo Alto Networks' Strata Cloud Manager.\n\nThis class defines the structure and validation rules for commit requests,\nincluding folder selection, admin users, and commit description.\n\nAttributes:\n    folders (List[str]): List of folders to commit changes from.\n    admin (List[str]): List of admin email addresses authorized for the commit.\n    description (str): Description of the commit changes.\n\nError:\n    ValueError: Raised when validation fails for folders, admin, or description.",
+          "schema": {
+            "description": "Represents a commit request for Palo Alto Networks' Strata Cloud Manager.\n\nThis class defines the structure and validation rules for commit requests,\nincluding folder selection, admin users, and commit description.\n\nAttributes:\n    folders (List[str]): List of folders to commit changes from.\n    admin (List[str]): List of admin email addresses authorized for the commit.\n    description (str): Description of the commit changes.\n\nError:\n    ValueError: Raised when validation fails for folders, admin, or description.",
+            "properties": {
+              "admin": {
+                "description": "List of admin email addresses",
+                "examples": [
+                  [
+                    "admin@example.com"
+                  ]
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Admin",
+                "type": "array"
+              },
+              "description": {
+                "description": "Description of the commit changes",
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              },
+              "folders": {
+                "description": "List of folders to commit changes from",
+                "examples": [
+                  [
+                    "Texas",
+                    "Production"
+                  ]
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "title": "Folders",
+                "type": "array"
+              }
+            },
+            "required": [
+              "folders",
+              "admin",
+              "description"
+            ],
+            "title": "CandidatePushRequestModel",
+            "type": "object"
+          }
+        },
+        "CandidatePushResponseModel": {
+          "bases": [],
+          "doc": "Represents a commit response from Palo Alto Networks' Strata Cloud Manager.\n\nThis class defines the structure for commit operation responses,\nincluding success status, job ID, and response message.\n\nAttributes:\n    success (bool): Whether the commit operation was successfully initiated.\n    job_id (str): The ID of the commit job.\n    message (str): Detailed message about the commit operation.",
+          "schema": {
+            "description": "Represents a commit response from Palo Alto Networks' Strata Cloud Manager.\n\nThis class defines the structure for commit operation responses,\nincluding success status, job ID, and response message.\n\nAttributes:\n    success (bool): Whether the commit operation was successfully initiated.\n    job_id (str): The ID of the commit job.\n    message (str): Detailed message about the commit operation.",
+            "properties": {
+              "job_id": {
+                "description": "The ID of the commit job",
+                "examples": [
+                  "1586"
+                ],
+                "title": "Job Id",
+                "type": "string"
+              },
+              "message": {
+                "description": "Detailed message about the commit operation",
+                "examples": [
+                  "CommitAndPush job enqueued with jobid 1586"
+                ],
+                "title": "Message",
+                "type": "string"
+              },
+              "success": {
+                "description": "Whether the commit operation was successfully initiated",
+                "title": "Success",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "success",
+              "job_id",
+              "message"
+            ],
+            "title": "CandidatePushResponseModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.operations.candidate_push"
+    },
+    "device_operations": {
+      "enums": {},
+      "models": {
+        "DeviceJobDetailsModel": {
+          "bases": [],
+          "doc": "Detailed results from a device command execution.",
+          "schema": {
+            "description": "Detailed results from a device command execution.",
+            "properties": {
+              "msg": {
+                "description": "Status message from the command execution.",
+                "title": "Msg",
+                "type": "string"
+              },
+              "result": {
+                "additionalProperties": true,
+                "description": "Result data. Structure varies by command type.",
+                "title": "Result",
+                "type": "object"
+              }
+            },
+            "required": [
+              "msg"
+            ],
+            "title": "DeviceJobDetailsModel",
+            "type": "object"
+          }
+        },
+        "DeviceJobRequestModel": {
+          "bases": [],
+          "doc": "The original request that initiated the job.",
+          "schema": {
+            "description": "The original request that initiated the job.",
+            "properties": {
+              "command": {
+                "description": "The command that was executed.",
+                "title": "Command",
+                "type": "string"
+              },
+              "devices": {
+                "description": "Device serial numbers.",
+                "items": {
+                  "type": "string"
+                },
+                "title": "Devices",
+                "type": "array"
+              }
+            },
+            "required": [
+              "command",
+              "devices"
+            ],
+            "title": "DeviceJobRequestModel",
+            "type": "object"
+          }
+        },
+        "DeviceJobResultModel": {
+          "bases": [],
+          "doc": "Result from a single device within a job.",
+          "schema": {
+            "$defs": {
+              "DeviceJobDetailsModel": {
+                "description": "Detailed results from a device command execution.",
+                "properties": {
+                  "msg": {
+                    "description": "Status message from the command execution.",
+                    "title": "Msg",
+                    "type": "string"
+                  },
+                  "result": {
+                    "additionalProperties": true,
+                    "description": "Result data. Structure varies by command type.",
+                    "title": "Result",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "msg"
+                ],
+                "title": "DeviceJobDetailsModel",
+                "type": "object"
+              }
+            },
+            "description": "Result from a single device within a job.",
+            "properties": {
+              "created_ts": {
+                "description": "Timestamp when the job was created.",
+                "title": "Created Ts",
+                "type": "string"
+              },
+              "details": {
+                "$ref": "#/$defs/DeviceJobDetailsModel",
+                "description": "Detailed command results."
+              },
+              "device": {
+                "description": "Device serial number.",
+                "title": "Device",
+                "type": "string"
+              },
+              "state": {
+                "description": "Job state for this device.",
+                "title": "State",
+                "type": "string"
+              },
+              "updated_ts": {
+                "description": "Timestamp when the job was last updated.",
+                "title": "Updated Ts",
+                "type": "string"
+              }
+            },
+            "required": [
+              "device",
+              "state",
+              "created_ts",
+              "updated_ts",
+              "details"
+            ],
+            "title": "DeviceJobResultModel",
+            "type": "object"
+          }
+        },
+        "DeviceJobStatusModel": {
+          "bases": [],
+          "doc": "Full job status response from the device jobs endpoint.",
+          "schema": {
+            "$defs": {
+              "DeviceJobDetailsModel": {
+                "description": "Detailed results from a device command execution.",
+                "properties": {
+                  "msg": {
+                    "description": "Status message from the command execution.",
+                    "title": "Msg",
+                    "type": "string"
+                  },
+                  "result": {
+                    "additionalProperties": true,
+                    "description": "Result data. Structure varies by command type.",
+                    "title": "Result",
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "msg"
+                ],
+                "title": "DeviceJobDetailsModel",
+                "type": "object"
+              },
+              "DeviceJobRequestModel": {
+                "description": "The original request that initiated the job.",
+                "properties": {
+                  "command": {
+                    "description": "The command that was executed.",
+                    "title": "Command",
+                    "type": "string"
+                  },
+                  "devices": {
+                    "description": "Device serial numbers.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "Devices",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "command",
+                  "devices"
+                ],
+                "title": "DeviceJobRequestModel",
+                "type": "object"
+              },
+              "DeviceJobResultModel": {
+                "description": "Result from a single device within a job.",
+                "properties": {
+                  "created_ts": {
+                    "description": "Timestamp when the job was created.",
+                    "title": "Created Ts",
+                    "type": "string"
+                  },
+                  "details": {
+                    "$ref": "#/$defs/DeviceJobDetailsModel",
+                    "description": "Detailed command results."
+                  },
+                  "device": {
+                    "description": "Device serial number.",
+                    "title": "Device",
+                    "type": "string"
+                  },
+                  "state": {
+                    "description": "Job state for this device.",
+                    "title": "State",
+                    "type": "string"
+                  },
+                  "updated_ts": {
+                    "description": "Timestamp when the job was last updated.",
+                    "title": "Updated Ts",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "device",
+                  "state",
+                  "created_ts",
+                  "updated_ts",
+                  "details"
+                ],
+                "title": "DeviceJobResultModel",
+                "type": "object"
+              }
+            },
+            "description": "Full job status response from the device jobs endpoint.",
+            "properties": {
+              "jobId": {
+                "description": "Unique identifier for the job.",
+                "title": "Jobid",
+                "type": "string"
+              },
+              "progress": {
+                "description": "Job completion percentage.",
+                "maximum": 100,
+                "minimum": 0,
+                "title": "Progress",
+                "type": "integer"
+              },
+              "request": {
+                "$ref": "#/$defs/DeviceJobRequestModel",
+                "description": "Original request."
+              },
+              "results": {
+                "description": "Results from each device.",
+                "items": {
+                  "$ref": "#/$defs/DeviceJobResultModel"
+                },
+                "title": "Results",
+                "type": "array"
+              },
+              "state": {
+                "description": "Current state of the job.",
+                "title": "State",
+                "type": "string"
+              }
+            },
+            "required": [
+              "jobId",
+              "progress",
+              "state",
+              "request"
+            ],
+            "title": "DeviceJobStatusModel",
+            "type": "object"
+          }
+        },
+        "DeviceOperationsRequestModel": {
+          "bases": [],
+          "doc": "Validates device serial numbers for job dispatch.",
+          "schema": {
+            "description": "Validates device serial numbers for job dispatch.",
+            "properties": {
+              "devices": {
+                "description": "List of 1-5 device serial numbers.",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "minItems": 1,
+                "title": "Devices",
+                "type": "array"
+              }
+            },
+            "required": [
+              "devices"
+            ],
+            "title": "DeviceOperationsRequestModel",
+            "type": "object"
+          }
+        },
+        "JobCreatedModel": {
+          "bases": [],
+          "doc": "Response from job dispatch \u2014 contains the job ID for polling.",
+          "schema": {
+            "description": "Response from job dispatch \u2014 contains the job ID for polling.",
+            "properties": {
+              "job_id": {
+                "description": "Unique identifier for the created job.",
+                "title": "Job Id",
+                "type": "string"
+              }
+            },
+            "required": [
+              "job_id"
+            ],
+            "title": "JobCreatedModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.operations.device_operations"
+    },
+    "jobs": {
+      "enums": {},
+      "models": {
+        "JobDetails": {
+          "bases": [],
+          "doc": "Model for job details JSON string.",
+          "schema": {
+            "description": "Model for job details JSON string.",
+            "properties": {
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Description"
+              },
+              "errors": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Errors",
+                "type": "array"
+              },
+              "info": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Info",
+                "type": "array"
+              },
+              "warnings": {
+                "items": {
+                  "type": "string"
+                },
+                "title": "Warnings",
+                "type": "array"
+              }
+            },
+            "title": "JobDetails",
+            "type": "object"
+          }
+        },
+        "JobListItem": {
+          "bases": [],
+          "doc": "Model for individual job in list response.",
+          "schema": {
+            "description": "Model for individual job in list response.",
+            "properties": {
+              "description": {
+                "default": "",
+                "title": "Description",
+                "type": "string"
+              },
+              "device_name": {
+                "default": "",
+                "title": "Device Name",
+                "type": "string"
+              },
+              "end_ts": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "End Ts"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "job_result": {
+                "title": "Job Result",
+                "type": "string"
+              },
+              "job_status": {
+                "title": "Job Status",
+                "type": "string"
+              },
+              "job_type": {
+                "title": "Job Type",
+                "type": "string"
+              },
+              "parent_id": {
+                "title": "Parent Id",
+                "type": "string"
+              },
+              "percent": {
+                "default": "",
+                "title": "Percent",
+                "type": "string"
+              },
+              "result_str": {
+                "title": "Result Str",
+                "type": "string"
+              },
+              "start_ts": {
+                "title": "Start Ts",
+                "type": "string"
+              },
+              "status_str": {
+                "title": "Status Str",
+                "type": "string"
+              },
+              "summary": {
+                "default": "",
+                "title": "Summary",
+                "type": "string"
+              },
+              "type_str": {
+                "title": "Type Str",
+                "type": "string"
+              },
+              "uname": {
+                "title": "Uname",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "job_result",
+              "job_status",
+              "job_type",
+              "parent_id",
+              "result_str",
+              "start_ts",
+              "status_str",
+              "type_str",
+              "uname"
+            ],
+            "title": "JobListItem",
+            "type": "object"
+          }
+        },
+        "JobListResponse": {
+          "bases": [],
+          "doc": "Model for jobs list response with pagination.",
+          "schema": {
+            "$defs": {
+              "JobListItem": {
+                "description": "Model for individual job in list response.",
+                "properties": {
+                  "description": {
+                    "default": "",
+                    "title": "Description",
+                    "type": "string"
+                  },
+                  "device_name": {
+                    "default": "",
+                    "title": "Device Name",
+                    "type": "string"
+                  },
+                  "end_ts": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "End Ts"
+                  },
+                  "id": {
+                    "title": "Id",
+                    "type": "string"
+                  },
+                  "job_result": {
+                    "title": "Job Result",
+                    "type": "string"
+                  },
+                  "job_status": {
+                    "title": "Job Status",
+                    "type": "string"
+                  },
+                  "job_type": {
+                    "title": "Job Type",
+                    "type": "string"
+                  },
+                  "parent_id": {
+                    "title": "Parent Id",
+                    "type": "string"
+                  },
+                  "percent": {
+                    "default": "",
+                    "title": "Percent",
+                    "type": "string"
+                  },
+                  "result_str": {
+                    "title": "Result Str",
+                    "type": "string"
+                  },
+                  "start_ts": {
+                    "title": "Start Ts",
+                    "type": "string"
+                  },
+                  "status_str": {
+                    "title": "Status Str",
+                    "type": "string"
+                  },
+                  "summary": {
+                    "default": "",
+                    "title": "Summary",
+                    "type": "string"
+                  },
+                  "type_str": {
+                    "title": "Type Str",
+                    "type": "string"
+                  },
+                  "uname": {
+                    "title": "Uname",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "job_result",
+                  "job_status",
+                  "job_type",
+                  "parent_id",
+                  "result_str",
+                  "start_ts",
+                  "status_str",
+                  "type_str",
+                  "uname"
+                ],
+                "title": "JobListItem",
+                "type": "object"
+              }
+            },
+            "description": "Model for jobs list response with pagination.",
+            "properties": {
+              "data": {
+                "items": {
+                  "$ref": "#/$defs/JobListItem"
+                },
+                "title": "Data",
+                "type": "array"
+              },
+              "limit": {
+                "title": "Limit",
+                "type": "integer"
+              },
+              "offset": {
+                "title": "Offset",
+                "type": "integer"
+              },
+              "total": {
+                "title": "Total",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "data",
+              "total",
+              "limit",
+              "offset"
+            ],
+            "title": "JobListResponse",
+            "type": "object"
+          }
+        },
+        "JobStatusData": {
+          "bases": [],
+          "doc": "Model for individual job status data.",
+          "schema": {
+            "description": "Model for individual job status data.",
+            "properties": {
+              "cfg_id": {
+                "default": "",
+                "title": "Cfg Id",
+                "type": "string"
+              },
+              "details": {
+                "title": "Details",
+                "type": "string"
+              },
+              "dev_serial": {
+                "default": "",
+                "title": "Dev Serial",
+                "type": "string"
+              },
+              "dev_uuid": {
+                "default": "",
+                "title": "Dev Uuid",
+                "type": "string"
+              },
+              "device_name": {
+                "default": "",
+                "title": "Device Name",
+                "type": "string"
+              },
+              "device_type": {
+                "default": "",
+                "title": "Device Type",
+                "type": "string"
+              },
+              "end_ts": {
+                "anyOf": [
+                  {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "End Ts"
+              },
+              "id": {
+                "title": "Id",
+                "type": "string"
+              },
+              "insert_ts": {
+                "format": "date-time",
+                "title": "Insert Ts",
+                "type": "string"
+              },
+              "job_result": {
+                "title": "Job Result",
+                "type": "string"
+              },
+              "job_status": {
+                "title": "Job Status",
+                "type": "string"
+              },
+              "job_type": {
+                "title": "Job Type",
+                "type": "string"
+              },
+              "last_update": {
+                "format": "date-time",
+                "title": "Last Update",
+                "type": "string"
+              },
+              "opaque_int": {
+                "default": "0",
+                "title": "Opaque Int",
+                "type": "string"
+              },
+              "opaque_str": {
+                "default": "",
+                "title": "Opaque Str",
+                "type": "string"
+              },
+              "owner": {
+                "title": "Owner",
+                "type": "string"
+              },
+              "parent_id": {
+                "default": "0",
+                "title": "Parent Id",
+                "type": "string"
+              },
+              "percent": {
+                "title": "Percent",
+                "type": "string"
+              },
+              "result_i": {
+                "title": "Result I",
+                "type": "string"
+              },
+              "result_str": {
+                "title": "Result Str",
+                "type": "string"
+              },
+              "session_id": {
+                "default": "",
+                "title": "Session Id",
+                "type": "string"
+              },
+              "start_ts": {
+                "format": "date-time",
+                "title": "Start Ts",
+                "type": "string"
+              },
+              "status_i": {
+                "title": "Status I",
+                "type": "string"
+              },
+              "status_str": {
+                "title": "Status Str",
+                "type": "string"
+              },
+              "summary": {
+                "default": "",
+                "title": "Summary",
+                "type": "string"
+              },
+              "type_i": {
+                "title": "Type I",
+                "type": "string"
+              },
+              "type_str": {
+                "title": "Type Str",
+                "type": "string"
+              },
+              "uname": {
+                "title": "Uname",
+                "type": "string"
+              }
+            },
+            "required": [
+              "details",
+              "id",
+              "insert_ts",
+              "job_result",
+              "job_status",
+              "job_type",
+              "last_update",
+              "owner",
+              "percent",
+              "result_i",
+              "result_str",
+              "start_ts",
+              "status_i",
+              "status_str",
+              "type_i",
+              "type_str",
+              "uname"
+            ],
+            "title": "JobStatusData",
+            "type": "object"
+          }
+        },
+        "JobStatusResponse": {
+          "bases": [],
+          "doc": "Model for job status response.",
+          "schema": {
+            "$defs": {
+              "JobStatusData": {
+                "description": "Model for individual job status data.",
+                "properties": {
+                  "cfg_id": {
+                    "default": "",
+                    "title": "Cfg Id",
+                    "type": "string"
+                  },
+                  "details": {
+                    "title": "Details",
+                    "type": "string"
+                  },
+                  "dev_serial": {
+                    "default": "",
+                    "title": "Dev Serial",
+                    "type": "string"
+                  },
+                  "dev_uuid": {
+                    "default": "",
+                    "title": "Dev Uuid",
+                    "type": "string"
+                  },
+                  "device_name": {
+                    "default": "",
+                    "title": "Device Name",
+                    "type": "string"
+                  },
+                  "device_type": {
+                    "default": "",
+                    "title": "Device Type",
+                    "type": "string"
+                  },
+                  "end_ts": {
+                    "anyOf": [
+                      {
+                        "format": "date-time",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "End Ts"
+                  },
+                  "id": {
+                    "title": "Id",
+                    "type": "string"
+                  },
+                  "insert_ts": {
+                    "format": "date-time",
+                    "title": "Insert Ts",
+                    "type": "string"
+                  },
+                  "job_result": {
+                    "title": "Job Result",
+                    "type": "string"
+                  },
+                  "job_status": {
+                    "title": "Job Status",
+                    "type": "string"
+                  },
+                  "job_type": {
+                    "title": "Job Type",
+                    "type": "string"
+                  },
+                  "last_update": {
+                    "format": "date-time",
+                    "title": "Last Update",
+                    "type": "string"
+                  },
+                  "opaque_int": {
+                    "default": "0",
+                    "title": "Opaque Int",
+                    "type": "string"
+                  },
+                  "opaque_str": {
+                    "default": "",
+                    "title": "Opaque Str",
+                    "type": "string"
+                  },
+                  "owner": {
+                    "title": "Owner",
+                    "type": "string"
+                  },
+                  "parent_id": {
+                    "default": "0",
+                    "title": "Parent Id",
+                    "type": "string"
+                  },
+                  "percent": {
+                    "title": "Percent",
+                    "type": "string"
+                  },
+                  "result_i": {
+                    "title": "Result I",
+                    "type": "string"
+                  },
+                  "result_str": {
+                    "title": "Result Str",
+                    "type": "string"
+                  },
+                  "session_id": {
+                    "default": "",
+                    "title": "Session Id",
+                    "type": "string"
+                  },
+                  "start_ts": {
+                    "format": "date-time",
+                    "title": "Start Ts",
+                    "type": "string"
+                  },
+                  "status_i": {
+                    "title": "Status I",
+                    "type": "string"
+                  },
+                  "status_str": {
+                    "title": "Status Str",
+                    "type": "string"
+                  },
+                  "summary": {
+                    "default": "",
+                    "title": "Summary",
+                    "type": "string"
+                  },
+                  "type_i": {
+                    "title": "Type I",
+                    "type": "string"
+                  },
+                  "type_str": {
+                    "title": "Type Str",
+                    "type": "string"
+                  },
+                  "uname": {
+                    "title": "Uname",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "details",
+                  "id",
+                  "insert_ts",
+                  "job_result",
+                  "job_status",
+                  "job_type",
+                  "last_update",
+                  "owner",
+                  "percent",
+                  "result_i",
+                  "result_str",
+                  "start_ts",
+                  "status_i",
+                  "status_str",
+                  "type_i",
+                  "type_str",
+                  "uname"
+                ],
+                "title": "JobStatusData",
+                "type": "object"
+              }
+            },
+            "description": "Model for job status response.",
+            "properties": {
+              "data": {
+                "items": {
+                  "$ref": "#/$defs/JobStatusData"
+                },
+                "title": "Data",
+                "type": "array"
+              }
+            },
+            "required": [
+              "data"
+            ],
+            "title": "JobStatusResponse",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.operations.jobs"
+    },
+    "local_config": {
+      "enums": {},
+      "models": {
+        "LocalConfigVersionModel": {
+          "bases": [],
+          "doc": "Represents a local configuration version entry for a device.",
+          "schema": {
+            "description": "Represents a local configuration version entry for a device.",
+            "properties": {
+              "id": {
+                "description": "Unique identifier for this configuration version entry.",
+                "title": "Id",
+                "type": "integer"
+              },
+              "local_version": {
+                "description": "Local configuration version identifier.",
+                "title": "Local Version",
+                "type": "string"
+              },
+              "md5": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "MD5 hash of the configuration.",
+                "title": "Md5"
+              },
+              "serial": {
+                "description": "Device serial number (14-15 digits).",
+                "title": "Serial",
+                "type": "string"
+              },
+              "timestamp": {
+                "description": "When this configuration version was created.",
+                "format": "date-time",
+                "title": "Timestamp",
+                "type": "string"
+              },
+              "xfmed_version": {
+                "description": "Transformed configuration version identifier.",
+                "title": "Xfmed Version",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "serial",
+              "local_version",
+              "timestamp",
+              "xfmed_version"
+            ],
+            "title": "LocalConfigVersionModel",
+            "type": "object"
+          }
+        }
+      },
+      "python_module": "scm.models.operations.local_config"
+    }
+  },
+  "namespace": "strata",
+  "schema_version": 1,
+  "source": "pan-scm-sdk",
+  "source_version": "0.15.1"
+}

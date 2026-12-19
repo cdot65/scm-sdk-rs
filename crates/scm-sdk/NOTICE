@@ -15,6 +15,9 @@ OpenAPI version 0.86.0.
 Current Model Security supply chain, Red Team workspace scope and Enterprise DLP
 models and contracts derive from PaloAltoNetworks/pan.dev revision
 5c22b415694b1375880dff5d25b33be15ace5265.
+Current Prisma Access and Strata Cloud Manager OpenAPI reference specifications
+derive from PaloAltoNetworks/pan.dev revision
+fdd65562876f0843458a729bf30c6c4bef69fb88.
 The following MIT notice applies to these specifications and derived material.
 
 MIT License
@@ -38,6 +41,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Prisma Access and Strata Cloud Manager typed model schemas and service parity
+ledgers derive from pan-scm-sdk 0.15.1 (Copyright Calvin Remsburg, licensed
+under Apache License 2.0; full license preserved in
+contracts/licenses/pan-scm-sdk-0.15.1.LICENSE).
 
 AI Gateway egress allowlist, Anthropic Messages, Decisions, Workspace Service,
 integration and workspace scope contracts derive from the official Prisma AIRS AI

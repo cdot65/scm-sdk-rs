@@ -1,0 +1,3882 @@
+{
+  "core_client_operations": [
+    {
+      "domain": "operations",
+      "endpoint": "/config/operations/v1/config-versions/candidate:push",
+      "method": "POST",
+      "namespace": "strata",
+      "operation": "commit"
+    },
+    {
+      "domain": "operations",
+      "endpoint": "/config/operations/v1/jobs",
+      "method": "GET",
+      "namespace": "strata",
+      "operation": "list_jobs"
+    },
+    {
+      "domain": "operations",
+      "endpoint": "/config/operations/v1/jobs/{job_id}",
+      "method": "GET",
+      "namespace": "strata",
+      "operation": "get_job_status"
+    }
+  ],
+  "schema_version": 1,
+  "services": [
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": true,
+      "domain": "deployment",
+      "endpoint": "/config/deployment/v1/bandwidth-allocations",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.deployment",
+          "name": "BandwidthAllocationCreateModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "BandwidthAllocationListResponseModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "BandwidthAllocationResponseModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "BandwidthAllocationUpdateModel"
+        }
+      ],
+      "module": "bandwidth_allocations",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "BandwidthAllocations",
+      "rust_client": "BandwidthAllocationsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "deployment",
+      "endpoint": "/config/deployment/v1/bgp-routing",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "get",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.deployment",
+          "name": "BGPRoutingResponseModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "BGPRoutingUpdateModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "BackboneRoutingEnum"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "DefaultRoutingModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "HotPotatoRoutingModel"
+        }
+      ],
+      "module": "bgp_routing",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "BGPRouting",
+      "rust_client": "BgpRoutingClient",
+      "singleton": true
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "deployment",
+      "endpoint": "/config/deployment/v1/internal-dns-servers",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.deployment",
+          "name": "InternalDnsServersCreateModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "InternalDnsServersResponseModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "InternalDnsServersUpdateModel"
+        }
+      ],
+      "module": "internal_dns_servers",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "InternalDnsServers",
+      "rust_client": "InternalDnsServersClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "deployment",
+      "endpoint": "/config/deployment/v1/locations",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "fetch",
+        "list"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.deployment",
+          "name": "NetworkLocationModel"
+        }
+      ],
+      "module": "network_locations",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "NetworkLocations",
+      "rust_client": "NetworkLocationsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.sase.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "deployment",
+      "endpoint": "/sse/config/v1/remote-networks",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.deployment",
+          "name": "RemoteNetworkCreateModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "RemoteNetworkResponseModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "RemoteNetworkUpdateModel"
+        }
+      ],
+      "module": "remote_networks",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "RemoteNetworks",
+      "rust_client": "RemoteNetworksClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "deployment",
+      "endpoint": "/config/deployment/v1/service-connections",
+      "fixed_folder": "Service Connections",
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.deployment",
+          "name": "ServiceConnectionCreateModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "ServiceConnectionResponseModel"
+        },
+        {
+          "module": "scm.models.deployment",
+          "name": "ServiceConnectionUpdateModel"
+        }
+      ],
+      "module": "service_connections",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "ServiceConnection",
+      "rust_client": "ServiceConnectionsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com/insights/v3.0",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "insights",
+      "endpoint": "/insights/v3.0/resource/query/prisma_sase_external_alerts_current",
+      "fixed_folder": null,
+      "headers": [
+        "X-PANW-Region",
+        "prisma-tenant"
+      ],
+      "methods": [
+        "get",
+        "get_resource_endpoint",
+        "get_statistics",
+        "get_timeline",
+        "list"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.insights.alerts",
+          "name": "Alert"
+        },
+        {
+          "module": "scm.models.insights.alerts",
+          "name": "AlertStatistic"
+        }
+      ],
+      "module": "alerts",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "Alerts",
+      "rust_client": "AlertsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/agent-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AgentProfilesCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AgentProfilesResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AgentProfilesUpdateModel"
+        }
+      ],
+      "module": "agent_profiles",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "AgentProfiles",
+      "rust_client": "AgentProfilesClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/agent-versions",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "fetch",
+        "list"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent.agent_versions",
+          "name": "AgentVersionsModel"
+        }
+      ],
+      "module": "agent_versions",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "AgentVersions",
+      "rust_client": "AgentVersionsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/authentication-settings",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "move",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AuthSettingsCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AuthSettingsMoveModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AuthSettingsResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "AuthSettingsUpdateModel"
+        }
+      ],
+      "module": "auth_settings",
+      "move_route": "by_name",
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "AuthSettings",
+      "rust_client": "AuthSettingsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/forwarding-profile-destinations",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileDestinationCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileDestinationResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileDestinationUpdateModel"
+        }
+      ],
+      "module": "forwarding_profile_destinations",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "ForwardingProfileDestinations",
+      "rust_client": "ForwardingProfileDestinationsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileRegionalAndCustomProxyCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileRegionalAndCustomProxyResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileRegionalAndCustomProxyUpdateModel"
+        }
+      ],
+      "module": "forwarding_profile_regional_and_custom_proxies",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "ForwardingProfileRegionalAndCustomProxies",
+      "rust_client": "ForwardingProfileRegionalAndCustomProxiesClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/forwarding-profile-source-applications",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileSourceApplicationCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileSourceApplicationResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileSourceApplicationUpdateModel"
+        }
+      ],
+      "module": "forwarding_profile_source_applications",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "ForwardingProfileSourceApplications",
+      "rust_client": "ForwardingProfileSourceApplicationsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/forwarding-profile-user-locations",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileUserLocationCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileUserLocationResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileUserLocationUpdateModel"
+        }
+      ],
+      "module": "forwarding_profile_user_locations",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "ForwardingProfileUserLocations",
+      "rust_client": "ForwardingProfileUserLocationsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/forwarding-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "ForwardingProfileUpdateModel"
+        }
+      ],
+      "module": "forwarding_profiles",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "ForwardingProfiles",
+      "rust_client": "ForwardingProfilesClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/global-settings",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "get",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "GlobalSettingsResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "GlobalSettingsUpdateModel"
+        }
+      ],
+      "module": "global_settings",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "GlobalSettings",
+      "rust_client": "GlobalSettingsClient",
+      "singleton": true
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/infrastructure-settings",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "InfrastructureSettingsCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "InfrastructureSettingsResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "InfrastructureSettingsUpdateModel"
+        }
+      ],
+      "module": "infrastructure_settings",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "InfrastructureSettings",
+      "rust_client": "InfrastructureSettingsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "mobile_agent",
+      "endpoint": "/config/mobile-agent/v1/tunnel-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "TunnelProfileCreateModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "TunnelProfileResponseModel"
+        },
+        {
+          "module": "scm.models.mobile_agent",
+          "name": "TunnelProfileUpdateModel"
+        }
+      ],
+      "module": "tunnel_profiles",
+      "move_route": null,
+      "namespace": "prisma_access",
+      "position_rulebase": false,
+      "python_class": "TunnelProfiles",
+      "rust_client": "TunnelProfilesClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "identity",
+      "endpoint": "/config/identity/v1/authentication-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.identity",
+          "name": "AuthenticationProfileCreateModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "AuthenticationProfileResponseModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "AuthenticationProfileUpdateModel"
+        }
+      ],
+      "module": "authentication_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "AuthenticationProfile",
+      "rust_client": "AuthenticationProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "identity",
+      "endpoint": "/config/identity/v1/kerberos-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.identity",
+          "name": "KerberosServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "KerberosServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "KerberosServerProfileUpdateModel"
+        }
+      ],
+      "module": "kerberos_server_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "KerberosServerProfile",
+      "rust_client": "KerberosServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "identity",
+      "endpoint": "/config/identity/v1/ldap-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.identity",
+          "name": "LdapServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "LdapServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "LdapServerProfileUpdateModel"
+        }
+      ],
+      "module": "ldap_server_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "LdapServerProfile",
+      "rust_client": "LdapServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "identity",
+      "endpoint": "/config/identity/v1/radius-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.identity",
+          "name": "RadiusServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "RadiusServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "RadiusServerProfileUpdateModel"
+        }
+      ],
+      "module": "radius_server_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "RadiusServerProfile",
+      "rust_client": "RadiusServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "identity",
+      "endpoint": "/config/identity/v1/saml-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.identity",
+          "name": "SamlServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "SamlServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "SamlServerProfileUpdateModel"
+        }
+      ],
+      "module": "saml_server_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "SamlServerProfile",
+      "rust_client": "SamlServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "identity",
+      "endpoint": "/config/identity/v1/tacacs-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.identity",
+          "name": "TacacsServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "TacacsServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.identity",
+          "name": "TacacsServerProfileUpdateModel"
+        }
+      ],
+      "module": "tacacs_server_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "TacacsServerProfile",
+      "rust_client": "TacacsServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "incidents",
+      "endpoint": "/incidents/v1",
+      "fixed_folder": null,
+      "headers": [
+        "X-PANW-Region",
+        "prisma-tenant"
+      ],
+      "methods": [
+        "get_details",
+        "search"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.incidents.incidents",
+          "name": "IncidentDetailModel"
+        },
+        {
+          "module": "scm.models.incidents.incidents",
+          "name": "IncidentSearchResponseModel"
+        }
+      ],
+      "module": "incidents",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Incidents",
+      "rust_client": "IncidentsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/aggregate-interfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.aggregate_interface",
+          "name": "AggregateInterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.aggregate_interface",
+          "name": "AggregateInterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.aggregate_interface",
+          "name": "AggregateInterfaceUpdateModel"
+        }
+      ],
+      "module": "aggregate_interface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "AggregateInterface",
+      "rust_client": "AggregateInterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/bgp-address-family-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "BgpAddressFamilyProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpAddressFamilyProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpAddressFamilyProfileUpdateModel"
+        }
+      ],
+      "module": "bgp_address_family_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "BgpAddressFamilyProfile",
+      "rust_client": "BgpAddressFamilyProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/bgp-auth-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "BgpAuthProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpAuthProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpAuthProfileUpdateModel"
+        }
+      ],
+      "module": "bgp_auth_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "BgpAuthProfile",
+      "rust_client": "BgpAuthProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/bgp-filtering-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "BgpFilteringProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpFilteringProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpFilteringProfileUpdateModel"
+        }
+      ],
+      "module": "bgp_filtering_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "BgpFilteringProfile",
+      "rust_client": "BgpFilteringProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/bgp-redistribution-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "BgpRedistributionProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpRedistributionProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpRedistributionProfileUpdateModel"
+        }
+      ],
+      "module": "bgp_redistribution_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "BgpRedistributionProfile",
+      "rust_client": "BgpRedistributionProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/bgp-route-maps",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "BgpRouteMapCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpRouteMapResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpRouteMapUpdateModel"
+        }
+      ],
+      "module": "bgp_route_map",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "BgpRouteMap",
+      "rust_client": "BgpRouteMapClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/bgp-route-map-redistributions",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "BgpRouteMapRedistributionCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpRouteMapRedistributionResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "BgpRouteMapRedistributionUpdateModel"
+        }
+      ],
+      "module": "bgp_route_map_redistribution",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "BgpRouteMapRedistribution",
+      "rust_client": "BgpRouteMapRedistributionClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/dhcp-interfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "DhcpInterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "DhcpInterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "DhcpInterfaceUpdateModel"
+        }
+      ],
+      "module": "dhcp_interface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "DhcpInterface",
+      "rust_client": "DhcpInterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/dns-proxies",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "DnsProxyCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "DnsProxyResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "DnsProxyUpdateModel"
+        }
+      ],
+      "module": "dns_proxy",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "DnsProxy",
+      "rust_client": "DnsProxyClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/ethernet-interfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.ethernet_interface",
+          "name": "EthernetInterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.ethernet_interface",
+          "name": "EthernetInterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.ethernet_interface",
+          "name": "EthernetInterfaceUpdateModel"
+        }
+      ],
+      "module": "ethernet_interface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "EthernetInterface",
+      "rust_client": "EthernetInterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/ike-crypto-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "IKECryptoProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IKECryptoProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IKECryptoProfileUpdateModel"
+        }
+      ],
+      "module": "ike_crypto_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "IKECryptoProfile",
+      "rust_client": "IkeCryptoProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/ike-gateways",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "IKEGatewayCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IKEGatewayResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IKEGatewayUpdateModel"
+        }
+      ],
+      "module": "ike_gateway",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "IKEGateway",
+      "rust_client": "IkeGatewayClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/interface-management-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "InterfaceManagementProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "InterfaceManagementProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "InterfaceManagementProfileUpdateModel"
+        }
+      ],
+      "module": "interface_management_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "InterfaceManagementProfile",
+      "rust_client": "InterfaceManagementProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/ipsec-crypto-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "IPsecCryptoProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IPsecCryptoProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IPsecCryptoProfileUpdateModel"
+        }
+      ],
+      "module": "ipsec_crypto_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "IPsecCryptoProfile",
+      "rust_client": "IpsecCryptoProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/ipsec-tunnels",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "IPsecTunnelCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IPsecTunnelResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "IPsecTunnelUpdateModel"
+        }
+      ],
+      "module": "ipsec_tunnel",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "IPsecTunnel",
+      "rust_client": "IpsecTunnelClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/layer2-subinterfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.layer2_subinterface",
+          "name": "Layer2SubinterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.layer2_subinterface",
+          "name": "Layer2SubinterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.layer2_subinterface",
+          "name": "Layer2SubinterfaceUpdateModel"
+        }
+      ],
+      "module": "layer2_subinterface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Layer2Subinterface",
+      "rust_client": "Layer2SubinterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/layer3-subinterfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.layer3_subinterface",
+          "name": "Layer3SubinterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.layer3_subinterface",
+          "name": "Layer3SubinterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.layer3_subinterface",
+          "name": "Layer3SubinterfaceUpdateModel"
+        }
+      ],
+      "module": "layer3_subinterface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Layer3Subinterface",
+      "rust_client": "Layer3SubinterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/logical-routers",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "LogicalRouterCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "LogicalRouterResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "LogicalRouterUpdateModel"
+        }
+      ],
+      "module": "logical_router",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "LogicalRouter",
+      "rust_client": "LogicalRouterClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/loopback-interfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.loopback_interface",
+          "name": "LoopbackInterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.loopback_interface",
+          "name": "LoopbackInterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.loopback_interface",
+          "name": "LoopbackInterfaceUpdateModel"
+        }
+      ],
+      "module": "loopback_interface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "LoopbackInterface",
+      "rust_client": "LoopbackInterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/nat-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "NatRuleCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "NatRuleResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "NatRuleUpdateModel"
+        }
+      ],
+      "module": "nat_rules",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": true,
+      "python_class": "NatRule",
+      "rust_client": "NatRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/ospf-auth-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "OspfAuthProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "OspfAuthProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "OspfAuthProfileUpdateModel"
+        }
+      ],
+      "module": "ospf_auth_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "OspfAuthProfile",
+      "rust_client": "OspfAuthProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/pbf-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "PbfRuleCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "PbfRuleResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "PbfRuleUpdateModel"
+        }
+      ],
+      "module": "pbf_rule",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "PbfRule",
+      "rust_client": "PbfRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/qos-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "QosProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "QosProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "QosProfileUpdateModel"
+        }
+      ],
+      "module": "qos_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "QosProfile",
+      "rust_client": "QosProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/qos-policy-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "move",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "QosRuleCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "QosRuleMoveModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "QosRuleResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "QosRuleUpdateModel"
+        }
+      ],
+      "module": "qos_rule",
+      "move_route": "by_id",
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "QosRule",
+      "rust_client": "QosRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/route-access-lists",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "RouteAccessListCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "RouteAccessListResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "RouteAccessListUpdateModel"
+        }
+      ],
+      "module": "route_access_list",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "RouteAccessList",
+      "rust_client": "RouteAccessListClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/route-prefix-lists",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "RoutePrefixListCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "RoutePrefixListResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "RoutePrefixListUpdateModel"
+        }
+      ],
+      "module": "route_prefix_list",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "RoutePrefixList",
+      "rust_client": "RoutePrefixListClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/zones",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "SecurityZoneCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "SecurityZoneResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "SecurityZoneUpdateModel"
+        }
+      ],
+      "module": "security_zone",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "SecurityZone",
+      "rust_client": "SecurityZoneClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/tunnel-interfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.tunnel_interface",
+          "name": "TunnelInterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.tunnel_interface",
+          "name": "TunnelInterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.tunnel_interface",
+          "name": "TunnelInterfaceUpdateModel"
+        }
+      ],
+      "module": "tunnel_interface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "TunnelInterface",
+      "rust_client": "TunnelInterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/vlan-interfaces",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network.vlan_interface",
+          "name": "VlanInterfaceCreateModel"
+        },
+        {
+          "module": "scm.models.network.vlan_interface",
+          "name": "VlanInterfaceResponseModel"
+        },
+        {
+          "module": "scm.models.network.vlan_interface",
+          "name": "VlanInterfaceUpdateModel"
+        }
+      ],
+      "module": "vlan_interface",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "VlanInterface",
+      "rust_client": "VlanInterfaceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "network",
+      "endpoint": "/config/network/v1/zone-protection-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.network",
+          "name": "ZoneProtectionProfileCreateModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "ZoneProtectionProfileResponseModel"
+        },
+        {
+          "module": "scm.models.network",
+          "name": "ZoneProtectionProfileUpdateModel"
+        }
+      ],
+      "module": "zone_protection_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "ZoneProtectionProfile",
+      "rust_client": "ZoneProtectionProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/addresses",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "AddressCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "AddressResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "AddressUpdateModel"
+        }
+      ],
+      "module": "address",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Address",
+      "rust_client": "AddressClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/address-groups",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "AddressGroupCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "AddressGroupResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "AddressGroupUpdateModel"
+        }
+      ],
+      "module": "address_group",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "AddressGroup",
+      "rust_client": "AddressGroupClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/applications",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationUpdateModel"
+        }
+      ],
+      "module": "application",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Application",
+      "rust_client": "ApplicationClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/application-filters",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationFiltersCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationFiltersResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationFiltersUpdateModel"
+        }
+      ],
+      "module": "application_filters",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "ApplicationFilters",
+      "rust_client": "ApplicationFiltersClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/application-groups",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationGroupCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationGroupResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ApplicationGroupUpdateModel"
+        }
+      ],
+      "module": "application_group",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "ApplicationGroup",
+      "rust_client": "ApplicationGroupClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/auto-tag-actions",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects.auto_tag_actions",
+          "name": "AutoTagActionCreateModel"
+        },
+        {
+          "module": "scm.models.objects.auto_tag_actions",
+          "name": "AutoTagActionResponseModel"
+        },
+        {
+          "module": "scm.models.objects.auto_tag_actions",
+          "name": "AutoTagActionUpdateModel"
+        }
+      ],
+      "module": "auto_tag_actions",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "AutoTagActions",
+      "rust_client": "AutoTagActionsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/dynamic-user-groups",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "DynamicUserGroupCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "DynamicUserGroupResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "DynamicUserGroupUpdateModel"
+        }
+      ],
+      "module": "dynamic_user_group",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "DynamicUserGroup",
+      "rust_client": "DynamicUserGroupClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/external-dynamic-lists",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ExternalDynamicListsCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ExternalDynamicListsResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ExternalDynamicListsUpdateModel"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "DomainType"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "ImeiType"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "ImsiType"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "IpType"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "PredefinedIpType"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "PredefinedUrlType"
+        },
+        {
+          "module": "scm.models.objects.external_dynamic_lists",
+          "name": "UrlType"
+        }
+      ],
+      "module": "external_dynamic_lists",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "ExternalDynamicLists",
+      "rust_client": "ExternalDynamicListsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/hip-objects",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "HIPObjectCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "HIPObjectResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "HIPObjectUpdateModel"
+        }
+      ],
+      "module": "hip_object",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "HIPObject",
+      "rust_client": "HipObjectClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/hip-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "HIPProfileCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "HIPProfileResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "HIPProfileUpdateModel"
+        }
+      ],
+      "module": "hip_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "HIPProfile",
+      "rust_client": "HipProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/http-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "HTTPServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "HTTPServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "HTTPServerProfileUpdateModel"
+        }
+      ],
+      "module": "http_server_profiles",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "HTTPServerProfile",
+      "rust_client": "HttpServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/log-forwarding-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "LogForwardingProfileCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "LogForwardingProfileResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "LogForwardingProfileUpdateModel"
+        }
+      ],
+      "module": "log_forwarding_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "LogForwardingProfile",
+      "rust_client": "LogForwardingProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": true,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/quarantined-devices",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "list"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "QuarantinedDevicesCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "QuarantinedDevicesListParamsModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "QuarantinedDevicesResponseModel"
+        }
+      ],
+      "module": "quarantined_devices",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "QuarantinedDevices",
+      "rust_client": "QuarantinedDevicesClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/regions",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "RegionCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "RegionResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "RegionUpdateModel"
+        }
+      ],
+      "module": "region",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Region",
+      "rust_client": "RegionClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/schedules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ScheduleCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ScheduleResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ScheduleUpdateModel"
+        }
+      ],
+      "module": "schedules",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Schedule",
+      "rust_client": "ScheduleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/services",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ServiceCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ServiceResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ServiceUpdateModel"
+        }
+      ],
+      "module": "service",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Service",
+      "rust_client": "ServiceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/service-groups",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "ServiceGroupCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ServiceGroupResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "ServiceGroupUpdateModel"
+        }
+      ],
+      "module": "service_group",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "ServiceGroup",
+      "rust_client": "ServiceGroupClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/syslog-server-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "SyslogServerProfileCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "SyslogServerProfileResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "SyslogServerProfileUpdateModel"
+        }
+      ],
+      "module": "syslog_server_profiles",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "SyslogServerProfile",
+      "rust_client": "SyslogServerProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "objects",
+      "endpoint": "/config/objects/v1/tags",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.objects",
+          "name": "TagCreateModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "TagResponseModel"
+        },
+        {
+          "module": "scm.models.objects",
+          "name": "TagUpdateModel"
+        },
+        {
+          "module": "scm.models.objects.tag",
+          "name": "Colors"
+        }
+      ],
+      "module": "tag",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Tag",
+      "rust_client": "TagClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "operations",
+      "endpoint": "/operations/v1",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "bgp_policy_export",
+        "device_interfaces",
+        "device_rules",
+        "dns_proxy",
+        "fib_table",
+        "get_job_status",
+        "logging_service_status",
+        "route_table"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.operations.device_operations",
+          "name": "DeviceJobStatusModel"
+        },
+        {
+          "module": "scm.models.operations.device_operations",
+          "name": "DeviceOperationsRequestModel"
+        },
+        {
+          "module": "scm.models.operations.device_operations",
+          "name": "JobCreatedModel"
+        }
+      ],
+      "module": "device_operations",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "DeviceOperations",
+      "rust_client": "DeviceOperationsClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "operations",
+      "endpoint": "/operations/v1/local-config",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "download",
+        "list_versions"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.operations.local_config",
+          "name": "LocalConfigVersionModel"
+        }
+      ],
+      "module": "local_config",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "LocalConfig",
+      "rust_client": "LocalConfigClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/anti-spyware-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "AntiSpywareProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AntiSpywareProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AntiSpywareProfileUpdateModel"
+        }
+      ],
+      "module": "anti_spyware_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "AntiSpywareProfile",
+      "rust_client": "AntiSpywareProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/app-override-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "move",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "AppOverrideRuleCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AppOverrideRuleMoveModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AppOverrideRuleResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AppOverrideRuleRulebase"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AppOverrideRuleUpdateModel"
+        }
+      ],
+      "module": "app_override_rule",
+      "move_route": "by_id",
+      "namespace": "strata",
+      "position_rulebase": true,
+      "python_class": "AppOverrideRule",
+      "rust_client": "AppOverrideRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/identity/v1/authentication-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "move",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "AuthenticationRuleCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AuthenticationRuleMoveModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AuthenticationRuleResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AuthenticationRuleRulebase"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "AuthenticationRuleUpdateModel"
+        }
+      ],
+      "module": "authentication_rule",
+      "move_route": "by_id",
+      "namespace": "strata",
+      "position_rulebase": true,
+      "python_class": "AuthenticationRule",
+      "rust_client": "AuthenticationRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/decryption-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionProfileUpdateModel"
+        }
+      ],
+      "module": "decryption_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "DecryptionProfile",
+      "rust_client": "DecryptionProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/decryption-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "move",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionRuleCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionRuleMoveModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionRuleResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionRuleRulebase"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DecryptionRuleUpdateModel"
+        }
+      ],
+      "module": "decryption_rule",
+      "move_route": "by_id",
+      "namespace": "strata",
+      "position_rulebase": true,
+      "python_class": "DecryptionRule",
+      "rust_client": "DecryptionRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/dns-security-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "DNSSecurityProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DNSSecurityProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "DNSSecurityProfileUpdateModel"
+        }
+      ],
+      "module": "dns_security_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "DNSSecurityProfile",
+      "rust_client": "DnsSecurityProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/file-blocking-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "FileBlockingProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "FileBlockingProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "FileBlockingProfileUpdateModel"
+        }
+      ],
+      "module": "file_blocking_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "FileBlockingProfile",
+      "rust_client": "FileBlockingProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/security-rules",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "move",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "SecurityRuleCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "SecurityRuleMoveModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "SecurityRuleResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "SecurityRuleRulebase"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "SecurityRuleUpdateModel"
+        }
+      ],
+      "module": "security_rule",
+      "move_route": "by_id",
+      "namespace": "strata",
+      "position_rulebase": true,
+      "python_class": "SecurityRule",
+      "rust_client": "SecurityRuleClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/url-access-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "URLAccessProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "URLAccessProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "URLAccessProfileUpdateModel"
+        }
+      ],
+      "module": "url_access_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "URLAccessProfile",
+      "rust_client": "UrlAccessProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/url-categories",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "URLCategoriesCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "URLCategoriesResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "URLCategoriesUpdateModel"
+        }
+      ],
+      "module": "url_categories",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "URLCategories",
+      "rust_client": "UrlCategoriesClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/vulnerability-protection-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security",
+          "name": "VulnerabilityProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "VulnerabilityProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security",
+          "name": "VulnerabilityProfileUpdateModel"
+        }
+      ],
+      "module": "vulnerability_protection_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "VulnerabilityProtectionProfile",
+      "rust_client": "VulnerabilityProtectionProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder",
+        "snippet",
+        "device"
+      ],
+      "delete_by_query": false,
+      "domain": "security",
+      "endpoint": "/config/security/v1/wildfire-anti-virus-profiles",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.security.wildfire_antivirus_profiles",
+          "name": "WildfireAvProfileCreateModel"
+        },
+        {
+          "module": "scm.models.security.wildfire_antivirus_profiles",
+          "name": "WildfireAvProfileResponseModel"
+        },
+        {
+          "module": "scm.models.security.wildfire_antivirus_profiles",
+          "name": "WildfireAvProfileUpdateModel"
+        }
+      ],
+      "module": "wildfire_antivirus_profile",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "WildfireAntivirusProfile",
+      "rust_client": "WildfireAntivirusProfileClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "setup",
+      "endpoint": "/config/setup/v1/devices",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.setup.device",
+          "name": "DeviceResponseModel"
+        },
+        {
+          "module": "scm.models.setup.device",
+          "name": "DeviceUpdateModel"
+        }
+      ],
+      "module": "device",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Device",
+      "rust_client": "DeviceClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "setup",
+      "endpoint": "/config/setup/v1/folders",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.setup.folder",
+          "name": "FolderCreateModel"
+        },
+        {
+          "module": "scm.models.setup.folder",
+          "name": "FolderResponseModel"
+        },
+        {
+          "module": "scm.models.setup.folder",
+          "name": "FolderUpdateModel"
+        }
+      ],
+      "module": "folder",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Folder",
+      "rust_client": "FolderClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "setup",
+      "endpoint": "/config/setup/v1/labels",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.setup.label",
+          "name": "LabelCreateModel"
+        },
+        {
+          "module": "scm.models.setup.label",
+          "name": "LabelResponseModel"
+        },
+        {
+          "module": "scm.models.setup.label",
+          "name": "LabelUpdateModel"
+        }
+      ],
+      "module": "label",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Label",
+      "rust_client": "LabelClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [],
+      "delete_by_query": false,
+      "domain": "setup",
+      "endpoint": "/config/setup/v1/snippets",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "associate_folder",
+        "create",
+        "delete",
+        "disassociate_folder",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.setup.snippet",
+          "name": "SnippetCreateModel"
+        },
+        {
+          "module": "scm.models.setup.snippet",
+          "name": "SnippetResponseModel"
+        },
+        {
+          "module": "scm.models.setup.snippet",
+          "name": "SnippetUpdateModel"
+        }
+      ],
+      "module": "snippet",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Snippet",
+      "rust_client": "SnippetClient",
+      "singleton": false
+    },
+    {
+      "base_url": "https://api.strata.paloaltonetworks.com",
+      "containers": [
+        "folder"
+      ],
+      "delete_by_query": false,
+      "domain": "setup",
+      "endpoint": "/config/setup/v1/variables",
+      "fixed_folder": null,
+      "headers": [],
+      "methods": [
+        "create",
+        "delete",
+        "fetch",
+        "get",
+        "list",
+        "update"
+      ],
+      "models_imported": [
+        {
+          "module": "scm.models.setup.variable",
+          "name": "VariableCreateModel"
+        },
+        {
+          "module": "scm.models.setup.variable",
+          "name": "VariableResponseModel"
+        },
+        {
+          "module": "scm.models.setup.variable",
+          "name": "VariableUpdateModel"
+        }
+      ],
+      "module": "variable",
+      "move_route": null,
+      "namespace": "strata",
+      "position_rulebase": false,
+      "python_class": "Variable",
+      "rust_client": "VariableClient",
+      "singleton": false
+    }
+  ],
+  "source": "pan-scm-sdk",
+  "source_version": "0.15.1",
+  "total_services": 93
+}

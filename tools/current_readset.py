@@ -24,8 +24,11 @@ READSET = ROOT / "docs/current-source-readset.json"
 SECTIONS = ("rust_readset", "retained_product_readset", "protected_path_sets")
 # Generation tools introduced by a reviewed change; they join the retained readset.
 ADDED_TOOLS = (
+    "tools/extract_pan_scm_sdk.py",
+    "tools/generate_scm_models.py",
     "tools/spec-adoption-fixtures.mjs",
     "tools/spec_adoption.py",
+    "tools/test_generate_scm_models.py",
     "tools/test_spec_adoption.py",
     "tools/vendor_openapi.py",
 )

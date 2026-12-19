@@ -1,0 +1,122 @@
+{
+  "artifacts": {
+    "drift": {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
+      "sha256": "3eea7dfbe974b4777df8eb152d78358b39f67befdf029a2b231710e9e4d13134"
+    },
+    "schemas": {
+      "deployment": {
+        "enums": 5,
+        "models": 32,
+        "modules": 6,
+        "namespace": "prisma_access",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/deployment.json",
+        "services": 6,
+        "sha256": "f0b204bd8b71318ac6a5d3ecbfe954f35a5901739ffd2e025036a4ad3869985d"
+      },
+      "identity": {
+        "enums": 4,
+        "models": 36,
+        "modules": 6,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/identity.json",
+        "services": 6,
+        "sha256": "0e3fee142226e4e91de11fe369536b9f665ed57781230f5314181ef67d4b2d45"
+      },
+      "incidents": {
+        "enums": 0,
+        "models": 10,
+        "modules": 1,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/incidents.json",
+        "services": 1,
+        "sha256": "12b53b14f351862bb5e48b100ee26fe7a764453e4442d79ee3b80733668afa00"
+      },
+      "insights": {
+        "enums": 0,
+        "models": 8,
+        "modules": 2,
+        "namespace": "prisma_access",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/insights.json",
+        "services": 1,
+        "sha256": "ac837801d45d876c2b6aa2f8293e17c72461e5fe42eaf3e00b18f46aba563dfc"
+      },
+      "mobile_agent": {
+        "enums": 14,
+        "models": 123,
+        "modules": 11,
+        "namespace": "prisma_access",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/mobile_agent.json",
+        "services": 11,
+        "sha256": "5c957965ffd326470d8ee824140988bcc48255797f703dfccdc329b8edda3337"
+      },
+      "network": {
+        "enums": 27,
+        "models": 389,
+        "modules": 31,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/network.json",
+        "services": 30,
+        "sha256": "4a4513899dd49884b096ffa793fb98e4ecc439a0c0da47f8ee16823de9ac7519"
+      },
+      "objects": {
+        "enums": 1,
+        "models": 166,
+        "modules": 19,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/objects.json",
+        "services": 19,
+        "sha256": "cd351328f805c4dae016b00ad49315b4ab252a483cc61283f3544b9c8ac4bdae"
+      },
+      "operations": {
+        "enums": 0,
+        "models": 14,
+        "modules": 4,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/operations.json",
+        "services": 2,
+        "sha256": "5f89642830ca95d0d6cb98022bc4cfd3c4fd3979981de0639dcde65fd57a2941"
+      },
+      "security": {
+        "enums": 32,
+        "models": 85,
+        "modules": 12,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/security.json",
+        "services": 12,
+        "sha256": "3f158a1ec2e57df4fab22ac9061e2ebd078fe1dc13ca902f17b257662e151faa"
+      },
+      "setup": {
+        "enums": 0,
+        "models": 23,
+        "modules": 5,
+        "namespace": "strata",
+        "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/setup.json",
+        "services": 5,
+        "sha256": "437430e3ed08a21570ae1f2530e5a1b19df1b5bb0638621cd75d2a7c24f72b7d"
+      }
+    },
+    "services": {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/services.json",
+      "sha256": "e1108338c55fb0f89704f0d07031077a831bc0398ec926c2cddf94c88a963029"
+    }
+  },
+  "license": "Apache-2.0",
+  "license_path": "contracts/licenses/pan-scm-sdk-0.15.1.LICENSE",
+  "license_sha256": "4be00067e8262e87ac4c669c5591b2dbcfb1640bc209c8a46ee76f4b6a62482d",
+  "package": "pan-scm-sdk",
+  "pan_dev_cross_check_pin": "fdd6556",
+  "pypi_url": "https://pypi.org/project/pan-scm-sdk/0.15.1/",
+  "repository": "https://github.com/cdot65/pan-scm-sdk",
+  "schema_version": 1,
+  "totals": {
+    "domains": 10,
+    "enums": 83,
+    "models": 886,
+    "services": 93
+  },
+  "version": "0.15.1",
+  "wheel": "pan_scm_sdk-0.15.1-py3-none-any.whl",
+  "wheel_bytes": 547656,
+  "wheel_sha256": "2a1809b064c30c68cf9287e3dbd4f45e394b79442aba3bf10ecaf4b222f56678"
+}
