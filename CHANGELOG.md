@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.9.1 — Live-verified Prisma Access Browser wire fixes and asset/draft/action ergonomics
+
+SemVer-compatible patch release incorporating wire-contract fixes surfaced by
+live end-to-end disposable CRUD verification across `shared::iam` and
+`prisma_browser` (58/58 operations passed with verified cleanup). Candidate
+qualification is recorded in
+[docs/releases/0.9.1/README.md](docs/releases/0.9.1/README.md).
+
+### Fixed
+
+- **`prisma_browser::BulkDeleteApplicationsRequest`:** Serialize `ids` as
+  `"appIds"` (`#[serde(rename = "appIds", alias = "ids")]`) to match the live
+  `POST /seb-api/v1/applications/bulk-delete` contract (previously sent `"ids"`
+  and was rejected with `HTTP 400`).
+
+### Added
+
+- **`prisma_browser::BrowserAssetUpload`:** Added typed optional fields for all
+  6 endpoint-specific asset ID response keys (`background_image_id`,
+  `browser_icon_id`, `company_logo_id`, `eula_id`, `pac_file_id`,
+  `web_app_icon_id`) and `BrowserAssetUpload::asset_id(&self) -> Option<&str>`.
+- **`prisma_browser::UserRequestActionRequest`:** Added `admin_comment`
+  (`adminComment`) and `admin_bypass_timeframe` (`adminBypassTimeframe`) fields
+  with `with_admin_comment` and `with_admin_bypass_timeframe` builders
+  (retaining `reason`).
+- **`prisma_browser::PublishDraftRequest`:** Added `draft_update_time`
+  (`draftUpdateTime`) field and `with_draft_update_time` builder.
+- **Documentation (`docs/IAM.md`, `docs/PRISMA_BROWSER.md`):** Documented
+  live-verified IAM custom-role `name` path key & 20-character server limit,
+  `/iam/v1/sso_users` 404 observation, `BrowserAssetUpload::asset_id()`, and
+  `appIds` bulk delete.
+
 ## 0.9.0 — Complete SCM IAM, Tenancy & Subscription, Prisma Access ZTNA/ADEM, and Prisma Access Browser
 
 Completes the full shared SCM IAM plane, adds shared SCM Tenancy and
