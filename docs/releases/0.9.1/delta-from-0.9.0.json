@@ -1,0 +1,21 @@
+{
+  "from_version": "0.9.0",
+  "to_version": "0.9.1",
+  "previous_archive_sha256": "c4f7662afa1fbb931ecd7cbaeb6f4411afb1ab175fed4d198a5af80dcb5315fc",
+  "previous_archive_bytes": 1623927,
+  "candidate_archive_sha256": "8e90ef62a6b7616f95227968c6bdf7dbe70987a97f6e8cd2ddc1af1fa8bdcede",
+  "candidate_archive_bytes": 1624653,
+  "changed": [
+    ".cargo_vcs_info.json",
+    "Cargo.lock",
+    "Cargo.toml",
+    "Cargo.toml.orig",
+    "README.md",
+    "src/prisma_browser/models_impl.rs"
+  ],
+  "added_count": 0,
+  "added": [],
+  "removed_count": 0,
+  "removed": [],
+  "unchanged_count": 324
+}
