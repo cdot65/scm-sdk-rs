@@ -4,7 +4,7 @@ title: Prisma Access Browser
 
 # Prisma Access Browser (`scm_sdk::prisma_browser`)
 
-**Available in `scm-sdk` 0.9.0** — native async Rust clients covering **100%
+**Available since `scm-sdk` 0.9.0 (current: 0.9.1)** — native async Rust clients covering **100%
 (79 paths / 126 operations)** of Palo Alto Networks' pinned
 `PaloAltoNetworks/pan.dev` (`fdd6556`) `PrismaAccess-Browser-Management-latest.yaml`
 Management Console OpenAPI specification on
@@ -14,7 +14,7 @@ Management Console OpenAPI specification on
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.0", default-features = false, features = ["reqwest-transport", "prisma-browser"] }
+scm = { package = "scm-sdk", version = "=0.9.1", default-features = false, features = ["reqwest-transport", "prisma-browser"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -78,6 +78,12 @@ let hcl = browser.configuration().export_to_terraform(&TerraformExportOptions::n
 - Required `x-prisma-browser-preview` headers (`user-group-members`,
   `application-tags`, `eula-upload`, `evidences`, `partial-publish`,
   `discard-draft`) are injected automatically on their respective operations.
+- Since **0.9.1**, `BrowserAssetUpload` exposes typed optional fields for all 6
+  endpoint-specific asset ID keys (`pacFileId`, `companyLogoId`,
+  `backgroundImageId`, `browserIconId`, `eulaId`, `webAppIconId`) plus
+  `BrowserAssetUpload::asset_id()`, and `BulkDeleteApplicationsRequest`
+  serializes `{"appIds": [...]}` per the live `/seb-api/v1/applications/bulk-delete`
+  wire contract.
 - All models, query options, and payloads redact ordinary `Debug` output,
   preserve omitted/explicit-null/unknown fields losslessly, validate path
   segments and required inputs locally before dispatch, and keep all mutating

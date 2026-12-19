@@ -40,7 +40,7 @@ resource limits instead of assuming an unlimited connection lifetime.
 
 ## Models and signatures
 
-See the [Gateway module](https://docs.rs/scm-sdk/0.9.0/scm_sdk/airs/gateway/index.html).
-Hosted 0.9.0 rustdoc is built with default features; generate `--all-features`
+See the [Gateway module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/airs/gateway/index.html).
+Hosted 0.9.1 rustdoc is built with default features; generate `--all-features`
 (or `--features gateway`) documentation for optional client, access-policy and
 `airs::gateway::models` signatures using the [reference instructions](./index.md).

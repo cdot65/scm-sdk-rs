@@ -4,7 +4,7 @@ title: Prisma Access (SASE)
 
 # Prisma Access (`scm_sdk::prisma_access`)
 
-**Available in `scm-sdk` 0.9.0** — native async Rust clients for Palo Alto Networks
+**Available in `scm-sdk` 0.9.1** — native async Rust clients for Palo Alto Networks
 Prisma Access SASE configuration, Insights telemetry, ZTNA Connector v2.0 (37
 ops), and ADEM Telemetry v2 (13 ops) APIs, backed by pinned `pan-scm-sdk 0.15.1`
 and `PaloAltoNetworks/pan.dev` (`fdd6556`) OpenAPI contracts.
@@ -13,7 +13,7 @@ and `PaloAltoNetworks/pan.dev` (`fdd6556`) OpenAPI contracts.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.0", default-features = false, features = ["reqwest-transport", "prisma-access"] }
+scm = { package = "scm-sdk", version = "=0.9.1", default-features = false, features = ["reqwest-transport", "prisma-access"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -128,6 +128,6 @@ origin and credentials.
 
 ## Examples & qualification
 
-- Offline runnable example: [examples/prisma_access.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.9.0/crates/scm-sdk/examples/prisma_access.rs)
+- Offline runnable example: [examples/prisma_access.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.9.1/crates/scm-sdk/examples/prisma_access.rs)
 - See [Prisma Access Browser](/products/browser), [Strata Config & NGFW](/products/ngfw), and [API Reference](/reference/api/prisma-access).
 - Verified with offline synthetic HTTP contract suites and ad-hoc developer read-only live smoke checks; formal multi-tenant live acceptance remains separate (see [Live Qualification](/developer/live-qualification)).

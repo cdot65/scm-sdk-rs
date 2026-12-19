@@ -21,7 +21,7 @@ Use the `scm` dependency alias so imports begin with `scm::`:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.0" }
+scm = { package = "scm-sdk", version = "=0.9.1" }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -37,7 +37,7 @@ Add the features your application uses:
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.0", features = ["management", "red-team", "model-security"] }
+scm = { package = "scm-sdk", version = "=0.9.1", features = ["management", "red-team", "model-security"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -69,7 +69,7 @@ HTTP transport alongside the three selected product clients.
 For a Red Teaming application that does not need scanning:
 
 ```toml
-scm = { package = "scm-sdk", version = "=0.9.0", default-features = false, features = ["reqwest-transport", "red-team"] }
+scm = { package = "scm-sdk", version = "=0.9.1", default-features = false, features = ["reqwest-transport", "red-team"] }
 ```
 
 Disabling `reqwest-transport` means supplying your own HTTP transport. HTTP and

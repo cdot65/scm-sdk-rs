@@ -30,7 +30,14 @@ and 0.9.0 read-only Rust SDK verification across extended `shared::iam`,
 `shared::tenancy`, `shared::subscription`, `prisma_access::ztna` (19/19 probes),
 and `prisma_browser` `/seb-api/v1/*` (23/23 probes including automatic preview
 headers, all 4 policy plane overviews, and `export_to_terraform` HCL output; see
-the [0.9.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/README.md)).
+the [0.9.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/README.md)),
+and 0.9.1 disposable end-to-end CRUD verification (**58/58 passed, 0 failed**)
+across `shared::iam` (`custom_roles` and `service_accounts` + `reset` secret
+rotation) and `prisma_browser` (draft-only CRUD across user groups, device
+groups, app tags, custom apps + `bulk_create`/`bulk_delete`, app groups, all 4
+policy planes + `patch_positions`, multipart PAC upload, evidences, and
+`configuration.discard` leaving `pending_changes == 0`; see the
+[0.9.1 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.1/README.md)).
 The receipts below describe the 0.2.5 runtime.
 
 

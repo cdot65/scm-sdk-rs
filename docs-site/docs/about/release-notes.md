@@ -9,6 +9,34 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.9.1 — Live-verified Prisma Access Browser wire fixes and asset/draft/action ergonomics
+
+[Published crate](https://crates.io/crates/scm-sdk/0.9.1) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.1/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.1/registry.json)
+
+- **Fixed (`prisma_browser::BulkDeleteApplicationsRequest`):** serializes `ids`
+  as `"appIds"` (`#[serde(rename = "appIds", alias = "ids")]`) to match the live
+  `POST /seb-api/v1/applications/bulk-delete` contract (0.9.0 sent `"ids"` and
+  was rejected with `HTTP 400`).
+- **Added (`prisma_browser::BrowserAssetUpload`):** typed optional fields for
+  all 6 endpoint-specific asset ID keys (`backgroundImageId`, `browserIconId`,
+  `companyLogoId`, `eulaId`, `pacFileId`, `webAppIconId`) plus
+  `BrowserAssetUpload::asset_id(&self) -> Option<&str>`.
+- **Added (`UserRequestActionRequest` & `PublishDraftRequest`):** spec-aligned
+  `admin_comment` (`adminComment`), `admin_bypass_timeframe`
+  (`adminBypassTimeframe`), and `draft_update_time` (`draftUpdateTime`) with
+  builders.
+- **Verification:** checked natively on Linux x86-64 (Rust 1.99.0 and 1.89.0
+  clean package checks across 330 files + 10-context matrix) and compile-checked
+  across ARM64 Linux, macOS ARM64, and Windows MSVC, plus a **58/58 live
+  disposable CRUD suite** across `shared::iam` (`custom_roles`,
+  `service_accounts` + `reset` secret rotation) and `prisma_browser` (draft-only
+  user groups + preview `list_members`, device groups, app tags + `bulk_update`,
+  custom apps + `bulk_create`/`bulk_delete`, app groups, all 4 policy planes +
+  `patch_positions`, multipart PAC upload, evidences, and `configuration.discard`
+  leaving `pending_changes == 0`).
+
 ## 0.9.0 — Complete SCM IAM, Tenancy & Subscription, Prisma Access ZTNA/ADEM, and Prisma Access Browser
 
 [Published crate](https://crates.io/crates/scm-sdk/0.9.0) ·

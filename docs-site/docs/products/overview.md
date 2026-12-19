@@ -7,7 +7,7 @@ shared **IAM**, **Tenancy**, **Subscription**, and **DLP** services.
 
 The crate is community-maintained and is not an official Palo Alto Networks SDK.
 
-## Available in 0.9.0
+## Available in 0.9.1
 
 | Area | Rust module | Cargo feature | Start here |
 | --- | --- | --- | --- |
