@@ -198,7 +198,12 @@ async fn objects_core_quirks_container_policies_hip_update_quarantined_and_non_r
         1
     );
     assert_eq!(
-        addresses.fetch("web-1", &shared, None).await.unwrap().unwrap().id,
+        addresses
+            .fetch("web-1", &shared, None)
+            .await
+            .unwrap()
+            .unwrap()
+            .id,
         "addr-1"
     );
     addresses.delete("addr-1", None).await.unwrap();
@@ -214,7 +219,11 @@ async fn objects_core_quirks_container_policies_hip_update_quarantined_and_non_r
         .folder(Patch::Value("Shared".into()))
         .build()
         .unwrap();
-    let _ = strata.hip_objects().update("hip-1", &hip_u, None).await.unwrap();
+    let _ = strata
+        .hip_objects()
+        .update("hip-1", &hip_u, None)
+        .await
+        .unwrap();
 
     // QuarantinedDevices
     let qd = strata.quarantined_devices();
@@ -247,7 +256,10 @@ async fn objects_core_quirks_container_policies_hip_update_quarantined_and_non_r
     assert!(hip_body.get("folder").is_none());
     assert!(hip_body.get("id").is_none());
 
-    assert_eq!(reqs[9].url().path(), "/config/objects/v1/quarantined-devices");
+    assert_eq!(
+        reqs[9].url().path(),
+        "/config/objects/v1/quarantined-devices"
+    );
     assert!(reqs[9].url().query().unwrap().contains("host_id=host-abc"));
     assert_eq!(reqs[10].method(), &Method::DELETE);
     assert!(reqs[10].url().query().unwrap().contains("host_id=host-abc"));
@@ -260,31 +272,61 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
         (StatusCode::CREATED, r#"{"id":"ag-1","name":"ag"}"#),
         (StatusCode::OK, r#"{"id":"ag-1","name":"ag"}"#),
         // 2. Application: create, update
-        (StatusCode::CREATED, r#"{"id":"app-1","name":"custom-app","category":"general","risk":3}"#),
-        (StatusCode::OK, r#"{"id":"app-1","name":"custom-app","category":"general","risk":3}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"app-1","name":"custom-app","category":"general","risk":3}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"app-1","name":"custom-app","category":"general","risk":3}"#,
+        ),
         // 3. ApplicationFilters: create, update
         (StatusCode::CREATED, r#"{"id":"af-1","name":"web-apps"}"#),
         (StatusCode::OK, r#"{"id":"af-1","name":"web-apps"}"#),
         // 4. ApplicationGroup: create, update
-        (StatusCode::CREATED, r#"{"id":"apg-1","name":"grp","members":["ssl"]}"#),
-        (StatusCode::OK, r#"{"id":"apg-1","name":"grp","members":["ssl"]}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"apg-1","name":"grp","members":["ssl"]}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"apg-1","name":"grp","members":["ssl"]}"#,
+        ),
         // 5. AutoTagActions: create, update
         (StatusCode::CREATED, r#"{"id":"ata-1","name":"tag-act"}"#),
         (StatusCode::OK, r#"{"id":"ata-1","name":"tag-act"}"#),
         // 6. DynamicUserGroup: create, update
-        (StatusCode::CREATED, r#"{"id":"dug-1","name":"dug","filter":"'eng'"}"#),
-        (StatusCode::OK, r#"{"id":"dug-1","name":"dug","filter":"'eng'"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"dug-1","name":"dug","filter":"'eng'"}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"dug-1","name":"dug","filter":"'eng'"}"#,
+        ),
         // 7. ExternalDynamicLists: create, update
         (StatusCode::CREATED, r#"{"id":"edl-1","name":"blocklist"}"#),
         (StatusCode::OK, r#"{"id":"edl-1","name":"blocklist"}"#),
         // 8. HipObject: create
         (StatusCode::CREATED, r#"{"id":"hip-1","name":"hip-obj"}"#),
         // 9. HipProfile: create, update
-        (StatusCode::CREATED, r#"{"id":"hp-1","name":"hip-prof","match":"'hip-obj'"}"#),
-        (StatusCode::OK, r#"{"id":"hp-1","name":"hip-prof","match":"'hip-obj'"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"hp-1","name":"hip-prof","match":"'hip-obj'"}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"hp-1","name":"hip-prof","match":"'hip-obj'"}"#,
+        ),
         // 10. HttpServerProfile: create, update
-        (StatusCode::CREATED, r#"{"id":"hsp-1","name":"siem-http","server":[]}"#),
-        (StatusCode::OK, r#"{"id":"hsp-1","name":"siem-http","server":[]}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"hsp-1","name":"siem-http","server":[]}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"hsp-1","name":"siem-http","server":[]}"#,
+        ),
         // 11. LogForwardingProfile: create, update
         (StatusCode::CREATED, r#"{"id":"lfp-1","name":"siem-log"}"#),
         (StatusCode::OK, r#"{"id":"lfp-1","name":"siem-log"}"#),
@@ -292,17 +334,41 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
         (StatusCode::CREATED, r#"{"id":"reg-1","name":"us-region"}"#),
         (StatusCode::OK, r#"{"id":"reg-1","name":"us-region"}"#),
         // 13. Schedule: create, update
-        (StatusCode::CREATED, r#"{"id":"sch-1","name":"work-hours","schedule_type":{}}"#),
-        (StatusCode::OK, r#"{"id":"sch-1","name":"work-hours","schedule_type":{}}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"sch-1","name":"work-hours","schedule_type":{}}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"sch-1","name":"work-hours","schedule_type":{}}"#,
+        ),
         // 14. Service: create, update
-        (StatusCode::CREATED, r#"{"id":"svc-1","name":"tcp-8443","protocol":{}}"#),
-        (StatusCode::OK, r#"{"id":"svc-1","name":"tcp-8443","protocol":{}}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"svc-1","name":"tcp-8443","protocol":{}}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"svc-1","name":"tcp-8443","protocol":{}}"#,
+        ),
         // 15. ServiceGroup: create, update
-        (StatusCode::CREATED, r#"{"id":"sg-1","name":"web-svcs","members":["tcp-8443"]}"#),
-        (StatusCode::OK, r#"{"id":"sg-1","name":"web-svcs","members":["tcp-8443"]}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"sg-1","name":"web-svcs","members":["tcp-8443"]}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"sg-1","name":"web-svcs","members":["tcp-8443"]}"#,
+        ),
         // 16. SyslogServerProfile: create, update
-        (StatusCode::CREATED, r#"{"id":"ssp-1","name":"syslog-1","server":[]}"#),
-        (StatusCode::OK, r#"{"id":"ssp-1","name":"syslog-1","server":[]}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"ssp-1","name":"syslog-1","server":[]}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"ssp-1","name":"syslog-1","server":[]}"#,
+        ),
         // 17. Tag: create, update
         (StatusCode::CREATED, r#"{"id":"tag-1","name":"prod"}"#),
         (StatusCode::OK, r#"{"id":"tag-1","name":"prod"}"#),
@@ -313,7 +379,13 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
 
     let _ = strata
         .address_groups()
-        .create(&AddressGroupCreateModel::builder().name("ag".into()).build().unwrap(), None)
+        .create(
+            &AddressGroupCreateModel::builder()
+                .name("ag".into())
+                .build()
+                .unwrap(),
+            None,
+        )
         .await
         .unwrap();
     let _ = strata
@@ -365,7 +437,10 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
     let _ = strata
         .application_filters()
         .create(
-            &ApplicationFiltersCreateModel::builder().name("web-apps".into()).build().unwrap(),
+            &ApplicationFiltersCreateModel::builder()
+                .name("web-apps".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -374,7 +449,10 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
         .application_filters()
         .update(
             "af-1",
-            &ApplicationFiltersUpdateModel::builder().name("web-apps".into()).build().unwrap(),
+            &ApplicationFiltersUpdateModel::builder()
+                .name("web-apps".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -409,14 +487,23 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
 
     let _ = strata
         .auto_tag_actions()
-        .create(&AutoTagActionCreateModel::builder().name("tag-act".into()).build().unwrap(), None)
+        .create(
+            &AutoTagActionCreateModel::builder()
+                .name("tag-act".into())
+                .build()
+                .unwrap(),
+            None,
+        )
         .await
         .unwrap();
     let _ = strata
         .auto_tag_actions()
         .update(
             "ata-1",
-            &AutoTagActionUpdateModel::builder().name("tag-act".into()).build().unwrap(),
+            &AutoTagActionUpdateModel::builder()
+                .name("tag-act".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -451,7 +538,10 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
     let _ = strata
         .external_dynamic_lists()
         .create(
-            &ExternalDynamicListsCreateModel::builder().name("blocklist".into()).build().unwrap(),
+            &ExternalDynamicListsCreateModel::builder()
+                .name("blocklist".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -460,7 +550,10 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
         .external_dynamic_lists()
         .update(
             "edl-1",
-            &ExternalDynamicListsUpdateModel::builder().name("blocklist".into()).build().unwrap(),
+            &ExternalDynamicListsUpdateModel::builder()
+                .name("blocklist".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -468,7 +561,13 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
 
     let _ = strata
         .hip_objects()
-        .create(&HIPObjectCreateModel::builder().name("hip-obj".into()).build().unwrap(), None)
+        .create(
+            &HIPObjectCreateModel::builder()
+                .name("hip-obj".into())
+                .build()
+                .unwrap(),
+            None,
+        )
         .await
         .unwrap();
 
@@ -528,7 +627,10 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
     let _ = strata
         .log_forwarding_profiles()
         .create(
-            &LogForwardingProfileCreateModel::builder().name("siem-log".into()).build().unwrap(),
+            &LogForwardingProfileCreateModel::builder()
+                .name("siem-log".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -549,14 +651,24 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
 
     let _ = strata
         .regions()
-        .create(&RegionCreateModel::builder().name("us-region".into()).build().unwrap(), None)
+        .create(
+            &RegionCreateModel::builder()
+                .name("us-region".into())
+                .build()
+                .unwrap(),
+            None,
+        )
         .await
         .unwrap();
     let _ = strata
         .regions()
         .update(
             "reg-1",
-            &RegionUpdateModel::builder().id("reg-1".into()).name("us-region".into()).build().unwrap(),
+            &RegionUpdateModel::builder()
+                .id("reg-1".into())
+                .name("us-region".into())
+                .build()
+                .unwrap(),
             None,
         )
         .await
@@ -671,12 +783,25 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
 
     let _ = strata
         .tags()
-        .create(&TagCreateModel::builder().name("prod".into()).build().unwrap(), None)
+        .create(
+            &TagCreateModel::builder()
+                .name("prod".into())
+                .build()
+                .unwrap(),
+            None,
+        )
         .await
         .unwrap();
     let _ = strata
         .tags()
-        .update("tag-1", &TagUpdateModel::builder().name("prod".into()).build().unwrap(), None)
+        .update(
+            "tag-1",
+            &TagUpdateModel::builder()
+                .name("prod".into())
+                .build()
+                .unwrap(),
+            None,
+        )
         .await
         .unwrap();
 
@@ -702,6 +827,9 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
         "/config/objects/v1/syslog-server-profiles",
         "/config/objects/v1/tags",
     ] {
-        assert!(paths.contains(&expected), "missing expected route {expected}");
+        assert!(
+            paths.contains(&expected),
+            "missing expected route {expected}"
+        );
     }
 }
