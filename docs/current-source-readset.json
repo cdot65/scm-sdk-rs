@@ -29,6 +29,7 @@
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/prisma-browser/PrismaAccess-Browser-Management-latest.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
@@ -234,6 +235,9 @@
         "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
         "crates/scm-sdk/src/prisma_access/ztna.rs",
+        "crates/scm-sdk/src/prisma_browser/clients.rs",
+        "crates/scm-sdk/src/prisma_browser/mod.rs",
+        "crates/scm-sdk/src/prisma_browser/models_impl.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
@@ -264,6 +268,7 @@
         "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
+        "crates/scm-sdk/tests/prisma_browser_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "crates/scm-sdk/tests/strata_network_core_contracts.rs",
@@ -350,6 +355,7 @@
         "crates/scm-sdk/src/models/shared.rs",
         "crates/scm-sdk/src/models/support.rs",
         "crates/scm-sdk/src/models/tests.rs",
+        "crates/scm-sdk/src/multipart.rs",
         "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/shared/iam/scopes.rs",
         "crates/scm-sdk/src/shared/mod.rs",
@@ -375,7 +381,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 431
+      "unchanged": 430
     },
     "rust_readset": {
       "added": [
@@ -544,6 +550,9 @@
         "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
         "crates/scm-sdk/src/prisma_access/ztna.rs",
+        "crates/scm-sdk/src/prisma_browser/clients.rs",
+        "crates/scm-sdk/src/prisma_browser/mod.rs",
+        "crates/scm-sdk/src/prisma_browser/models_impl.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
@@ -574,6 +583,7 @@
         "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
+        "crates/scm-sdk/tests/prisma_browser_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "crates/scm-sdk/tests/strata_network_core_contracts.rs",
@@ -639,6 +649,7 @@
         "crates/scm-sdk/src/models/shared.rs",
         "crates/scm-sdk/src/models/support.rs",
         "crates/scm-sdk/src/models/tests.rs",
+        "crates/scm-sdk/src/multipart.rs",
         "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/shared/iam/scopes.rs",
         "crates/scm-sdk/src/shared/mod.rs",
@@ -657,7 +668,7 @@
         "scripts/check-rust.py"
       ],
       "removed": [],
-      "unchanged": 110
+      "unchanged": 109
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -886,6 +897,7 @@
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/prisma-browser/PrismaAccess-Browser-Management-latest.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
@@ -1246,6 +1258,9 @@
       "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
       "crates/scm-sdk/src/prisma_access/mod.rs",
       "crates/scm-sdk/src/prisma_access/ztna.rs",
+      "crates/scm-sdk/src/prisma_browser/clients.rs",
+      "crates/scm-sdk/src/prisma_browser/mod.rs",
+      "crates/scm-sdk/src/prisma_browser/models_impl.rs",
       "crates/scm-sdk/src/realtime/mod.rs",
       "crates/scm-sdk/src/realtime/native.rs",
       "crates/scm-sdk/src/redaction.rs",
@@ -1312,6 +1327,7 @@
       "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
       "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
       "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
+      "crates/scm-sdk/tests/prisma_browser_contracts.rs",
       "crates/scm-sdk/tests/realtime_contracts.rs",
       "crates/scm-sdk/tests/red_team_contracts.rs",
       "crates/scm-sdk/tests/red_team_management_contracts.rs",
@@ -2243,6 +2259,10 @@
       "sha256": "bc8d2e8ed6d469d16e5995d7591076a1d6c0554ade4c89f5d90730e4e288dc91"
     },
     {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/prisma-browser/PrismaAccess-Browser-Management-latest.yaml",
+      "sha256": "5eb0c914eae0e7b68efa5e8fffea79876ec49ceed58eb98a35027b064c70b890"
+    },
+    {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
       "sha256": "cb7d3373fe212a19aafa1e2e0bd92fa620a1f36e70b202a1e4dae22d496508ca"
     },
@@ -2336,7 +2356,7 @@
     },
     {
       "path": "contracts/vendor/pan-dev/fdd6556/source.json",
-      "sha256": "4a26a96e4113417dab592f9a8a69c0401ecaa9c0b6b11b298326572bcdb854f4"
+      "sha256": "8912aea562c4988bb4240442e1118bfdaa9e81a44803e0b3c69913fd2ecfbdb0"
     },
     {
       "path": "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
@@ -2516,7 +2536,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "28c5e79f8f0c16c8e5c7302181b3723f0fb8373995ae4e0b4591c0a53d2d447a"
+      "sha256": "9032b0d0a4a2d80c2bb2399a2b9a038166b3f4ec1e2c10c21985a9461182d010"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -2992,7 +3012,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "a24378f73a3480b612047ef560a22e4a43ddefd68491196ffd9ea7a85319fec9"
+      "sha256": "f561c08e6686f4e87cf20be00a18143ee536e26f1db83ace0a17ea0b2a0b43a7"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -3040,7 +3060,7 @@
     },
     {
       "path": "crates/scm-sdk/src/lib.rs",
-      "sha256": "efd2781a34ca7062257b631bc9d6651a2ef531d031a5bbab85924a711110a36c"
+      "sha256": "2bdffd5542142913b7ec392cbdae139a09cb0d0008436516e99366c5f9ffaf0b"
     },
     {
       "path": "crates/scm-sdk/src/models/agentguard.rs",
@@ -3632,7 +3652,7 @@
     },
     {
       "path": "crates/scm-sdk/src/multipart.rs",
-      "sha256": "d11c757e9b5813fcc535dd289e3fd4911e2db5fdf55853ef17a2b449353960eb"
+      "sha256": "0066f2c5d7022ec13ffe902efdb55e10481537352675fa00c4f904b78892bca9"
     },
     {
       "path": "crates/scm-sdk/src/observability.rs",
@@ -3668,11 +3688,23 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "b92e8bb10c1c9f604a900a5c6e7408d6ae1fac744bf97e675d61e610a5d947ce"
+      "sha256": "95e5967efbe927ae45ca720c4c7aaa381965cef6628587ab1adecaea1f483e68"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/ztna.rs",
       "sha256": "14dfce459ad88bf75042bb036bb4c45542a0ff21f680f194e03e77f2d174a9d0"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_browser/clients.rs",
+      "sha256": "939f14b781510d241205937db4c4794e70a7a053ab0c61b34afa8b9483dbd183"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_browser/mod.rs",
+      "sha256": "781e298909e926dc2110a36f8973b8f4f27f22ebe0c193adb25d43477cc2a88c"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_browser/models_impl.rs",
+      "sha256": "915fbb25257e9342068ca5077667fdfc040f648f5546521a36fe835d9db91ff8"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -3939,6 +3971,10 @@
       "sha256": "b4ddea19688ab6b46da99fe1e95fad02fefaf582344ec29b388ae8a730096a73"
     },
     {
+      "path": "crates/scm-sdk/tests/prisma_browser_contracts.rs",
+      "sha256": "1bb4a5eb57ea07e8f72213f2165d148f36ec9bfc7f7f1e061d21b96e1e8ca032"
+    },
+    {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
       "sha256": "5dc1b25d9056121b8943e79321637be1a48123f2fcf67170296c1db176e88376"
     },
@@ -4024,7 +4060,7 @@
     },
     {
       "path": "scripts/check-cross.py",
-      "sha256": "363cd021e95cd7d6114730943dcfbe5a71c6197921dde2d1153d4ccb327169d5"
+      "sha256": "bb140c0d8d8620acbdde79b813de4e6145edcb1421d98dfa49a0fb9ef09ac1cb"
     },
     {
       "path": "scripts/check-dependencies.py",
@@ -4060,7 +4096,7 @@
     },
     {
       "path": "scripts/check-rust.py",
-      "sha256": "761391a26db6a140c76b231912c257c4e7b404e828b751681d06238ee2eea667"
+      "sha256": "bd2d3f2739d19fe1b73b1bc9050092bd6c95466ea505eade19fa367c3c6a9322"
     },
     {
       "path": "scripts/check-tracing-stress.py",
@@ -4512,8 +4548,8 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 203,
-    "changed_rust_inputs": 71,
+    "added_rust_inputs": 207,
+    "changed_rust_inputs": 72,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -4534,7 +4570,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "28c5e79f8f0c16c8e5c7302181b3723f0fb8373995ae4e0b4591c0a53d2d447a"
+      "sha256": "9032b0d0a4a2d80c2bb2399a2b9a038166b3f4ec1e2c10c21985a9461182d010"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -5010,7 +5046,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "a24378f73a3480b612047ef560a22e4a43ddefd68491196ffd9ea7a85319fec9"
+      "sha256": "f561c08e6686f4e87cf20be00a18143ee536e26f1db83ace0a17ea0b2a0b43a7"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -5058,7 +5094,7 @@
     },
     {
       "path": "crates/scm-sdk/src/lib.rs",
-      "sha256": "efd2781a34ca7062257b631bc9d6651a2ef531d031a5bbab85924a711110a36c"
+      "sha256": "2bdffd5542142913b7ec392cbdae139a09cb0d0008436516e99366c5f9ffaf0b"
     },
     {
       "path": "crates/scm-sdk/src/models/agentguard.rs",
@@ -5650,7 +5686,7 @@
     },
     {
       "path": "crates/scm-sdk/src/multipart.rs",
-      "sha256": "d11c757e9b5813fcc535dd289e3fd4911e2db5fdf55853ef17a2b449353960eb"
+      "sha256": "0066f2c5d7022ec13ffe902efdb55e10481537352675fa00c4f904b78892bca9"
     },
     {
       "path": "crates/scm-sdk/src/observability.rs",
@@ -5686,11 +5722,23 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "b92e8bb10c1c9f604a900a5c6e7408d6ae1fac744bf97e675d61e610a5d947ce"
+      "sha256": "95e5967efbe927ae45ca720c4c7aaa381965cef6628587ab1adecaea1f483e68"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/ztna.rs",
       "sha256": "14dfce459ad88bf75042bb036bb4c45542a0ff21f680f194e03e77f2d174a9d0"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_browser/clients.rs",
+      "sha256": "939f14b781510d241205937db4c4794e70a7a053ab0c61b34afa8b9483dbd183"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_browser/mod.rs",
+      "sha256": "781e298909e926dc2110a36f8973b8f4f27f22ebe0c193adb25d43477cc2a88c"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_browser/models_impl.rs",
+      "sha256": "915fbb25257e9342068ca5077667fdfc040f648f5546521a36fe835d9db91ff8"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -5957,6 +6005,10 @@
       "sha256": "b4ddea19688ab6b46da99fe1e95fad02fefaf582344ec29b388ae8a730096a73"
     },
     {
+      "path": "crates/scm-sdk/tests/prisma_browser_contracts.rs",
+      "sha256": "1bb4a5eb57ea07e8f72213f2165d148f36ec9bfc7f7f1e061d21b96e1e8ca032"
+    },
+    {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
       "sha256": "5dc1b25d9056121b8943e79321637be1a48123f2fcf67170296c1db176e88376"
     },
@@ -6042,7 +6094,7 @@
     },
     {
       "path": "scripts/check-rust.py",
-      "sha256": "761391a26db6a140c76b231912c257c4e7b404e828b751681d06238ee2eea667"
+      "sha256": "bd2d3f2739d19fe1b73b1bc9050092bd6c95466ea505eade19fa367c3c6a9322"
     },
     {
       "path": "scripts/evidence_common.py",

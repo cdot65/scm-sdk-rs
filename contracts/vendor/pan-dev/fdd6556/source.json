@@ -4,7 +4,7 @@
   "commit": "fdd65562876f0843458a729bf30c6c4bef69fb88",
   "committedAt": "2026-12-16",
   "retrievedAt": "2026-12-19",
-  "scope": "Official PaloAltoNetworks/pan.dev OpenAPI specifications for Prisma Access (deployment, mobile agent, Insights v3.0, ZTNA Connector v2.0, ADEM Telemetry v2) and Strata Cloud Manager (setup, objects, security, identity, network, operations, incidents, IAM, tenancy, subscription, auth) pinned for contract verification and SDK generation.",
+  "scope": "Official PaloAltoNetworks/pan.dev OpenAPI specifications for Prisma Access (deployment, mobile agent, Insights v3.0, ZTNA Connector v2.0, ADEM Telemetry v2), Prisma Access Browser (management console v1), and Strata Cloud Manager (setup, objects, security, identity, network, operations, incidents, IAM, tenancy, subscription, auth) pinned for contract verification and SDK generation.",
   "files": {
     "openapi-specs/access/adem/New-ADEM-Spec.yaml": {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
@@ -26,6 +26,13 @@
       "gitBlobSha1": "dc2b1ac7acd8703f7be82210c2cd431af6d5d0fe",
       "bytes": 92610,
       "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml"
+    },
+    "openapi-specs/prisma-browser/PrismaAccess-Browser-Management-latest.yaml": {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/prisma-browser/PrismaAccess-Browser-Management-latest.yaml",
+      "sha256": "5eb0c914eae0e7b68efa5e8fffea79876ec49ceed58eb98a35027b064c70b890",
+      "gitBlobSha1": "77592caeaa9af8f35f4e8061893f6599a93c6bb4",
+      "bytes": 722691,
+      "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/pan.dev/fdd65562876f0843458a729bf30c6c4bef69fb88/openapi-specs/prisma-browser/PrismaAccess-Browser-Management-latest.yaml"
     },
     "openapi-specs/scm/auth/AuthService.yaml": {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",

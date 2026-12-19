@@ -29,6 +29,8 @@ pub mod dlp;
 mod models;
 #[cfg(feature = "models-core")]
 pub mod prisma_access;
+#[cfg(feature = "models-prisma-browser")]
+pub mod prisma_browser;
 #[cfg(feature = "models-core")]
 pub mod shared;
 #[cfg(feature = "models-core")]
@@ -50,7 +52,12 @@ pub mod strata;
 ))]
 mod scm_config;
 
-#[cfg(any(feature = "dlp", feature = "red-team", feature = "gateway"))]
+#[cfg(any(
+    feature = "dlp",
+    feature = "red-team",
+    feature = "gateway",
+    feature = "prisma-browser"
+))]
 mod multipart;
 
 #[cfg(any(feature = "dlp", feature = "gateway", feature = "model-security"))]
