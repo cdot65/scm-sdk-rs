@@ -20,7 +20,7 @@ tenant (58/58 operations passed with verified cleanup, PR #61):
   404 observation, `BrowserAssetUpload::asset_id()`, and `appIds` bulk delete.
 
 This document records the candidate qualification checks performed before
-publication.
+publication. **0.9.1 is published**; see [Published artifact](#published-artifact).
 
 These are new manual checks on a Linux x86-64 development host. Old CI,
 protected private-material, fleet, and historical live-service receipts remain
@@ -87,3 +87,20 @@ Also checked:
 - Live destructive/production operations (`configuration.publish`,
   `partial_publish`, real user/device actions, TSG/Subscription mutations,
   un-onboarded ZTNA/ADEM planes).
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.9.1
+on 2026-12-19. The archive downloaded from crates.io matches the registry
+checksum, SHA-256
+`c10d72f449e6510c6c0f679fc3a9be983d015eedb1c03f6cedd11d3008be8cdf` (`1,624,654`
+bytes). The annotated Goshawks tag `v0.9.1`
+(`4f054eb44da4065f1f5003e7659a6c055e0dbb5a`) binds merge commit
+`f00f6d44410ba800b14b7e622fb40b08c33877a9` of reviewed pull request #62; the
+merge commit and reviewed PR head have the exact same tree
+(`146e802cd59981b7c6736dc186ab5000fe4f5c10`).
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 330 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the merge commit.
+[Publish output](publish.txt).

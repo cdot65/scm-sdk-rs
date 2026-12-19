@@ -4,9 +4,11 @@
 
 SemVer-compatible patch release incorporating wire-contract fixes surfaced by
 live end-to-end disposable CRUD verification across `shared::iam` and
-`prisma_browser` (58/58 operations passed with verified cleanup). Candidate
-qualification is recorded in
-[docs/releases/0.9.1/README.md](docs/releases/0.9.1/README.md).
+`prisma_browser` (58/58 operations passed with verified cleanup). Published on
+2026-12-19. The [registry verification](docs/releases/0.9.1/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.9.1`. [Release qualification](docs/releases/0.9.1/README.md) records the
+candidate and publication checks.
 
 ### Fixed
 
