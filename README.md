@@ -4,7 +4,7 @@ Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering 
 
 - **Documentation site:** https://cdot65.github.io/scm-sdk-rs/
 - **API reference:** https://docs.rs/scm-sdk
-- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.9.0** (candidate; latest published: `0.8.0`)
+- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.9.0**
 - **Minimum Rust version:** `1.89.0` (qualified on `1.89.0` and `1.99.0`)
 
 Applications own their async Tokio runtime, credential storage, and destination policy. Project-owned `unsafe` code is forbidden (`#![forbid(unsafe_code)]`), ordinary `Debug`/`Display` formatting is redacted, and response models preserve omission, explicit `null`, and unknown fields losslessly.
@@ -198,7 +198,7 @@ See [examples/prisma_access.rs](crates/scm-sdk/examples/prisma_access.rs), [exam
 
 ## Releases & Qualification
 
-- **Current release candidate:** `0.9.0` — completes full SCM `shared::iam` (`IamClient`, service accounts + rotation, users, roles, custom roles, permissions, permission sets, OAuth `userinfo`), adds `shared::tenancy` (TSGs) and `shared::subscription` (Instances, Licenses), extends `prisma_access` with ZTNA Connector v2.0 (37 ops) and ADEM Telemetry v2 (13 ops), and adds top-level `scm_sdk::prisma_browser` covering 100% (79 paths / 126 operations) of `PrismaAccess-Browser-Management-latest.yaml` (`/seb-api/v1/*`). See [CHANGELOG.md](CHANGELOG.md) and [0.9.0 release qualification](docs/releases/0.9.0/README.md).
+- **Latest release:** `0.9.0` — completes full SCM `shared::iam` (`IamClient`, service accounts + rotation, users, roles, custom roles, permissions, permission sets, OAuth `userinfo`), adds `shared::tenancy` (TSGs) and `shared::subscription` (Instances, Licenses), extends `prisma_access` with ZTNA Connector v2.0 (37 ops) and ADEM Telemetry v2 (13 ops), and adds top-level `scm_sdk::prisma_browser` covering 100% (79 paths / 126 operations) of `PrismaAccess-Browser-Management-latest.yaml` (`/seb-api/v1/*`). See [CHANGELOG.md](CHANGELOG.md), [0.9.0 release qualification](docs/releases/0.9.0/README.md), and [registry verification](docs/releases/0.9.0/registry.json).
 - **Previous releases:** `0.8.0` ([qualification](docs/releases/0.8.0/README.md), [registry](docs/releases/0.8.0/registry.json)), `0.7.0` ([qualification](docs/releases/0.7.0/README.md), [registry](docs/releases/0.7.0/registry.json)), `0.6.0` ([qualification](docs/releases/0.6.0/README.md), [registry](docs/releases/0.6.0/registry.json)), `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
 - **Qualification boundaries:** Offline contract suites, platform evidence ([PLATFORMS.md](docs/PLATFORMS.md)), dependency policy ([DEPENDENCIES.md](docs/DEPENDENCIES.md)), packaging verification ([PACKAGING.md](docs/PACKAGING.md)), live acceptance ([LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md)), stability ([STABILITY.md](docs/STABILITY.md)), and security ([SECURITY.md](docs/SECURITY.md)) are recorded separately.
 

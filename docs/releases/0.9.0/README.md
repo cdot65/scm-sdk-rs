@@ -10,7 +10,7 @@ Alto Networks' pinned `PaloAltoNetworks/pan.dev` (`fdd6556`)
 `PrismaAccess-Browser-Management-latest.yaml` specification (`/seb-api/v1/*`).
 
 This document records the candidate qualification checks performed before
-publication.
+publication. **0.9.0 is published**; see [Published artifact](#published-artifact).
 
 These are new manual checks on a Linux x86-64 development host. Old CI,
 protected private-material, fleet, and historical live-service receipts remain
@@ -99,3 +99,20 @@ Also checked:
 - Native macOS ARM64 and Windows x86-64 execution (only compile-only
   cross-target checks were run for those targets on 0.9.0).
 - No Forgejo Actions runner executed on the release pull request head.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.9.0
+on 2026-12-19. The archive downloaded from crates.io matches the registry
+checksum, SHA-256
+`c4f7662afa1fbb931ecd7cbaeb6f4411afb1ab175fed4d198a5af80dcb5315fc` (`1,623,927`
+bytes). The annotated Goshawks tag `v0.9.0`
+(`d70db39cea1c2c648bb18e943fcf1094b044bf7d`) binds merge commit
+`74e85cc3e6d42ac4b08321bb017c48c300a717b9` of reviewed pull request #58; the
+merge commit and reviewed PR head have the exact same tree
+(`2a5432723d1169acd334b2770aa8ed22ecd80603`).
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 330 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the merge commit.
+[Publish output](publish.txt).
