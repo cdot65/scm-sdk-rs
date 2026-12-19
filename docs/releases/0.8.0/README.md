@@ -13,7 +13,7 @@ live-verified wire-compatibility fixes (`ApplicationResponseModel.risk`
 string-or-int decoding and optional `InsightsResponseHeader.query_input`).
 
 This document records the candidate qualification checks performed before
-publication. Publication is established only by a verified `registry.json`.
+publication. **0.8.0 is published**; see [Published artifact](#published-artifact).
 
 These are new manual checks on a Linux x86-64 development host. Old CI,
 protected private-material, fleet, and historical live-service receipts remain
@@ -108,3 +108,20 @@ Also checked:
 - Native macOS ARM64 and Windows x86-64 execution (only compile-only
   cross-target checks were run for those targets on 0.8.0).
 - No Forgejo Actions runner executed on the release pull request head.
+
+## Published artifact
+
+[Registry verification](registry.json) establishes publication of scm-sdk 0.8.0
+on 2026-12-19. The archive downloaded from crates.io matches the registry
+checksum, SHA-256
+`9f3b62de670a5a6b19b455a42904cdebd757173a05cef3bfde9334d87b05df58` (`1,586,812`
+bytes). The annotated Goshawks tag `v0.8.0`
+(`477eec8a8118d91a065f280289642ae6f609bd5c`) binds merge commit
+`5f3575a660f30753d61fbc638872dbb994b9325e` of reviewed pull request #47; the
+merge commit and reviewed PR head have the exact same tree
+(`9cbb310d8b867aafb3b2996749429ffd650ded91`).
+
+[The final package](final-package-binding.json) was built from the merge commit
+with Cargo 1.99.0. All 321 files match the qualified archives except
+`.cargo_vcs_info.json`, which records the merge commit.
+[Publish output](publish.txt).
