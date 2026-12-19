@@ -232,3 +232,41 @@ async fn alerts_client_rejects_colliding_extensions_locally_and_does_not_replay_
     assert_eq!(err.remote_outcome(), RemoteOutcome::Unknown);
     assert_eq!(transport.requests.lock().unwrap().len(), 1);
 }
+
+#[tokio::test]
+async fn alerts_client_decodes_insights_response_when_header_omits_query_input() {
+    let transport = MockTransport::new(vec![(
+        StatusCode::OK,
+        r#"{
+            "header": {
+                "cache_operation": "MISS",
+                "createdAt": "2026-12-19T00:00:00Z",
+                "dataCount": 0,
+                "fieldList": [],
+                "isResourceDataOverridden": false,
+                "name": "prisma_sase_external_alerts_current",
+                "requestId": "req-no-filter",
+                "status": {"subCode": 200}
+            },
+            "data": []
+        }"#,
+    )]);
+    let endpoint = Endpoint::parse(DEFAULT_STRATA_ENDPOINT).unwrap();
+    let client = Client::builder(endpoint.clone())
+        .bearer_token(Secret::new("synthetic-insights-token-3").unwrap())
+        .transport(transport)
+        .destination_policy(Arc::new(OriginPolicy::new(vec![endpoint])))
+        .build()
+        .unwrap();
+    let pa = PrismaAccessClient::new(client)
+        .unwrap()
+        .with_tenant_id("1234567890")
+        .unwrap();
+
+    let rows = pa
+        .alerts()
+        .list(&AlertListOptions::new(), None)
+        .await
+        .unwrap();
+    assert!(rows.is_empty());
+}
