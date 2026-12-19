@@ -380,4 +380,27 @@ impl PrismaAccessClient {
             self.tenant_id.clone(),
         ))
     }
+
+    /// Access Prisma Access Browser Management Console API (`/seb-api/v1`).
+    ///
+    /// Requires explicit SASE endpoint opt-in via [`Self::with_sase_endpoint`] or
+    /// [`Self::with_sase_client`]; otherwise returns [`crate::ErrorKind::Configuration`].
+    #[cfg(feature = "prisma-browser")]
+    pub fn browser(&self) -> Result<crate::prisma_browser::PrismaBrowserClient> {
+        let sase = self
+            .sase_client
+            .as_ref()
+            .ok_or_else(|| crate::Error::new(crate::ErrorKind::Configuration))?;
+        crate::prisma_browser::PrismaBrowserClient::new(sase.clone())
+    }
+
+    /// Access Prisma Access Browser Management Console API using an explicit caller-admitted SASE endpoint.
+    #[cfg(feature = "prisma-browser")]
+    pub fn browser_at(
+        &self,
+        endpoint: Endpoint,
+    ) -> Result<crate::prisma_browser::PrismaBrowserClient> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        crate::prisma_browser::PrismaBrowserClient::new(scoped)
+    }
 }
