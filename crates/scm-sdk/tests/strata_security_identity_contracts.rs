@@ -44,7 +44,9 @@ use scm_sdk::{
             vulnerability_protection_profiles::{
                 VulnerabilityProfileCreateModel, VulnerabilityProfileUpdateModel,
             },
-            wildfire_antivirus_profiles::{WildfireAvProfileCreateModel, WildfireAvProfileUpdateModel},
+            wildfire_antivirus_profiles::{
+                WildfireAvProfileCreateModel, WildfireAvProfileUpdateModel,
+            },
         },
     },
     transport::{Transport, TransportRequest, TransportResponse},
@@ -118,7 +120,10 @@ fn strata_client(transport: Arc<MockTransport>, max_retries: u32) -> StrataClien
 async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes() {
     let transport = MockTransport::new(vec![
         // SecurityRule: create(post), get, update(post), move_rule(:move), list(post), fetch(post), delete(post), 503 non-replay
-        (StatusCode::CREATED, r#"{"id":"sr-1","name":"allow-web","extra":"v1"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"sr-1","name":"allow-web","extra":"v1"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"sr-1","name":"allow-web"}"#),
         (StatusCode::OK, r#"{"id":"sr-1","name":"allow-web"}"#),
         (StatusCode::OK, ""),
@@ -171,12 +176,19 @@ async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes
         .name("allow-web".into())
         .build()
         .unwrap();
-    let _ = sr.update("sr-1", &sr_u, Rulebase::Post, None).await.unwrap();
-    let move_req = RuleMoveRequest::before("sr-0").unwrap().with_rulebase(Rulebase::Post);
+    let _ = sr
+        .update("sr-1", &sr_u, Rulebase::Post, None)
+        .await
+        .unwrap();
+    let move_req = RuleMoveRequest::before("sr-0")
+        .unwrap()
+        .with_rulebase(Rulebase::Post);
     sr.move_rule("sr-1", &move_req, None).await.unwrap();
     assert_eq!(
         sr.list(
-            &ListOptions::new().container(shared.clone()).position(Rulebase::Post),
+            &ListOptions::new()
+                .container(shared.clone())
+                .position(Rulebase::Post),
             None,
         )
         .await
@@ -205,7 +217,10 @@ async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes
     let dr = strata.decryption_rules();
     let _ = dr
         .create(
-            &DecryptionRuleCreateModel::builder().name("ssl-inspect".into()).build().unwrap(),
+            &DecryptionRuleCreateModel::builder()
+                .name("ssl-inspect".into())
+                .build()
+                .unwrap(),
             Rulebase::Pre,
             None,
         )
@@ -224,7 +239,9 @@ async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes
         )
         .await
         .unwrap();
-    dr.move_rule("dr-1", &RuleMoveRequest::top(), None).await.unwrap();
+    dr.move_rule("dr-1", &RuleMoveRequest::top(), None)
+        .await
+        .unwrap();
 
     // AppOverrideRule
     let ao = strata.app_override_rules();
@@ -258,13 +275,18 @@ async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes
         )
         .await
         .unwrap();
-    ao.move_rule("ao-1", &RuleMoveRequest::bottom(), None).await.unwrap();
+    ao.move_rule("ao-1", &RuleMoveRequest::bottom(), None)
+        .await
+        .unwrap();
 
     // AuthenticationRule
     let ar = strata.authentication_rules();
     let _ = ar
         .create(
-            &AuthenticationRuleCreateModel::builder().name("auth-rule-1".into()).build().unwrap(),
+            &AuthenticationRuleCreateModel::builder()
+                .name("auth-rule-1".into())
+                .build()
+                .unwrap(),
             Rulebase::Pre,
             None,
         )
@@ -283,7 +305,9 @@ async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes
         )
         .await
         .unwrap();
-    ar.move_rule("ar-1", &RuleMoveRequest::top(), None).await.unwrap();
+    ar.move_rule("ar-1", &RuleMoveRequest::top(), None)
+        .await
+        .unwrap();
 
     let reqs = transport.requests.lock().unwrap();
     assert_eq!(reqs[0].url().path(), "/config/security/v1/security-rules");
@@ -292,11 +316,20 @@ async fn rulebase_clients_enforce_position_move_routes_and_non_replayable_writes
     assert!(reqs[2].url().query().unwrap().contains("position=post"));
     let sr_put: serde_json::Value = serde_json::from_slice(reqs[2].body()).unwrap();
     assert!(sr_put.get("id").is_none());
-    assert_eq!(reqs[3].url().path(), "/config/security/v1/security-rules/sr-1:move");
+    assert_eq!(
+        reqs[3].url().path(),
+        "/config/security/v1/security-rules/sr-1:move"
+    );
     assert_eq!(reqs[6].method(), &Method::DELETE);
     assert!(reqs[6].url().query().unwrap().contains("position=post"));
-    assert_eq!(reqs[10].url().path(), "/config/security/v1/decryption-rules/dr-1:move");
-    assert_eq!(reqs[13].url().path(), "/config/security/v1/app-override-rules/ao-1:move");
+    assert_eq!(
+        reqs[10].url().path(),
+        "/config/security/v1/decryption-rules/dr-1:move"
+    );
+    assert_eq!(
+        reqs[13].url().path(),
+        "/config/security/v1/app-override-rules/ao-1:move"
+    );
     assert_eq!(
         reqs[16].url().path(),
         "/config/identity/v1/authentication-rules/ar-1:move"
@@ -319,10 +352,22 @@ async fn all_eight_security_profiles_and_all_six_identity_profiles_route_exact_e
         (StatusCode::OK, r#"{"id":"ua-1","name":"ua-prof"}"#),
         (StatusCode::CREATED, r#"{"id":"uc-1","name":"uc-cat"}"#),
         (StatusCode::OK, r#"{"id":"uc-1","name":"uc-cat"}"#),
-        (StatusCode::CREATED, r#"{"id":"vp-1","name":"vp-prof","rules":[]}"#),
-        (StatusCode::OK, r#"{"id":"vp-1","name":"vp-prof","rules":[]}"#),
-        (StatusCode::CREATED, r#"{"id":"wf-1","name":"wf-prof","rules":[]}"#),
-        (StatusCode::OK, r#"{"id":"wf-1","name":"wf-prof","rules":[]}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"vp-1","name":"vp-prof","rules":[]}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"vp-1","name":"vp-prof","rules":[]}"#,
+        ),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"wf-1","name":"wf-prof","rules":[]}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"id":"wf-1","name":"wf-prof","rules":[]}"#,
+        ),
         // 6 Identity profiles (create + update each = 12)
         (StatusCode::CREATED, r#"{"id":"ap-1","name":"auth-prof"}"#),
         (StatusCode::OK, r#"{"id":"ap-1","name":"auth-prof"}"#),
@@ -348,42 +393,310 @@ async fn all_eight_security_profiles_and_all_six_identity_profiles_route_exact_e
     let strata = strata_client(transport.clone(), 0);
 
     // 8 Security profiles
-    let _ = strata.anti_spyware_profiles().create(&AntiSpywareProfileCreateModel::builder().name("as-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.anti_spyware_profiles().update("as-1", &AntiSpywareProfileUpdateModel::builder().id("as-1".into()).name("as-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .anti_spyware_profiles()
+        .create(
+            &AntiSpywareProfileCreateModel::builder()
+                .name("as-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .anti_spyware_profiles()
+        .update(
+            "as-1",
+            &AntiSpywareProfileUpdateModel::builder()
+                .id("as-1".into())
+                .name("as-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.decryption_profiles().create(&DecryptionProfileCreateModel::builder().name("dp-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.decryption_profiles().update("dp-1", &DecryptionProfileUpdateModel::builder().id("dp-1".into()).name("dp-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .decryption_profiles()
+        .create(
+            &DecryptionProfileCreateModel::builder()
+                .name("dp-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .decryption_profiles()
+        .update(
+            "dp-1",
+            &DecryptionProfileUpdateModel::builder()
+                .id("dp-1".into())
+                .name("dp-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.dns_security_profiles().create(&DNSSecurityProfileCreateModel::builder().name("ds-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.dns_security_profiles().update("ds-1", &DNSSecurityProfileUpdateModel::builder().id("ds-1".into()).name("ds-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .dns_security_profiles()
+        .create(
+            &DNSSecurityProfileCreateModel::builder()
+                .name("ds-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .dns_security_profiles()
+        .update(
+            "ds-1",
+            &DNSSecurityProfileUpdateModel::builder()
+                .id("ds-1".into())
+                .name("ds-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.file_blocking_profiles().create(&FileBlockingProfileCreateModel::builder().name("fb-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.file_blocking_profiles().update("fb-1", &FileBlockingProfileUpdateModel::builder().id("fb-1".into()).name("fb-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .file_blocking_profiles()
+        .create(
+            &FileBlockingProfileCreateModel::builder()
+                .name("fb-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .file_blocking_profiles()
+        .update(
+            "fb-1",
+            &FileBlockingProfileUpdateModel::builder()
+                .id("fb-1".into())
+                .name("fb-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.url_access_profiles().create(&URLAccessProfileCreateModel::builder().name("ua-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.url_access_profiles().update("ua-1", &URLAccessProfileUpdateModel::builder().id("ua-1".into()).name("ua-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .url_access_profiles()
+        .create(
+            &URLAccessProfileCreateModel::builder()
+                .name("ua-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .url_access_profiles()
+        .update(
+            "ua-1",
+            &URLAccessProfileUpdateModel::builder()
+                .id("ua-1".into())
+                .name("ua-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.url_categories().create(&URLCategoriesCreateModel::builder().name("uc-cat".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.url_categories().update("uc-1", &URLCategoriesUpdateModel::builder().id("uc-1".into()).name("uc-cat".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .url_categories()
+        .create(
+            &URLCategoriesCreateModel::builder()
+                .name("uc-cat".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .url_categories()
+        .update(
+            "uc-1",
+            &URLCategoriesUpdateModel::builder()
+                .id("uc-1".into())
+                .name("uc-cat".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.vulnerability_protection_profiles().create(&VulnerabilityProfileCreateModel::builder().name("vp-prof".into()).rules(vec![]).build().unwrap(), None).await.unwrap();
-    let _ = strata.vulnerability_protection_profiles().update("vp-1", &VulnerabilityProfileUpdateModel::builder().id("vp-1".into()).name("vp-prof".into()).rules(vec![]).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .vulnerability_protection_profiles()
+        .create(
+            &VulnerabilityProfileCreateModel::builder()
+                .name("vp-prof".into())
+                .rules(vec![])
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .vulnerability_protection_profiles()
+        .update(
+            "vp-1",
+            &VulnerabilityProfileUpdateModel::builder()
+                .id("vp-1".into())
+                .name("vp-prof".into())
+                .rules(vec![])
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.wildfire_antivirus_profiles().create(&WildfireAvProfileCreateModel::builder().name("wf-prof".into()).rules(vec![]).build().unwrap(), None).await.unwrap();
-    let _ = strata.wildfire_antivirus_profiles().update("wf-1", &WildfireAvProfileUpdateModel::builder().id("wf-1".into()).name("wf-prof".into()).rules(vec![]).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .wildfire_antivirus_profiles()
+        .create(
+            &WildfireAvProfileCreateModel::builder()
+                .name("wf-prof".into())
+                .rules(vec![])
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .wildfire_antivirus_profiles()
+        .update(
+            "wf-1",
+            &WildfireAvProfileUpdateModel::builder()
+                .id("wf-1".into())
+                .name("wf-prof".into())
+                .rules(vec![])
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
     // 6 Identity profiles
-    let _ = strata.authentication_profiles().create(&AuthenticationProfileCreateModel::builder().name("auth-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.authentication_profiles().update("ap-1", &AuthenticationProfileUpdateModel::builder().id("ap-1".into()).name("auth-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .authentication_profiles()
+        .create(
+            &AuthenticationProfileCreateModel::builder()
+                .name("auth-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .authentication_profiles()
+        .update(
+            "ap-1",
+            &AuthenticationProfileUpdateModel::builder()
+                .id("ap-1".into())
+                .name("auth-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.kerberos_server_profiles().create(&KerberosServerProfileCreateModel::builder().name("krb-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.kerberos_server_profiles().update("kb-1", &KerberosServerProfileUpdateModel::builder().id("kb-1".into()).name("krb-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .kerberos_server_profiles()
+        .create(
+            &KerberosServerProfileCreateModel::builder()
+                .name("krb-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .kerberos_server_profiles()
+        .update(
+            "kb-1",
+            &KerberosServerProfileUpdateModel::builder()
+                .id("kb-1".into())
+                .name("krb-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.ldap_server_profiles().create(&LdapServerProfileCreateModel::builder().name("ldap-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.ldap_server_profiles().update("ld-1", &LdapServerProfileUpdateModel::builder().id("ld-1".into()).name("ldap-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .ldap_server_profiles()
+        .create(
+            &LdapServerProfileCreateModel::builder()
+                .name("ldap-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .ldap_server_profiles()
+        .update(
+            "ld-1",
+            &LdapServerProfileUpdateModel::builder()
+                .id("ld-1".into())
+                .name("ldap-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
-    let _ = strata.radius_server_profiles().create(&RadiusServerProfileCreateModel::builder().name("rad-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.radius_server_profiles().update("rd-1", &RadiusServerProfileUpdateModel::builder().id("rd-1".into()).name("rad-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .radius_server_profiles()
+        .create(
+            &RadiusServerProfileCreateModel::builder()
+                .name("rad-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .radius_server_profiles()
+        .update(
+            "rd-1",
+            &RadiusServerProfileUpdateModel::builder()
+                .id("rd-1".into())
+                .name("rad-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
     let _ = strata
         .saml_server_profiles()
@@ -418,8 +731,30 @@ async fn all_eight_security_profiles_and_all_six_identity_profiles_route_exact_e
         .await
         .unwrap();
 
-    let _ = strata.tacacs_server_profiles().create(&TacacsServerProfileCreateModel::builder().name("tac-prof".into()).build().unwrap(), None).await.unwrap();
-    let _ = strata.tacacs_server_profiles().update("tc-1", &TacacsServerProfileUpdateModel::builder().id("tc-1".into()).name("tac-prof".into()).build().unwrap(), None).await.unwrap();
+    let _ = strata
+        .tacacs_server_profiles()
+        .create(
+            &TacacsServerProfileCreateModel::builder()
+                .name("tac-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
+    let _ = strata
+        .tacacs_server_profiles()
+        .update(
+            "tc-1",
+            &TacacsServerProfileUpdateModel::builder()
+                .id("tc-1".into())
+                .name("tac-prof".into())
+                .build()
+                .unwrap(),
+            None,
+        )
+        .await
+        .unwrap();
 
     let reqs = transport.requests.lock().unwrap();
     assert_eq!(reqs.len(), 28);
@@ -440,6 +775,9 @@ async fn all_eight_security_profiles_and_all_six_identity_profiles_route_exact_e
         "/config/identity/v1/saml-server-profiles",
         "/config/identity/v1/tacacs-server-profiles",
     ] {
-        assert!(paths.contains(&expected), "missing expected route {expected}");
+        assert!(
+            paths.contains(&expected),
+            "missing expected route {expected}"
+        );
     }
 }
