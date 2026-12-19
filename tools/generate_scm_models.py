@@ -52,6 +52,21 @@ RAW_KEYWORDS = {
 # Identifiers reserved by generated struct/builder APIs.
 BUILDER_RESERVED = {"extensions", "extension", "build", "builder"}
 
+# Live-verified Palo Alto SCM / Prisma Access wire-compatibility overlays:
+#
+# 1. Fields marked required in pinned pan-scm-sdk 0.15.1 schemas that live API
+#    responses omit in valid 200 OK payloads (modeled losslessly as Patch<T>).
+LIVE_OPTIONAL_FIELDS: dict[tuple[str, str, str], set[str]] = {
+    ("insights", "common", "InsightsResponseHeader"): {"queryInput"},
+}
+
+# 2. Integer response fields that live SCM may return as base-10 numeric strings
+#    (e.g. predefined applications returning `"risk": "4"`), which Python Pydantic
+#    coerces implicitly. Rust keeps `pub <field>: i64` and accepts either wire type.
+LIVE_STRING_OR_INT_FIELDS: dict[tuple[str, str, str], set[str]] = {
+    ("objects", "application", "ApplicationResponseModel"): {"risk"},
+}
+
 
 def rust_string_literal(value: str) -> str:
     return json.dumps(value)
@@ -379,6 +394,8 @@ class ModuleRenderer:
             return
         props = schema.get("properties") or {}
         required_set = set(schema.get("required") or [])
+        live_optional = LIVE_OPTIONAL_FIELDS.get((self.domain, self.mod_stem, name), set())
+        live_int_or_str = LIVE_STRING_OR_INT_FIELDS.get((self.domain, self.mod_stem, name), set())
 
         fields = []
         used_idents = {"extensions"}
@@ -392,7 +409,9 @@ class ModuleRenderer:
             used_idents.add(ident)
 
             inner_ty, is_nullable = self.resolve_type(name, wire_name, prop_schema)
-            is_required = wire_name in required_set
+            is_required = wire_name in required_set and wire_name not in live_optional
+            if wire_name in live_optional:
+                is_nullable = True
 
             if is_required:
                 if is_nullable:
@@ -407,7 +426,12 @@ class ModuleRenderer:
                 else:
                     field_ty = f"Optional<{inner_ty}>"
                     kind = "optional"
-            fields.append((wire_name, ident, field_ty, kind))
+            deserialize_with = (
+                "super::super::support::deserialize_i64_or_string"
+                if wire_name in live_int_or_str and field_ty == "i64"
+                else None
+            )
+            fields.append((wire_name, ident, field_ty, kind, deserialize_with))
 
         lines = [
             f"/// Native typed contract derived from pan-scm-sdk {PAN_SCM_VERSION} (`{source_label}`).",
@@ -415,11 +439,13 @@ class ModuleRenderer:
             "#[non_exhaustive]",
             f"pub struct {name} {{",
         ]
-        for wire_name, ident, field_ty, kind in fields:
-            if kind == "required":
-                lines.append(f"    #[serde(rename = {rust_string_literal(wire_name)})]")
-            else:
-                lines.append(f"    #[serde(rename = {rust_string_literal(wire_name)}, default)]")
+        for wire_name, ident, field_ty, kind, deserialize_with in fields:
+            attrs = [f"rename = {rust_string_literal(wire_name)}"]
+            if kind != "required":
+                attrs.append("default")
+            if deserialize_with is not None:
+                attrs.append(f"deserialize_with = {rust_string_literal(deserialize_with)}")
+            lines.append(f"    #[serde({', '.join(attrs)})]")
             lines.append(f"    pub {ident}: {field_ty},")
         lines.append("    #[serde(flatten)]")
         lines.append("    pub extensions: Extensions<JsonValue>,")
@@ -429,13 +455,13 @@ class ModuleRenderer:
         lines.append(f"impl Serialize for {name} {{")
         lines.append("    fn serialize<S: serde::Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {")
         if fields:
-            known_items = ", ".join(rust_string_literal(w) for w, _, _, _ in fields)
+            known_items = ", ".join(rust_string_literal(w) for w, _, _, _, _ in fields)
             lines.append(f"        const KNOWN: &[&str] = &[{known_items}];")
             lines.append("        if self.extensions.keys().any(|key| KNOWN.contains(&key.as_str())) {")
             lines.append('            return Err(serde::ser::Error::custom("extension collides with a known model field"));')
             lines.append("        }")
         lines.append("        let mut map = serializer.serialize_map(None)?;")
-        for wire_name, ident, _, kind in fields:
+        for wire_name, ident, _, kind, _ in fields:
             if kind == "required":
                 lines.append(f"        map.serialize_entry({rust_string_literal(wire_name)}, &self.{ident})?;")
             else:
@@ -458,14 +484,14 @@ class ModuleRenderer:
 
         lines.append("#[derive(Default)]")
         lines.append(f"pub struct {builder_name} {{")
-        for _, ident, field_ty, kind in fields:
+        for _, ident, field_ty, kind, _ in fields:
             bty = f"Option<{field_ty}>" if kind == "required" else field_ty
             lines.append(f"    {ident}: {bty},")
         lines.append("    extensions: Extensions<JsonValue>,")
         lines.append("}")
 
         lines.append(f"impl {builder_name} {{")
-        for _, ident, field_ty, kind in fields:
+        for _, ident, field_ty, kind, _ in fields:
             lines.append(f"    pub fn {ident}(mut self, value: {field_ty}) -> Self {{")
             if kind == "required":
                 lines.append(f"        self.{ident} = Some(value);")
@@ -479,7 +505,7 @@ class ModuleRenderer:
         lines.append("    }")
         lines.append(f"    pub fn build(self) -> crate::Result<{name}> {{")
         lines.append(f"        Ok({name} {{")
-        for _, ident, _, kind in fields:
+        for _, ident, _, kind, _ in fields:
             if kind == "required":
                 lines.append(
                     f"            {ident}: self.{ident}.ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,"

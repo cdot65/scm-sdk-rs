@@ -387,3 +387,25 @@ impl<'de> Deserialize<'de> for BinaryFile {
 
 /// An arbitrary finite JSON number's model alias.
 pub type Number = FiniteNumber;
+
+/// Deserialize an `i64` that live SCM endpoints may encode either as a JSON integer
+/// or as a base-10 numeric JSON string (for example, predefined application `"risk": "4"`).
+#[allow(dead_code)]
+pub(crate) fn deserialize_i64_or_string<'de, D>(deserializer: D) -> Result<i64, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum IntOrString {
+        Int(i64),
+        Str(String),
+    }
+    match IntOrString::deserialize(deserializer)? {
+        IntOrString::Int(value) => Ok(value),
+        IntOrString::Str(text) => text
+            .trim()
+            .parse::<i64>()
+            .map_err(|_| serde::de::Error::custom("expected integer or base-10 integer string")),
+    }
+}

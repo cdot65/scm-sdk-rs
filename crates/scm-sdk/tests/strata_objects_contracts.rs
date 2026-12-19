@@ -834,3 +834,49 @@ async fn remaining_sixteen_objects_clients_route_exact_endpoints() {
         );
     }
 }
+
+#[tokio::test]
+async fn applications_list_decodes_predefined_string_risk_and_custom_integer_risk() {
+    let transport = MockTransport::new(vec![(
+        StatusCode::OK,
+        r#"{
+            "data": [
+                {
+                    "name": "predefined-app",
+                    "category": "general-internet",
+                    "subcategory": "internet-utility",
+                    "technology": "browser-based",
+                    "risk": "4",
+                    "folder": "Shared",
+                    "evasive": false
+                },
+                {
+                    "id": "app-custom-1",
+                    "name": "custom-app",
+                    "category": "business-systems",
+                    "risk": 2,
+                    "folder": "Shared"
+                }
+            ],
+            "limit": 200,
+            "offset": 0,
+            "total": 2
+        }"#,
+    )]);
+    let strata = strata_client(transport, 0);
+    let page = strata
+        .applications()
+        .list(
+            &ListOptions::new().container(Container::folder("Shared").unwrap()),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(page.data.len(), 2);
+    assert_eq!(page.data[0].name, "predefined-app");
+    assert_eq!(page.data[0].risk, 4);
+    assert!(page.data[0].id.is_unset());
+    assert_eq!(page.data[1].name, "custom-app");
+    assert_eq!(page.data[1].risk, 2);
+    assert_eq!(page.data[1].id, Patch::Value("app-custom-1".to_owned()));
+}
