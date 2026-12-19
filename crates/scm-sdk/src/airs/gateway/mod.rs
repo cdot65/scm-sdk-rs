@@ -231,6 +231,11 @@ impl AIGatewayClient {
     pub fn runtime_resources(&self) -> crate::Result<RuntimeClient> {
         self.inference()
     }
+    /// Access unified tenant IAM services at the explicitly selected IAM base.
+    pub fn iam(&self) -> crate::shared::iam::IamClient {
+        crate::shared::iam::IamClient::new(self.iam.client().clone())
+            .expect("gateway IAM client is already validated")
+    }
     /// Access tenant scope operations at the explicitly selected IAM base.
     pub fn iam_scopes(&self) -> crate::shared::iam::IamScopesClient {
         self.iam.clone()

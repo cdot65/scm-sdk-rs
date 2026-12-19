@@ -1,6 +1,18 @@
-//! Canonical SCM IAM scope and access-policy resources, independent of the AIRS product tree.
+//! Canonical SCM IAM resources (`scopes`, `access_policies`, `service_accounts`,
+//! `sso_users`, `roles`, `custom_roles`, `permissions`, `permission_sets`, and OAuth `userinfo`),
+//! independent of individual product trees.
 #[cfg(feature = "models-iam")]
 mod access_policy_models;
+#[cfg(feature = "models-iam")]
+mod extended_models;
+
+/// Official `pan.dev` SASE IAM base endpoint (equivalent on the wire to
+/// `crate::constants::DEFAULT_IAM_ENDPOINT`).
+pub const DEFAULT_SASE_IAM_ENDPOINT: &str = "https://api.sase.paloaltonetworks.com/iam/v1";
+
+/// Official Palo Alto Networks OAuth2 auth service origin used by `OAuthUserInfoClient`.
+pub const DEFAULT_AUTH_ENDPOINT: &str = "https://auth.apps.paloaltonetworks.com";
+
 /// Typed contracts of this family. Enabled by `models-iam`, by the product feature
 /// and by `models`.
 #[cfg(feature = "models-iam")]
@@ -10,10 +22,21 @@ pub mod models {
         IamAccessPolicy, IamAccessPolicyCreateRequest, IamAccessPolicyListOptions,
         IamAccessPolicyListResponse,
     };
+    pub use super::extended_models::{
+        IamAllowedApi, IamCustomRole, IamCustomRoleCreateRequest, IamCustomRoleListResponse,
+        IamCustomRoleUpdateRequest, IamPermission, IamPermissionListOptions,
+        IamPermissionListResponse, IamPermissionSet, IamPermissionSetAccess,
+        IamPermissionSetListResponse, IamRole, IamRoleListResponse, IamServiceAccount,
+        IamServiceAccountCreateRequest, IamServiceAccountListResponse,
+        IamServiceAccountUpdateRequest, IamSsoUser, IamSsoUserCreateRequest, IamSsoUserStatus,
+        OAuthUserInfo,
+    };
     pub use crate::models::iam::*;
 }
 #[cfg(feature = "iam")]
 mod access_policies;
+#[cfg(feature = "iam")]
+mod extended_clients;
 #[cfg(feature = "iam")]
 mod scopes;
 #[cfg(feature = "iam")]
@@ -28,7 +51,31 @@ pub use access_policy_models::{
     IamAccessPolicyListResponse,
 };
 #[cfg(feature = "iam")]
+pub use extended_clients::{
+    IamClient, IamCustomRolesClient, IamPermissionSetsClient, IamPermissionsClient, IamRolesClient,
+    IamServiceAccountsClient, IamUsersClient, OAuthUserInfoClient, custom_role_id,
+};
+#[cfg(feature = "iam")]
+pub use extended_models::{
+    IamAllowedApi, IamCustomRole, IamCustomRoleCreateRequest, IamCustomRoleListResponse,
+    IamCustomRoleUpdateRequest, IamPermission, IamPermissionListOptions, IamPermissionListResponse,
+    IamPermissionSet, IamPermissionSetAccess, IamPermissionSetListResponse, IamRole,
+    IamRoleListResponse, IamServiceAccount, IamServiceAccountCreateRequest,
+    IamServiceAccountListResponse, IamServiceAccountUpdateRequest, IamSsoUser,
+    IamSsoUserCreateRequest, IamSsoUserStatus, OAuthUserInfo,
+};
+#[cfg(feature = "iam")]
 pub use scopes::{IamScopesClient, validate_scope_name};
+
+#[cfg(feature = "iam")]
+pub(super) fn scope_iam_client(client: crate::Client) -> crate::Result<crate::Client> {
+    client.require_auth(crate::engine::AuthKind::Strata)?;
+    if client.oauth_context().is_some() {
+        client.with_tsg_header(true)
+    } else {
+        Ok(client)
+    }
+}
 
 /// Known and future SCM IAM scope resource types.
 ///

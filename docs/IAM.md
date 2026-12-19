@@ -1,18 +1,29 @@
 # Shared IAM scopes, access policies, and management OAuth
 
-`shared::iam::IamScopesClient` owns the canonical SCM scope API and
-`shared::iam::IamAccessPoliciesClient` owns the canonical SCM IAM access-policy
-API (distinct from the Portkey control-plane `airs::gateway::AccessPoliciesClient`).
-Enable `iam` and configure the client's endpoint explicitly, including `/iam/v1`.
-The frozen default service is `https://api.apps.paloaltonetworks.com/iam/v1`; the SDK
-does not infer another origin from an AIRS endpoint. An endpoint selected with
-`Client::with_endpoint` must already be admitted by the caller's policy.
+`shared::iam::IamClient` is the unified facade for the canonical Strata Cloud
+Manager IAM plane (`/iam/v1/*`), exposing `scopes()`, `access_policies()`,
+`service_accounts()`, `users()`, `roles()`, `custom_roles()`, `permissions()`,
+`permission_sets()`, and `userinfo(auth_endpoint)`. Individual clients
+(`IamScopesClient`, `IamAccessPoliciesClient`, `IamServiceAccountsClient`,
+`IamUsersClient`, `IamRolesClient`, `IamCustomRolesClient`,
+`IamPermissionsClient`, `IamPermissionSetsClient`, and `OAuthUserInfoClient`)
+are also constructible directly.
 
-The constructor requires SCM OAuth and derives `x-tsg-id` from the provider's
-immutable tenant identity. It retains that provider, the destination policy,
-transport, cancellation session, and concurrency limiter. No caller header can
-replace tenant or authentication fields. IAM requires a tenant administrator;
-workspace-scoped authorization does not establish access to these resources.
+Enable `iam` and configure the client's endpoint explicitly, including `/iam/v1`.
+The frozen default service is `https://api.apps.paloaltonetworks.com/iam/v1`
+(`constants::DEFAULT_IAM_ENDPOINT`), and `shared::iam::DEFAULT_SASE_IAM_ENDPOINT`
+(`https://api.sase.paloaltonetworks.com/iam/v1`) is equivalent on the wire; the
+SDK never infers another origin from an AIRS or Strata endpoint. An endpoint
+selected with `Client::with_endpoint` must already be admitted by the caller's
+policy.
+
+Constructors accept either SCM OAuth2 (automatically deriving `x-tsg-id` from
+the provider's immutable tenant identity) or a caller-managed bearer token
+(`ClientBuilder::bearer_token`, omitting `x-tsg-id`). They retain the caller's
+destination policy, transport, cancellation session, and concurrency limiter. No
+caller header can replace tenant or authentication fields. IAM requires a tenant
+administrator; workspace-scoped authorization does not establish access to these
+resources.
 
 | Method | Contract |
 | --- | --- |
@@ -85,13 +96,21 @@ derivation as `IamScopesClient`.
 | `get` | `GET /access_policies/{id}` |
 | `create` | `POST /access_policies` with `principal`, `role`, and `resource` PRN |
 | `assign_scope` | Format `prn:<tsg_id>::::<scope_name>` from OAuth `AuthContext` and call `create` |
+| `assign_scope_for_tenant` | Format `prn:<tsg_id>::::<scope_name>` from an explicit `tsg_id` (works with Bearer tokens too) and call `create` |
 | `delete` | `DELETE /access_policies/{id}` |
 
 Use `scope_resource_prn(tsg_id, scope_name)` or `IamAccessPolicyCreateRequest::for_scope`
-for named scopes (`prn:<tsg_id>::::<scope_name>`), and `tenant_resource_prn(tsg_id)` or
+for named scopes (`prn:<tsg_id>::::<scope_name>`), `tenant_resource_prn(tsg_id)` or
 `IamAccessPolicyCreateRequest::for_tenant` for tenant-root assignments
-(`prn:<tsg_id>::::`). `validate_access_policy_id` validates path identifiers before
-authentication or dispatch.
+(`prn:<tsg_id>::::`), and `custom_role_id(name, tsg_id)` (`<name>:<tsg_id>`) when
+assigning a custom role. `IamAccessPolicy::inherited_from` exposes the lowest-level
+TSG owning an inherited access policy. `validate_access_policy_id` validates path
+identifiers before authentication or dispatch.
+
+> **SSO user account note:** Per Palo Alto `AccessPolicies.yaml`, assigning an
+> access policy to an email address unknown to SCM creates an IAM tracking record
+> without creating a Palo Alto Networks SSO login account. Use `IamUsersClient`
+> (`/iam/v1/sso_users`) when verifying or registering SSO login profiles.
 
 Models (`IamAccessPolicyCreateRequest`, `IamAccessPolicyListOptions`,
 `IamAccessPolicy`, `IamAccessPolicyListResponse`) are exported under both
@@ -99,9 +118,10 @@ Models (`IamAccessPolicyCreateRequest`, `IamAccessPolicyListOptions`,
 Responses preserve omission, explicit `null`, unknown fields, and unfamiliar future
 field types losslessly via `Optional`, `Patch`, and `Extensions`; all request, option,
 and response types redact ordinary `Debug` formatting. Reads permit bounded safe
-retries; `create`, `assign_scope`, and `delete` never replay automatically and retain
-`RemoteOutcome::Unknown` on ambiguous transport or decode failures. Duplicate-policy
-409 rejections return `RemoteOutcome::Rejected` with the raw response body sanitized.
+retries; `create`, `assign_scope`, `assign_scope_for_tenant`, and `delete` never
+replay automatically and retain `RemoteOutcome::Unknown` on ambiguous transport or
+decode failures. Duplicate-policy 409 rejections return `RemoteOutcome::Rejected`
+with the raw response body sanitized.
 
 Offline synthetic contract tests live in
 `crates/scm-sdk/tests/iam_access_policies_contracts.rs`. Controlled live
@@ -109,6 +129,54 @@ verification against disposable test scopes confirmed `POST /access_policies`
 (via `assign_scope` for both `superuser` and `view_only_admin`),
 `GET /access_policies/{id}`, filtered `GET /access_policies`, and
 `DELETE /access_policies/{id}`.
+
+## Full `pan.dev` `scm/iam` surface & wire audit
+
+Auditing all seven pinned `PaloAltoNetworks/pan.dev` (`fdd6556`) IAM OpenAPI
+specs (`AccessPolicies.yaml`, `ServiceAccounts.yaml`, `UserAccounts.yaml`,
+`Roles.yaml`, `CustomRoles.yaml`, `Permissions.yaml`, `PermissionSets.yaml`) plus
+`AuthService.yaml` against live SCM responses produced the following complete
+client surface under `scm_sdk::shared::iam` (and `AIGatewayClient::iam()`):
+
+| Client | Routes | Operations |
+| --- | --- | --- |
+| `IamScopesClient` | `/scopes`, `/scopes/{name}` | `list`, `get`, `create`, `update`, `bind_workspace`, `bind_resource`, `unbind_workspace`, `unbind_resource`, `delete` |
+| `IamAccessPoliciesClient` | `/access_policies`, `/access_policies/{id}` | `list`, `get`, `create`, `assign_scope`, `assign_scope_for_tenant`, `delete` |
+| `IamServiceAccountsClient` | `/service_accounts`, `/service_accounts/{id}`, `.../operations/reset` | `list`, `get`, `create`, `update`, `reset` (rotates `Secret`), `delete` |
+| `IamUsersClient` | `/sso_users` | `verify(email)`, `create` |
+| `IamRolesClient` | `/roles`, `/roles/{name}` | `list`, `get` |
+| `IamCustomRolesClient` | `/custom_roles`, `/custom_roles/{name}` | `list`, `get`, `create`, `update`, `delete` |
+| `IamPermissionsClient` | `/permissions`, `/permissions/{name}` | `list(&IamPermissionListOptions)`, `get` |
+| `IamPermissionSetsClient` | `/permission_sets`, `/permission_sets/{name}` | `list`, `get` |
+| `OAuthUserInfoClient` | `/auth/v1/oauth2/userinfo` (on `DEFAULT_AUTH_ENDPOINT`) | `get` |
+
+### Live-observed `pan.dev` spec drifts handled automatically
+
+1. **`GET /iam/v1/service_accounts` envelope:** `ServiceAccounts.yaml` declares a
+   raw JSON array, whereas live SCM returns `{"count": N, "items": [...]}` with
+   extra `type` and `inherited_from` fields. `IamServiceAccountListResponse`
+   decodes both shapes, and `IamServiceAccount::client_secret` wraps one-time
+   secrets from `create`/`reset` in `Secret` (zeroized on drop, redacted in `Debug`).
+2. **`GET /iam/v1/permissions` `access_types` casing:** `Permissions.yaml` defines
+   `accessTypes` in its schema property while live SCM (and the spec example)
+   returns snake_case `access_types`. `IamPermission` accepts both keys.
+3. **`GET /iam/v1/roles` permission-set grants:** `IamPermissionSetAccess` accepts
+   live plural `access_types: [...]` and spec-example singular `access_type: "..."`.
+   Large catalog responses (`GET /iam/v1/roles` ~2.3 MiB, `GET /iam/v1/permissions`
+   ~1.9 MiB, `GET /iam/v1/permission_sets` ~1.7 MiB) fit comfortably inside the
+   SDK's 8 MiB default `Limits::max_response_bytes`.
+4. **`GET /iam/v1/sso_users`:** Live read-only checks on `api.sase` and `api.apps`
+   returned `404` for an unknown probe email; `IamUsersClient` implements the
+   documented `UserAccounts.yaml` contract while surfacing non-2xx statuses
+   explicitly.
+5. **Undocumented live IAM routes:** Querying `GET /iam/v1/permissions?service=iam`
+   reveals additional tenant-level routes not yet published in `pan.dev` OpenAPI
+   specs (`federation_access_mappings`, `federation_mappings`,
+   `ip_restriction_policy`, `scim/**`, and `access_policies:request`/`:approve`).
+   These remain out of typed SDK scope until official schemas or captures exist.
+
+Offline synthetic contract tests for all extended clients live in
+`crates/scm-sdk/tests/iam_extended_contracts.rs`.
 
 ## Management token administration
 

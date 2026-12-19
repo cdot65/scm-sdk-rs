@@ -26,7 +26,10 @@
         "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
         "contracts/vendor/pan-dev/5c22b41/source.json",
         "contracts/vendor/pan-dev/fdd6556/LICENSE",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/deployment/deployment-services.yaml",
@@ -39,6 +42,16 @@
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/operations/operations.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/security/security-services.yaml",
         "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/AccessPolicies.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/CustomRoles.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/PermissionSets.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Permissions.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Roles.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/ServiceAccounts.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/UserAccounts.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Instance.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Licenses.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/tenancy/TenantServiceGroup.yaml",
         "contracts/vendor/pan-dev/fdd6556/source.json",
         "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
         "contracts/vendor/pan-scm-sdk/0.15.1/manifest.json",
@@ -222,6 +235,8 @@
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
+        "crates/scm-sdk/src/shared/iam/extended_clients.rs",
+        "crates/scm-sdk/src/shared/iam/extended_models.rs",
         "crates/scm-sdk/src/strata/identity.rs",
         "crates/scm-sdk/src/strata/incidents.rs",
         "crates/scm-sdk/src/strata/mod.rs",
@@ -238,6 +253,7 @@
         "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
         "crates/scm-sdk/tests/gateway_official_contracts.rs",
         "crates/scm-sdk/tests/iam_access_policies_contracts.rs",
+        "crates/scm-sdk/tests/iam_extended_contracts.rs",
         "crates/scm-sdk/tests/management_workspace_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
@@ -522,6 +538,8 @@
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
+        "crates/scm-sdk/src/shared/iam/extended_clients.rs",
+        "crates/scm-sdk/src/shared/iam/extended_models.rs",
         "crates/scm-sdk/src/strata/identity.rs",
         "crates/scm-sdk/src/strata/incidents.rs",
         "crates/scm-sdk/src/strata/mod.rs",
@@ -538,6 +556,7 @@
         "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
         "crates/scm-sdk/tests/gateway_official_contracts.rs",
         "crates/scm-sdk/tests/iam_access_policies_contracts.rs",
+        "crates/scm-sdk/tests/iam_extended_contracts.rs",
         "crates/scm-sdk/tests/management_workspace_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
@@ -850,7 +869,10 @@
       "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
       "contracts/vendor/pan-dev/5c22b41/source.json",
       "contracts/vendor/pan-dev/fdd6556/LICENSE",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/deployment/deployment-services.yaml",
@@ -863,6 +885,16 @@
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/operations/operations.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/security/security-services.yaml",
       "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/AccessPolicies.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/CustomRoles.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/PermissionSets.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Permissions.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Roles.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/ServiceAccounts.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/UserAccounts.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Instance.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Licenses.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/tenancy/TenantServiceGroup.yaml",
       "contracts/vendor/pan-dev/fdd6556/source.json",
       "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
       "contracts/vendor/pan-scm-sdk/0.15.1/manifest.json",
@@ -1206,6 +1238,8 @@
       "crates/scm-sdk/src/secret.rs",
       "crates/scm-sdk/src/shared/iam/access_policies.rs",
       "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
+      "crates/scm-sdk/src/shared/iam/extended_clients.rs",
+      "crates/scm-sdk/src/shared/iam/extended_models.rs",
       "crates/scm-sdk/src/shared/iam/mod.rs",
       "crates/scm-sdk/src/shared/iam/scopes.rs",
       "crates/scm-sdk/src/shared/mod.rs",
@@ -1244,6 +1278,7 @@
       "crates/scm-sdk/tests/helpers_contracts.rs",
       "crates/scm-sdk/tests/iam_access_policies_contracts.rs",
       "crates/scm-sdk/tests/iam_contracts.rs",
+      "crates/scm-sdk/tests/iam_extended_contracts.rs",
       "crates/scm-sdk/tests/management_contracts.rs",
       "crates/scm-sdk/tests/management_workspace_contracts.rs",
       "crates/scm-sdk/tests/model_security_contracts.rs",
@@ -2176,8 +2211,20 @@
       "sha256": "283becab2c1c86d362454c471582b3788c9f5bf1cefdddfc275ba660a6257558"
     },
     {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/adem/New-ADEM-Spec.yaml",
+      "sha256": "bb9f36ad5894c89eef99f8c7f5defb18c80a297c78e43fad94fdf455bfe57505"
+    },
+    {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
       "sha256": "e8874338a2ff22d9bbd6ccb9c154fb2b136481b21ff73f3d73ce1cdeeca1a560"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/ztna/latest_ztna_connector-v1.1.yaml",
+      "sha256": "bc8d2e8ed6d469d16e5995d7591076a1d6c0554ade4c89f5d90730e4e288dc91"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/auth/AuthService.yaml",
+      "sha256": "cb7d3373fe212a19aafa1e2e0bd92fa620a1f36e70b202a1e4dae22d496508ca"
     },
     {
       "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
@@ -2228,8 +2275,48 @@
       "sha256": "d9d77c939eecdd60ea72497f95d8041a7f3be6045d3c48905cb1440006c21a32"
     },
     {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/AccessPolicies.yaml",
+      "sha256": "01a5668fe59159577c66bbcfa14b2648e7b6083093a5b7383bcaf4177f9ab60b"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/CustomRoles.yaml",
+      "sha256": "388a2a960eb7ca6f5b0faf8026046e21866e137217da3c2c4250733584fbb20d"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/PermissionSets.yaml",
+      "sha256": "12f340a54fed802163b214c7155f45348177a10f3e375b7a8dd58aa8a1ed6a05"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Permissions.yaml",
+      "sha256": "402d614b00e5f70746394b70edc369f452c7eb9f4e69f6679bad29b6842c5414"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/Roles.yaml",
+      "sha256": "1e2feb1375285da33eec122692b4672aade13d37ffa6522880210cc9358e93bb"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/ServiceAccounts.yaml",
+      "sha256": "3e25d8e1b25707df23c0819821e6eb0dc03cf3b30187c6dfed2100d93927ff9e"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/iam/UserAccounts.yaml",
+      "sha256": "7b50809908945044828ee7e32de748dfab41c9a91788798278697850c0920819"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Instance.yaml",
+      "sha256": "31115324707458378c5637df2d4d0da7db3a7984bdc316ff0003657795ab4093"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/subscription/Licenses.yaml",
+      "sha256": "b472a028c948aff76fbc60f81e4c227a9c876ca8da1e7c9ee3868eb51c09e69f"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/tenancy/TenantServiceGroup.yaml",
+      "sha256": "643fe444313bd18a5d0e052ea20e3e143cf2f15f786963389af02c8ae295fa41"
+    },
+    {
       "path": "contracts/vendor/pan-dev/fdd6556/source.json",
-      "sha256": "069539eb477b65870235e03ff1895c68eb2b6d03d9fb04dd37e2bd89e3717e10"
+      "sha256": "4a26a96e4113417dab592f9a8a69c0401ecaa9c0b6b11b298326572bcdb854f4"
     },
     {
       "path": "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
@@ -2569,7 +2656,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/mod.rs",
-      "sha256": "5d38d80e18a08dfb9496d5f0ed47fade0dbd9bda67d49d25cbcbc4c17030200c"
+      "sha256": "54f7dadba8714e1ad79513d36a81b3ce005a95597879f51c01b12a59abd9141e"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
@@ -2885,7 +2972,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "5dc06f9097b7d5c375b4639412d2413039404f6994dbbbfee96c3e2183b9d580"
+      "sha256": "923d516067f83b862ef5ea868be2e6ca9199e47818b6698ae38fdd67dc6b3470"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -3585,19 +3672,27 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/access_policies.rs",
-      "sha256": "0769a9e8e3a0cbfcc1af1976956c863ed6f672b1ece79582ddbff8236b2abc8b"
+      "sha256": "8dc24793200b8ddf449b4e72e40601e9d0b692d77136d5f40296a25ce51b1f39"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
-      "sha256": "f56d58bde5b76e93f5a5170d7e0856df2229be31117c42139d8bdb884ef9dc07"
+      "sha256": "149629a84327b377d4f84a8a91f119d1d69811c7bbb3555e64dbfc1699da93fd"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/iam/extended_clients.rs",
+      "sha256": "dcf8fcb6e73f594f9c16af1ea771b576621879bad4dd2a374c58b764dcd10e83"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/iam/extended_models.rs",
+      "sha256": "157ffe59b6391f7f3672ced7f1909ca264534016313a156dd53b7796066814db"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/mod.rs",
-      "sha256": "09b3d0ca32a3e6e692ab1d3789082ddbf8386d46d0c4499dae573f7c32d7bd1d"
+      "sha256": "e74ab3b74c6c07901bf8e8957c9521665a95040e26165ca6d333ac07d059dad8"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/scopes.rs",
-      "sha256": "afe02f8177eb524991909fe8bf67f8365b7b263fde22ffe34bdb87f6cbfbc0a6"
+      "sha256": "436282d1cffcf5af5054e4403504af4eea0320d5f11ff665b89c91849a150c67"
     },
     {
       "path": "crates/scm-sdk/src/shared/mod.rs",
@@ -3742,6 +3837,10 @@
     {
       "path": "crates/scm-sdk/tests/iam_contracts.rs",
       "sha256": "29048e92e85e7a9748bc0244c5d863c0ba4329e36471e282ee3b1965cfb89345"
+    },
+    {
+      "path": "crates/scm-sdk/tests/iam_extended_contracts.rs",
+      "sha256": "e975c78fbe7500d8f75873fa29663d38590881d1e1c512d807829480d1912586"
     },
     {
       "path": "crates/scm-sdk/tests/management_contracts.rs",
@@ -4369,7 +4468,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 194,
+    "added_rust_inputs": 197,
     "changed_rust_inputs": 70,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -4551,7 +4650,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/mod.rs",
-      "sha256": "5d38d80e18a08dfb9496d5f0ed47fade0dbd9bda67d49d25cbcbc4c17030200c"
+      "sha256": "54f7dadba8714e1ad79513d36a81b3ce005a95597879f51c01b12a59abd9141e"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/model_pricing.rs",
@@ -4867,7 +4966,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "5dc06f9097b7d5c375b4639412d2413039404f6994dbbbfee96c3e2183b9d580"
+      "sha256": "923d516067f83b862ef5ea868be2e6ca9199e47818b6698ae38fdd67dc6b3470"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -5567,19 +5666,27 @@
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/access_policies.rs",
-      "sha256": "0769a9e8e3a0cbfcc1af1976956c863ed6f672b1ece79582ddbff8236b2abc8b"
+      "sha256": "8dc24793200b8ddf449b4e72e40601e9d0b692d77136d5f40296a25ce51b1f39"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
-      "sha256": "f56d58bde5b76e93f5a5170d7e0856df2229be31117c42139d8bdb884ef9dc07"
+      "sha256": "149629a84327b377d4f84a8a91f119d1d69811c7bbb3555e64dbfc1699da93fd"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/iam/extended_clients.rs",
+      "sha256": "dcf8fcb6e73f594f9c16af1ea771b576621879bad4dd2a374c58b764dcd10e83"
+    },
+    {
+      "path": "crates/scm-sdk/src/shared/iam/extended_models.rs",
+      "sha256": "157ffe59b6391f7f3672ced7f1909ca264534016313a156dd53b7796066814db"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/mod.rs",
-      "sha256": "09b3d0ca32a3e6e692ab1d3789082ddbf8386d46d0c4499dae573f7c32d7bd1d"
+      "sha256": "e74ab3b74c6c07901bf8e8957c9521665a95040e26165ca6d333ac07d059dad8"
     },
     {
       "path": "crates/scm-sdk/src/shared/iam/scopes.rs",
-      "sha256": "afe02f8177eb524991909fe8bf67f8365b7b263fde22ffe34bdb87f6cbfbc0a6"
+      "sha256": "436282d1cffcf5af5054e4403504af4eea0320d5f11ff665b89c91849a150c67"
     },
     {
       "path": "crates/scm-sdk/src/shared/mod.rs",
@@ -5724,6 +5831,10 @@
     {
       "path": "crates/scm-sdk/tests/iam_contracts.rs",
       "sha256": "29048e92e85e7a9748bc0244c5d863c0ba4329e36471e282ee3b1965cfb89345"
+    },
+    {
+      "path": "crates/scm-sdk/tests/iam_extended_contracts.rs",
+      "sha256": "e975c78fbe7500d8f75873fa29663d38590881d1e1c512d807829480d1912586"
     },
     {
       "path": "crates/scm-sdk/tests/management_contracts.rs",

@@ -249,13 +249,13 @@ pub(crate) enum AuthKind {
         feature = "management",
         feature = "gateway",
         feature = "dlp",
-        feature = "iam",
         feature = "model-security",
         feature = "red-team",
         feature = "agentguard"
     ))]
     OAuth,
     #[cfg(any(
+        feature = "iam",
         feature = "prisma-access-deployment",
         feature = "prisma-access-mobile-agent",
         feature = "prisma-access-insights",
@@ -550,13 +550,13 @@ impl Client {
                 feature = "management",
                 feature = "gateway",
                 feature = "dlp",
-                feature = "iam",
                 feature = "model-security",
                 feature = "red-team",
                 feature = "agentguard"
             ))]
             AuthKind::OAuth => matches!(&self.inner.auth, Authentication::OAuth { .. }),
             #[cfg(any(
+                feature = "iam",
                 feature = "prisma-access-deployment",
                 feature = "prisma-access-mobile-agent",
                 feature = "prisma-access-insights",
