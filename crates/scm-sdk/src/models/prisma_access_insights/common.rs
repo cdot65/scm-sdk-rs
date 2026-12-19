@@ -103,8 +103,8 @@ pub struct InsightsResponseHeader {
     pub is_resource_data_overridden: bool,
     #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "queryInput")]
-    pub query_input: TypedMap<JsonValue>,
+    #[serde(rename = "queryInput", default)]
+    pub query_input: Patch<TypedMap<JsonValue>>,
     #[serde(rename = "requestId")]
     pub request_id: String,
     #[serde(rename = "status")]
@@ -149,7 +149,9 @@ impl Serialize for InsightsResponseHeader {
             &self.is_resource_data_overridden,
         )?;
         map.serialize_entry("name", &self.name)?;
-        map.serialize_entry("queryInput", &self.query_input)?;
+        if !self.query_input.is_unset() {
+            map.serialize_entry("queryInput", &self.query_input)?;
+        }
         map.serialize_entry("requestId", &self.request_id)?;
         map.serialize_entry("status", &self.status)?;
         for (key, value) in self.extensions.iter() {
@@ -171,7 +173,7 @@ pub struct InsightsResponseHeaderBuilder {
     field_list: Option<Vec<TypedMap<JsonValue>>>,
     is_resource_data_overridden: Option<bool>,
     name: Option<String>,
-    query_input: Option<TypedMap<JsonValue>>,
+    query_input: Patch<TypedMap<JsonValue>>,
     request_id: Option<String>,
     status: Option<TypedMap<JsonValue>>,
     extensions: Extensions<JsonValue>,
@@ -201,8 +203,8 @@ impl InsightsResponseHeaderBuilder {
         self.name = Some(value);
         self
     }
-    pub fn query_input(mut self, value: TypedMap<JsonValue>) -> Self {
-        self.query_input = Some(value);
+    pub fn query_input(mut self, value: Patch<TypedMap<JsonValue>>) -> Self {
+        self.query_input = value;
         self
     }
     pub fn request_id(mut self, value: String) -> Self {
@@ -235,9 +237,7 @@ impl InsightsResponseHeaderBuilder {
             name: self
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            query_input: self
-                .query_input
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            query_input: self.query_input,
             request_id: self
                 .request_id
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,

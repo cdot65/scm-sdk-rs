@@ -69,6 +69,13 @@ performed yet.
   - Offline runnable examples `crates/scm-sdk/examples/prisma_access.rs` and
     `crates/scm-sdk/examples/strata_config.rs`, plus guides `docs/PRISMA_ACCESS.md`
     and `docs/STRATA.md`.
+- **Live wire-compatibility refinements:**
+  - `strata::objects::models::application::ApplicationResponseModel.risk` accepts
+    both JSON integers and base-10 numeric strings (as returned by live SCM for
+    predefined applications) while preserving `pub risk: i64`.
+  - `prisma_access::insights::models::common::InsightsResponseHeader.query_input`
+    is modeled as `Patch<TypedMap<JsonValue>>` to handle live Insights v3.0
+    responses that omit `header.queryInput` when no filter is supplied.
 
 ## 0.7.0 — IAM `airs_workspace` binding and 4-step Workspace Service provisioning
 

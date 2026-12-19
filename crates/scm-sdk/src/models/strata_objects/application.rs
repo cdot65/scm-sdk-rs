@@ -686,7 +686,10 @@ pub struct ApplicationResponseModel {
     pub product_name: Patch<String>,
     #[serde(rename = "prone_to_misuse", default)]
     pub prone_to_misuse: Patch<bool>,
-    #[serde(rename = "risk")]
+    #[serde(
+        rename = "risk",
+        deserialize_with = "super::super::support::deserialize_i64_or_string"
+    )]
     pub risk: i64,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
