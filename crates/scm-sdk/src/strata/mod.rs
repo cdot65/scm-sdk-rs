@@ -19,7 +19,11 @@ pub use crate::scm_config::{
     JobPollOptions, ListOptions, ListPage, MoveDestination, RuleMoveRequest, Rulebase,
 };
 
+#[cfg(feature = "strata-incidents")]
+pub mod incidents;
 pub mod operations;
+#[cfg(feature = "strata-setup")]
+pub mod setup;
 
 #[cfg(any(
     feature = "strata-operations",
@@ -193,5 +197,57 @@ impl StrataClient {
         options: Option<&crate::RequestOptions>,
     ) -> Result<operations::models::jobs::JobStatusResponse> {
         self.operations().wait_for_job(job_id, poll, options).await
+    }
+
+    /// Access Strata Local Config versions and bounded XML downloads (`/operations/v1/local-config`).
+    #[cfg(feature = "strata-operations")]
+    pub fn local_config(&self) -> operations::LocalConfigClient {
+        operations::LocalConfigClient::from_client(self.client.clone())
+    }
+
+    /// Access Strata Device Operations jobs (`/operations/v1`).
+    #[cfg(feature = "strata-operations")]
+    pub fn device_operations(&self) -> operations::DeviceOperationsClient {
+        operations::DeviceOperationsClient::from_client(self.client.clone())
+    }
+
+    /// Access Strata Setup Devices (`/config/setup/v1/devices`).
+    #[cfg(feature = "strata-setup")]
+    pub fn devices(&self) -> setup::DeviceClient {
+        setup::DeviceClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Setup Folders (`/config/setup/v1/folders`).
+    #[cfg(feature = "strata-setup")]
+    pub fn folders(&self) -> setup::FolderClient {
+        setup::FolderClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Setup Labels (`/config/setup/v1/labels`).
+    #[cfg(feature = "strata-setup")]
+    pub fn labels(&self) -> setup::LabelClient {
+        setup::LabelClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Setup Snippets (`/config/setup/v1/snippets`).
+    #[cfg(feature = "strata-setup")]
+    pub fn snippets(&self) -> setup::SnippetClient {
+        setup::SnippetClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Setup Variables (`/config/setup/v1/variables`).
+    #[cfg(feature = "strata-setup")]
+    pub fn variables(&self) -> setup::VariableClient {
+        setup::VariableClient::from_validated(self.client.clone())
+    }
+
+    /// Access Strata Unified Incident Framework (`/incidents/v1`).
+    #[cfg(feature = "strata-incidents")]
+    pub fn incidents(&self) -> incidents::IncidentsClient {
+        incidents::IncidentsClient::from_validated(
+            self.client.clone(),
+            self.region.clone(),
+            self.tenant_id.clone(),
+        )
     }
 }
