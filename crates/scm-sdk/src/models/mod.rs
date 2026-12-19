@@ -30,6 +30,12 @@ pub mod model_security_data_plane;
 /// Current Model Security management plane model contracts.
 #[cfg(feature = "models-model-security")]
 pub mod model_security_management;
+/// Pinned `pan-scm-sdk 0.15.1` Prisma Access deployment model contracts.
+#[cfg(feature = "models-prisma-access-deployment")]
+pub mod prisma_access_deployment;
+/// Pinned `pan-scm-sdk 0.15.1` Prisma Access insights model contracts.
+#[cfg(feature = "models-prisma-access-insights")]
+pub mod prisma_access_insights;
 #[cfg(feature = "models-red-team")]
 pub mod red_team;
 /// Current vendor dataplane model contracts.

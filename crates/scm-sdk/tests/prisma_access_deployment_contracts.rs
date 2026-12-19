@@ -5,7 +5,7 @@ use futures_util::{future::BoxFuture, stream};
 use http::{HeaderMap, HeaderValue, Method, StatusCode};
 use scm_sdk::{
     Client, Endpoint, ErrorKind, Limits, OriginPolicy, RemoteOutcome, Result, Secret,
-    data::{Optional, Patch},
+    data::{FiniteNumber, Nullable, Patch},
     prisma_access::{
         Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, ListOptions, PrismaAccessClient,
         deployment::models::{
@@ -13,9 +13,7 @@ use scm_sdk::{
                 BandwidthAllocationCreateModel, BandwidthAllocationUpdateModel,
             },
             bgp_routing::BGPRoutingUpdateModel,
-            internal_dns_servers::{
-                InternalDnsServersCreateModel, InternalDnsServersUpdateModel,
-            },
+            internal_dns_servers::{InternalDnsServersCreateModel, InternalDnsServersUpdateModel},
             remote_networks::{RemoteNetworkCreateModel, RemoteNetworkUpdateModel},
             service_connections::{ServiceConnectionCreateModel, ServiceConnectionUpdateModel},
         },
@@ -147,7 +145,7 @@ async fn remote_networks_requires_explicit_sase_endpoint_and_supports_full_crud(
         .unwrap();
     let created = rn.create(&create_req, None).await.unwrap();
     assert_eq!(created.name, "branch-nyc");
-    assert_eq!(created.extensions.get("extra_wire_field").is_some(), true);
+    assert!(created.extensions.get("extra_wire_field").is_some());
 
     let fetched = rn
         .get("550e8400-e29b-41d4-a716-446655440001", None)
@@ -156,7 +154,9 @@ async fn remote_networks_requires_explicit_sase_endpoint_and_supports_full_crud(
     assert_eq!(fetched.id, "550e8400-e29b-41d4-a716-446655440001");
 
     let update_req = RemoteNetworkUpdateModel::builder()
-        .id("550e8400-e29b-41d4-a716-446655440001".into())
+        .id(Nullable::Value(
+            "550e8400-e29b-41d4-a716-446655440001".into(),
+        ))
         .name("branch-nyc".into())
         .region("us-east-1".into())
         .spn_name(Patch::Value("us-east-spn".into()))
@@ -167,6 +167,7 @@ async fn remote_networks_requires_explicit_sase_endpoint_and_supports_full_crud(
         .await
         .unwrap();
     assert_eq!(updated.name, "branch-nyc");
+    assert!(format!("{created:?}").contains("REDACTED"));
 
     let page = rn
         .list(
@@ -197,11 +198,17 @@ async fn remote_networks_requires_explicit_sase_endpoint_and_supports_full_crud(
     assert_eq!(err.remote_outcome(), RemoteOutcome::Unknown);
     assert_eq!(transport.count(), before + 1);
 
-    // Confirm SASE host and path on first request.
+    // Confirm SASE host, path, and that PUT strips read-only `id` from request body.
     let reqs = transport.requests.lock().unwrap();
-    assert_eq!(reqs[0].url().host_str(), Some("api.sase.paloaltonetworks.com"));
+    assert_eq!(
+        reqs[0].url().host_str(),
+        Some("api.sase.paloaltonetworks.com")
+    );
     assert_eq!(reqs[0].url().path(), "/sse/config/v1/remote-networks");
     assert_eq!(reqs[0].method(), &Method::POST);
+    let put_body: serde_json::Value = serde_json::from_slice(reqs[2].body()).unwrap();
+    assert!(put_body.get("id").is_none());
+    assert_eq!(put_body["name"], "branch-nyc");
 }
 
 #[tokio::test]
@@ -287,32 +294,39 @@ async fn bandwidth_allocations_bgp_routing_service_connections_dns_and_locations
         ErrorKind::Validation
     );
     assert_eq!(
-        bw.delete("us-east", "spn-1, ", None).await.unwrap_err().kind(),
+        bw.delete("us-east", "spn-1, ", None)
+            .await
+            .unwrap_err()
+            .kind(),
         ErrorKind::Validation
     );
     let bw_create = BandwidthAllocationCreateModel::builder()
         .name("us-east".into())
-        .allocated_bandwidth(1000)
-        .spn_name_list(Optional::Value(vec!["spn-1".into(), "spn-2".into()]))
+        .allocated_bandwidth(FiniteNumber::from(1000))
+        .spn_name_list(Patch::Value(vec!["spn-1".into(), "spn-2".into()]))
         .build()
         .unwrap();
     let created_bw = bw.create(&bw_create, None).await.unwrap();
-    assert_eq!(created_bw.allocated_bandwidth, 1000);
+    assert_eq!(created_bw.allocated_bandwidth, FiniteNumber::from(1000));
 
     let bw_update = BandwidthAllocationUpdateModel::builder()
         .name("us-east".into())
-        .allocated_bandwidth(2000)
-        .spn_name_list(Optional::Value(vec!["spn-1".into(), "spn-2".into()]))
+        .allocated_bandwidth(FiniteNumber::from(2000))
+        .spn_name_list(Patch::Value(vec!["spn-1".into(), "spn-2".into()]))
         .build()
         .unwrap();
     let updated_bw = bw.update(&bw_update, None).await.unwrap();
-    assert_eq!(updated_bw.allocated_bandwidth, 2000);
+    assert_eq!(updated_bw.allocated_bandwidth, FiniteNumber::from(2000));
     let got_bw = bw.get("us-east", None).await.unwrap();
     assert_eq!(got_bw.unwrap().name, "us-east");
     bw.delete("us-east", "spn-1,spn-2", None).await.unwrap();
 
     // 2. BgpRouting (singleton)
     let bgp = pa.bgp_routing();
+    let empty_bgp = BGPRoutingUpdateModel::builder().build().unwrap();
+    let empty_err = bgp.update(&empty_bgp, None).await.unwrap_err();
+    assert_eq!(empty_err.kind(), ErrorKind::Validation);
+    assert_eq!(empty_err.remote_outcome(), RemoteOutcome::NotSent);
     let cur = bgp.get(None).await.unwrap();
     assert_eq!(cur.accept_route_over_sc, Patch::Value(false));
     let bgp_upd = BGPRoutingUpdateModel::builder()
@@ -325,6 +339,15 @@ async fn bandwidth_allocations_bgp_routing_service_connections_dns_and_locations
 
     // 3. ServiceConnections (fixed folder="Service Connections")
     let sc = pa.service_connections();
+    let wrong_folder_err = sc
+        .list(
+            &ListOptions::new().container(Container::folder("Shared").unwrap()),
+            None,
+        )
+        .await
+        .unwrap_err();
+    assert_eq!(wrong_folder_err.kind(), ErrorKind::Validation);
+    assert_eq!(wrong_folder_err.remote_outcome(), RemoteOutcome::NotSent);
     let sc_list = sc.list(&ListOptions::new(), None).await.unwrap();
     assert_eq!(sc_list.data.len(), 1);
     let sc_create = ServiceConnectionCreateModel::builder()
@@ -359,9 +382,9 @@ async fn bandwidth_allocations_bgp_routing_service_connections_dns_and_locations
     let _ = dns.get("dns-1", None).await.unwrap();
     let dns_upd = InternalDnsServersUpdateModel::builder()
         .id("dns-1".into())
-        .name("corp-dns".into())
-        .domain_name(vec!["corp.local".into()])
-        .primary("10.0.0.2".into())
+        .name(Patch::Value("corp-dns".into()))
+        .domain_name(Patch::Value(vec!["corp.local".into()]))
+        .primary(Patch::Value("10.0.0.2".into()))
         .build()
         .unwrap();
     let _ = dns.update("dns-1", &dns_upd, None).await.unwrap();
@@ -380,10 +403,77 @@ async fn bandwidth_allocations_bgp_routing_service_connections_dns_and_locations
     // Verify exact wire URLs for special endpoints.
     let reqs = transport.requests.lock().unwrap();
     assert_eq!(reqs[1].method(), &Method::PUT);
-    assert_eq!(reqs[1].url().path(), "/config/deployment/v1/bandwidth-allocations");
+    assert_eq!(
+        reqs[1].url().path(),
+        "/config/deployment/v1/bandwidth-allocations"
+    );
     assert_eq!(reqs[3].method(), &Method::DELETE);
-    assert!(reqs[3].url().query().unwrap().contains("spn_name_list=spn-1%2Cspn-2"));
+    assert!(
+        reqs[3]
+            .url()
+            .query()
+            .unwrap()
+            .contains("spn_name_list=spn-1%2Cspn-2")
+    );
     assert_eq!(reqs[6].method(), &Method::PUT);
     assert_eq!(reqs[6].url().path(), "/config/deployment/v1/bgp-routing");
-    assert!(reqs[7].url().query().unwrap().contains("folder=Service+Connections"));
+    assert!(
+        reqs[7]
+            .url()
+            .query()
+            .unwrap()
+            .contains("folder=Service+Connections")
+    );
+}
+
+#[tokio::test]
+async fn remote_networks_paginates_list_all_and_accepts_direct_fetch_response() {
+    let transport = MockTransport::new(vec![
+        (
+            StatusCode::OK,
+            r#"{"data":[{"id":"rn-1","name":"site-1","region":"us-east-1"},{"id":"rn-2","name":"site-2","region":"us-east-1"}],"limit":2,"offset":0,"total":3}"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{"data":[{"id":"rn-3","name":"site-3","region":"us-west-1"}],"limit":2,"offset":2,"total":3}"#,
+        ),
+        // Direct single-object fetch response (non-envelope variant returned by SCM)
+        (
+            StatusCode::OK,
+            r#"{"id":"rn-3","name":"site-3","region":"us-west-1","folder":"Remote Networks"}"#,
+        ),
+    ]);
+
+    let pa = prisma_access_client(transport.clone(), true, 0);
+    let rn = pa
+        .remote_networks_at(Endpoint::parse(DEFAULT_SASE_ENDPOINT).unwrap())
+        .unwrap();
+
+    let all = rn
+        .list_all(
+            &ListOptions::new()
+                .container(Container::folder("Remote Networks").unwrap())
+                .limit(2),
+            None,
+        )
+        .await
+        .unwrap();
+    assert_eq!(all.len(), 3);
+    assert_eq!(all[2].id, "rn-3");
+
+    let fetched = rn
+        .fetch(
+            "site-3",
+            &Container::folder("Remote Networks").unwrap(),
+            None,
+        )
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(fetched.id, "rn-3");
+
+    let reqs = transport.requests.lock().unwrap();
+    assert_eq!(reqs.len(), 3);
+    assert!(reqs[0].url().query().unwrap().contains("offset=0"));
+    assert!(reqs[1].url().query().unwrap().contains("offset=2"));
 }

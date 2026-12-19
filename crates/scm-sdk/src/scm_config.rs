@@ -557,11 +557,74 @@ pub(crate) async fn crud_update<Req: Serialize, Resp: DeserializeOwned>(
     options: Option<&RequestOptions>,
 ) -> Result<Resp> {
     validate_object_id(id)?;
+    let mut payload = serde_json::to_value(body).map_err(|_| Error::new(ErrorKind::Validation))?;
+    if let Some(map) = payload.as_object_mut() {
+        map.remove("id");
+    }
     let request = RawRequest::new(Method::PUT, endpoint)
         .segment(id)?
         .named(operation)
+        .json(&payload, client.limits().max_request_bytes)?;
+    client.send_json(request, options).await
+}
+
+#[allow(dead_code)]
+pub(crate) async fn crud_put_singleton<Req: Serialize, Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    body: &Req,
+    options: Option<&RequestOptions>,
+) -> Result<Resp> {
+    let request = RawRequest::new(Method::PUT, endpoint)
+        .named(operation)
         .json(body, client.limits().max_request_bytes)?;
     client.send_json(request, options).await
+}
+
+#[allow(dead_code)]
+pub(crate) async fn crud_fetch_by_name<Resp: DeserializeOwned>(
+    client: &Client,
+    endpoint: &str,
+    operation: &'static str,
+    name: &str,
+    container: Option<&Container>,
+    policy: ContainerPolicy,
+    options: Option<&RequestOptions>,
+) -> Result<Option<Resp>> {
+    validate_query_text(name)?;
+    policy.check(container)?;
+    let mut params = vec![("name".to_owned(), name.to_owned())];
+    if let Some(c) = container {
+        let (k, v) = c.query_pair();
+        params.push((k.to_owned(), v.to_owned()));
+    }
+    let request = RawRequest::read(endpoint).named(operation).query(params);
+    let raw: JsonValue = client.send_json(request, options).await?;
+    let value = raw.into_value();
+    let Some(obj) = value.as_object() else {
+        return Err(Error::new(ErrorKind::Decode));
+    };
+    if let Some(data) = obj.get("data").and_then(serde_json::Value::as_array) {
+        if data.is_empty() {
+            return Ok(None);
+        }
+        let chosen = data
+            .iter()
+            .find(|item| item.get("name").and_then(serde_json::Value::as_str) == Some(name))
+            .or_else(|| data.first())
+            .cloned()
+            .ok_or_else(|| Error::new(ErrorKind::Decode))?;
+        return crate::json_decode::from_value(chosen)
+            .map(Some)
+            .map_err(|_| Error::new(ErrorKind::Decode));
+    }
+    if obj.contains_key("id") || obj.contains_key("name") {
+        return crate::json_decode::from_value(value)
+            .map(Some)
+            .map_err(|_| Error::new(ErrorKind::Decode));
+    }
+    Err(Error::new(ErrorKind::Decode))
 }
 
 #[allow(dead_code)]

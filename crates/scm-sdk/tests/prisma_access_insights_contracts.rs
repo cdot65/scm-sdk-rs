@@ -5,6 +5,7 @@ use futures_util::{future::BoxFuture, stream};
 use http::{HeaderMap, HeaderValue, Method, StatusCode};
 use scm_sdk::{
     Client, Endpoint, ErrorKind, OriginPolicy, RemoteOutcome, Result, Secret,
+    data::{Optional, Patch},
     prisma_access::{
         DEFAULT_STRATA_ENDPOINT, HEADER_PANW_REGION, HEADER_PRISMA_TENANT, PrismaAccessClient,
         insights::{
@@ -67,27 +68,39 @@ async fn alerts_client_sends_region_tenant_headers_and_supports_list_get_stats_t
         "severity": "critical",
         "severity_id": 4,
         "name": "Tunnel down",
-        "raised_time": 1700000000,
-        "updated_time": 1700000100,
+        "raised_time": "2026-12-19T00:00:00Z",
+        "updated_time": "2026-12-19T00:01:40Z",
         "state": "Raised",
         "category": "Network",
         "code": "TUNNEL_DOWN",
         "age": 100
     }"#;
+    let header_json = |count: u32, req_id: &str| {
+        format!(
+            r#"{{"createdAt":"2026-12-19T00:00:00Z","dataCount":{count},"fieldList":[],"isResourceDataOverridden":false,"name":"prisma_sase_external_alerts_current","queryInput":{{}},"requestId":"{req_id}","status":{{"success":true}}}}"#
+        )
+    };
     let list_body = format!(
-        r#"{{"header":{{"createdAt":"2026-12-19T00:00:00Z","dataCount":1,"requestId":"req-1","status":{{"success":true}}}},"data":[{alert_row}]}}"#
+        r#"{{"header":{},"data":[{alert_row}]}}"#,
+        header_json(1, "req-1")
     );
-    let empty_body = r#"{"header":{"createdAt":"2026-12-19T00:00:00Z","dataCount":0,"requestId":"req-2","status":{"success":true}},"data":[]}"#;
-    let stats_body = r#"{"header":{"createdAt":"2026-12-19T00:00:00Z","dataCount":1,"requestId":"req-3","status":{"success":true}},"data":[{"severity":"critical","count":7}]}"#;
-    let timeline_body = r#"{"header":{"createdAt":"2026-12-19T00:00:00Z","dataCount":1,"requestId":"req-4","status":{"success":true}},"data":[{"timestamp":1700000000,"count":3}]}"#;
+    let empty_body = format!(r#"{{"header":{},"data":[]}}"#, header_json(0, "req-2"));
+    let stats_body = format!(
+        r#"{{"header":{},"data":[{{"severity":"critical","count":7}}]}}"#,
+        header_json(1, "req-3")
+    );
+    let timeline_body = format!(
+        r#"{{"header":{},"data":[{{"timestamp":1700000000,"count":3}}]}}"#,
+        header_json(1, "req-4")
+    );
 
     let transport = MockTransport::new(vec![
         (StatusCode::OK, &list_body),
         (StatusCode::OK, &list_body),
-        (StatusCode::OK, empty_body),
-        (StatusCode::OK, stats_body),
-        (StatusCode::OK, timeline_body),
-        (StatusCode::OK, empty_body),
+        (StatusCode::OK, &empty_body),
+        (StatusCode::OK, &stats_body),
+        (StatusCode::OK, &timeline_body),
+        (StatusCode::OK, &empty_body),
     ]);
 
     let endpoint = Endpoint::parse(DEFAULT_STRATA_ENDPOINT).unwrap();
@@ -125,11 +138,13 @@ async fn alerts_client_sends_region_tenant_headers_and_supports_list_get_stats_t
         .max_results(50);
     let rows = alerts.list(&list_opts, None).await.unwrap();
     assert_eq!(rows.len(), 1);
-    assert_eq!(rows[0].alert_id, "alert-001");
+    assert_eq!(rows[0].alert_id, Optional::Value("alert-001".into()));
+    assert_eq!(rows[0].severity, Patch::Value("critical".into()));
+    assert!(rows[0].extensions.get("name").is_some());
 
     // 2. get (found & not found)
     let found = alerts.get("alert-001", None).await.unwrap();
-    assert_eq!(found.unwrap().alert_id, "alert-001");
+    assert_eq!(found.unwrap().alert_id, Optional::Value("alert-001".into()));
     let missing = alerts.get("alert-999", None).await.unwrap();
     assert!(missing.is_none());
 
@@ -139,17 +154,27 @@ async fn alerts_client_sends_region_tenant_headers_and_supports_list_get_stats_t
         .await
         .unwrap();
     assert_eq!(stats.len(), 1);
+    assert_eq!(stats[0].count, Patch::Value(7));
 
     // 4. get_timeline
     let timeline = alerts
-        .get_timeline(&AlertTimelineOptions::new().time_range(7).interval("hour"), None)
+        .get_timeline(
+            &AlertTimelineOptions::new().time_range(7).interval("hour"),
+            None,
+        )
         .await
         .unwrap();
     assert_eq!(timeline.len(), 1);
+    assert_eq!(timeline[0].count, Patch::Value(3));
+    assert!(timeline[0].extensions.get("timestamp").is_some());
 
     // 5. generic query_resource for any Insights v3.0 resource path
     let raw = alerts
-        .query_resource("sites/site_count", &InsightsQueryRequest::new().count(10), None)
+        .query_resource(
+            "sites/site_count",
+            &InsightsQueryRequest::new().count(10),
+            None,
+        )
         .await
         .unwrap();
     assert_eq!(raw.data.len(), 0);
@@ -171,4 +196,39 @@ async fn alerts_client_sends_region_tenant_headers_and_supports_list_get_stats_t
         reqs[5].url().path(),
         "/insights/v3.0/resource/query/sites/site_count"
     );
+    assert!(format!("{:?}", list_opts).contains("REDACTED"));
+}
+
+#[tokio::test]
+async fn alerts_client_rejects_colliding_extensions_locally_and_does_not_replay_post_errors() {
+    let transport = MockTransport::new(vec![(
+        StatusCode::SERVICE_UNAVAILABLE,
+        r#"{"error":"transient"}"#,
+    )]);
+    let endpoint = Endpoint::parse(DEFAULT_STRATA_ENDPOINT).unwrap();
+    let mut limits = scm_sdk::Limits::default();
+    limits.max_retries = 3;
+    let client = Client::builder(endpoint.clone())
+        .bearer_token(Secret::new("synthetic-insights-token-2").unwrap())
+        .transport(transport.clone())
+        .destination_policy(Arc::new(OriginPolicy::new(vec![endpoint])))
+        .limits(limits)
+        .build()
+        .unwrap();
+    let pa = PrismaAccessClient::new(client).unwrap();
+    let alerts = pa.alerts();
+
+    let colliding = InsightsQueryRequest::new()
+        .extension("count", scm_sdk::data::JsonValue::new(serde_json::json!(5)));
+    let err = alerts.query(&colliding, None).await.unwrap_err();
+    assert_eq!(err.kind(), ErrorKind::Validation);
+    assert_eq!(err.remote_outcome(), RemoteOutcome::NotSent);
+    assert_eq!(transport.requests.lock().unwrap().len(), 0);
+
+    let err = alerts
+        .query(&InsightsQueryRequest::new().count(5), None)
+        .await
+        .unwrap_err();
+    assert_eq!(err.remote_outcome(), RemoteOutcome::Unknown);
+    assert_eq!(transport.requests.lock().unwrap().len(), 1);
 }

@@ -106,11 +106,23 @@
         "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
         "crates/scm-sdk/src/models/model_security_data_plane.rs",
         "crates/scm-sdk/src/models/model_security_management.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/bandwidth_allocations.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/bgp_routing.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/internal_dns_servers.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/mod.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/network_locations.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/remote_networks.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/service_connections.rs",
+        "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
+        "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
+        "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
         "crates/scm-sdk/src/models/strata_operations/candidate_push.rs",
         "crates/scm-sdk/src/models/strata_operations/device_operations.rs",
         "crates/scm-sdk/src/models/strata_operations/jobs.rs",
         "crates/scm-sdk/src/models/strata_operations/local_config.rs",
         "crates/scm-sdk/src/models/strata_operations/mod.rs",
+        "crates/scm-sdk/src/prisma_access/deployment.rs",
+        "crates/scm-sdk/src/prisma_access/insights.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
@@ -127,6 +139,8 @@
         "crates/scm-sdk/tests/iam_access_policies_contracts.rs",
         "crates/scm-sdk/tests/management_workspace_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "tools/extract_pan_scm_sdk.py",
@@ -284,11 +298,23 @@
         "crates/scm-sdk/src/models/generated/shared_scan_dlp.rs",
         "crates/scm-sdk/src/models/model_security_data_plane.rs",
         "crates/scm-sdk/src/models/model_security_management.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/bandwidth_allocations.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/bgp_routing.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/internal_dns_servers.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/mod.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/network_locations.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/remote_networks.rs",
+        "crates/scm-sdk/src/models/prisma_access_deployment/service_connections.rs",
+        "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
+        "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
+        "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
         "crates/scm-sdk/src/models/strata_operations/candidate_push.rs",
         "crates/scm-sdk/src/models/strata_operations/device_operations.rs",
         "crates/scm-sdk/src/models/strata_operations/jobs.rs",
         "crates/scm-sdk/src/models/strata_operations/local_config.rs",
         "crates/scm-sdk/src/models/strata_operations/mod.rs",
+        "crates/scm-sdk/src/prisma_access/deployment.rs",
+        "crates/scm-sdk/src/prisma_access/insights.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
@@ -305,6 +331,8 @@
         "crates/scm-sdk/tests/iam_access_policies_contracts.rs",
         "crates/scm-sdk/tests/management_workspace_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs"
       ],
@@ -830,6 +858,16 @@
       "crates/scm-sdk/src/models/model_security.rs",
       "crates/scm-sdk/src/models/model_security_data_plane.rs",
       "crates/scm-sdk/src/models/model_security_management.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/bandwidth_allocations.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/bgp_routing.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/internal_dns_servers.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/mod.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/network_locations.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/remote_networks.rs",
+      "crates/scm-sdk/src/models/prisma_access_deployment/service_connections.rs",
+      "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
+      "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
+      "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
       "crates/scm-sdk/src/models/red_team.rs",
       "crates/scm-sdk/src/models/red_team_data_plane.rs",
       "crates/scm-sdk/src/models/red_team_management.rs",
@@ -847,6 +885,8 @@
       "crates/scm-sdk/src/observability.rs",
       "crates/scm-sdk/src/pagination/tests.rs",
       "crates/scm-sdk/src/pagination.rs",
+      "crates/scm-sdk/src/prisma_access/deployment.rs",
+      "crates/scm-sdk/src/prisma_access/insights.rs",
       "crates/scm-sdk/src/prisma_access/mod.rs",
       "crates/scm-sdk/src/realtime/mod.rs",
       "crates/scm-sdk/src/realtime/native.rs",
@@ -899,6 +939,8 @@
       "crates/scm-sdk/tests/portkey_access_contracts.rs",
       "crates/scm-sdk/tests/portkey_mcp_tags_contracts.rs",
       "crates/scm-sdk/tests/portkey_mcp_tags_models.rs",
+      "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
+      "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
       "crates/scm-sdk/tests/realtime_contracts.rs",
       "crates/scm-sdk/tests/red_team_contracts.rs",
       "crates/scm-sdk/tests/red_team_management_contracts.rs",
@@ -2681,7 +2723,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "f7a2132f3313a8b0ef485a00f6294f512f2c40465a4b29fdf6a419305fea31bb"
+      "sha256": "7ff2709c67c0c2f7afd630b0f21c2445df34ca869d25034c6be7afa236ca82b7"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -2694,6 +2736,46 @@
     {
       "path": "crates/scm-sdk/src/models/model_security_management.rs",
       "sha256": "f2210be293f34829570059c1d4af0c4a705ffe8cbd59ff5acf85afb3d4c34ea8"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/bandwidth_allocations.rs",
+      "sha256": "dda8b9822b7974a5ddc291e1bdba8f5430164a57ce0295af5c173f682ad2cc0e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/bgp_routing.rs",
+      "sha256": "ce8786cd5de2b383a799309cb7ba1af109c7c8328e337fbe8461318ed4a35644"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/internal_dns_servers.rs",
+      "sha256": "8cccebd65f77cddef2eb6aaaadbbaadd2703217401c2804f058fb4decaf9e38c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/mod.rs",
+      "sha256": "0bfdc8b30c03890cc37ab797a6f519686c41bd129c889f9f7370e9139d9a2bed"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/network_locations.rs",
+      "sha256": "cfe77efd6244a22341a2aaf5abdcd5e3eb1d733037d4f97be0a68e7623a2ec31"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/remote_networks.rs",
+      "sha256": "ef7a1577710b5d5f1b01f4d000284726814a033968c754997710600079b4fcf7"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/service_connections.rs",
+      "sha256": "395ec2490562815e7ef687a7127204a407edc172e15caf15f1915b1565818dd8"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
+      "sha256": "ed367a5125c9ab39ff26a25898e691c5b2d5635792fc5e4fde69a092390a351c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
+      "sha256": "8916b7af0ae58c2ff290404624a0c9eb3ae92d9757d89548deadeb00244a9b8e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
+      "sha256": "df72c11b46eef65fbd5ed6b6b67c9d8d22d5e896fd2e0d733761ed24b14b4520"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team.rs",
@@ -2764,8 +2846,16 @@
       "sha256": "32aee62da615a4440bddb75004174b4ffc9e1c3888a99c1bc982e0cbc9aa860f"
     },
     {
+      "path": "crates/scm-sdk/src/prisma_access/deployment.rs",
+      "sha256": "cb839d094fc4f4d0a763678b19f461e2718aae56749a6ee7fc2504a076a665e5"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_access/insights.rs",
+      "sha256": "b10b9147163557e5702756778d14acf5acd85892a617db07bb473ea002b1b8ce"
+    },
+    {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "56becbe2d051c5f58f4456243fcebaa94b7b844ddc9830a2d0e353fa616ab701"
+      "sha256": "16fe09de69a3d47d097b4b673d9058eaf68bc0eaedf9b4be00ae5973e6d924a0"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -2785,7 +2875,7 @@
     },
     {
       "path": "crates/scm-sdk/src/scm_config.rs",
-      "sha256": "b6cd8a0ad95f661c77d65af1c62f924cb2ee0144828d503c105ea01b8f7837a0"
+      "sha256": "354c90ab224dd5c3348b4005d8fee9e7cc979a2c5a2ead3db7c941698bb884ca"
     },
     {
       "path": "crates/scm-sdk/src/secret.rs",
@@ -2970,6 +3060,14 @@
     {
       "path": "crates/scm-sdk/tests/portkey_mcp_tags_models.rs",
       "sha256": "74ae131f3b5c252b58928dbce667d75b92c446a82e774bbc4885622b1cf1c005"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
+      "sha256": "3e66aabcdd209a2254ca0d55fb23fc11d648e5f7625bc311aed371c48b21a6f3"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
+      "sha256": "de08e6579876a5a8b18d9571ee55fe20c3f25a969aa5f0d9eee7f167849e74c1"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
@@ -3521,7 +3619,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 73,
+    "added_rust_inputs": 87,
     "changed_rust_inputs": 70,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -4179,7 +4277,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "f7a2132f3313a8b0ef485a00f6294f512f2c40465a4b29fdf6a419305fea31bb"
+      "sha256": "7ff2709c67c0c2f7afd630b0f21c2445df34ca869d25034c6be7afa236ca82b7"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -4192,6 +4290,46 @@
     {
       "path": "crates/scm-sdk/src/models/model_security_management.rs",
       "sha256": "f2210be293f34829570059c1d4af0c4a705ffe8cbd59ff5acf85afb3d4c34ea8"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/bandwidth_allocations.rs",
+      "sha256": "dda8b9822b7974a5ddc291e1bdba8f5430164a57ce0295af5c173f682ad2cc0e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/bgp_routing.rs",
+      "sha256": "ce8786cd5de2b383a799309cb7ba1af109c7c8328e337fbe8461318ed4a35644"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/internal_dns_servers.rs",
+      "sha256": "8cccebd65f77cddef2eb6aaaadbbaadd2703217401c2804f058fb4decaf9e38c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/mod.rs",
+      "sha256": "0bfdc8b30c03890cc37ab797a6f519686c41bd129c889f9f7370e9139d9a2bed"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/network_locations.rs",
+      "sha256": "cfe77efd6244a22341a2aaf5abdcd5e3eb1d733037d4f97be0a68e7623a2ec31"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/remote_networks.rs",
+      "sha256": "ef7a1577710b5d5f1b01f4d000284726814a033968c754997710600079b4fcf7"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_deployment/service_connections.rs",
+      "sha256": "395ec2490562815e7ef687a7127204a407edc172e15caf15f1915b1565818dd8"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
+      "sha256": "ed367a5125c9ab39ff26a25898e691c5b2d5635792fc5e4fde69a092390a351c"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
+      "sha256": "8916b7af0ae58c2ff290404624a0c9eb3ae92d9757d89548deadeb00244a9b8e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
+      "sha256": "df72c11b46eef65fbd5ed6b6b67c9d8d22d5e896fd2e0d733761ed24b14b4520"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team.rs",
@@ -4262,8 +4400,16 @@
       "sha256": "32aee62da615a4440bddb75004174b4ffc9e1c3888a99c1bc982e0cbc9aa860f"
     },
     {
+      "path": "crates/scm-sdk/src/prisma_access/deployment.rs",
+      "sha256": "cb839d094fc4f4d0a763678b19f461e2718aae56749a6ee7fc2504a076a665e5"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_access/insights.rs",
+      "sha256": "b10b9147163557e5702756778d14acf5acd85892a617db07bb473ea002b1b8ce"
+    },
+    {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "56becbe2d051c5f58f4456243fcebaa94b7b844ddc9830a2d0e353fa616ab701"
+      "sha256": "16fe09de69a3d47d097b4b673d9058eaf68bc0eaedf9b4be00ae5973e6d924a0"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -4283,7 +4429,7 @@
     },
     {
       "path": "crates/scm-sdk/src/scm_config.rs",
-      "sha256": "b6cd8a0ad95f661c77d65af1c62f924cb2ee0144828d503c105ea01b8f7837a0"
+      "sha256": "354c90ab224dd5c3348b4005d8fee9e7cc979a2c5a2ead3db7c941698bb884ca"
     },
     {
       "path": "crates/scm-sdk/src/secret.rs",
@@ -4468,6 +4614,14 @@
     {
       "path": "crates/scm-sdk/tests/portkey_mcp_tags_models.rs",
       "sha256": "74ae131f3b5c252b58928dbce667d75b92c446a82e774bbc4885622b1cf1c005"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
+      "sha256": "3e66aabcdd209a2254ca0d55fb23fc11d648e5f7625bc311aed371c48b21a6f3"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
+      "sha256": "de08e6579876a5a8b18d9571ee55fe20c3f25a969aa5f0d9eee7f167849e74c1"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
