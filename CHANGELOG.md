@@ -7,9 +7,11 @@ Subscription/Licensing clients, extends `scm_sdk::prisma_access` with ZTNA
 Connector v2.0 and ADEM Telemetry v2, and adds top-level
 `scm_sdk::prisma_browser` covering 100% (79 paths / 126 operations) of Palo
 Alto Networks' pinned `pan.dev` (`fdd6556`)
-`PrismaAccess-Browser-Management-latest.yaml` specification. Candidate
-qualification is recorded in
-[docs/releases/0.9.0/README.md](docs/releases/0.9.0/README.md).
+`PrismaAccess-Browser-Management-latest.yaml` specification. Published on
+2026-12-19. The [registry verification](docs/releases/0.9.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.9.0`. [Release qualification](docs/releases/0.9.0/README.md) records the
+candidate and publication checks.
 
 ### Added
 
