@@ -3704,7 +3704,7 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_browser/models_impl.rs",
-      "sha256": "915fbb25257e9342068ca5077667fdfc040f648f5546521a36fe835d9db91ff8"
+      "sha256": "1fa0b689e643faa5c6f44f4b411efb018342110a0cb605245025ec9b27fa7817"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -3972,7 +3972,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_browser_contracts.rs",
-      "sha256": "1bb4a5eb57ea07e8f72213f2165d148f36ec9bfc7f7f1e061d21b96e1e8ca032"
+      "sha256": "826340ae6b84469d1ffc5f86e8988cde4c2d0480272824ef99b2389a0bd34bd2"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
@@ -5738,7 +5738,7 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_browser/models_impl.rs",
-      "sha256": "915fbb25257e9342068ca5077667fdfc040f648f5546521a36fe835d9db91ff8"
+      "sha256": "1fa0b689e643faa5c6f44f4b411efb018342110a0cb605245025ec9b27fa7817"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -6006,7 +6006,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_browser_contracts.rs",
-      "sha256": "1bb4a5eb57ea07e8f72213f2165d148f36ec9bfc7f7f1e061d21b96e1e8ca032"
+      "sha256": "826340ae6b84469d1ffc5f86e8988cde4c2d0480272824ef99b2389a0bd34bd2"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",

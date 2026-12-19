@@ -452,7 +452,7 @@ async fn applications_groups_tags_and_multipart_assets_33_ops() {
         .unwrap();
     tags.delete("tag-1", None).await.unwrap();
 
-    // Assets (6 multipart uploads)
+    // Assets (6 multipart uploads — verify endpoint-specific asset ID fields & asset_id())
     let file = BinaryFile::new(Bytes::from_static(b"PNGDATA"))
         .unwrap()
         .with_filename("logo.png")
@@ -465,8 +465,8 @@ async fn applications_groups_tags_and_multipart_assets_33_ops() {
             .upload_background_image(&file, None)
             .await
             .unwrap()
-            .id,
-        Optional::Value("asset-1".to_owned())
+            .asset_id(),
+        Some("asset-1")
     );
     let _ = assets.upload_browser_icon(&file, None).await.unwrap();
     let _ = assets.upload_company_logo(&file, None).await.unwrap();
@@ -476,6 +476,9 @@ async fn applications_groups_tags_and_multipart_assets_33_ops() {
 
     let reqs = wire.requests();
     assert_eq!(reqs.len(), 33);
+    // Bulk delete must serialize {"appIds": [...]} per live Prisma Browser contract.
+    let bulk_delete_json: Value = serde_json::from_slice(&reqs[9].body).unwrap();
+    assert_eq!(bulk_delete_json, json!({"appIds": ["0AP2"]}));
     // All 6 tag ops have preview header.
     for req in &reqs[21..27] {
         assert_eq!(
@@ -815,11 +818,42 @@ async fn validation_auth_and_non_replayable_writes_enforced() {
         ErrorKind::Configuration
     );
 
-    // Model-only exports compile cleanly.
+    // Model-only exports & live-verified wire shapes compile and serialize cleanly.
     let _: models::BrowserUser = Default::default();
     let _: models::BrowserDevice = Default::default();
     let _: models::BrowserApplication = Default::default();
     let _: models::BrowserPolicyItem = Default::default();
+
+    for (key, expected) in [
+        ("backgroundImageId", "bg-1"),
+        ("browserIconId", "bi-1"),
+        ("companyLogoId", "cl-1"),
+        ("eulaId", "eu-1"),
+        ("pacFileId", "pf-1"),
+        ("webAppIconId", "wa-1"),
+    ] {
+        let up: models::BrowserAssetUpload =
+            serde_json::from_value(json!({key: expected})).unwrap();
+        assert_eq!(up.asset_id(), Some(expected));
+    }
+    assert_eq!(
+        serde_json::to_value(
+            UserRequestActionRequest::new("approve")
+                .with_admin_comment("approved")
+                .with_admin_bypass_timeframe("24h")
+        )
+        .unwrap(),
+        json!({"action": "approve", "adminComment": "approved", "adminBypassTimeframe": "24h"})
+    );
+    assert_eq!(
+        serde_json::to_value(
+            PublishDraftRequest::new()
+                .with_description("deploy")
+                .with_draft_update_time("2026-12-19T21:00:00Z")
+        )
+        .unwrap(),
+        json!({"description": "deploy", "draftUpdateTime": "2026-12-19T21:00:00Z"})
+    );
 }
 
 #[cfg(feature = "prisma-access")]

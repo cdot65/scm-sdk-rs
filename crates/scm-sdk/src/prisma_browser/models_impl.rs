@@ -362,17 +362,72 @@ pub struct BrowserApplicationTag {
 crate::redaction::redacted_debug!(BrowserApplicationTag);
 
 /// Asset upload response returned by `POST /seb-api/v1/assets/*`.
+///
+/// Each asset endpoint returns an endpoint-specific ID key (`backgroundImageId`,
+/// `browserIconId`, `companyLogoId`, `eulaId`, `pacFileId`, or `webAppIconId`).
+/// Use [`Self::asset_id`] to read whichever ID field the server populated.
 #[derive(Clone, Default, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct BrowserAssetUpload {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub id: Optional<String>,
+    #[serde(
+        default,
+        rename = "backgroundImageId",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub background_image_id: Optional<String>,
+    #[serde(
+        default,
+        rename = "browserIconId",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub browser_icon_id: Optional<String>,
+    #[serde(
+        default,
+        rename = "companyLogoId",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub company_logo_id: Optional<String>,
+    #[serde(default, rename = "eulaId", skip_serializing_if = "Optional::is_unset")]
+    pub eula_id: Optional<String>,
+    #[serde(
+        default,
+        rename = "pacFileId",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub pac_file_id: Optional<String>,
+    #[serde(
+        default,
+        rename = "webAppIconId",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub web_app_icon_id: Optional<String>,
     #[serde(default, skip_serializing_if = "Patch::is_unset")]
     pub url: Patch<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
 crate::redaction::redacted_debug!(BrowserAssetUpload);
+
+impl BrowserAssetUpload {
+    /// Return the uploaded asset identifier regardless of which endpoint-specific
+    /// JSON key (`pacFileId`, `companyLogoId`, `backgroundImageId`, `browserIconId`,
+    /// `eulaId`, `webAppIconId`, or `id`) the server returned.
+    pub fn asset_id(&self) -> Option<&str> {
+        [
+            &self.id,
+            &self.background_image_id,
+            &self.browser_icon_id,
+            &self.company_logo_id,
+            &self.eula_id,
+            &self.pac_file_id,
+            &self.web_app_icon_id,
+        ]
+        .into_iter()
+        .find_map(|field| field.as_ref().into_option().map(String::as_str))
+    }
+}
 
 /// Policy overview item (section or rule) across all 4 Prisma Browser policy planes.
 #[derive(Clone, Default, PartialEq, Deserialize, Serialize)]
@@ -522,6 +577,7 @@ impl DeviceIdsRequest {
 #[derive(Clone, PartialEq, Deserialize, Serialize)]
 #[non_exhaustive]
 pub struct BulkDeleteApplicationsRequest {
+    #[serde(rename = "appIds", alias = "ids")]
     pub ids: Vec<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -553,6 +609,18 @@ impl BulkDeleteApplicationsRequest {
 #[non_exhaustive]
 pub struct UserRequestActionRequest {
     pub action: String,
+    #[serde(
+        default,
+        rename = "adminComment",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub admin_comment: Optional<String>,
+    #[serde(
+        default,
+        rename = "adminBypassTimeframe",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub admin_bypass_timeframe: Optional<String>,
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub reason: Optional<String>,
     #[serde(flatten)]
@@ -564,9 +632,21 @@ impl UserRequestActionRequest {
     pub fn new(action: impl Into<String>) -> Self {
         Self {
             action: action.into(),
+            admin_comment: Optional::Unset,
+            admin_bypass_timeframe: Optional::Unset,
             reason: Optional::Unset,
             extensions: Extensions::new(),
         }
+    }
+
+    pub fn with_admin_comment(mut self, comment: impl Into<String>) -> Self {
+        self.admin_comment = Optional::Value(comment.into());
+        self
+    }
+
+    pub fn with_admin_bypass_timeframe(mut self, timeframe: impl Into<String>) -> Self {
+        self.admin_bypass_timeframe = Optional::Value(timeframe.into());
+        self
     }
 
     pub fn with_reason(mut self, reason: impl Into<String>) -> Self {
@@ -586,6 +666,12 @@ impl UserRequestActionRequest {
 pub struct PublishDraftRequest {
     #[serde(default, skip_serializing_if = "Optional::is_unset")]
     pub description: Optional<String>,
+    #[serde(
+        default,
+        rename = "draftUpdateTime",
+        skip_serializing_if = "Optional::is_unset"
+    )]
+    pub draft_update_time: Optional<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -598,6 +684,11 @@ impl PublishDraftRequest {
 
     pub fn with_description(mut self, description: impl Into<String>) -> Self {
         self.description = Optional::Value(description.into());
+        self
+    }
+
+    pub fn with_draft_update_time(mut self, draft_update_time: impl Into<String>) -> Self {
+        self.draft_update_time = Optional::Value(draft_update_time.into());
         self
     }
 }

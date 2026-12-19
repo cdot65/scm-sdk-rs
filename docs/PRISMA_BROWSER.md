@@ -37,6 +37,12 @@ or a caller-managed bearer token (`ClientBuilder::bearer_token`).
 - Required `x-prisma-browser-preview` headers (`user-group-members`,
   `application-tags`, `eula-upload`, `evidences`, `partial-publish`,
   `discard-draft`) are injected automatically by the corresponding methods.
+- `AssetsClient` endpoints return endpoint-specific ID keys (`pacFileId`,
+  `companyLogoId`, `backgroundImageId`, `browserIconId`, `eulaId`,
+  `webAppIconId`); use `BrowserAssetUpload::asset_id()` (or the matching typed
+  field) to read the created asset ID.
+- `BulkDeleteApplicationsRequest` serializes `{"appIds": [...]}` per the live
+  `/seb-api/v1/applications/bulk-delete` contract.
 - All models, options, and payloads redact ordinary `Debug` output, preserve
   omission/null/unknown fields losslessly, validate path segments and required
   inputs locally before dispatch, and keep all mutating calls non-replayable

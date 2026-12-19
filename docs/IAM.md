@@ -166,10 +166,14 @@ client surface under `scm_sdk::shared::iam` (and `AIGatewayClient::iam()`):
    ~1.9 MiB, `GET /iam/v1/permission_sets` ~1.7 MiB) fit comfortably inside the
    SDK's 8 MiB default `Limits::max_response_bytes`.
 4. **`GET /iam/v1/sso_users`:** Live read-only checks on `api.sase` and `api.apps`
-   returned `404` for an unknown probe email; `IamUsersClient` implements the
-   documented `UserAccounts.yaml` contract while surfacing non-2xx statuses
-   explicitly.
-5. **Undocumented live IAM routes:** Querying `GET /iam/v1/permissions?service=iam`
+   returned `404 page not found` for an unknown probe email; `IamUsersClient`
+   implements the documented `UserAccounts.yaml` contract while surfacing
+   non-2xx statuses explicitly.
+5. **Custom roles (`IamCustomRolesClient`):** Live CRUD checks confirmed that
+   `GET`/`PUT`/`DELETE /iam/v1/custom_roles/{name}` take the custom role's
+   `name` (not display ID `name:tsg_id`), and live SCM enforces a 20-character
+   maximum on `name` during `POST /iam/v1/custom_roles`.
+6. **Undocumented live IAM routes:** Querying `GET /iam/v1/permissions?service=iam`
    reveals additional tenant-level routes not yet published in `pan.dev` OpenAPI
    specs (`federation_access_mappings`, `federation_mappings`,
    `ip_restriction_policy`, `scim/**`, and `access_policies:request`/`:approve`).
