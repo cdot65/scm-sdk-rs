@@ -234,7 +234,7 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
     let auth = pa.auth_settings();
     let bad_move = AuthSettingsMoveModel::builder()
         .name("../escape".into())
-        .where_(MovePosition::Top)
+        .r#where(MovePosition::Top)
         .build()
         .unwrap();
     let bad_move_err = auth.move_rule(&bad_move, None).await.unwrap_err();
@@ -243,11 +243,14 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
 
     let missing_dest = AuthSettingsMoveModel::builder()
         .name("corp-auth".into())
-        .where_(MovePosition::Before)
+        .r#where(MovePosition::Before)
         .build()
         .unwrap();
     assert_eq!(
-        auth.move_rule(&missing_dest, None).await.unwrap_err().kind(),
+        auth.move_rule(&missing_dest, None)
+            .await
+            .unwrap_err()
+            .kind(),
         ErrorKind::Validation
     );
 
@@ -267,7 +270,7 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
     let _ = auth.update("auth-1", &auth_upd, None).await.unwrap();
     let move_req = AuthSettingsMoveModel::builder()
         .name("corp auth".into())
-        .where_(MovePosition::Top)
+        .r#where(MovePosition::Top)
         .build()
         .unwrap();
     auth.move_rule(&move_req, None).await.unwrap();
@@ -342,13 +345,28 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
     let reqs = transport.requests.lock().unwrap();
     // AgentProfiles delete uses ?name=&folder=Mobile+Users
     assert_eq!(reqs[4].method(), &Method::DELETE);
-    assert_eq!(reqs[4].url().path(), "/config/mobile-agent/v1/agent-profiles");
+    assert_eq!(
+        reqs[4].url().path(),
+        "/config/mobile-agent/v1/agent-profiles"
+    );
     assert!(reqs[4].url().query().unwrap().contains("name=default-app"));
-    assert!(reqs[4].url().query().unwrap().contains("folder=Mobile+Users"));
+    assert!(
+        reqs[4]
+            .url()
+            .query()
+            .unwrap()
+            .contains("folder=Mobile+Users")
+    );
 
     // AuthSettings create pops folder from JSON body and sends folder in query
     assert_eq!(reqs[7].method(), &Method::POST);
-    assert!(reqs[7].url().query().unwrap().contains("folder=Mobile+Users"));
+    assert!(
+        reqs[7]
+            .url()
+            .query()
+            .unwrap()
+            .contains("folder=Mobile+Users")
+    );
     let auth_create_body: serde_json::Value = serde_json::from_slice(reqs[7].body()).unwrap();
     assert!(auth_create_body.get("folder").is_none());
 
@@ -358,13 +376,25 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
         reqs[10].url().path(),
         "/config/mobile-agent/v1/authentication-settings/corp%20auth:move"
     );
-    assert!(reqs[10].url().query().unwrap().contains("folder=Mobile+Users"));
+    assert!(
+        reqs[10]
+            .url()
+            .query()
+            .unwrap()
+            .contains("folder=Mobile+Users")
+    );
 
     // GlobalSettings GET/PUT path
     assert_eq!(reqs[13].method(), &Method::GET);
-    assert_eq!(reqs[13].url().path(), "/config/mobile-agent/v1/global-settings");
+    assert_eq!(
+        reqs[13].url().path(),
+        "/config/mobile-agent/v1/global-settings"
+    );
     assert_eq!(reqs[14].method(), &Method::PUT);
-    assert_eq!(reqs[14].url().path(), "/config/mobile-agent/v1/global-settings");
+    assert_eq!(
+        reqs[14].url().path(),
+        "/config/mobile-agent/v1/global-settings"
+    );
 
     // InfrastructureSettings list requires name & folder
     assert_eq!(
@@ -372,7 +402,13 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
         "/config/mobile-agent/v1/infrastructure-settings"
     );
     assert!(reqs[17].url().query().unwrap().contains("name=corp-infra"));
-    assert!(reqs[17].url().query().unwrap().contains("folder=Mobile+Users"));
+    assert!(
+        reqs[17]
+            .url()
+            .query()
+            .unwrap()
+            .contains("folder=Mobile+Users")
+    );
 }
 
 #[tokio::test]
@@ -456,7 +492,10 @@ async fn all_five_forwarding_profile_clients_support_crud_list_and_fetch() {
         .build()
         .unwrap();
     let _ = fp.update("fp-1", &fp_u, None).await.unwrap();
-    assert_eq!(fp.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        fp.list(&ListOptions::new(), None).await.unwrap().data.len(),
+        1
+    );
     fp.delete("fp-1", None).await.unwrap();
 
     // 2. ForwardingProfileDestinations
@@ -473,7 +512,10 @@ async fn all_five_forwarding_profile_clients_support_crud_list_and_fetch() {
         .build()
         .unwrap();
     let _ = fpd.update("fpd-1", &fpd_u, None).await.unwrap();
-    assert_eq!(fpd.fetch("dest-1", None).await.unwrap().unwrap().name, "dest-1");
+    assert_eq!(
+        fpd.fetch("dest-1", None).await.unwrap().unwrap().name,
+        "dest-1"
+    );
     fpd.delete("fpd-1", None).await.unwrap();
 
     // 3. ForwardingProfileRegionalAndCustomProxies
@@ -490,7 +532,14 @@ async fn all_five_forwarding_profile_clients_support_crud_list_and_fetch() {
         .build()
         .unwrap();
     let _ = fpr.update("fpr-1", &fpr_u, None).await.unwrap();
-    assert_eq!(fpr.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        fpr.list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
     fpr.delete("fpr-1", None).await.unwrap();
 
     // 4. ForwardingProfileSourceApplications
@@ -509,7 +558,14 @@ async fn all_five_forwarding_profile_clients_support_crud_list_and_fetch() {
         .build()
         .unwrap();
     let _ = fps.update("fps-1", &fps_u, None).await.unwrap();
-    assert_eq!(fps.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        fps.list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
     fps.delete("fps-1", None).await.unwrap();
 
     // 5. ForwardingProfileUserLocations
@@ -528,7 +584,14 @@ async fn all_five_forwarding_profile_clients_support_crud_list_and_fetch() {
         .build()
         .unwrap();
     let _ = fpu.update("fpu-1", &fpu_u, None).await.unwrap();
-    assert_eq!(fpu.list(&ListOptions::new(), None).await.unwrap().data.len(), 1);
+    assert_eq!(
+        fpu.list(&ListOptions::new(), None)
+            .await
+            .unwrap()
+            .data
+            .len(),
+        1
+    );
     fpu.delete("fpu-1", None).await.unwrap();
 
     // Confirm all 5 endpoints & ?folder=Mobile+Users on create + stripped id on PUT
@@ -538,7 +601,13 @@ async fn all_five_forwarding_profile_clients_support_crud_list_and_fetch() {
         reqs[0].url().path(),
         "/config/mobile-agent/v1/forwarding-profiles"
     );
-    assert!(reqs[0].url().query().unwrap().contains("folder=Mobile+Users"));
+    assert!(
+        reqs[0]
+            .url()
+            .query()
+            .unwrap()
+            .contains("folder=Mobile+Users")
+    );
     assert_eq!(
         reqs[5].url().path(),
         "/config/mobile-agent/v1/forwarding-profile-destinations"

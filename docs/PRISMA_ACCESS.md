@@ -11,7 +11,7 @@ Enable the umbrella `prisma-access` feature or granular service-plane features:
 | `prisma-access` | `deployment`, `mobile_agent`, `insights` | All Prisma Access model crates |
 | `prisma-access-deployment` | `scm_sdk::prisma_access::deployment` (6 services) | `models-prisma-access-deployment` |
 | `prisma-access-insights` | `scm_sdk::prisma_access::insights` (`AlertsClient`) | `models-prisma-access-insights` |
-| `prisma-access-mobile-agent` | `scm_sdk::prisma_access::mobile_agent` (11 services; Issue #29) | `models-prisma-access-mobile-agent` |
+| `prisma-access-mobile-agent` | `scm_sdk::prisma_access::mobile_agent` (11 services) | `models-prisma-access-mobile-agent` |
 
 ## Client Construction & Authentication
 
@@ -71,9 +71,27 @@ Calling `pa.remote_networks()` without explicit `with_sase_endpoint(...)` or `wi
 - `alerts.query(&InsightsQueryRequest, options)` — typed raw query against the alerts resource returning `InsightsResponse`.
 - `alerts.query_resource(resource_path, &InsightsQueryRequest, options)` — generic `POST /insights/v3.0/resource/query/{resource_path}` query supporting all Prisma Access Insights v3.0 resources while validating every `/`-separated segment against path traversal locally before dispatch.
 
+## Mobile Agent Plane (`prisma_access::mobile_agent`)
+
+All folder-scoped Mobile Agent configuration APIs operate within `MOBILE_USERS_FOLDER` (`"Mobile Users"`). Requests omit any conflicting container locally with `ErrorKind::Validation` (`RemoteOutcome::NotSent`) and support both paginated `{"data": [...]}` envelopes and direct JSON array responses.
+
+| Client | Accessor on `PrismaAccessClient` | Route | Contract Notes |
+| --- | --- | --- | --- |
+| `AgentProfilesClient` | `pa.agent_profiles()` | `/config/mobile-agent/v1/agent-profiles` | Name-addressed (no `/{id}`): `create`/`update` (`?folder=Mobile Users`; `update` accepts empty `200 OK`), `list`/`list_all`/`fetch`, `delete(name)` (`?name=&folder=`). |
+| `AgentVersionsClient` | `pa.agent_versions()` | `/config/mobile-agent/v1/agent-versions` | Read-only: `get` (`AgentVersionsModel`), `list` (`Vec<String>`), `fetch(version)` (case-insensitive exact match). |
+| `AuthSettingsClient` | `pa.auth_settings()` | `/config/mobile-agent/v1/authentication-settings` | Full CRUD (`create` pops `folder` from body into `?folder=`), `list`/`list_all`/`fetch`, and `move_rule` (`POST /{encoded_name}:move?folder=Mobile Users` with local traversal & position validation). |
+| `ForwardingProfilesClient` | `pa.forwarding_profiles()` | `/config/mobile-agent/v1/forwarding-profiles` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
+| `ForwardingProfileDestinationsClient` | `pa.forwarding_profile_destinations()` | `/config/mobile-agent/v1/forwarding-profile-destinations` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
+| `ForwardingProfileRegionalAndCustomProxiesClient` | `pa.forwarding_profile_regional_and_custom_proxies()` | `/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
+| `ForwardingProfileSourceApplicationsClient` | `pa.forwarding_profile_source_applications()` | `/config/mobile-agent/v1/forwarding-profile-source-applications` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
+| `ForwardingProfileUserLocationsClient` | `pa.forwarding_profile_user_locations()` | `/config/mobile-agent/v1/forwarding-profile-user-locations` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
+| `GlobalSettingsClient` | `pa.global_settings()` | `/config/mobile-agent/v1/global-settings` | Singleton: `get` (`GET`) and `update` (`PUT`, rejecting empty payloads locally and accepting empty `200 OK`). |
+| `InfrastructureSettingsClient` | `pa.infrastructure_settings()` | `/config/mobile-agent/v1/infrastructure-settings` | Name-addressed (no `/{id}`): `create`/`update` (empty `201`/`200` supported), `list(name)` (requires `name` + `folder`, flattens nested arrays), `fetch(name)`, `delete(name)`. |
+| `TunnelProfilesClient` | `pa.tunnel_profiles()` | `/config/mobile-agent/v1/tunnel-profiles` | Name-addressed (no `/{id}`): `create`/`update` (`?folder=Mobile Users`), `list`/`list_all`/`fetch`, `delete(name)`. |
+
 ## Safety & Verification Status
 
 - All generated models and option builders enforce redacted `Debug` formatting, unknown-field preservation (`Extensions<JsonValue>`), and explicit presence (`Optional<T>` / `Patch<T>`).
 - Mutations (`POST`, `PUT`, `DELETE`) are never replayed automatically on ambiguous failures (`RemoteOutcome::Unknown`).
 - Validation errors fail locally before authentication or transport dispatch (`ErrorKind::Validation`, `RemoteOutcome::NotSent`).
-- **Evidence note:** Verified with offline synthetic HTTP contract tests (`crates/scm-sdk/tests/prisma_access_deployment_contracts.rs`, `crates/scm-sdk/tests/prisma_access_insights_contracts.rs`) against pinned `pan-scm-sdk 0.15.1` and `pan.dev` specs. Live tenant verification has not been executed for Prisma Access deployment/insights endpoints.
+- **Evidence note:** Verified with offline synthetic HTTP contract tests (`crates/scm-sdk/tests/prisma_access_deployment_contracts.rs`, `crates/scm-sdk/tests/prisma_access_insights_contracts.rs`, `crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs`) against pinned `pan-scm-sdk 0.15.1` and `pan.dev` specs. Live tenant verification has not been executed for Prisma Access endpoints.

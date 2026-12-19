@@ -116,6 +116,18 @@
         "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
         "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
         "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_profiles.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_versions.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/auth_settings.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_destinations.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_regional_and_custom_proxies.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_source_applications.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_user_locations.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profiles.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/global_settings.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
         "crates/scm-sdk/src/models/strata_operations/candidate_push.rs",
         "crates/scm-sdk/src/models/strata_operations/device_operations.rs",
         "crates/scm-sdk/src/models/strata_operations/jobs.rs",
@@ -123,6 +135,7 @@
         "crates/scm-sdk/src/models/strata_operations/mod.rs",
         "crates/scm-sdk/src/prisma_access/deployment.rs",
         "crates/scm-sdk/src/prisma_access/insights.rs",
+        "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
@@ -141,6 +154,7 @@
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "tools/extract_pan_scm_sdk.py",
@@ -308,6 +322,18 @@
         "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
         "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
         "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_profiles.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_versions.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/auth_settings.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_destinations.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_regional_and_custom_proxies.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_source_applications.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_user_locations.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profiles.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/global_settings.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
         "crates/scm-sdk/src/models/strata_operations/candidate_push.rs",
         "crates/scm-sdk/src/models/strata_operations/device_operations.rs",
         "crates/scm-sdk/src/models/strata_operations/jobs.rs",
@@ -315,6 +341,7 @@
         "crates/scm-sdk/src/models/strata_operations/mod.rs",
         "crates/scm-sdk/src/prisma_access/deployment.rs",
         "crates/scm-sdk/src/prisma_access/insights.rs",
+        "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
@@ -333,6 +360,7 @@
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs"
       ],
@@ -868,6 +896,18 @@
       "crates/scm-sdk/src/models/prisma_access_insights/alerts.rs",
       "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
       "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_profiles.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_versions.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/auth_settings.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_destinations.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_regional_and_custom_proxies.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_source_applications.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_user_locations.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profiles.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/global_settings.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
       "crates/scm-sdk/src/models/red_team.rs",
       "crates/scm-sdk/src/models/red_team_data_plane.rs",
       "crates/scm-sdk/src/models/red_team_management.rs",
@@ -887,6 +927,7 @@
       "crates/scm-sdk/src/pagination.rs",
       "crates/scm-sdk/src/prisma_access/deployment.rs",
       "crates/scm-sdk/src/prisma_access/insights.rs",
+      "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
       "crates/scm-sdk/src/prisma_access/mod.rs",
       "crates/scm-sdk/src/realtime/mod.rs",
       "crates/scm-sdk/src/realtime/native.rs",
@@ -941,6 +982,7 @@
       "crates/scm-sdk/tests/portkey_mcp_tags_models.rs",
       "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
       "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
+      "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
       "crates/scm-sdk/tests/realtime_contracts.rs",
       "crates/scm-sdk/tests/red_team_contracts.rs",
       "crates/scm-sdk/tests/red_team_management_contracts.rs",
@@ -2723,7 +2765,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "7ff2709c67c0c2f7afd630b0f21c2445df34ca869d25034c6be7afa236ca82b7"
+      "sha256": "d3252473ff9487e6a2f15bf3971348feeb65cf1f97f30fa733a6589276768593"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -2776,6 +2818,54 @@
     {
       "path": "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
       "sha256": "df72c11b46eef65fbd5ed6b6b67c9d8d22d5e896fd2e0d733761ed24b14b4520"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_profiles.rs",
+      "sha256": "b83cdc4140672b155fdf25ed23dc6c61fb6f522721fb62f5ad8f70f0e50dc3f3"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_versions.rs",
+      "sha256": "97f0e4b978eb138967342f637ad93f0fa3d876cc35d94f99369f537f929e2be9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/auth_settings.rs",
+      "sha256": "087157f39937be7fc8ea637709e79f279bc710fe39a8139204bf4bc19f435145"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_destinations.rs",
+      "sha256": "5fda7162e4edcbedc1a4addf39316c31b78c4c97abb0fac4d36f36c7646caa80"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_regional_and_custom_proxies.rs",
+      "sha256": "012d286bab0407120d22e460176fbbb020f158bba619dc643e2925523b8f033b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_source_applications.rs",
+      "sha256": "afc67899f84999c3ed2dc9e7ccad1b55843637d78e468696830b1de577facaa6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_user_locations.rs",
+      "sha256": "7db7dd52c99372577d43e1edbab866d31889f4adee50b56f695ae27644e149b0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profiles.rs",
+      "sha256": "c6dd55f6d386f75dc7be697bf828db4b6709357a5a010a08c08d67ac360cbcc5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/global_settings.rs",
+      "sha256": "bf30949c0ad25e65c1a3196c2cba3746168e3829d07587db9e5662c25af175e0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
+      "sha256": "c800af37c94f1e47cea09ef10e569ef0cb86d4f6dfbf5418dfbf79373285154f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
+      "sha256": "3c299f20b697acd6704e1abbe1e73db94de2f9574b7bea25abe0f8b03f251cc5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
+      "sha256": "b760de70822a2e50019f8381036d7535f680700d2e15e44fd8d6849bf3981b8e"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team.rs",
@@ -2854,8 +2944,12 @@
       "sha256": "b10b9147163557e5702756778d14acf5acd85892a617db07bb473ea002b1b8ce"
     },
     {
+      "path": "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
+      "sha256": "3337ee0169aaa6363302b1c88a0674bf5854873a5f224027fe9ad78017b1f257"
+    },
+    {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "16fe09de69a3d47d097b4b673d9058eaf68bc0eaedf9b4be00ae5973e6d924a0"
+      "sha256": "de23d64c282ca1788e3a697e26eddd09a90f36f6734cf0cfe53f69dfbaba49e3"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -2875,7 +2969,7 @@
     },
     {
       "path": "crates/scm-sdk/src/scm_config.rs",
-      "sha256": "354c90ab224dd5c3348b4005d8fee9e7cc979a2c5a2ead3db7c941698bb884ca"
+      "sha256": "df0a4a9dae2e033fd413bd3055de7a6863a8b73328a757e936c938d35f998fad"
     },
     {
       "path": "crates/scm-sdk/src/secret.rs",
@@ -3068,6 +3162,10 @@
     {
       "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
       "sha256": "de08e6579876a5a8b18d9571ee55fe20c3f25a969aa5f0d9eee7f167849e74c1"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
+      "sha256": "5ab6ab74f0676ac69ccc153a069126922120efeca0c7cb53c2e42e7bc505a91a"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
@@ -3619,7 +3717,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 87,
+    "added_rust_inputs": 101,
     "changed_rust_inputs": 70,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -4277,7 +4375,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "7ff2709c67c0c2f7afd630b0f21c2445df34ca869d25034c6be7afa236ca82b7"
+      "sha256": "d3252473ff9487e6a2f15bf3971348feeb65cf1f97f30fa733a6589276768593"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -4330,6 +4428,54 @@
     {
       "path": "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
       "sha256": "df72c11b46eef65fbd5ed6b6b67c9d8d22d5e896fd2e0d733761ed24b14b4520"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_profiles.rs",
+      "sha256": "b83cdc4140672b155fdf25ed23dc6c61fb6f522721fb62f5ad8f70f0e50dc3f3"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/agent_versions.rs",
+      "sha256": "97f0e4b978eb138967342f637ad93f0fa3d876cc35d94f99369f537f929e2be9"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/auth_settings.rs",
+      "sha256": "087157f39937be7fc8ea637709e79f279bc710fe39a8139204bf4bc19f435145"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_destinations.rs",
+      "sha256": "5fda7162e4edcbedc1a4addf39316c31b78c4c97abb0fac4d36f36c7646caa80"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_regional_and_custom_proxies.rs",
+      "sha256": "012d286bab0407120d22e460176fbbb020f158bba619dc643e2925523b8f033b"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_source_applications.rs",
+      "sha256": "afc67899f84999c3ed2dc9e7ccad1b55843637d78e468696830b1de577facaa6"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profile_user_locations.rs",
+      "sha256": "7db7dd52c99372577d43e1edbab866d31889f4adee50b56f695ae27644e149b0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/forwarding_profiles.rs",
+      "sha256": "c6dd55f6d386f75dc7be697bf828db4b6709357a5a010a08c08d67ac360cbcc5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/global_settings.rs",
+      "sha256": "bf30949c0ad25e65c1a3196c2cba3746168e3829d07587db9e5662c25af175e0"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
+      "sha256": "c800af37c94f1e47cea09ef10e569ef0cb86d4f6dfbf5418dfbf79373285154f"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
+      "sha256": "3c299f20b697acd6704e1abbe1e73db94de2f9574b7bea25abe0f8b03f251cc5"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
+      "sha256": "b760de70822a2e50019f8381036d7535f680700d2e15e44fd8d6849bf3981b8e"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team.rs",
@@ -4408,8 +4554,12 @@
       "sha256": "b10b9147163557e5702756778d14acf5acd85892a617db07bb473ea002b1b8ce"
     },
     {
+      "path": "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
+      "sha256": "3337ee0169aaa6363302b1c88a0674bf5854873a5f224027fe9ad78017b1f257"
+    },
+    {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "16fe09de69a3d47d097b4b673d9058eaf68bc0eaedf9b4be00ae5973e6d924a0"
+      "sha256": "de23d64c282ca1788e3a697e26eddd09a90f36f6734cf0cfe53f69dfbaba49e3"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -4429,7 +4579,7 @@
     },
     {
       "path": "crates/scm-sdk/src/scm_config.rs",
-      "sha256": "354c90ab224dd5c3348b4005d8fee9e7cc979a2c5a2ead3db7c941698bb884ca"
+      "sha256": "df0a4a9dae2e033fd413bd3055de7a6863a8b73328a757e936c938d35f998fad"
     },
     {
       "path": "crates/scm-sdk/src/secret.rs",
@@ -4622,6 +4772,10 @@
     {
       "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
       "sha256": "de08e6579876a5a8b18d9571ee55fe20c3f25a969aa5f0d9eee7f167849e74c1"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
+      "sha256": "5ab6ab74f0676ac69ccc153a069126922120efeca0c7cb53c2e42e7bc505a91a"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
