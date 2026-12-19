@@ -5,6 +5,11 @@
 //! guarantees with [`crate::strata`], [`crate::airs`], [`crate::dlp`], and
 //! [`crate::shared`].
 
+#[cfg(feature = "prisma-access-deployment")]
+pub mod deployment;
+#[cfg(feature = "prisma-access-insights")]
+pub mod insights;
+
 #[cfg(any(
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
@@ -132,5 +137,70 @@ impl PrismaAccessClient {
     /// Active numeric TSG ID used for `prisma-tenant` headers, if known.
     pub fn tenant_id(&self) -> Option<&str> {
         self.tenant_id.as_deref()
+    }
+
+    /// Access Prisma Access Remote Networks (`/sse/config/v1/remote-networks`).
+    ///
+    /// Requires explicit SASE endpoint opt-in via [`Self::with_sase_endpoint`] or
+    /// [`Self::with_sase_client`]; otherwise returns [`crate::ErrorKind::Configuration`].
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn remote_networks(&self) -> Result<deployment::RemoteNetworksClient> {
+        let sase = self
+            .sase_client
+            .as_ref()
+            .ok_or_else(|| crate::Error::new(crate::ErrorKind::Configuration))?;
+        Ok(deployment::RemoteNetworksClient::from_validated(
+            sase.clone(),
+        ))
+    }
+
+    /// Access Prisma Access Remote Networks using an explicit caller-admitted SASE endpoint.
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn remote_networks_at(
+        &self,
+        endpoint: Endpoint,
+    ) -> Result<deployment::RemoteNetworksClient> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        Ok(deployment::RemoteNetworksClient::from_validated(scoped))
+    }
+
+    /// Access Prisma Access Service Connections (`/config/deployment/v1/service-connections`).
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn service_connections(&self) -> deployment::ServiceConnectionsClient {
+        deployment::ServiceConnectionsClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access Bandwidth Allocations (`/config/deployment/v1/bandwidth-allocations`).
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn bandwidth_allocations(&self) -> deployment::BandwidthAllocationsClient {
+        deployment::BandwidthAllocationsClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access singleton BGP Routing settings (`/config/deployment/v1/bgp-routing`).
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn bgp_routing(&self) -> deployment::BgpRoutingClient {
+        deployment::BgpRoutingClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access Internal DNS Servers (`/config/deployment/v1/internal-dns-servers`).
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn internal_dns_servers(&self) -> deployment::InternalDnsServersClient {
+        deployment::InternalDnsServersClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access Network Locations (`/config/deployment/v1/locations`, read-only).
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn network_locations(&self) -> deployment::NetworkLocationsClient {
+        deployment::NetworkLocationsClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access Insights Alerts and generic Insights v3.0 query client.
+    #[cfg(feature = "prisma-access-insights")]
+    pub fn alerts(&self) -> insights::AlertsClient {
+        insights::AlertsClient::from_validated(
+            self.client.clone(),
+            self.region.clone(),
+            self.tenant_id.clone(),
+        )
     }
 }
