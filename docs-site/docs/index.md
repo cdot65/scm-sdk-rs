@@ -7,8 +7,14 @@ slug: /overview
 
 `scm-sdk` is a community-maintained, native async Rust SDK for Strata Cloud Manager covering **Prisma AIRS**, **Prisma Access (SASE, ZTNA, ADEM)**, **Prisma Access Browser**, **Strata Cloud Manager configuration & operations (NGFW + SASE)**, and shared **IAM**, **Tenancy**, **Subscription**, and **DLP** services.
 
-The current published release is **0.9.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
+The current published release is **0.9.1**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
 
+**0.9.1** aligns [`scm_sdk::prisma_browser`](/products/browser)
+`BulkDeleteApplicationsRequest` (`appIds`), `BrowserAssetUpload` typed
+endpoint-specific IDs + `asset_id()`, `UserRequestActionRequest`
+(`adminComment`/`adminBypassTimeframe`), and `PublishDraftRequest`
+(`draftUpdateTime`) with live-verified wire contracts (58/58 live disposable
+CRUD probes passing with verified cleanup).
 **0.9.0** completes full shared SCM [`shared::iam`](/shared/iam) (`IamClient`,
 service accounts with `Secret` rotation, users, roles, custom roles,
 permissions, permission sets, and OAuth `userinfo`), adds
@@ -64,7 +70,7 @@ See the [release notes](/about/release-notes) for every change.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.0" }
+scm = { package = "scm-sdk", version = "=0.9.1" }
 ```
 
 Start with [installation](/getting-started/installation) and the [quick start](/getting-started/quick-start). Select optional product features as needed. Use the [API reference](/reference/api/) for client families and Rust API documentation.

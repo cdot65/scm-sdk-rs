@@ -4,7 +4,7 @@ title: Strata Config & NGFW
 
 # Strata Cloud Manager (`scm_sdk::strata`)
 
-**Available since `scm-sdk` 0.8.0 (current: 0.9.0)** — native async Rust clients for shared Strata
+**Available since `scm-sdk` 0.8.0 (current: 0.9.1)** — native async Rust clients for shared Strata
 Cloud Manager configuration, operations, and incidents APIs used across both
 NGFW and Prisma Access deployments, achieving 100% 1:1 parity (all 75 services +
 Commit/Jobs) with pinned PyPI `pan-scm-sdk 0.15.1` (Apache-2.0) and
@@ -14,7 +14,7 @@ cross-checked against pinned `PaloAltoNetworks/pan.dev` OpenAPI contracts.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.0", default-features = false, features = ["reqwest-transport", "strata"] }
+scm = { package = "scm-sdk", version = "=0.9.1", default-features = false, features = ["reqwest-transport", "strata"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
@@ -105,6 +105,6 @@ strata
 
 ## Examples & qualification
 
-- Offline runnable example: [examples/strata_config.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.9.0/crates/scm-sdk/examples/strata_config.rs)
+- Offline runnable example: [examples/strata_config.rs](https://github.com/cdot65/scm-sdk-rs/blob/v0.9.1/crates/scm-sdk/examples/strata_config.rs)
 - See [Prisma Access (SASE)](/products/sase) for the sibling 18-service Prisma Access namespace and [API Reference](/reference/api/strata) for module details.
 - Verified with offline synthetic HTTP contract suites and ad-hoc developer live smoke probes (read-only domain sweep + disposable no-commit CRUD lifecycles for `Tag`, `Address`, `IkeCryptoProfile`, `SecurityRule` with `:move`, and `NatRule`); formal multi-tenant live acceptance remains separate (see [Live Qualification](/developer/live-qualification)).

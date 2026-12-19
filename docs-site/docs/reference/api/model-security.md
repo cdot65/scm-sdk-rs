@@ -34,8 +34,8 @@ all service collections have the same cursor or total-count behavior.
 
 ## Models and signatures
 
-See the [Model Security module](https://docs.rs/scm-sdk/0.9.0/scm_sdk/airs/model_security/index.html).
-Hosted 0.9.0 rustdoc uses default features, so optional client signatures and
+See the [Model Security module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/airs/model_security/index.html).
+Hosted 0.9.1 rustdoc uses default features, so optional client signatures and
 `airs::model_security::models` require local rustdoc with `--all-features` (or
 `--features model-security`) using the [reference instructions](./index.md).
 

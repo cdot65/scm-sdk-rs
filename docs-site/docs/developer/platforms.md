@@ -6,6 +6,17 @@ The SDK's minimum Rust release is **1.89**. Current qualification also uses
 **1.99.0**. Toolchain selection is explicit; scripts do not change the installed
 default compiler.
 
+## 0.9.1 qualification checks
+
+The 0.9.1 patch release was verified natively on Linux x86-64 and
+compile-checked across all four targets
+([platform record](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.1/platforms.json)):
+
+| Target | Host | What ran |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` | Linux x86-64 | Clean package checks on Rust 1.99.0 and 1.89.0 (330 files), plus 10 `check-rust-matrix` contexts (`minimal`, `default`, `iam`, `prisma-browser`, `prisma-access`) on both toolchains |
+| `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-pc-windows-msvc` | Linux x86-64 (cross) | `scripts/check-cross.py` compile-only qualification for minimal and transport-independent product features on Rust 1.99.0 |
+
 ## 0.9.0 qualification checks
 
 The 0.9.0 release candidate was verified natively on Linux x86-64 and

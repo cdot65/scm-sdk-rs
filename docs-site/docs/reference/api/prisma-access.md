@@ -42,7 +42,7 @@ When only model features (`models`, `models-prisma-access`, or
 `models-prisma-access-<plane>`) are enabled without client features, typed
 models remain available under `scm_sdk::prisma_access::<plane>::models`.
 
-See the [Prisma Access module](https://docs.rs/scm-sdk/0.9.0/scm_sdk/prisma_access/index.html).
-Hosted 0.9.0 rustdoc is built with default features; generate `--all-features`
+See the [Prisma Access module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/prisma_access/index.html).
+Hosted 0.9.1 rustdoc is built with default features; generate `--all-features`
 (or `--features prisma-access`) documentation locally using the
 [API reference instructions](./index.md).

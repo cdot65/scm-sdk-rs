@@ -134,10 +134,14 @@ accepting either SCM OAuth2 or caller-managed bearer tokens:
 | `IamServiceAccountsClient` | `iam.service_accounts()` | Service account CRUD + secret rotation returning `Secret` |
 | `IamUsersClient` | `iam.users()` | User listing, lookup, and management |
 | `IamRolesClient` | `iam.roles()` | Built-in role catalog (`list`, `get`) |
-| `IamCustomRolesClient` | `iam.custom_roles()` | Custom role CRUD |
+| `IamCustomRolesClient` | `iam.custom_roles()` | Custom role CRUD (path key is role `name`; live SCM enforces `<= 20` characters on `name`) |
 | `IamPermissionsClient` | `iam.permissions()` | Permission catalog (`list` with service filter, `get`) |
 | `IamPermissionSetsClient` | `iam.permission_sets()` | Permission set catalog (`list`, `get`) |
 | `OAuthUserInfoClient` | `iam.userinfo(auth_ep)?` | `GET /oauth2/userinfo` against explicitly admitted `DEFAULT_AUTH_ENDPOINT` |
+
+Note: live checks on `api.sase` and `api.apps` returned `404` for
+`GET /iam/v1/sso_users`; `IamUsersClient` implements the documented
+`UserAccounts.yaml` contract while surfacing non-2xx statuses explicitly.
 
 See also [Tenancy & Subscription](/shared/tenancy-subscription) for the sibling
 shared SCM Tenancy Service Group and Subscription/Licensing planes.
