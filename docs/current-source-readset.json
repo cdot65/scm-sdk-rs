@@ -228,10 +228,12 @@
         "crates/scm-sdk/src/models/strata_setup/mod.rs",
         "crates/scm-sdk/src/models/strata_setup/snippet.rs",
         "crates/scm-sdk/src/models/strata_setup/variable.rs",
+        "crates/scm-sdk/src/prisma_access/adem.rs",
         "crates/scm-sdk/src/prisma_access/deployment.rs",
         "crates/scm-sdk/src/prisma_access/insights.rs",
         "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
+        "crates/scm-sdk/src/prisma_access/ztna.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
@@ -261,6 +263,7 @@
         "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "crates/scm-sdk/tests/strata_network_core_contracts.rs",
@@ -535,10 +538,12 @@
         "crates/scm-sdk/src/models/strata_setup/mod.rs",
         "crates/scm-sdk/src/models/strata_setup/snippet.rs",
         "crates/scm-sdk/src/models/strata_setup/variable.rs",
+        "crates/scm-sdk/src/prisma_access/adem.rs",
         "crates/scm-sdk/src/prisma_access/deployment.rs",
         "crates/scm-sdk/src/prisma_access/insights.rs",
         "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
         "crates/scm-sdk/src/prisma_access/mod.rs",
+        "crates/scm-sdk/src/prisma_access/ztna.rs",
         "crates/scm-sdk/src/scm_config.rs",
         "crates/scm-sdk/src/shared/iam/access_policies.rs",
         "crates/scm-sdk/src/shared/iam/access_policy_models.rs",
@@ -568,6 +573,7 @@
         "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
         "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
+        "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
         "crates/scm-sdk/tests/strata_foundation_contracts.rs",
         "crates/scm-sdk/tests/strata_network_core_contracts.rs",
@@ -1234,10 +1240,12 @@
       "crates/scm-sdk/src/observability.rs",
       "crates/scm-sdk/src/pagination/tests.rs",
       "crates/scm-sdk/src/pagination.rs",
+      "crates/scm-sdk/src/prisma_access/adem.rs",
       "crates/scm-sdk/src/prisma_access/deployment.rs",
       "crates/scm-sdk/src/prisma_access/insights.rs",
       "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
       "crates/scm-sdk/src/prisma_access/mod.rs",
+      "crates/scm-sdk/src/prisma_access/ztna.rs",
       "crates/scm-sdk/src/realtime/mod.rs",
       "crates/scm-sdk/src/realtime/native.rs",
       "crates/scm-sdk/src/redaction.rs",
@@ -1303,6 +1311,7 @@
       "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
       "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
       "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
+      "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
       "crates/scm-sdk/tests/realtime_contracts.rs",
       "crates/scm-sdk/tests/red_team_contracts.rs",
       "crates/scm-sdk/tests/red_team_management_contracts.rs",
@@ -2507,7 +2516,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "d83e411b1198aa5e94001f522c6155cf2f1817c9222430fa021aa50c523fca4a"
+      "sha256": "28c5e79f8f0c16c8e5c7302181b3723f0fb8373995ae4e0b4591c0a53d2d447a"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -2983,7 +2992,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "131a5335803843e9e405b18e369fd001f9ec1366447866b0bc57c6412585f5be"
+      "sha256": "a24378f73a3480b612047ef560a22e4a43ddefd68491196ffd9ea7a85319fec9"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -3031,7 +3040,7 @@
     },
     {
       "path": "crates/scm-sdk/src/lib.rs",
-      "sha256": "d22a12d9abcf1ebd7eeee300c7675af38a66a9e82d4960257b2f5e2b9b74a41e"
+      "sha256": "efd2781a34ca7062257b631bc9d6651a2ef531d031a5bbab85924a711110a36c"
     },
     {
       "path": "crates/scm-sdk/src/models/agentguard.rs",
@@ -3642,6 +3651,10 @@
       "sha256": "32aee62da615a4440bddb75004174b4ffc9e1c3888a99c1bc982e0cbc9aa860f"
     },
     {
+      "path": "crates/scm-sdk/src/prisma_access/adem.rs",
+      "sha256": "85610894dffaa50ad7b1d88ac0eb8fc660cd745d90a5a12acd17a1be556d9f47"
+    },
+    {
       "path": "crates/scm-sdk/src/prisma_access/deployment.rs",
       "sha256": "cb839d094fc4f4d0a763678b19f461e2718aae56749a6ee7fc2504a076a665e5"
     },
@@ -3655,7 +3668,11 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "c3588cded00db98d2e085871b62da07de95b844684589c429fb34807a48d303c"
+      "sha256": "b92e8bb10c1c9f604a900a5c6e7408d6ae1fac744bf97e675d61e610a5d947ce"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_access/ztna.rs",
+      "sha256": "14dfce459ad88bf75042bb036bb4c45542a0ff21f680f194e03e77f2d174a9d0"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -3916,6 +3933,10 @@
     {
       "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
       "sha256": "eb1a214c139bec141cbfa888912ddf1724ea60fac5211b9df46e653cc73942a2"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
+      "sha256": "b4ddea19688ab6b46da99fe1e95fad02fefaf582344ec29b388ae8a730096a73"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",
@@ -4491,7 +4512,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 200,
+    "added_rust_inputs": 203,
     "changed_rust_inputs": 71,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -4513,7 +4534,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "d83e411b1198aa5e94001f522c6155cf2f1817c9222430fa021aa50c523fca4a"
+      "sha256": "28c5e79f8f0c16c8e5c7302181b3723f0fb8373995ae4e0b4591c0a53d2d447a"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -4989,7 +5010,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "131a5335803843e9e405b18e369fd001f9ec1366447866b0bc57c6412585f5be"
+      "sha256": "a24378f73a3480b612047ef560a22e4a43ddefd68491196ffd9ea7a85319fec9"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -5037,7 +5058,7 @@
     },
     {
       "path": "crates/scm-sdk/src/lib.rs",
-      "sha256": "d22a12d9abcf1ebd7eeee300c7675af38a66a9e82d4960257b2f5e2b9b74a41e"
+      "sha256": "efd2781a34ca7062257b631bc9d6651a2ef531d031a5bbab85924a711110a36c"
     },
     {
       "path": "crates/scm-sdk/src/models/agentguard.rs",
@@ -5648,6 +5669,10 @@
       "sha256": "32aee62da615a4440bddb75004174b4ffc9e1c3888a99c1bc982e0cbc9aa860f"
     },
     {
+      "path": "crates/scm-sdk/src/prisma_access/adem.rs",
+      "sha256": "85610894dffaa50ad7b1d88ac0eb8fc660cd745d90a5a12acd17a1be556d9f47"
+    },
+    {
       "path": "crates/scm-sdk/src/prisma_access/deployment.rs",
       "sha256": "cb839d094fc4f4d0a763678b19f461e2718aae56749a6ee7fc2504a076a665e5"
     },
@@ -5661,7 +5686,11 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "c3588cded00db98d2e085871b62da07de95b844684589c429fb34807a48d303c"
+      "sha256": "b92e8bb10c1c9f604a900a5c6e7408d6ae1fac744bf97e675d61e610a5d947ce"
+    },
+    {
+      "path": "crates/scm-sdk/src/prisma_access/ztna.rs",
+      "sha256": "14dfce459ad88bf75042bb036bb4c45542a0ff21f680f194e03e77f2d174a9d0"
     },
     {
       "path": "crates/scm-sdk/src/realtime/mod.rs",
@@ -5922,6 +5951,10 @@
     {
       "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
       "sha256": "eb1a214c139bec141cbfa888912ddf1724ea60fac5211b9df46e653cc73942a2"
+    },
+    {
+      "path": "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
+      "sha256": "b4ddea19688ab6b46da99fe1e95fad02fefaf582344ec29b388ae8a730096a73"
     },
     {
       "path": "crates/scm-sdk/tests/realtime_contracts.rs",

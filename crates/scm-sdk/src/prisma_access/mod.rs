@@ -44,10 +44,17 @@ pub mod mobile_agent {
     }
 }
 
+#[cfg(feature = "models-prisma-access-adem")]
+pub mod adem;
+#[cfg(feature = "models-prisma-access-ztna")]
+pub mod ztna;
+
 #[cfg(any(
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
-    feature = "prisma-access-insights"
+    feature = "prisma-access-insights",
+    feature = "prisma-access-ztna",
+    feature = "prisma-access-adem"
 ))]
 pub use crate::scm_config::{
     Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, DEFAULT_STRATA_INSIGHTS_ENDPOINT,
@@ -58,7 +65,9 @@ pub use crate::scm_config::{
 #[cfg(any(
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
-    feature = "prisma-access-insights"
+    feature = "prisma-access-insights",
+    feature = "prisma-access-ztna",
+    feature = "prisma-access-adem"
 ))]
 use crate::{Client, Endpoint, Result};
 
@@ -75,7 +84,9 @@ use crate::{Client, Endpoint, Result};
 #[cfg(any(
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
-    feature = "prisma-access-insights"
+    feature = "prisma-access-insights",
+    feature = "prisma-access-ztna",
+    feature = "prisma-access-adem"
 ))]
 #[derive(Clone)]
 pub struct PrismaAccessClient {
@@ -88,7 +99,9 @@ pub struct PrismaAccessClient {
 #[cfg(any(
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
-    feature = "prisma-access-insights"
+    feature = "prisma-access-insights",
+    feature = "prisma-access-ztna",
+    feature = "prisma-access-adem"
 ))]
 impl std::fmt::Debug for PrismaAccessClient {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -104,7 +117,9 @@ impl std::fmt::Debug for PrismaAccessClient {
 #[cfg(any(
     feature = "prisma-access-deployment",
     feature = "prisma-access-mobile-agent",
-    feature = "prisma-access-insights"
+    feature = "prisma-access-insights",
+    feature = "prisma-access-ztna",
+    feature = "prisma-access-adem"
 ))]
 impl PrismaAccessClient {
     /// Construct a Prisma Access client bound to the caller's Strata endpoint and auth.
@@ -312,5 +327,57 @@ impl PrismaAccessClient {
     #[cfg(feature = "prisma-access-mobile-agent")]
     pub fn tunnel_profiles(&self) -> mobile_agent::TunnelProfilesClient {
         mobile_agent::TunnelProfilesClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access ZTNA Connector v2.0 (`/sse/connector/v2.0/api`).
+    ///
+    /// Requires explicit SASE endpoint opt-in via [`Self::with_sase_endpoint`] or
+    /// [`Self::with_sase_client`]; otherwise returns [`crate::ErrorKind::Configuration`].
+    #[cfg(feature = "prisma-access-ztna")]
+    pub fn ztna(&self) -> Result<ztna::ZtnaClient> {
+        let sase = self
+            .sase_client
+            .as_ref()
+            .ok_or_else(|| crate::Error::new(crate::ErrorKind::Configuration))?;
+        Ok(ztna::ZtnaClient::from_validated(
+            sase.clone(),
+            Some(self.region.clone()),
+        ))
+    }
+
+    /// Access Prisma Access ZTNA Connector v2.0 using an explicit caller-admitted SASE endpoint.
+    #[cfg(feature = "prisma-access-ztna")]
+    pub fn ztna_at(&self, endpoint: Endpoint) -> Result<ztna::ZtnaClient> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        Ok(ztna::ZtnaClient::from_validated(
+            scoped,
+            Some(self.region.clone()),
+        ))
+    }
+
+    /// Access Prisma Access ADEM Telemetry v2 (`/adem/telemetry/v2`).
+    ///
+    /// Requires explicit SASE endpoint opt-in via [`Self::with_sase_endpoint`] or
+    /// [`Self::with_sase_client`]; otherwise returns [`crate::ErrorKind::Configuration`].
+    #[cfg(feature = "prisma-access-adem")]
+    pub fn adem(&self) -> Result<adem::AdemClient> {
+        let sase = self
+            .sase_client
+            .as_ref()
+            .ok_or_else(|| crate::Error::new(crate::ErrorKind::Configuration))?;
+        Ok(adem::AdemClient::from_validated(
+            sase.clone(),
+            self.tenant_id.clone(),
+        ))
+    }
+
+    /// Access Prisma Access ADEM Telemetry v2 using an explicit caller-admitted SASE endpoint.
+    #[cfg(feature = "prisma-access-adem")]
+    pub fn adem_at(&self, endpoint: Endpoint) -> Result<adem::AdemClient> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        Ok(adem::AdemClient::from_validated(
+            scoped,
+            self.tenant_id.clone(),
+        ))
     }
 }
