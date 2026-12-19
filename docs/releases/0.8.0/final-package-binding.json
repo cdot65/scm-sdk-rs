@@ -1,0 +1,21 @@
+{
+ "version": "0.8.0",
+ "source_commit": "5f3575a660f30753d61fbc638872dbb994b9325e",
+ "sha256": "9f3b62de670a5a6b19b455a42904cdebd757173a05cef3bfde9334d87b05df58",
+ "bytes": 1586812,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "ca26bf6ff8016b58e3d7cb41f06e555a551d60cc",
+ "tested_proofs": [
+  "docs/releases/0.8.0/package-qualification-1.99.0.json",
+  "docs/releases/0.8.0/package-qualification-1.89.0.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "5f3575a660f30753d61fbc638872dbb994b9325e",
+  "reviewed_head": "286bcc96e094941f9474f5c5ff09bdea94bf14c3",
+  "tree": "9cbb310d8b867aafb3b2996749429ffd650ded91"
+ }
+}

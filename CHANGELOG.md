@@ -6,9 +6,10 @@ Adds top-level `scm_sdk::prisma_access` and `scm_sdk::strata` parent namespaces
 delivering 100% 1:1 service parity (93/93 services + Commit/Jobs) with pinned
 PyPI `pan-scm-sdk 0.15.1` (Apache-2.0), cross-checked against pinned official
 `PaloAltoNetworks/pan.dev` OpenAPI contracts (`contracts/vendor/pan-dev/fdd6556/`).
-Candidate qualification is recorded in
-[0.8.0 release qualification](docs/releases/0.8.0/README.md); publication to
-crates.io is established only by a verified `docs/releases/0.8.0/registry.json`.
+Published on 2026-12-19. The [registry verification](docs/releases/0.8.0/registry.json)
+binds the published archive to the merged source and the annotated Goshawks tag
+`v0.8.0`. [Release qualification](docs/releases/0.8.0/README.md) records the
+candidate and publication checks.
 
 ### Added
 
