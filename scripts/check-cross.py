@@ -7,6 +7,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -31,6 +32,10 @@ def main():
     cargo = runner.cargo_path()
     rustc = cargo.with_name('rustc.exe' if os.name == 'nt' else 'rustc')
     rustup = cargo.with_name('rustup.exe' if os.name == 'nt' else 'rustup')
+    if not rustup.is_file():
+        found = shutil.which('rustup')
+        if found:
+            rustup = pathlib.Path(found)
     env = {k:v for k,v in os.environ.items() if not k.startswith(('PANW_', 'AIRS_', 'SCM_'))}
     env['CARGO_TERM_COLOR'] = 'never'
     version = subprocess.check_output([str(rustc),'+'+args.toolchain,'-vV'],env=env,text=True)

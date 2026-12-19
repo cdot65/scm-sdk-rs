@@ -3881,7 +3881,7 @@
     },
     {
       "path": "scripts/check-cross.py",
-      "sha256": "9717573d00f8fd63785e1acf86245d0b704181b808783a58510aee279553e8c2"
+      "sha256": "1c058fe6c5a7bb0fe246bbd734e52f9dac49055375bfb0274d25ad6d6f9af5d1"
     },
     {
       "path": "scripts/check-dependencies.py",

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.0",
+  "sourceCommit": "ca26bf6ff8016b58e3d7cb41f06e555a551d60cc",
+  "recordedOn": "2026-12-19",
+  "scope": "Local execution of scripts/check-rust.py through scripts/check-rust-matrix.py --jobs 4 on one Linux x86-64 development host (plus 12-context full matrix including 1.99.0:all and 1.89.0:all on PR #44 and clean --all-features package tests on both toolchains in package-qualification-*.json). Not fleet qualification, private-material admission or live-service evidence.",
+  "commandsPerRun": "cargo fmt --check, check --all-targets, clippy --all-targets -D warnings, test, test --examples, doc with RUSTDOCFLAGS=-D warnings (plus executing prisma_access and strata_config examples)",
+  "rustInputsSha256": "5a5e454a597ed2d75f83968f89c00f465d57150071de47b22dc789db321f9fee",
+  "passed": 10,
+  "failed": 0,
+  "runs": [
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "bcd9cbc31a253399a53e3a71be06dac0c90edb0761c68dd64cf0f28d36433099"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "925af294bc27e5aca803edab936cc7d7b8281f302978e47dbc789f5484591ba9"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "prisma-access",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 200,
+      "receiptSha256": "b58e583f3d17374a6e186c70092e15addd25ed1e0928845596a4ab1d0665e97d"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "strata",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 207,
+      "receiptSha256": "40de461dbf67f9754d36f8dbe9f9ce25995d3b8b80a15882d3b8dac7a1894425"
+    },
+    {
+      "toolchain": "1.89.0",
+      "featureSet": "models",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 207,
+      "receiptSha256": "3a6b32097249cb958bad39cb97d1d1c183f68a3049c37680a9dc3b82e742a788"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "minimal",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 186,
+      "receiptSha256": "78413886ba4aef655a1670b98ebf930d91ccbf64899ecc81b586f826f761b649"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "default",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 213,
+      "receiptSha256": "159b57024476b1d88e542de25de5ed6e8f9c03450c9c2a7c3229406f1a15afef"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "prisma-access",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 200,
+      "receiptSha256": "f2c84f6146a0cab4a35cd0c5deaf3787705c5700533d65abfa28e7ebb9586f32"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "strata",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 7,
+      "commandsPassed": 7,
+      "testsPassed": 207,
+      "receiptSha256": "0e1578fcfb2d53713e7df6e2b2c03fd138ddde2f1d3f388728a6cd2ae6f1928d"
+    },
+    {
+      "toolchain": "1.99.0",
+      "featureSet": "models",
+      "hostTarget": "x86_64-unknown-linux-gnu",
+      "passed": true,
+      "commands": 6,
+      "commandsPassed": 6,
+      "testsPassed": 207,
+      "receiptSha256": "f233e7e846012622a2a2ca3f3048355ea848a38384dc8d3c4d92a08494bee7a3"
+    }
+  ],
+  "rawReceipts": "Complete command output is in .local/checks/ on the host that ran them. It is not committed."
+}
