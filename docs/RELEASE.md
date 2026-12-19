@@ -25,7 +25,11 @@ Subscription (`shared::subscription`), adds Prisma Access ZTNA Connector v2.0
 (37 ops) and ADEM Telemetry v2 (13 ops), and adds top-level
 `scm_sdk::prisma_browser` covering 100% (79 paths / 126 ops) of the Prisma
 Access Browser Management Console API and is also
-[published and verified](releases/0.9.0/registry.json). The desktop
+[published and verified](releases/0.9.0/registry.json). 0.9.1 aligns
+`prisma_browser` `BulkDeleteApplicationsRequest` (`appIds`), `BrowserAssetUpload`
+typed asset IDs / `asset_id()`, `UserRequestActionRequest`, and
+`PublishDraftRequest` with live-verified wire contracts; candidate qualification
+is recorded under `docs/releases/0.9.1/` pending publication. The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release initiation is manual from an explicitly approved commit and product version.
