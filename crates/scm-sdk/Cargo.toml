@@ -1,7 +1,7 @@
 [package]
 name = "scm-sdk"
-version = "0.7.0"
-description = "Native async Strata Cloud Manager SDK, beginning with Prisma AIRS"
+version = "0.8.0"
+description = "Native async Strata Cloud Manager SDK (Prisma AIRS, Prisma Access, Strata Config & Operations)"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

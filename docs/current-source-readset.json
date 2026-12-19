@@ -342,6 +342,7 @@
         "crates/scm-sdk/tests/representative_clients.rs",
         "crates/scm-sdk/tests/schema_contracts.rs",
         "crates/scm-sdk/tests/typescript035_models.rs",
+        "scripts/check-cross.py",
         "scripts/check-package.py",
         "scripts/check-rust.py",
         "tools/g25_audit.py",
@@ -351,7 +352,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 433
+      "unchanged": 432
     },
     "rust_readset": {
       "added": [
@@ -1280,7 +1281,7 @@
   "retained_product_readset": [
     {
       "path": "Cargo.lock",
-      "sha256": "406fec6dc2f88e3fa253217d3c227b3df5f08de333cc046a181f159543a8301f"
+      "sha256": "ae5ee67ab0e91ed4586c29111f8b7e5d13e87782f134913c868a9ca55ed1bc57"
     },
     {
       "path": "Cargo.toml",
@@ -1840,7 +1841,7 @@
     },
     {
       "path": "contracts/native-probes/Cargo.lock",
-      "sha256": "36ee6113338daba1a4de50380f221b94af16486a80bcbcae6446a48b04ed2c9a"
+      "sha256": "4dd465f47e4cee556b08438c8816d54d9a6c662204e63e9650409b87a7d7bc14"
     },
     {
       "path": "contracts/native-probes/Cargo.toml",
@@ -2408,7 +2409,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "f9854c66a4f88667b79884711309977cb328e6f36a91cf91520dd477bf76a951"
+      "sha256": "745cca613fa9f5ced2b50a1ddcc9d20168dd5586307a54eea76739537d20f485"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -3880,7 +3881,7 @@
     },
     {
       "path": "scripts/check-cross.py",
-      "sha256": "179d2ac7256718360c24f36337602d0ace47cedb417e217c1d71b39a70e7e431"
+      "sha256": "1c058fe6c5a7bb0fe246bbd734e52f9dac49055375bfb0274d25ad6d6f9af5d1"
     },
     {
       "path": "scripts/check-dependencies.py",
@@ -3896,7 +3897,7 @@
     },
     {
       "path": "scripts/check-package.py",
-      "sha256": "25fd4ab0cb7d34bf307d516023a1529864c896007b176591fcb7218e32256e0e"
+      "sha256": "ff946812293f5e303168ac79e91e053c46b772c05c5ff648ca0e8482f22acdd1"
     },
     {
       "path": "scripts/check-prepublication.py",
@@ -4386,11 +4387,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "406fec6dc2f88e3fa253217d3c227b3df5f08de333cc046a181f159543a8301f"
+      "sha256": "ae5ee67ab0e91ed4586c29111f8b7e5d13e87782f134913c868a9ca55ed1bc57"
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "f9854c66a4f88667b79884711309977cb328e6f36a91cf91520dd477bf76a951"
+      "sha256": "745cca613fa9f5ced2b50a1ddcc9d20168dd5586307a54eea76739537d20f485"
     },
     {
       "path": "crates/scm-sdk/LICENSE",

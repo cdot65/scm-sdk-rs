@@ -7,13 +7,14 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGETS = ('x86_64-unknown-linux-gnu', 'aarch64-unknown-linux-gnu', 'aarch64-apple-darwin', 'x86_64-pc-windows-msvc')
-FEATURES = 'models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,tracing'
+FEATURES = 'models,scan,management,dlp,iam,gateway,agentguard,realtime,model-security,red-team,prisma-access,strata,tracing'
 FORBIDDEN = ('reqwest ', 'tokio-websockets ', 'rustls ', 'aws-lc-rs ')
 
 
@@ -31,6 +32,10 @@ def main():
     cargo = runner.cargo_path()
     rustc = cargo.with_name('rustc.exe' if os.name == 'nt' else 'rustc')
     rustup = cargo.with_name('rustup.exe' if os.name == 'nt' else 'rustup')
+    if not rustup.is_file():
+        found = shutil.which('rustup')
+        if found:
+            rustup = pathlib.Path(found)
     env = {k:v for k,v in os.environ.items() if not k.startswith(('PANW_', 'AIRS_', 'SCM_'))}
     env['CARGO_TERM_COLOR'] = 'never'
     version = subprocess.check_output([str(rustc),'+'+args.toolchain,'-vV'],env=env,text=True)

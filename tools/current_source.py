@@ -60,7 +60,7 @@ FROZEN_POLICY_SHA = {
 ORIGINAL_RUST_EVIDENCE_SHA = "276fc79bb7761d08a75ac610da5df1731455a457e37d74250a8f032afccbf413"
 # The reviewed product source. tools/current_readset.py writes the document; a
 # product change must regenerate it and re-pin this digest deliberately.
-CURRENT_READSET_SHA = "6ca583f3bb6bdd29a4ee848b661fe016d20ee3f7892a8bf09dcfb6cb4d24d416"
+CURRENT_READSET_SHA = "f0251532b1327da1a3554bedf89a3dc13d2d821fe94adc6b27d265eb2c01623a"
 ACTIVE = None
 
 

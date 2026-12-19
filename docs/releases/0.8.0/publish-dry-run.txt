@@ -1,0 +1,12 @@
+Command: cargo +1.99.0 publish -p scm-sdk --dry-run --locked
+Source commit: ca26bf6ff8016b58e3d7cb41f06e555a551d60cc
+Exit code: 0
+
+    Updating crates.io index
+   Packaging scm-sdk v0.8.0
+    Packaged 321 files, 17.3MiB (1.5MiB compressed)
+   Verifying scm-sdk v0.8.0
+   Compiling scm-sdk v0.8.0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.27s
+   Uploading scm-sdk v0.8.0
+warning: aborting upload due to dry run

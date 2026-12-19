@@ -196,6 +196,10 @@ def main():
             commands.append(['run', '--example', 'directional_profiles', '--all-features'])
         if 'examples/spec_adoption.rs' in files:
             commands.append(['run', '--example', 'spec_adoption', '--all-features'])
+        if 'examples/prisma_access.rs' in files:
+            commands.append(['run', '--example', 'prisma_access', '--all-features'])
+        if 'examples/strata_config.rs' in files:
+            commands.append(['run', '--example', 'strata_config', '--all-features'])
         passed = True
         for command in commands:
             if not run(command + ['--locked', '--offline', '--target', host], extracted):

@@ -14,7 +14,11 @@ also [published and verified](releases/0.6.0/registry.json). 0.7.0 fixes IAM
 scope-to-workspace binding (`airs_workspace` + workspace UUID), adds
 `IamScopeResourceType` / `bind_resource` / `unbind_workspace` / `unbind_resource`,
 and adds 4-step `WorkspaceServiceClient::provision` and is also
-[published and verified](releases/0.7.0/registry.json). The desktop
+[published and verified](releases/0.7.0/registry.json). 0.8.0 adds top-level
+`scm_sdk::prisma_access` (18 services) and `scm_sdk::strata` (75 services +
+Commit/Jobs) delivering 100% 1:1 `pan-scm-sdk 0.15.1` service parity,
+bearer-token auth, and live wire-compatibility fixes
+([qualification](releases/0.8.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release initiation is manual from an explicitly approved commit and product version.
