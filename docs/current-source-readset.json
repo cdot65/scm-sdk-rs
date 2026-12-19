@@ -12,6 +12,7 @@
         "contracts/inputs/python-linux-amd64.json",
         "contracts/inputs/typescript-reference.json",
         "contracts/inputs/uv-linux-amd64.json",
+        "contracts/licenses/pan-scm-sdk-0.15.1.LICENSE",
         "contracts/spec-adoption/2026-12/adoption.json",
         "contracts/spec-adoption/2026-12/red-team-workspace-scope.json",
         "contracts/spec-adoption/2026-12/wire-fixtures.json",
@@ -24,6 +25,34 @@
         "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/management/mp-openapi.yaml",
         "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
         "contracts/vendor/pan-dev/5c22b41/source.json",
+        "contracts/vendor/pan-dev/fdd6556/LICENSE",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/deployment/deployment-services.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/identity/identity-services.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/network-services.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/objects/objects_R3.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/operations/operations.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/security/security-services.yaml",
+        "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml",
+        "contracts/vendor/pan-dev/fdd6556/source.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/manifest.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/deployment.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/identity.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/incidents.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/insights.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/mobile_agent.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/network.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/objects.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/operations.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/security.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/schemas/setup.json",
+        "contracts/vendor/pan-scm-sdk/0.15.1/services.json",
         "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md",
         "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
         "contracts/vendor/panw-ai-gateway/22c32c3/source.json",
@@ -90,8 +119,11 @@
         "crates/scm-sdk/tests/management_workspace_contracts.rs",
         "crates/scm-sdk/tests/model_security_supply_chain_contracts.rs",
         "crates/scm-sdk/tests/red_team_workspace_contracts.rs",
+        "tools/extract_pan_scm_sdk.py",
+        "tools/generate_scm_models.py",
         "tools/spec-adoption-fixtures.mjs",
         "tools/spec_adoption.py",
+        "tools/test_generate_scm_models.py",
         "tools/test_spec_adoption.py",
         "tools/vendor_openapi.py"
       ],
@@ -435,6 +467,7 @@
       "contracts/licenses/pan-dev-891ec0e6c220.LICENSE",
       "contracts/licenses/pan-dev-8bf86246fa53.LICENSE",
       "contracts/licenses/pan-dev-e2e6e63e6acd.LICENSE",
+      "contracts/licenses/pan-scm-sdk-0.15.1.LICENSE",
       "contracts/licenses/typescript.LICENSE",
       "contracts/live-evidence.json",
       "contracts/manifest.json",
@@ -549,6 +582,34 @@
       "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/management/mp-openapi.yaml",
       "contracts/vendor/pan-dev/5c22b41/openapi-specs/prisma-airs-redteam/network-broker/nb-openapi.yaml",
       "contracts/vendor/pan-dev/5c22b41/source.json",
+      "contracts/vendor/pan-dev/fdd6556/LICENSE",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/deployment/deployment-services.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/identity/identity-services.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/network-services.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/objects/objects_R3.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/operations/operations.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/security/security-services.yaml",
+      "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml",
+      "contracts/vendor/pan-dev/fdd6556/source.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/manifest.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/deployment.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/identity.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/incidents.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/insights.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/mobile_agent.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/network.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/objects.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/operations.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/security.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/schemas/setup.json",
+      "contracts/vendor/pan-scm-sdk/0.15.1/services.json",
       "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md",
       "contracts/vendor/panw-ai-gateway/22c32c3/openapi.yaml",
       "contracts/vendor/panw-ai-gateway/22c32c3/source.json",
@@ -834,7 +895,7 @@
     },
     {
       "path": "NOTICE",
-      "sha256": "78ed2c1c3ecbf063ea5dfe91311a9beaa0766cc712b49e422c4af0ca9643bcc8"
+      "sha256": "851879fe5bbb6e0257ac5fa66bc0dc32532c9458c42bff2315330e2f186b47fb"
     },
     {
       "path": "contracts/airs-active-sources.json",
@@ -1251,6 +1312,10 @@
     {
       "path": "contracts/licenses/pan-dev-e2e6e63e6acd.LICENSE",
       "sha256": "283becab2c1c86d362454c471582b3788c9f5bf1cefdddfc275ba660a6257558"
+    },
+    {
+      "path": "contracts/licenses/pan-scm-sdk-0.15.1.LICENSE",
+      "sha256": "4be00067e8262e87ac4c669c5591b2dbcfb1640bc209c8a46ee76f4b6a62482d"
     },
     {
       "path": "contracts/licenses/typescript.LICENSE",
@@ -1709,6 +1774,118 @@
       "sha256": "14289db128f8c27a38b4de5b2dd9d2de48d748ce767e02942c10af5a9e7ed103"
     },
     {
+      "path": "contracts/vendor/pan-dev/fdd6556/LICENSE",
+      "sha256": "283becab2c1c86d362454c471582b3788c9f5bf1cefdddfc275ba660a6257558"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/access/insights/3.0/paloaltonetworks-insights_30.yaml",
+      "sha256": "e8874338a2ff22d9bbd6ccb9c154fb2b136481b21ff73f3d73ce1cdeeca1a560"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/incidents/Unified_SCM_Incident.yaml",
+      "sha256": "7e11dd05e28fbafc7c556e1ac5478cbd9cb6d1175d6a5c031234abb32e49fed8"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/ngfw-operations/operations-R2-2026.yaml",
+      "sha256": "a2100bd9f0d1ae61536ee9c13c5ab6cbf9fc44e4df9d1ce42874760314df5929"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/deployment/deployment-services.yaml",
+      "sha256": "b7792a6b040d55f07e96c33160a7fd425b8f894c5272b1c47b3f6684a1390ab1"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/identity/identity-services.yaml",
+      "sha256": "8d5f97f2df9e8c73422e5cfad38d4672d7ee9249da835e29aeec91da0b3f784c"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/mobileagent/mobile-agent.yaml",
+      "sha256": "ce73e15c1daf5d7fafad3981779a2dc34bfdc16710a7fe91e8b899ecad65e841"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/logical-routers/logical-routers-R3-v1.1.yaml",
+      "sha256": "ffb558d5f0a70521d0f30d3b37c1a146ea84c8e57521e000632b3862fe2d132b"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/network-services.yaml",
+      "sha256": "98b617a266c4a2305f5f85c2c54786eab4e81d91806bf02c9107112aae7846fe"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/network/vr-routing-profiles/vr-routing-profiles-R3-v1.1.yaml",
+      "sha256": "234ee6b6e906e27c2fab51d0a077315174568d4d210f527e7ce7575a483696dc"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/objects/objects_R3.yaml",
+      "sha256": "9b39e965a902c5f47ada994489f96fa1e3252d1337d3744aa2131ea6c5e9956b"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/operations/operations.yaml",
+      "sha256": "3857ff5223b4048e2e76187aba12e0f7299ddd2c630f08d17fa2fd41684f98cf"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/security/security-services.yaml",
+      "sha256": "f4b67008bc58387a77762239afc04ca74342e63bd083d772310aca886f94c048"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/openapi-specs/scm/config/sase/setup/config-setup_R3.yaml",
+      "sha256": "d9d77c939eecdd60ea72497f95d8041a7f3be6045d3c48905cb1440006c21a32"
+    },
+    {
+      "path": "contracts/vendor/pan-dev/fdd6556/source.json",
+      "sha256": "069539eb477b65870235e03ff1895c68eb2b6d03d9fb04dd37e2bd89e3717e10"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/drift.json",
+      "sha256": "3eea7dfbe974b4777df8eb152d78358b39f67befdf029a2b231710e9e4d13134"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/manifest.json",
+      "sha256": "18161e3f9d0a602a8ba8b9f2b35311c6b723401e1cf640edbdf92a43ae66abb4"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/deployment.json",
+      "sha256": "f0b204bd8b71318ac6a5d3ecbfe954f35a5901739ffd2e025036a4ad3869985d"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/identity.json",
+      "sha256": "0e3fee142226e4e91de11fe369536b9f665ed57781230f5314181ef67d4b2d45"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/incidents.json",
+      "sha256": "12b53b14f351862bb5e48b100ee26fe7a764453e4442d79ee3b80733668afa00"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/insights.json",
+      "sha256": "ac837801d45d876c2b6aa2f8293e17c72461e5fe42eaf3e00b18f46aba563dfc"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/mobile_agent.json",
+      "sha256": "5c957965ffd326470d8ee824140988bcc48255797f703dfccdc329b8edda3337"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/network.json",
+      "sha256": "4a4513899dd49884b096ffa793fb98e4ecc439a0c0da47f8ee16823de9ac7519"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/objects.json",
+      "sha256": "cd351328f805c4dae016b00ad49315b4ab252a483cc61283f3544b9c8ac4bdae"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/operations.json",
+      "sha256": "5f89642830ca95d0d6cb98022bc4cfd3c4fd3979981de0639dcde65fd57a2941"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/security.json",
+      "sha256": "3f158a1ec2e57df4fab22ac9061e2ebd078fe1dc13ca902f17b257662e151faa"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/schemas/setup.json",
+      "sha256": "437430e3ed08a21570ae1f2530e5a1b19df1b5bb0638621cd75d2a7c24f72b7d"
+    },
+    {
+      "path": "contracts/vendor/pan-scm-sdk/0.15.1/services.json",
+      "sha256": "e1108338c55fb0f89704f0d07031077a831bc0398ec926c2cddf94c88a963029"
+    },
+    {
       "path": "contracts/vendor/panw-ai-gateway/22c32c3/PROVENANCE.md",
       "sha256": "570f6bbe638a7bec75e68eadb1ee5e2fa403c1624a8a1f4fae95db87340771ef"
     },
@@ -1842,7 +2019,7 @@
     },
     {
       "path": "crates/scm-sdk/NOTICE",
-      "sha256": "78ed2c1c3ecbf063ea5dfe91311a9beaa0766cc712b49e422c4af0ca9643bcc8"
+      "sha256": "851879fe5bbb6e0257ac5fa66bc0dc32532c9458c42bff2315330e2f186b47fb"
     },
     {
       "path": "crates/scm-sdk/examples/access_policies.rs",
@@ -2861,6 +3038,10 @@
       "sha256": "b7e0ab1ffe10b8f3209bcddc4f85787ba189c00f4fdb95da04ec70e2ade79589"
     },
     {
+      "path": "tools/extract_pan_scm_sdk.py",
+      "sha256": "99e9265344d204b1675cb1ee408a188b428779e7b2f6ca4cec99d023b45c067b"
+    },
+    {
       "path": "tools/g25-oracle.mts",
       "sha256": "e67f91f9e917c7926edff5e3089ab94558f5f19442a464b9eeb4eff7f177d392"
     },
@@ -2907,6 +3088,10 @@
     {
       "path": "tools/generate_models.py",
       "sha256": "19302c97cd2347f8eb86f28bbb7a64c6769f82e698feed702b087087d9d68011"
+    },
+    {
+      "path": "tools/generate_scm_models.py",
+      "sha256": "73fcabc07197f4ce61ddabdac626f89cf55518c086846fb46e96c8e8f4548ac7"
     },
     {
       "path": "tools/generate_validation.py",
@@ -3067,6 +3252,10 @@
     {
       "path": "tools/test_g25_report.py",
       "sha256": "c490458d066d8c0a8aa625c02ada661eff1c63ede3428465c8baf8f4ebbb21d7"
+    },
+    {
+      "path": "tools/test_generate_scm_models.py",
+      "sha256": "f9d254bc35291ebbdd0ce73e486e1dbf8835ae147e34aa73f11c3bde5e385f52"
     },
     {
       "path": "tools/test_historical_delivery.py",
@@ -3288,7 +3477,7 @@
     },
     {
       "path": "crates/scm-sdk/NOTICE",
-      "sha256": "78ed2c1c3ecbf063ea5dfe91311a9beaa0766cc712b49e422c4af0ca9643bcc8"
+      "sha256": "851879fe5bbb6e0257ac5fa66bc0dc32532c9458c42bff2315330e2f186b47fb"
     },
     {
       "path": "crates/scm-sdk/examples/access_policies.rs",
