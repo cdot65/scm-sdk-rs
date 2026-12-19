@@ -1,0 +1,17 @@
+Command: cargo +1.99.0 publish -p scm-sdk --locked
+Commit: f00f6d44410ba800b14b7e622fb40b08c33877a9
+Tag: v0.9.1 (4f054eb44da4065f1f5003e7659a6c055e0dbb5a)
+Exit code: 0
+
+    Updating crates.io index
+   Packaging scm-sdk v0.9.1 (/home/cdot/development/goshawks.io/scm-sdk-rs/crates/scm-sdk)
+    Updating crates.io index
+    Packaged 330 files, 17.6MiB (1.5MiB compressed)
+   Verifying scm-sdk v0.9.1 (/home/cdot/development/goshawks.io/scm-sdk-rs/crates/scm-sdk)
+   Compiling scm-sdk v0.9.1 (/home/cdot/development/goshawks.io/scm-sdk-rs/target/package/scm-sdk-0.9.1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.09s
+   Uploading scm-sdk v0.9.1 (/home/cdot/development/goshawks.io/scm-sdk-rs/crates/scm-sdk)
+    Uploaded scm-sdk v0.9.1 to registry `crates-io`
+note: waiting for scm-sdk v0.9.1 to be available at registry `crates-io`
+help: you may press ctrl-c to skip waiting; the crate should be available shortly
+   Published scm-sdk v0.9.1 at registry `crates-io`
