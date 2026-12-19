@@ -18,7 +18,14 @@ and adds 4-step `WorkspaceServiceClient::provision` and is also
 `scm_sdk::prisma_access` (18 services) and `scm_sdk::strata` (75 services +
 Commit/Jobs) delivering 100% 1:1 `pan-scm-sdk 0.15.1` service parity,
 bearer-token auth, and live wire-compatibility fixes and is also
-[published and verified](releases/0.8.0/registry.json). The desktop
+[published and verified](releases/0.8.0/registry.json). 0.9.0 completes shared
+SCM IAM (`IamClient`, service accounts, users, roles, custom roles, permissions,
+permission sets, OAuth `userinfo`), adds shared Tenancy (`shared::tenancy`) and
+Subscription (`shared::subscription`), adds Prisma Access ZTNA Connector v2.0
+(37 ops) and ADEM Telemetry v2 (13 ops), and adds top-level
+`scm_sdk::prisma_browser` covering 100% (79 paths / 126 ops) of the Prisma
+Access Browser Management Console API; candidate qualification is recorded under
+`docs/releases/0.9.0/` pending publication. The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release initiation is manual from an explicitly approved commit and product version.

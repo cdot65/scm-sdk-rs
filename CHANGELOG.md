@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.9.0 — Complete SCM IAM, Tenancy & Subscription, Prisma Access ZTNA/ADEM, and Prisma Access Browser
+
+Completes the full shared SCM IAM plane, adds shared SCM Tenancy and
+Subscription/Licensing clients, extends `scm_sdk::prisma_access` with ZTNA
+Connector v2.0 and ADEM Telemetry v2, and adds top-level
+`scm_sdk::prisma_browser` covering 100% (79 paths / 126 operations) of Palo
+Alto Networks' pinned `pan.dev` (`fdd6556`)
+`PrismaAccess-Browser-Management-latest.yaml` specification. Candidate
+qualification is recorded in
+[docs/releases/0.9.0/README.md](docs/releases/0.9.0/README.md).
+
+### Added
+
+- **Complete Shared SCM IAM (`scm_sdk::shared::iam`, feature `iam` / `models-iam`):**
+  - Pinned `pan.dev` (`fdd6556`) `scm/iam/*` and `scm/auth/AuthService.yaml` OpenAPI contracts.
+  - Added unified `IamClient` facade (and `AIGatewayClient::iam()`), `IamServiceAccountsClient` (CRUD + secret rotation with `Secret` return type), `IamUsersClient`, `IamRolesClient`, `IamCustomRolesClient`, `IamPermissionsClient`, `IamPermissionSetsClient`, and `OAuthUserInfoClient` (`GET /oauth2/userinfo`).
+  - Extended `IamAccessPolicy` / `IamAccessPoliciesClient` with typed `inherited_from`, `custom_role_id`, `assign_scope_for_tenant`, and Bearer + OAuth auth compatibility.
+- **Shared SCM Tenancy & Subscription (`shared::tenancy`, `shared::subscription`):**
+  - Pinned `scm/tenancy/*` and `scm/subscription/*` OpenAPI specs.
+  - Added `TenantServiceGroupsClient` (feature `tenancy` / `models-tenancy`: list, create, get, update, delete, list ancestors, list children).
+  - Added `InstancesClient` and `LicensesClient` (feature `subscription` / `models-subscription`: list, onboard, get, update, deboard instances; list/get licenses) plus `docs/TENANCY_AND_SUBSCRIPTION.md`.
+- **Prisma Access ZTNA Connector v2.0 & ADEM Telemetry v2 (`prisma_access::ztna`, `prisma_access::adem`):**
+  - Pinned `access/ztna/*` and `access/adem/*` OpenAPI specs.
+  - Added `ZtnaClient` (feature `prisma-access-ztna`, enabled by `prisma-access`, accessible via `PrismaAccessClient::ztna()` / `ztna_at(ep)` with explicit SASE opt-in) covering all 37 ZTNA Connector v2.0 endpoints across Tenant, Connectors, Connector Groups, Applications, Application Groups, Pools, and Site Services.
+  - Added `AdemClient` (feature `prisma-access-adem`, enabled by `prisma-access`, accessible via `PrismaAccessClient::adem()` / `adem_at(ep)` with explicit SASE opt-in) covering all 13 ADEM Telemetry v2 endpoints across Users, Endpoints, Applications, Insights, Tests, and Experience Scores.
+- **Prisma Access Browser Management Console (`scm_sdk::prisma_browser`, feature `prisma-browser` / `models-prisma-browser`):**
+  - Pinned `prisma-browser/PrismaAccess-Browser-Management-latest.yaml` OpenAPI contract (79 paths / 126 operations on `https://api.sase.paloaltonetworks.com/seb-api/v1/*`).
+  - Added `PrismaBrowserClient` (and convenience `PrismaAccessClient::browser()` / `browser_at(ep)` with explicit SASE opt-in) with all 13 subclients: `UsersClient` (5), `UserGroupsClient` (6), `DevicesClient` (8), `DeviceGroupsClient` (6), `ApplicationsClient` (16), `ApplicationGroupsClient` (5), `ApplicationTagsClient` (6), `AssetsClient` (6 bounded multipart `BinaryFile` uploads), `PolicyClient` across all 4 planes (`access_and_data`, `customization`, `security`, `sign_in` — 48 ops), `UserRequestsClient` (4), `EvidencesClient` (4), `IntegrationsClient` (7), and `ConfigurationClient` (5, including `text/plain` `export_to_terraform`).
+  - Automatically injects all 6 required `x-prisma-browser-preview` headers (`user-group-members`, `application-tags`, `eula-upload`, `evidences`, `partial-publish`, `discard-draft`).
+  - Added `docs/PRISMA_BROWSER.md` and full 126-operation offline contract suite `crates/scm-sdk/tests/prisma_browser_contracts.rs`.
+
 ## 0.8.0 — Prisma Access and Strata Cloud Manager parity (`pan-scm-sdk 0.15.1`)
 
 Adds top-level `scm_sdk::prisma_access` and `scm_sdk::strata` parent namespaces
