@@ -245,6 +245,7 @@ async fn objects_core_quirks_container_policies_hip_update_quarantined_and_non_r
     qd.delete("host-abc", None).await.unwrap();
 
     let reqs = transport.requests.lock().unwrap();
+    assert_eq!(reqs[0].url().path(), "/config/objects/v1/addresses");
     let addr_put: serde_json::Value = serde_json::from_slice(reqs[2].body()).unwrap();
     assert!(addr_put.get("id").is_none());
 

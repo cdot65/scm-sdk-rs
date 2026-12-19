@@ -1,6 +1,6 @@
 # SCM SDK for Rust (`scm-sdk`)
 
-Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering **Prisma AIRS** (Scanning, Management, Model Security, Red Team, AI Gateway, AgentGuard) and shared **DLP** and **IAM** services.
+Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering **Prisma AIRS** (Scanning, Management, Model Security, Red Team, AI Gateway, AgentGuard), **Prisma Access** (Deployment, Mobile Agent, Insights), **Strata Cloud Manager** configuration & operations (Operations, Setup, Objects, Security, Identity, Network, Incidents), and shared **DLP** and **IAM** services.
 
 - **Documentation site:** https://cdot65.github.io/scm-sdk-rs/
 - **API reference:** https://docs.rs/scm-sdk
@@ -37,9 +37,11 @@ Default features enable `scan` and `reqwest-transport`. Every product family com
 | `model-security` | AIRS Model Security data/management & supply chain (`airs::model_security`) |
 | `red-team` | AIRS Red Team data/management planes (`airs::red_team`) |
 | `agentguard` | Experimental AgentGuard client (`airs::agentguard`) |
+| `prisma-access` | Prisma Access SASE parent namespace (`prisma_access`: `deployment`, `mobile_agent`, `insights`; 18 services) — granular: `prisma-access-deployment`, `prisma-access-mobile-agent`, `prisma-access-insights` |
+| `strata` | Strata Cloud Manager parent namespace (`strata`: `operations`, `setup`, `objects`, `security`, `identity`, `network`, `incidents`; 75 services + Commit/Jobs) — granular: `strata-operations`, `strata-setup`, `strata-objects`, `strata-security`, `strata-identity`, `strata-network`, `strata-incidents` |
 | `realtime` / `ws-transport` | Realtime WebSocket API / built-in native WebSocket connector |
 | `tracing` | Optional fixed-metadata `tracing` spans (never logs payloads/secrets) |
-| `models` / `models-<family>` | Typed model contracts without client code (`models-scan`, `models-management`, `models-iam`, `models-dlp`, `models-gateway`, `models-model-security`, `models-red-team`, `models-agentguard`) |
+| `models` / `models-<family>` | Typed model contracts without client code (`models-scan`, `models-management`, `models-iam`, `models-dlp`, `models-gateway`, `models-model-security`, `models-red-team`, `models-agentguard`, `models-prisma-access*`, `models-strata*`) |
 
 ---
 
@@ -139,12 +141,54 @@ async fn provision_scope_access(
 
 `AIGatewayClient` exposes `gateway.iam_scopes()`, `gateway.iam_access_policies()`, and `gateway.workspace_service(endpoint)` (with admitted IAM scopes and access policies wired automatically for 4-step provisioning; see [docs/PROVISIONING.md](docs/PROVISIONING.md)).
 
+### 4. Prisma Access & Strata Cloud Manager (`prisma-access`, `strata`)
+
+`PrismaAccessClient` (18 services across Deployment, Mobile Agent, and Insights) and `StrataClient` (75 services + Commit/Jobs across Operations, Setup, Objects, Security, Identity, Network, and Incidents) accept either OAuth2 client-credentials (`DEFAULT_STRATA_TOKEN_ENDPOINT`) or a caller-managed stateless bearer token (`ClientBuilder::bearer_token`).
+
+```rust,no_run
+use scm_sdk::{
+    Client, Endpoint, OriginPolicy, Result, Secret,
+    prisma_access::{
+        Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, ListOptions, PrismaAccessClient,
+    },
+    strata::StrataClient,
+};
+use std::sync::Arc;
+
+async fn inspect_sase(token: String) -> Result<()> {
+    let strata_ep = Endpoint::parse(DEFAULT_STRATA_ENDPOINT)?;
+    let sase_ep = Endpoint::parse(DEFAULT_SASE_ENDPOINT)?;
+    let base = Client::builder(strata_ep.clone())
+        .bearer_token(Secret::new(token)?)
+        .destination_policy(Arc::new(OriginPolicy::new(vec![strata_ep, sase_ep.clone()])))
+        .build()?;
+
+    let pa = PrismaAccessClient::new(base.clone())?
+        .with_sase_endpoint(sase_ep)?
+        .with_region("americas")?
+        .with_tenant_id("1234567890")?;
+    let _remote_networks = pa
+        .remote_networks()?
+        .list(&ListOptions::new().container(Container::folder("Remote Networks")?), None)
+        .await?;
+
+    let strata = StrataClient::new(base)?;
+    let _zones = strata
+        .security_zones()
+        .list(&ListOptions::new().container(Container::folder("Shared")?), None)
+        .await?;
+    Ok(())
+}
+```
+
+See [examples/prisma_access.rs](crates/scm-sdk/examples/prisma_access.rs), [examples/strata_config.rs](crates/scm-sdk/examples/strata_config.rs), [docs/PRISMA_ACCESS.md](docs/PRISMA_ACCESS.md), and [docs/STRATA.md](docs/STRATA.md).
+
 ---
 
 ## Guides & Reference
 
 - **Getting started:** [Foundation](docs/FOUNDATION.md), [Configuration](docs/CONFIGURATION.md), [OAuth](docs/OAUTH.md), [Errors](docs/ERRORS.md), [Models](docs/MODELS.md)
-- **Product planes:** [Scanning](docs/SCANNING.md), [Management](docs/MANAGEMENT.md), [IAM](docs/IAM.md), [DLP](docs/DLP.md), [Model Security](docs/MODEL_SECURITY.md), [Red Team](docs/RED_TEAM.md), [Red Team Resources](docs/RED_TEAM_RESOURCES.md), [AI Gateway](docs/GATEWAY.md), [Gateway Controls](docs/GATEWAY_CONTROL.md), [Gateway Runtime](docs/GATEWAY_RUNTIME.md), [AgentGuard](docs/AGENTGUARD.md), [Realtime](docs/REALTIME.md)
+- **Product planes:** [Prisma Access](docs/PRISMA_ACCESS.md), [Strata Cloud Manager](docs/STRATA.md), [Scanning](docs/SCANNING.md), [Management](docs/MANAGEMENT.md), [IAM](docs/IAM.md), [DLP](docs/DLP.md), [Model Security](docs/MODEL_SECURITY.md), [Red Team](docs/RED_TEAM.md), [Red Team Resources](docs/RED_TEAM_RESOURCES.md), [AI Gateway](docs/GATEWAY.md), [Gateway Controls](docs/GATEWAY_CONTROL.md), [Gateway Runtime](docs/GATEWAY_RUNTIME.md), [AgentGuard](docs/AGENTGUARD.md), [Realtime](docs/REALTIME.md)
 - **Shared mechanics:** [Validation](docs/VALIDATION.md), [Pagination](docs/PAGINATION.md), [Streaming](docs/STREAMING.md), [Provisioning & Recovery](docs/PROVISIONING.md), [Observability](docs/OBSERVABILITY.md), [Response Defaults](docs/RESPONSE_DEFAULTS.md)
 
 ---

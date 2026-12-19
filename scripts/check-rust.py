@@ -73,6 +73,12 @@ def commands(cargo, toolchain, feature_set, host):
     if feature_set == "management":
         checks.append([*base, "run", "--package", "scm-sdk", "--example",
                        "directional_profiles", "--locked", "--target", host, *flags])
+    if feature_set == "prisma-access":
+        checks.append([*base, "run", "--package", "scm-sdk", "--example",
+                       "prisma_access", "--locked", "--target", host, *flags])
+    if feature_set == "strata":
+        checks.append([*base, "run", "--package", "scm-sdk", "--example",
+                       "strata_config", "--locked", "--target", host, *flags])
     return checks
 
 

@@ -125,3 +125,11 @@ required-features = ["management"]
 [[example]]
 name = "spec_adoption"
 required-features = ["model-security", "red-team", "dlp", "gateway"]
+
+[[example]]
+name = "prisma_access"
+required-features = ["prisma-access"]
+
+[[example]]
+name = "strata_config"
+required-features = ["strata"]

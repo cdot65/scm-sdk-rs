@@ -358,6 +358,12 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
             .contains("folder=Mobile+Users")
     );
 
+    // AgentVersions GET path
+    assert_eq!(
+        reqs[5].url().path(),
+        "/config/mobile-agent/v1/agent-versions"
+    );
+
     // AuthSettings create pops folder from JSON body and sends folder in query
     assert_eq!(reqs[7].method(), &Method::POST);
     assert!(
@@ -408,6 +414,10 @@ async fn agent_profiles_versions_auth_settings_global_infra_and_tunnel_profiles_
             .query()
             .unwrap()
             .contains("folder=Mobile+Users")
+    );
+    assert_eq!(
+        reqs[reqs.len() - 1].url().path(),
+        "/config/mobile-agent/v1/tunnel-profiles"
     );
 }
 

@@ -129,15 +129,21 @@ async fn interface_services_round_trip_crud_list_fetch_and_strip_update_id() {
         (StatusCode::OK, ""),
         (StatusCode::SERVICE_UNAVAILABLE, r#"{"error":"transient"}"#),
         // EthernetInterface: create, update, delete
-        (StatusCode::CREATED, r#"{"id":"eth-1","name":"ethernet1/1"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"eth-1","name":"ethernet1/1"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"eth-1","name":"ethernet1/1"}"#),
         (StatusCode::OK, ""),
         // Layer2Subinterface: create, update, delete
         (
             StatusCode::CREATED,
-            r#"{"id":"l2-1","name":"ethernet1/1.10"}"#,
+            r#"{"id":"l2-1","name":"ethernet1/1.10","vlan_tag":"10"}"#,
         ),
-        (StatusCode::OK, r#"{"id":"l2-1","name":"ethernet1/1.10"}"#),
+        (
+            StatusCode::OK,
+            r#"{"id":"l2-1","name":"ethernet1/1.10","vlan_tag":"10"}"#,
+        ),
         (StatusCode::OK, ""),
         // Layer3Subinterface: create, update, delete
         (
@@ -159,7 +165,10 @@ async fn interface_services_round_trip_crud_list_fetch_and_strip_update_id() {
         (StatusCode::OK, r#"{"id":"vl-1","name":"vlan.100"}"#),
         (StatusCode::OK, ""),
         // DhcpInterface: create, update, delete
-        (StatusCode::CREATED, r#"{"id":"dhcp-1","name":"ethernet1/2"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"dhcp-1","name":"ethernet1/2"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"dhcp-1","name":"ethernet1/2"}"#),
         (StatusCode::OK, ""),
         // InterfaceManagementProfile: create, update, list, delete
@@ -285,6 +294,7 @@ async fn interface_services_round_trip_crud_list_fetch_and_strip_update_id() {
         .create(
             &Layer2SubinterfaceCreateModel::builder()
                 .name("ethernet1/1.10".to_owned())
+                .vlan_tag("10".to_owned())
                 .build()
                 .unwrap(),
             None,
@@ -298,6 +308,7 @@ async fn interface_services_round_trip_crud_list_fetch_and_strip_update_id() {
             &Layer2SubinterfaceUpdateModel::builder()
                 .id("l2-1".to_owned())
                 .name("ethernet1/1.10".to_owned())
+                .vlan_tag("10".to_owned())
                 .build()
                 .unwrap(),
             None,
@@ -428,11 +439,7 @@ async fn interface_services_round_trip_crud_list_fetch_and_strip_update_id() {
         )
         .await
         .unwrap();
-    strata
-        .vlan_interfaces()
-        .delete("vl-1", None)
-        .await
-        .unwrap();
+    strata.vlan_interfaces().delete("vl-1", None).await.unwrap();
 
     // 8. DhcpInterface
     strata
@@ -563,7 +570,10 @@ async fn logical_router_and_routing_services_round_trip_and_redact_auth_secrets(
         (StatusCode::OK, r#"{"id":"lr-1","name":"default-vr"}"#),
         (StatusCode::OK, ""),
         // BgpAddressFamilyProfile: create, update, delete
-        (StatusCode::CREATED, r#"{"id":"baf-1","name":"ipv4-unicast"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"baf-1","name":"ipv4-unicast"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"baf-1","name":"ipv4-unicast"}"#),
         (StatusCode::OK, ""),
         // BgpAuthProfile: create, update, delete
@@ -578,11 +588,17 @@ async fn logical_router_and_routing_services_round_trip_and_redact_auth_secrets(
         (StatusCode::OK, r#"{"id":"bf-1","name":"filter-in"}"#),
         (StatusCode::OK, ""),
         // BgpRedistributionProfile: create, update, delete
-        (StatusCode::CREATED, r#"{"id":"br-1","name":"redist-static"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"br-1","name":"redist-static"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"br-1","name":"redist-static"}"#),
         (StatusCode::OK, ""),
         // BgpRouteMap: create, update, delete
-        (StatusCode::CREATED, r#"{"id":"brm-1","name":"rm-prefer-isp1"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"brm-1","name":"rm-prefer-isp1"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"brm-1","name":"rm-prefer-isp1"}"#),
         (StatusCode::OK, ""),
         // BgpRouteMapRedistribution: create, update, delete
@@ -600,7 +616,10 @@ async fn logical_router_and_routing_services_round_trip_and_redact_auth_secrets(
         (StatusCode::OK, r#"{"id":"oa-1","name":"ospf-auth"}"#),
         (StatusCode::OK, ""),
         // RouteAccessList: create, update, delete
-        (StatusCode::CREATED, r#"{"id":"ral-1","name":"acl-rfc1918"}"#),
+        (
+            StatusCode::CREATED,
+            r#"{"id":"ral-1","name":"acl-rfc1918"}"#,
+        ),
         (StatusCode::OK, r#"{"id":"ral-1","name":"acl-rfc1918"}"#),
         (StatusCode::OK, ""),
         // RoutePrefixList: create, update, delete, 503 non-replay
