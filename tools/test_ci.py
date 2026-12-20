@@ -15,36 +15,41 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CurrentCiContractTests(unittest.TestCase):
-    def test_only_current_ordinary_job_is_declared_with_supported_shared_reference(self):
-        workflow = (ROOT / ".forgejo/workflows/ci.yml").read_text()
-        self.assertIn("name: Credential-free SDK qualification\n", workflow)
-        self.assertEqual(re.findall(r"^  ([a-z][a-z-]*):$", workflow.split("\njobs:\n", 1)[1], re.M),
-                         ["contracts-and-package"])
-        self.assertIn("name: contracts-and-package\n", workflow)
-        self.assertIn("uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@"
-                      "edd4a0fb8006765d0e227b055636c8d2aceab8ed", workflow)
-        self.assertNotIn("uses: https://", workflow)
-        self.assertNotIn("runs-on:", workflow)
+    def test_active_workflows_are_ci_and_publish_on_ubuntu_latest(self):
+        workflows = sorted(p.name for p in (ROOT / ".forgejo/workflows").iterdir())
+        self.assertEqual(workflows, ["ci.yml", "publish.yml"])
+        ci = (ROOT / ".forgejo/workflows/ci.yml").read_text()
+        self.assertIn("name: SCM SDK CI\n", ci)
+        self.assertEqual(
+            re.findall(r"^  ([a-z][a-z0-9-]*):$", ci.split("\njobs:\n", 1)[1], re.M),
+            ["static-checks", "rust-1-99", "rust-msrv-1-89"],
+        )
+        self.assertIn("runs-on: ubuntu-latest", ci)
+        self.assertIn("cargo +1.99.0 publish -p scm-sdk --dry-run --locked", ci)
+        self.assertNotIn("goshawks.io/", ci)
 
-    def test_manual_dispatch_is_the_only_read_only_cancellable_source_trigger(self):
-        workflow = (ROOT / ".forgejo/workflows/ci.yml").read_text()
-        self.assertEqual(set(re.findall(r"^  ([a-z_]+):", workflow.split("\non:\n", 1)[1].split("\npermissions:", 1)[0], re.M)),
-                         {"workflow_dispatch"})
-        self.assertIn("permissions:\n  contents: read\n", workflow)
-        self.assertIn("group: sdk-source-${{ github.event.pull_request.number || github.ref }}", workflow)
-        self.assertIn("cancel-in-progress: true", workflow)
-        for forbidden in ("secrets.", "secrets:", "write", "workflow_run", "pull_request_target",
-                          "publish", "signing", "deployment", "CI_UV_VERSION"):
-            self.assertNotIn(forbidden, workflow)
+    def test_ci_workflow_is_read_only_cancellable_and_credential_free(self):
+        ci = (ROOT / ".forgejo/workflows/ci.yml").read_text()
+        self.assertEqual(
+            set(re.findall(r"^  ([a-z_]+):", ci.split("\non:\n", 1)[1].split("\npermissions:", 1)[0], re.M)),
+            {"push", "pull_request", "workflow_dispatch"},
+        )
+        self.assertIn("permissions:\n  contents: read\n", ci)
+        self.assertIn("group: scm-sdk-ci-${{ github.event.pull_request.number || github.ref }}", ci)
+        self.assertIn("cancel-in-progress: true", ci)
+        for forbidden in ("secrets.", "secrets:", "workflow_run", "pull_request_target"):
+            self.assertNotIn(forbidden, ci)
 
-    def test_entrypoint_hash_and_owned_node_version_are_exact(self):
-        workflow = (ROOT / ".forgejo/workflows/ci.yml").read_text()
-        digest = hashlib.sha256((ROOT / "tools/check-source.cjs").read_bytes()).hexdigest()
-        self.assertIn("script: tools/check-source.cjs", workflow)
-        self.assertIn("script-sha256: " + digest, workflow)
-        self.assertIn("node-version: 22.23.2", workflow)
-        self.assertEqual(re.findall(r"@([a-f0-9]{40})", workflow), [current_source.SHARED])
-        self.assertEqual(workflow, current_source.workflow_text(digest))
+    def test_publish_workflow_defaults_to_dry_run_and_requires_crates_token(self):
+        publish = (ROOT / ".forgejo/workflows/publish.yml").read_text()
+        self.assertIn("name: Publish scm-sdk to crates.io\n", publish)
+        self.assertIn("permissions:\n  contents: read\n", publish)
+        self.assertIn("cancel-in-progress: false", publish)
+        self.assertIn("default: true", publish)
+        self.assertIn("cargo +1.99.0 publish -p scm-sdk --dry-run --locked", publish)
+        self.assertIn("CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}", publish)
+        self.assertIn("cargo +1.99.0 publish -p scm-sdk --locked", publish)
+        self.assertNotIn("goshawks.io/", publish)
 
     def test_project_input_argument_matches_qualified_mount_and_package_file_layout(self):
         # This is the fixed public ordinary-pool interface, not an alternate

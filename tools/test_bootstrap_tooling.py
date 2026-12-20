@@ -66,7 +66,7 @@ class ToolingTests(unittest.TestCase):
         record = {'schema_version': 1, 'owner': 'goshawks.io', 'package': 'scm-sdk-npm-tooling',
                   'version': 'lock-' + hashlib.sha256(self.lock_bytes).hexdigest()[:16] + '-' + hashlib.sha256(data).hexdigest()[:16],
                   'file': 'capsule.tar.gz', 'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data),
-                  'consumer': {'repository': 'goshawks.io/scm-sdk-rs', 'recipe': 'tools/bootstrap_reference.py'}}
+                  'consumer': {'repository': 'cdot.io/scm-sdk-rs', 'recipe': 'tools/bootstrap_reference.py'}}
         record['download_url'] = 'https://git.cdot.io/api/packages/goshawks.io/generic/scm-sdk-npm-tooling/' + record['version'] + '/capsule.tar.gz'
         (self.root / 'contracts/inputs/npm-tooling.json').write_bytes(encoded(record))
 

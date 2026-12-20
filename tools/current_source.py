@@ -44,10 +44,10 @@ INPUTS = {
                                 "da5357f47b1d9c8d4c439004d463d893ef688a44c27438a62b47073d26d1377e"),
 }
 MANIFEST_SHA = {
-    "typescript-reference.json": "6ce288b4875c979b58646b20fa321ac6fee755f4ab42c59959d003fc78907384",
-    "npm-tooling.json": "bd3f8d03077e63336cd77ec55e878a9895491d05f035ad823d2a887c72c88d73",
-    "uv-linux-amd64.json": "d4ea55905e2e4d81405cd2116f7a7007f111661f6cc19cc01f57d05f2023bcfa",
-    "python-linux-amd64.json": "ef0f386e9455220ce52915ba9d8080e2d665462ea714d2940d87672dcdd98769",
+    "typescript-reference.json": "5b60d4bf37cf3595d8fff10678b7ea61ce83c59934a6be5968d773893bcb1bd6",
+    "npm-tooling.json": "71c56a3ae768c05f3f4880029acf203a8d8d880e7525486fbac842fb2ed1a508",
+    "uv-linux-amd64.json": "575bd0db1d89612db9417041bd1f3a5df66da6ea10efd8aac4c3ef3947c1a622",
+    "python-linux-amd64.json": "b2c7a3e6a352629cd8c5b9495bec4b92670bb2780bc704497ea8f101e59fb37a",
 }
 UV_ARCHIVE_SHA = "eadd9d27c134ab5ac1ffd4473b97a741407f3ea238288f03121fc4deddf90220"
 UV_BINARY_SHA = "db919fb9428cc8ad04377ba3c898e0ec5fbee83700da5b982b1c9539f1e1b34f"
@@ -60,7 +60,7 @@ FROZEN_POLICY_SHA = {
 ORIGINAL_RUST_EVIDENCE_SHA = "276fc79bb7761d08a75ac610da5df1731455a457e37d74250a8f032afccbf413"
 # The reviewed product source. tools/current_readset.py writes the document; a
 # product change must regenerate it and re-pin this digest deliberately.
-CURRENT_READSET_SHA = "9de8f4c52bbf570e4c3de71c42a36bdc97422205a98f14584b031f24452c074b"
+CURRENT_READSET_SHA = "a5fbaf53ca2ec8328302f19146df065bdf47c80d2cab1998dbd2a872bacc5fab"
 ACTIVE = None
 
 
@@ -156,7 +156,7 @@ def manifests(root):
         expected = "https://git.cdot.io/api/packages/goshawks.io/generic/" + "/".join(
             (package, record["version"], file))
         require(record["download_url"] == expected and record["consumer"]["repository"]
-                == "goshawks.io/scm-sdk-rs", "input_manifest_binding")
+                == "cdot.io/scm-sdk-rs", "input_manifest_binding")
         result[filename] = record
     return result
 
@@ -281,26 +281,23 @@ def prepare_runtimes(inputs, destination):
     return python / "bin/python3.14", uv / "uv"
 
 
-def workflow_text(script_sha):
-    return """# Source candidate only; Actions/profile admission remains an operator gate.
-name: Credential-free SDK qualification
-on:
-  workflow_dispatch:
-permissions:
-  contents: read
-concurrency:
-  group: sdk-source-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-jobs:
-  contracts-and-package:
-    name: contracts-and-package
-    uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@""" + SHARED + """
-    with:
-      project-directory: .
-      script: tools/check-source.cjs
-      script-sha256: """ + script_sha + """
-      node-version: 22.23.2
-"""
+def verify_active_workflows(root):
+    workflows_dir = root / ".forgejo/workflows"
+    require(sorted(p.name for p in workflows_dir.iterdir()) == ["ci.yml", "publish.yml"],
+            "unexpected_active_workflow")
+    ci = regular(workflows_dir / "ci.yml", 1024 * 1024).decode("utf-8", "strict")
+    require("permissions:\n  contents: read\n" in ci, "ci_workflow_permissions")
+    require("runs-on: ubuntu-latest" in ci, "ci_workflow_runner")
+    require("cargo +1.99.0 publish -p scm-sdk --dry-run --locked" in ci, "ci_workflow_publish_dry_run")
+    for forbidden in ("secrets.", "secrets:", "pull_request_target", "workflow_run", "goshawks.io/"):
+        require(forbidden not in ci, "ci_workflow_forbidden_directive")
+    publish = regular(workflows_dir / "publish.yml", 1024 * 1024).decode("utf-8", "strict")
+    require("permissions:\n  contents: read\n" in publish, "publish_workflow_permissions")
+    require("runs-on: ubuntu-latest" in publish, "publish_workflow_runner")
+    require("CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}" in publish, "publish_workflow_secret")
+    require("default: true" in publish, "publish_workflow_dry_run_default")
+    require("cargo +1.99.0 publish -p scm-sdk --dry-run --locked" in publish, "publish_workflow_dry_run")
+    require("goshawks.io/" not in publish, "publish_workflow_old_org")
 
 
 def static_checks(root):
@@ -371,9 +368,7 @@ def static_checks(root):
             == policy["rust_original_source_commit"] and reuse["original_run"] == policy["rust_original_run"],
             "original_rust_binding_changed")
     require(all(x["status"] == "success" for x in reuse["original_rust_statuses"]), "original_rust_result")
-    expected = workflow_text(sha(regular(root / "tools/check-source.cjs", 1024 * 1024)))
-    require((root / ".forgejo/workflows/ci.yml").read_text() == expected, "current_workflow_binding")
-    require(sorted(p.name for p in (root / ".forgejo/workflows").iterdir()) == ["ci.yml"], "unexpected_active_workflow")
+    verify_active_workflows(root)
     return {"rust_original_results_retained": 48, "rust_original_results_reusable": reusable,
             "rust_inputs_changed": changed, "rust_inputs_added": added, "rust_inputs_removed": removed,
             "rust_readset_files": len(current["rust_readset"]),

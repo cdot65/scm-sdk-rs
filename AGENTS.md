@@ -1,6 +1,6 @@
 # AGENTS.md — SCM SDK Coding Agent Guide
 
-Shared instructions for every AI coding agent working in `goshawks.io/scm-sdk-rs`.
+Shared instructions for every AI coding agent working in `cdot.io/scm-sdk-rs`.
 If you are running in Claude Code, also read [`CLAUDE.md`](CLAUDE.md) for Claude Code–specific workflows.
 
 ---
@@ -21,7 +21,7 @@ If you are running in Claude Code, also read [`CLAUDE.md`](CLAUDE.md) for Claude
 
 ## 2. Repository, Branches & Pinned Toolchains
 
-- **Canonical Git remote:** `ssh://git@git-ssh.cdot.io/goshawks.io/scm-sdk-rs.git` (Forgejo at `https://git.cdot.io/goshawks.io/scm-sdk-rs`). GitHub repositories (`cdot65/scm-sdk-rs`, `goshawks-io/scm-sdk-rs`) are push mirrors only — open PRs on Forgejo with `tea`, not `gh`.
+- **Canonical Git remote:** `ssh://git@git-ssh.cdot.io/cdot.io/scm-sdk-rs.git` (Forgejo at `https://git.cdot.io/cdot.io/scm-sdk-rs`). GitHub (`cdot65/scm-sdk-rs`) is a read-only push mirror — open PRs on Forgejo with `tea`, not `gh`.
 - **Branches:**
   - `main` — SDK source, docs, and release receipts. Work on feature branches and merge via PRs (`cdot` may merge as sole owner).
   - `docs/scm-github-pages` — Docusaurus documentation site (`docs-site/`) deployed to `https://cdot65.github.io/scm-sdk-rs/` via `.github/workflows/docs-deploy.yml` when mirrored to GitHub.
@@ -93,4 +93,4 @@ See [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md), [`docs/PHASES.md`](docs/PHASES
 
 - **Credentials & tenant data:** Keep all tokens, secrets, tenant registrations, and live tenant/user identifiers strictly outside Git, packaged crates, tests, docs, and logs. Never mount production/registration needle values into ordinary PR jobs or run a candidate-provided scanner on them; see [`docs/PRIVATE_MATERIAL_ADMISSION.md`](docs/PRIVATE_MATERIAL_ADMISSION.md).
 - **Honest evidence:** Never relabel historical private scans, historical live runs, or offline contract tests as newly executed or live-verified. Pending assertions in [`docs/verification-coverage.json`](docs/verification-coverage.json) and [`docs/verification-status.json`](docs/verification-status.json) remain explicit blockers. `tools/current_source.py --static` checks source consistency only and grants no privileged authorization.
-- **Publishing:** Release publication to crates.io is manual from an approved, merged `main` commit and annotated `v<ver>` tag. Verify the published `.crate` bytes and SHA-256 against the qualified archive, and never overwrite an already-published version with different bytes. See [`docs/RELEASE.md`](docs/RELEASE.md).
+- **Publishing:** Release publication to crates.io is automated via `.forgejo/workflows/publish.yml` (triggered on an approved annotated `v<ver>` tag or manual `workflow_dispatch`, using the `CARGO_REGISTRY_TOKEN` repository secret; `workflow_dispatch` defaults to `dry_run: true`). Verify the published `.crate` bytes and SHA-256 against the qualified archive, and never overwrite an already-published version with different bytes. See [`docs/RELEASE.md`](docs/RELEASE.md).

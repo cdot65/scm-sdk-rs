@@ -15,7 +15,7 @@
 //! TypeScript counterpart retain vendor structure and types. Request validation
 //! continues to use the strict vendor contract where one is bound.
 //!
-//! See the [G25 compatibility report](https://git.cdot.io/cdot/scm-sdk-rs/src/branch/main/docs/G25_COMPATIBILITY.md)
+//! See the [G25 compatibility report](https://git.cdot.io/cdot.io/scm-sdk-rs/src/branch/main/docs/G25_COMPATIBILITY.md)
 //! for the operation comparison and retained constraints. Schema expressions are
 //! data; no JavaScript runtime is involved.
 
@@ -42,7 +42,7 @@ pub enum Mode {
     /// Existing Red Team operations use their frozen TypeScript response schemas;
     /// vendor-only operations retain vendor structure and types. Vendor-only string
     /// length bounds are request-only. See the
-    /// [G25 compatibility report](https://git.cdot.io/cdot/scm-sdk-rs/src/branch/main/docs/G25_COMPATIBILITY.md).
+    /// [G25 compatibility report](https://git.cdot.io/cdot.io/scm-sdk-rs/src/branch/main/docs/G25_COMPATIBILITY.md).
     Response,
     /// The same tolerant response validation as [`Mode::Response`], accepting and
     /// rejecting exactly the same documents, but a value absent from the input is
@@ -51,7 +51,7 @@ pub enum Mode {
     /// Like [`Mode::Response`], this ignores `uuid`, `rfc3339`, `datetime`, `date`,
     /// `duration`, `email`, `url`, and `regex` string checks; vendor-only string
     /// length bounds are request-only. See the
-    /// [G25 compatibility report](https://git.cdot.io/cdot/scm-sdk-rs/src/branch/main/docs/G25_COMPATIBILITY.md).
+    /// [G25 compatibility report](https://git.cdot.io/cdot.io/scm-sdk-rs/src/branch/main/docs/G25_COMPATIBILITY.md).
     /// Typed operations select it with
     /// [`RequestOptions::without_response_defaults`](crate::RequestOptions::without_response_defaults).
     ResponseWithoutDefaults,

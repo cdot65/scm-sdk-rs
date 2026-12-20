@@ -6,7 +6,7 @@ Read [`AGENTS.md`](AGENTS.md) first — it owns all shared architecture invarian
 
 ## 1. Forgejo Pull Requests & Releases (`tea` CLI)
 
-Canonical source is Forgejo (`ssh://git@git-ssh.cdot.io/goshawks.io/scm-sdk-rs.git`). Always use `tea` rather than `gh`:
+Canonical source is Forgejo (`ssh://git@git-ssh.cdot.io/cdot.io/scm-sdk-rs.git`). Always use `tea` rather than `gh`:
 
 ```sh
 # Inspect open PRs and create a PR without interactive prompts
@@ -18,7 +18,7 @@ tea api -X POST 'repos/{owner}/{repo}/pulls/<n>/merge' -f Do=merge -F delete_bra
 ```
 
 - Keep all source work on feature branches; update `docs/current-source-readset.json` (`python3 tools/current_readset.py`) and `CURRENT_READSET_SHA` in `tools/current_source.py` whenever any file under `crates/` or `contracts/` changes.
-- Only merge, tag, or publish to crates.io (`cargo +1.99.0 publish -p scm-sdk --locked`) with explicit owner authorization. Record verified registry receipts under `docs/releases/<ver>/` after publication.
+- Only merge, tag, or publish to crates.io (via `.forgejo/workflows/publish.yml` or explicit owner-approved `cargo +1.99.0 publish -p scm-sdk --locked`) with explicit owner authorization. Record verified registry receipts under `docs/releases/<ver>/` after publication.
 
 ---
 
@@ -39,7 +39,7 @@ tea api -X POST 'repos/{owner}/{repo}/pulls/<n>/merge' -f Do=merge -F delete_bra
 
 When asked to review a PR, chunk, or phase:
 
-- Read [`AGENTS.md`](AGENTS.md) and [`docs/PHASES.md`](docs/PHASES.md) (and `docs/phase-status.json` when reviewing a phase).
+- Read [`AGENTS.md`](AGENTS.md) and [`docs/PHASES.md`](docs/PHASES.md).
 - Keep the checkout read-only during pure reviews; avoid credential files, tenant registrations, network mutations, commits, and pushes.
 - Return concrete findings with file paths, line numbers, required fixes, and honest distinction between verified checks and unexecuted/live-unverified surfaces.
 - When applying the phase rubric in `docs/PHASES.md`, score all five categories and the total out of 50 without rewarding unimplemented or untested claims.

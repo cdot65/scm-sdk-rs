@@ -2,6 +2,7 @@
 
 Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering **Prisma AIRS** (Scanning, Management, Model Security, Red Team, AI Gateway, AgentGuard), **Prisma Access** (Deployment, Mobile Agent, Insights, ZTNA Connector v2.0, ADEM Telemetry v2), **Prisma Access Browser** (Management Console `/seb-api/v1`, 126 operations), **Strata Cloud Manager** configuration & operations (Operations, Setup, Objects, Security, Identity, Network, Incidents), and shared **IAM**, **Tenancy**, **Subscription**, and **DLP** services.
 
+- **Source repository:** https://git.cdot.io/cdot.io/scm-sdk-rs (GitHub mirror: https://github.com/cdot65/scm-sdk-rs)
 - **Documentation site:** https://cdot65.github.io/scm-sdk-rs/
 - **API reference:** https://docs.rs/scm-sdk
 - **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.9.1**

@@ -531,8 +531,8 @@ this entry describes the release candidate.
 ## 0.2.2 — G25 response compatibility
 
 This patch corrects G25 response compatibility. Publication is established only by the verified
-[crates.io registry receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.2.2.json) and
-[remote tag receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-tag-v0.2.2.json); missing receipts mean
+[crates.io registry receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.2.2.json) and
+[remote tag receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-tag-v0.2.2.json); missing receipts mean
 publication has not yet been verified. The receipts carry the exact published
 source, archive checksum and publication date.
 
@@ -590,7 +590,7 @@ source, archive checksum and publication date.
   decode errors remain redacted to avoid exposing response data.
 
 See [the operation and field comparison](docs/G25_COMPATIBILITY.md),
-[qualification status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json), and [live evidence](contracts/historical/0.2.2-live-evidence.json).
+[qualification status](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json), and [live evidence](contracts/historical/0.2.2-live-evidence.json).
 The reported airs-cli-rs loopback suite on worf has not been run here, and consumer
 adoption is not claimed. Offline compatibility coverage does not imply additional
 live privileges or service acceptance.
@@ -602,7 +602,7 @@ Verified crates.io archive SHA256: `624f97bbc3fba604e0317d68c04a8ef88b35c104d504
 
 Additive Portkey access-policy update at `a27feb9efaac3653d2d94eca5d7d210944b6e160`.
 The [crates.io release](https://crates.io/crates/scm-sdk/0.2.1) is verified only by
-the [registry receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.2.1.json); a missing receipt
+the [registry receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.2.1.json); a missing receipt
 means publication is not yet verified.
 
 - Add create/list/get/update/delete with typed inputs and faithful open responses.
@@ -619,7 +619,7 @@ See [access-policy documentation](docs/ACCESS_POLICIES.md) for scope and usage.
 
 Release of the pinned Prisma AIRS Red Team dataplane OpenAPI 0.93.0 at
 `afef9d08030a56e18a04ea078f589313f1fa2b0c`. The
-[registry receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.2.0.json) identifies the verified
+[registry receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.2.0.json) identifies the verified
 publication artifact and source. The G10 patch remains available as
 [scm-sdk 0.1.1](https://crates.io/crates/scm-sdk/0.1.1).
 
@@ -692,7 +692,7 @@ gets a requiredness waiver. Unknown response states/fields remain explicit.
 Published on [crates.io](https://crates.io/crates/scm-sdk/0.1.1) from reviewed source
 `7efd1372806bd1969663993de3083d393b20cc62`; archive SHA-256:
 `8339891e9a43582e26573355e65d95605f6865ea434365a649b215c69b01d154`.
-The [registry receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.1.json) records the downloaded
+The [registry receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.1.json) records the downloaded
 artifact and both clean compiler qualifications. Post-publication documentation
 and development guardrails preserve the source tag and published crate contents.
 
@@ -737,7 +737,7 @@ and documented language adaptations. Published on
 [crates.io](https://crates.io/crates/scm-sdk/0.1.0) from source commit
 `4f65dc48686a3b701ed0585812fcca46859f7e5a`; archive SHA-256:
 `6d555d955c3734dd5ee78f7173569bdecd4426095b2ffedc4b77d8f0f2c2e8d9`.
-The [publication receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json) records provenance.
+The [publication receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json) records provenance.
 
 ### Added
 
@@ -761,7 +761,7 @@ The [publication receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f526750
 ### Qualification and compatibility
 
 Rust minimum: **1.89**. Current pinned verification also uses **1.99.0**.
-[Phase records](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json) retain actual Claude Code scores, accepted
+[Phase records](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json) retain actual Claude Code scores, accepted
 source fingerprints, and passing checks. [Release evidence](docs/RELEASE.md)
 separately identifies the clean-commit archive proof.
 Historical 0.2.2 live acceptance uses its archived [receipt](contracts/historical/0.2.2-live-evidence.json) and
@@ -771,7 +771,7 @@ separate from actual service qualification.
 Linux x86_64 musl and `x86_64-unknown-linux-gnu` have retained native execution
 evidence; GNU scope follows the recorded compiler/feature reports. The remaining
 three declared targets have compile-only boundaries. Current remote CI outcomes are recorded in
-[phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json).
+[phase status](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json).
 AgentGuard and realtime remain experimental. See [stability](docs/STABILITY.md),
 [platforms](docs/PLATFORMS.md), [security](docs/SECURITY.md),
 [release](docs/RELEASE.md), and [live acceptance](docs/LIVE_ACCEPTANCE.md).

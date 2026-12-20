@@ -194,7 +194,7 @@ executed compiler, feature, command, and outcome evidence lives in
 `docs/checks/phase-02.json` and its linked native reports. Live service acceptance
 is a separate Phase 8 qualification milestone. Historical reports retain the
 source and compiler state they actually checked; accepted Phase 7 and current Phase 8 qualification are
-recorded separately in [phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json).
+recorded separately in [phase status](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json).
 
 ## Phase 4 shared client additions
 

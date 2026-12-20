@@ -12,10 +12,10 @@ default compiler.
 | `aarch64-apple-darwin` | Compile-only minimal and all product/core features with caller transports. |
 | `x86_64-pc-windows-msvc` | Compile-only minimal and all product/core features with caller transports. |
 
-The [GNU matrix receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-ci-run-12/matrix-capture-receipt.json)
+The [GNU matrix receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-ci-run-12/matrix-capture-receipt.json)
 records six passing commands at source `8034e36`. Its host/compiler/feature scope
 is independent of full workflow completion; current remote delivery outcomes are
-recorded in [phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json). This CI execution supplements the
+recorded in [phase status](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json). This CI execution supplements the
 native musl phase checks without implying other operating-system execution.
 
 Cross-compilation does not link or run a target executable. It establishes Rust

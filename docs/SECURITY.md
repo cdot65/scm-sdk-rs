@@ -65,7 +65,7 @@ applications resolve and audit their own dependency graphs. The published
 [0.1.0 line on crates.io](https://crates.io/crates/scm-sdk/0.1.0) is the initial
 supported release; the main branch contains ongoing development. Future supported
 release lines and migration requirements will be stated in release notes. The
-[publication receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json) binds the published
+[publication receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json) binds the published
 archive and source commit.
 
 [RELEASE.md](RELEASE.md) requires source review, exact artifact/commit proof and
@@ -76,7 +76,7 @@ platform runtime qualification require retained evidence.
 
 ## Private material exclusion evidence
 
-The [selected-value scan receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-private-material.json) records
+The [selected-value scan receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-private-material.json) records
 an exact-match check of one explicitly selected external registration. To
 reproduce it, create `.local/checks`, select the external nonproduction file
 explicitly and choose a new receipt filename:

@@ -2,7 +2,7 @@
 
 This independent history starts from curated source. Historical phase outcomes,
 reviews, execution logs, published receipts and original artifact bindings remain
-at the [selected original source](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea).
+at the [selected original source](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea).
 They are not newly executed destination evidence. Existing product capabilities,
 contracts, notices and current specifications remain source requirements.
 

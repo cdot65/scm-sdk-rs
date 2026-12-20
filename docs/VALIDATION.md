@@ -147,7 +147,7 @@ the pinned declared status is exercised by each independent positive wire fixtur
 
 The vendor tooling adds YAML/AJV development dependencies. The historical Phase 12
 refresh changed only package/lock provenance digests in the schema, helper and
-Gateway artifacts; its [comparison receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-12-oracle-provenance-refresh.json)
+Gateway artifacts; its [comparison receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-12-oracle-provenance-refresh.json)
 retains those unchanged-observation facts. G25 subsequently changes response
 observations under the explicit policy above. A separate regression pins the
 original frozen request observations, which remain unchanged.

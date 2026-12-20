@@ -32,7 +32,11 @@ typed asset IDs / `asset_id()`, `UserRequestActionRequest`, and
 [published and verified](releases/0.9.1/registry.json). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
-Release initiation is manual from an explicitly approved commit and product version.
+Release publication to crates.io is automated via `.forgejo/workflows/publish.yml`
+on `cdot.io/scm-sdk-rs` (triggered on an approved annotated `v<ver>` tag or
+manual `workflow_dispatch`, using the `CARGO_REGISTRY_TOKEN` repository secret;
+`workflow_dispatch` defaults to `dry_run: true`). Earlier releases through `0.9.1`
+were published manually via `cargo +1.99.0 publish -p scm-sdk --locked`.
 Before publication, inspect existing crates.io, original Forgejo/GitHub releases
 and immutable tag/artifact bindings as well as the new destination. A new empty
 repository never permits different bytes under a used version. README/repository
@@ -72,11 +76,11 @@ scan. The destination remains blocked until a valid scoped scan/reuse case and a
 applicable assertions in [verification coverage](verification-coverage.json) are
 accounted for. [Verification status](verification-status.json) is not a release pass.
 
-Forgejo (`goshawks.io/scm-sdk-rs`) remains the canonical source, with push
-mirrors enabled to `github.com/cdot65/scm-sdk-rs` (which builds and hosts GitHub
-Pages at `https://cdot65.github.io/scm-sdk-rs/` from `docs/scm-github-pages`)
-and `github.com/goshawks-io/scm-sdk-rs`. Any additional GitHub distribution or
+Forgejo (`cdot.io/scm-sdk-rs`) is the canonical source, with a push mirror
+enabled to `github.com/cdot65/scm-sdk-rs` (which builds and hosts GitHub
+Pages at `https://cdot65.github.io/scm-sdk-rs/` from `docs/scm-github-pages` via
+`.github/workflows/docs-deploy.yml`). Any additional GitHub distribution or
 release publication needs explicit project/destination opt-in and verified
 access. Existing docs URLs remain consumer requirements. Historical procedures
 and receipts remain accessible at the
-[original selected source](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/RELEASE.md).
+[original selected source](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/RELEASE.md).

@@ -1,26 +1,48 @@
-# Current source checks and admission
+# Continuous Integration, Workflows, and Source Checks
 
-The source candidate declares one manual ordinary `contracts-and-package` job in
-`.forgejo/workflows/ci.yml`. It calls the supported instance-relative shared Node
-workflow at full infrastructure commit
-`edd4a0fb8006765d0e227b055636c8d2aceab8ed`. The wrapper is read-only and accepts only `workflow_dispatch`. Its existing
-concurrency contract is retained; the supervised operator starts one selected
-SDK attempt at a time and resolves it before a further dispatch. Its
-project entrypoint is checksum-bound. The original CI source is retained verbatim
-at `docs/ci-source/test_ci.py.original`; no fake native or old workflow is supplied
+## Active `cdot.io/scm-sdk-rs` workflows
+
+`cdot.io/scm-sdk-rs` runs two Forgejo Actions workflows on the `cdot.io`
+`ubuntu-latest` runner pool (`talos-legacy-cdot-io`), plus the GitHub Pages
+deploy workflow on the `docs/scm-github-pages` branch:
+
+- **`.forgejo/workflows/ci.yml` (`SCM SDK CI`)** — runs on `push` to `main`,
+  `pull_request` targeting `main`, and `workflow_dispatch` with
+  `permissions: contents: read` and no secrets:
+  1. `static-checks`: installs pinned Node `22.23.2`, `uv 0.13.1`, and Python
+     `3.14.7`, then runs `tools/current_readset.py --check`,
+     `tools/current_source.py --static`, and Python tooling/workflow unit tests.
+  2. `rust-1.99.0`: installs pinned Rust `1.99.0` (`rustfmt`, `clippy`) and the
+     four cross-compile targets, then runs `cargo fmt --check`, minimal build,
+     Clippy (`-D warnings`) on default and all features, workspace tests,
+     `cargo doc` (`-D warnings`), `scripts/check-cross.py`, and
+     `cargo +1.99.0 publish -p scm-sdk --dry-run --locked`.
+  3. `rust-msrv-1.89.0`: installs pinned MSRV Rust `1.89.0`, then checks minimal
+     and all-features builds and runs library unit tests.
+- **`.forgejo/workflows/publish.yml` (`Publish scm-sdk to crates.io`)** — runs
+  on `v*` tag pushes or manual `workflow_dispatch` (`dry_run` defaults to
+  `true`). Verifies `v<ver>` matches `crates/scm-sdk/Cargo.toml`, runs readset,
+  fmt, Clippy, tests, and `cargo publish --dry-run --locked`, and publishes with
+  `CARGO_REGISTRY_TOKEN` only on a `v*` tag or explicit `dry_run: false`.
+- **GitHub Pages (`.github/workflows/docs-deploy.yml` on `docs/scm-github-pages`)**
+  — mirrored automatically to `cdot65/scm-sdk-rs`, where GitHub Actions builds
+  `docs-site/` and deploys to `https://cdot65.github.io/scm-sdk-rs/`.
+- **Dropped legacy workflow:** `.forgejo/workflows/native-platforms.yml` from
+  `archive/cdot-v0.2.5` targeted `linux-arm64`, `macos-arm64`, and
+  `windows-amd64` runners not present on `cdot.io`; cross-target compile
+  qualification runs in `ci.yml` via `scripts/check-cross.py`.
+
+## Offline reference checks & product readset
+
+The original CI source is retained verbatim at
+`docs/ci-source/test_ci.py.original`; no fake native or old workflow is supplied
 just to satisfy an obsolete import.
 
-The common action runtime remains Node20.20.2. The project check uses Node22.23.2;
-its Node wrapper launches the fixed stock Python3.10 loader with a fresh empty
-HOME, controlled PATH and no inherited credentials or import/config injection.
 `tools/current_source.py` verifies four exact preloaded input manifests and bytes:
 frozen TypeScript source, the original-lock npm capsule, Python3.14.7 Linux AMD64
 and the notice-preserving uv0.13.1 capsule. It accepts no network or old-owner
-fallback. Required inputs live under `/inputs/<package>/<file>`, supplied by
-the trusted init reader; that reader credential is not supplied to project code.
-The qualified Pod mounts that same input volume read-only at `/inputs` in the
-workload. The Node caller passes exactly that directory to the loader; it does
-not create an alias or search an alternate path.
+fallback. Required inputs live under `/inputs/<package>/<file>` when running the
+offline `tools/check-source.cjs` loader.
 
 The loader validates bounded regular-file archives, all paths, member coverage and
 confined symlink targets before extraction into its owned temporary runtime tree.
@@ -34,11 +56,9 @@ uv download during execution. No package lifecycle, private registration, live
 service, Rust compilation, native application or publisher runs in this path.
 
 `python3 tools/current_source.py --static` checks only current wiring, complete
-assertion accounting and migration reuse readsets. It does not run or qualify the
-Linux tools. A successful ordinary source event does not grant fleet, private,
-package, release or deployment admission. The supervised external operator admits
-the actual execution profile and observed required contexts from real evidence;
-project-editable success JSON cannot authorize a protected operation.
+assertion accounting, active workflow invariants, and product readsets. It does
+not run or qualify the offline Linux input loader or grant fleet, private,
+package, release or deployment admission.
 
 [Current coverage](current-source-coverage.json) accounts for all116 original
 commands and all37 original CI methods. Ten independent product/synthetic methods
@@ -84,47 +104,12 @@ into `CURRENT_READSET_SHA`. The affected local checks for the current change are
 summarized in `docs/evidence/spec-adoption-2026-12/local-verification.json`. They
 are not fleet, package, release, private-material or live-service acceptance.
 
-## Initial supervised manual adoption
+## Historical supervised migration notes
 
-This workflow retains the existing declared job name `contracts-and-package` for
-status-context continuity. Its executable scope is the seven genuine offline
-source checks described above; the job name does not claim a Cargo package was
-built or accepted. The Node entrypoint, runtime preparation, subprocess cleanup,
-input manifests, checks and all product/readset/fixture bytes are unchanged.
-The workflow-template binding and its exact-trigger test change together, so
-`current_source.py --static` still refuses any unexpected active workflow.
-
-The selected reusable workflow is pinned to the qualified infrastructure commit
-`edd4a0fb8006765d0e227b055636c8d2aceab8ed`. Its workflow bytes are identical to
-the previously pinned revision: action Node20.20.2, separate project Node22.23.2,
-checksum-bound project script, checkout/action pins and five-minute job limit
-remain unchanged. The four trusted-init inputs total 174,355,038 bytes; each fits
-the ordinary profile's 128MiB limit and the set fits its 768MiB limit. Exact
-manifests are also catalogued in `goshawks.io/build-infrastructure/inputs/`.
-
-The trusted external operator must admit the exact SDK repository/source,
-workflow/run/attempt/job handle, current fleet enforcement and those four input
-manifest hashes, retire the init-only reader after successful preload, collect
-the genuine task/runtime result, then prove owned cleanup. Project code receives
-no reader, registration needle, signing or publishing credential. Use the
-existing qualified operator; this change supplies no daemon or automatic queue
-consumer. Keep Actions disabled until the reviewed manual qualification is ready.
-Bind the actual expanded SDK status context from that run before making it a
-required check or considering later automation. No new PR or cancellation
-qualification is claimed by a source-only manual workflow proposal.
-
-The prior accepted seven-command cold and warm runtime/input/source results retain their original
-bytes, times and narrower scope. The new affected boundary is the SDK's real
-Forgejo shared-workflow call and exact-task lifecycle. It needs that manual
-consumer qualification, not a replay of the unrelated 48-job Rust matrix,
-historical live-service suites, native applications or P09/P10 gates. Rust
-format/lint/feature tests remain selected by actual Rust/dependency changes;
-Cargo package/version/publication and protected/native consumers remain separate.
-
-
-The negative source-copy test excludes `.fleet`, the shared job's ephemeral
-scratch/evidence directory, when building its deliberately mutated fixture.
-With the qualified caller, TMPDIR is nested below `.fleet/node-scratch`; copying
-that directory would traverse the test's own destination. Checked source files
-remain in the copy, and the test still modifies the library and workspace inputs
-and requires the strict reuse checker to reject both changes.
+Prior to consolidation into `cdot.io/scm-sdk-rs`, the repository used a manual
+shared Node workflow (`contracts-and-package`) backed by four preloaded input
+archives totaling 174,355,038 bytes hosted in the `goshawks.io` generic package
+registry. The negative source-copy test still excludes `.fleet` when building
+its deliberately mutated fixture, and `tools/current_source.py --static` still
+rejects any unreviewed change to `crates/`, `contracts/`, `Cargo.toml`, or
+`.forgejo/workflows/`.

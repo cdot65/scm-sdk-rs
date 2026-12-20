@@ -6,7 +6,7 @@ only when present and verified. A missing receipt means publication is not yet v
 The [access-policy family](ACCESS_POLICIES.md) remains experimental/live-unverified;
 its Portkey key/control-plane contract is separate from SCM OAuth.
 
-The [0.1.1 publication receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.1.json) establishes the
+The [0.1.1 publication receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.1.json) establishes the
 available G10 patch and its immutable source/archive identity. The opt-in response
 policy and default behavior are retained. The 0.2.0 minor increment
 is required because twelve legacy query options now fail before credentials;
@@ -18,7 +18,7 @@ live execution. New methods retain explicit live-unverified status.
 
 The initial Rust version **0.1.0** was published on
 [crates.io](https://crates.io/crates/scm-sdk/0.1.0). The
-[publication receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json) records its exact source
+[publication receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json) records its exact source
 and archive checksum. The frozen parity
 baseline is TypeScript SDK **0.34.0** at
 `4a80dbdb3dc14365e1c25d838ac0bd139485d48c`. All 448 concrete methods and 3,820

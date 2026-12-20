@@ -16,7 +16,7 @@
     "path": "src"
   },
   "consumer": {
-    "repository": "goshawks.io/scm-sdk-rs",
+    "repository": "cdot.io/scm-sdk-rs",
     "recipe": "tools/bootstrap_reference.py"
   },
   "download_url": "https://git.cdot.io/api/packages/goshawks.io/generic/scm-sdk-typescript-reference/0.34.0-4a80dbdb3dc14365-3e3cf2ec73f52da5/source.tar.gz"

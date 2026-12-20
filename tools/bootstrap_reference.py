@@ -42,7 +42,7 @@ def load_input(root: Path = ROOT) -> dict:
     require(record.get('schema_version') == 1 and record.get('owner') == 'goshawks.io', 'Invalid input owner/schema')
     require(record.get('package') == 'scm-sdk-typescript-reference' and record.get('file') == 'source.tar.gz', 'Unexpected source package')
     require(record.get('source', {}).get('revision') == baseline['commit'], 'Historical source revision differs from frozen baseline')
-    require(record.get('consumer') == {'repository': 'goshawks.io/scm-sdk-rs', 'recipe': 'tools/bootstrap_reference.py'}, 'Input consumer differs')
+    require(record.get('consumer') == {'repository': 'cdot.io/scm-sdk-rs', 'recipe': 'tools/bootstrap_reference.py'}, 'Input consumer differs')
     expected = 'https://git.cdot.io/api/packages/goshawks.io/generic/' + record['package'] + '/' + record['version'] + '/' + record['file']
     require(record.get('download_url') == expected, 'Input URL differs from new registry identity')
     digest = record.get('sha256')

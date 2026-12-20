@@ -58,7 +58,7 @@ explains the single-dispatcher path; production instrumentation remains the
 standard tracing macro. Repeated full-library processes separately qualify the
 fixture under parallel test scheduling.
 
-The retained [100-process receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-tracing-stress-1.99.0.json)
+The retained [100-process receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-tracing-stress-1.99.0.json)
 has a committed reproducer. From the repository root, create `.local/checks`
 and choose an unused receipt filename:
 

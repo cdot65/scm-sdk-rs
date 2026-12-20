@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_repository": "goshawks.io/scm-sdk-rs",
+  "source_repository": "cdot.io/scm-sdk-rs",
   "preparation_state": "source_preparation_not_repository_acceptance",
   "legacy_phase_gates": {
     "enabled": false,
