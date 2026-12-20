@@ -42,7 +42,7 @@ typed contracts remain available under `scm_sdk::prisma_browser::models`
 `BrowserAssetUpload::asset_id()` for reading endpoint-specific asset IDs).
 
 See the [Prisma Access Browser guide](/products/browser) and
-[Prisma Browser module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/prisma_browser/index.html).
-Hosted 0.9.1 rustdoc is built with default features; generate `--all-features`
+[Prisma Browser module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/prisma_browser/index.html).
+Hosted 0.10.0 rustdoc is built with default features; generate `--all-features`
 (or `--features prisma-browser`) documentation locally using the
 [API reference instructions](./index.md).

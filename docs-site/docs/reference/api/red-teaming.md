@@ -51,9 +51,9 @@ effectiveness for your tenant.
 
 ## Models and signatures
 
-See the [Red Team module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/airs/red_team/index.html).
+See the [Red Team module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/airs/red_team/index.html).
 `models::data_plane` provides current vendor dataplane DTOs alongside compatible
 existing models when `red-team`, `models-red-team` or `models` is enabled.
-Hosted 0.9.1 rustdoc uses default features, so optional client signatures and
+Hosted 0.10.0 rustdoc uses default features, so optional client signatures and
 `airs::red_team::models` require local rustdoc with `--all-features` (or
 `--features red-team`); see the [reference overview](./index.md).

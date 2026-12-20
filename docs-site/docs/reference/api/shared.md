@@ -55,11 +55,11 @@ Cargo feature does not grant service permissions.
 
 ## Generated reference
 
-- [DLP module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/dlp/index.html)
-- [Shared IAM module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/shared/iam/index.html)
-- [Shared Tenancy module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/shared/tenancy/index.html)
-- [Shared Subscription module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/shared/subscription/index.html)
+- [DLP module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/dlp/index.html)
+- [Shared IAM module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/shared/iam/index.html)
+- [Shared Tenancy module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/shared/tenancy/index.html)
+- [Shared Subscription module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/shared/subscription/index.html)
 
-Hosted 0.9.1 rustdoc uses default features, so optional client signatures and
+Hosted 0.10.0 rustdoc uses default features, so optional client signatures and
 `dlp::models` / `shared::*::models` require local documentation with
 `--all-features`; see the [API reference overview](./index.md).

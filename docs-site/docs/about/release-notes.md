@@ -9,6 +9,46 @@ slug: /about/release-notes
 These notes summarize consumer-facing changes in published `scm-sdk` releases.
 The [crate registry](https://crates.io/crates/scm-sdk) provides published versions.
 
+## 0.10.0 — Prisma Access Shared Infrastructure, Mobile Users Locations & Enablement, Name-Addressed Auth Settings, and `cdot.io/scm-sdk-rs` Consolidation
+
+[Published crate](https://crates.io/crates/scm-sdk/0.10.0) ·
+[release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.10.0/README.md) ·
+[registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.10.0/registry.json)
+
+- **Added (`prisma_access::deployment::SharedInfrastructureSettingsClient`):**
+  singleton `GET`/`PUT /config/deployment/v1/shared-infrastructure-settings`
+  via `PrismaAccessClient::shared_infrastructure_settings()`, with
+  OpenAPI-derived models (including hyphenated `connector-connector-blocks` and
+  `connector-application-blocks`), local validation, redacted `Debug`,
+  unknown-field preservation, and non-replayable `PUT`.
+- **Added (`prisma_access::mobile_agent::MobileUsersLocationsClient`):**
+  `GET`/`PUT /sse/config/v1/mobile-agent/locations?folder=Mobile+Users` on
+  caller-admitted SASE endpoints via `mobile_users_locations()` /
+  `mobile_users_locations_at()`, supporting paginated envelope, array, and
+  singleton `GET` responses and empty `200 OK` or JSON `PUT` responses.
+- **Added (`prisma_access::mobile_agent::MobileUsersEnableClient`):**
+  `GET`/`POST /sse/config/v1/mobile-agent/enable` on caller-admitted SASE
+  endpoints via `mobile_users_enable()` / `mobile_users_enable_at()`, with
+  `MobileUsersEnableStatus` and non-replayable `POST`.
+- **Changed (`prisma_access::mobile_agent::AuthSettingsClient`, breaking in `0.x`):**
+  switched from non-existent `/{id}` routes to name-addressed
+  `GET`/`PUT`/`DELETE` routes matching the live
+  `/config/mobile-agent/v1/authentication-settings` API (`get(name)`,
+  `update(&request)` validating non-empty `request.name` locally, and
+  `delete(name)`).
+- **Repository metadata & CI/CD:** consolidated canonical development at
+  `https://git.cdot.io/cdot.io/scm-sdk-rs` (updating `Cargo.toml` `repository`,
+  `homepage`, and `documentation`), moved CI and automated `v*`-tag crates.io
+  publication (`.forgejo/workflows/publish.yml`) onto dedicated `scm-sdk-rs`
+  Forgejo runners.
+- **Verification:** checked natively on Linux x86-64 (clean package checks on
+  Rust 1.99.0 and 1.89.0 across 332 files + dedicated-runner CI matrix),
+  compile-checked across ARM64 Linux, macOS ARM64, and Windows MSVC, and
+  verified downloaded crates.io `.crate` bytes (`1,629,338` bytes, SHA-256
+  `79e033a762080347d014566e6494a8598fa5331e13b99d5377e361fecc2a594b`). Newly
+  added Prisma Access endpoints are verified with offline OpenAPI contract
+  suites and remain live-write unverified.
+
 ## 0.9.1 — Live-verified Prisma Access Browser wire fixes and asset/draft/action ergonomics
 
 [Published crate](https://crates.io/crates/scm-sdk/0.9.1) ·
