@@ -6,6 +6,18 @@ The SDK's minimum Rust release is **1.89**. Current qualification also uses
 **1.99.0**. Toolchain selection is explicit; scripts do not change the installed
 default compiler.
 
+## 0.10.0 qualification checks
+
+The 0.10.0 release was verified natively on Linux x86-64 (development host and
+dedicated `scm-sdk-rs` Forgejo runners) and compile-checked across all four
+targets ([qualification record](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.10.0/README.md),
+[cross-target record](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.10.0/cross-targets.json)):
+
+| Target | Host | What ran |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` | Linux x86-64 | Clean package checks on Rust 1.99.0 and 1.89.0 (332 files), publish dry-run, and full CI matrix (`static-checks`, `rust-1.99.0`, `rust-msrv-1.89.0`) on dedicated Forgejo runners |
+| `aarch64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-pc-windows-msvc` | Linux x86-64 (cross) | `scripts/check-cross.py` compile-only qualification for minimal and transport-independent product features on Rust 1.99.0 |
+
 ## 0.9.1 qualification checks
 
 The 0.9.1 patch release was verified natively on Linux x86-64 and

@@ -49,7 +49,7 @@ When only model features (`models`, `models-strata`, or `models-strata-<plane>`)
 are enabled without client features, typed models remain available under
 `scm_sdk::strata::<plane>::models`.
 
-See the [Strata module](https://docs.rs/scm-sdk/0.9.1/scm_sdk/strata/index.html).
-Hosted 0.9.1 rustdoc is built with default features; generate `--all-features`
+See the [Strata module](https://docs.rs/scm-sdk/0.10.0/scm_sdk/strata/index.html).
+Hosted 0.10.0 rustdoc is built with default features; generate `--all-features`
 (or `--features strata`) documentation locally using the
 [API reference instructions](./index.md).

@@ -2,8 +2,12 @@
 title: Stability and Compatibility
 ---
 
-The current Rust crate version is [**0.9.1**](https://crates.io/crates/scm-sdk/0.9.1).
-0.9.1 is a SemVer-compatible patch release aligning [`scm_sdk::prisma_browser`](/products/browser)
+The current Rust crate version is [**0.10.0**](https://crates.io/crates/scm-sdk/0.10.0).
+0.10.0 consolidates canonical development into `https://git.cdot.io/cdot.io/scm-sdk-rs`,
+adds Prisma Access `SharedInfrastructureSettingsClient`, `MobileUsersLocationsClient`,
+and `MobileUsersEnableClient`, and updates `AuthSettingsClient` to use name-addressed
+routes matching the live GlobalProtect Authentication Settings API.
+0.9.1 aligned [`scm_sdk::prisma_browser`](/products/browser)
 `BulkDeleteApplicationsRequest` (`appIds`), `BrowserAssetUpload` typed asset IDs
 + `asset_id()`, `UserRequestActionRequest`, and `PublishDraftRequest` with
 live-verified wire contracts (58/58 live disposable CRUD probes passing).
@@ -34,14 +38,15 @@ management resource clients and `ExceptionPatternsClient`, 0.4.0 split the
 generated models by product family ([model features](/getting-started/installation#model-features)),
 0.3.0 adopted the December 2026 vendor specifications, and 0.2.6 added
 validation diagnostics; see the [release notes](/about/release-notes). The
-[0.9.1 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.1/registry.json)
+[0.10.0 registry verification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.10.0/registry.json)
 records the verified archive and source identity. Publication remains separate
-from formal live acceptance receipts; the operations added in 0.3.0 and 0.5.0
-have not been run against a live tenant, while 0.6.0/0.7.0 IAM and Workspace
-Service workflows, 0.8.0 Strata/Prisma Access read-only and disposable
+from formal live acceptance receipts; the operations added in 0.3.0, 0.5.0, and
+0.10.0 have not been run against a live tenant, while 0.6.0/0.7.0 IAM and
+Workspace Service workflows, 0.8.0 Strata/Prisma Access read-only and disposable
 no-commit CRUD smoke probes, and 0.9.0/0.9.1 IAM/Tenancy/Subscription/ZTNA and
 Prisma Access Browser read-only + 58/58 disposable CRUD probes passed
 interactive developer live checks recorded separately in the
+[0.10.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.10.0/README.md),
 [0.9.1 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.1/README.md),
 [0.9.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.9.0/README.md),
 [0.8.0 release qualification](https://github.com/cdot65/scm-sdk-rs/blob/main/docs/releases/0.8.0/README.md),

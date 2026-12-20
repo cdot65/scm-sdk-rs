@@ -4,7 +4,7 @@ title: Prisma Access Browser
 
 # Prisma Access Browser (`scm_sdk::prisma_browser`)
 
-**Available since `scm-sdk` 0.9.0 (current: 0.9.1)** — native async Rust clients covering **100%
+**Available since `scm-sdk` 0.9.0 (current: 0.10.0)** — native async Rust clients covering **100%
 (79 paths / 126 operations)** of Palo Alto Networks' pinned
 `PaloAltoNetworks/pan.dev` (`fdd6556`) `PrismaAccess-Browser-Management-latest.yaml`
 Management Console OpenAPI specification on
@@ -14,7 +14,7 @@ Management Console OpenAPI specification on
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.1", default-features = false, features = ["reqwest-transport", "prisma-browser"] }
+scm = { package = "scm-sdk", version = "=0.10.0", default-features = false, features = ["reqwest-transport", "prisma-browser"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 

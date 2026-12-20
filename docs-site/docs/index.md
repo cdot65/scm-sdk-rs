@@ -7,8 +7,15 @@ slug: /overview
 
 `scm-sdk` is a community-maintained, native async Rust SDK for Strata Cloud Manager covering **Prisma AIRS**, **Prisma Access (SASE, ZTNA, ADEM)**, **Prisma Access Browser**, **Strata Cloud Manager configuration & operations (NGFW + SASE)**, and shared **IAM**, **Tenancy**, **Subscription**, and **DLP** services.
 
-The current published release is **0.9.1**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
+The current published release is **0.10.0**, with Rust **1.89** as its minimum supported compiler. Applications own their async runtime, credentials, transport configuration, and enforcement decisions. Node.js is used to build this documentation site, not by the Rust crate.
 
+**0.10.0** consolidates canonical development into
+`https://git.cdot.io/cdot.io/scm-sdk-rs` (with automated crates.io publishing on
+dedicated Forgejo runners), adds Prisma Access
+[`SharedInfrastructureSettingsClient`](/products/sase),
+`MobileUsersLocationsClient`, and `MobileUsersEnableClient`, and switches
+`AuthSettingsClient` to name-addressed routes matching live GlobalProtect
+Authentication Settings.
 **0.9.1** aligns [`scm_sdk::prisma_browser`](/products/browser)
 `BulkDeleteApplicationsRequest` (`appIds`), `BrowserAssetUpload` typed
 endpoint-specific IDs + `asset_id()`, `UserRequestActionRequest`
@@ -61,7 +68,7 @@ See the [release notes](/about/release-notes) for every change.
 | Area | What is available |
 | --- | --- |
 | [Prisma AIRS](/products/overview) | Runtime Security, security management, Model Security, AI Red Teaming, AI Gateway, and explicitly experimental clients. |
-| [Prisma Access (SASE)](/products/sase) | Deployment (6 services), Mobile Agent (11 services), Insights (`AlertsClient` + generic `query_resource`), ZTNA Connector v2.0 (37 ops), and ADEM Telemetry v2 (13 ops). |
+| [Prisma Access (SASE)](/products/sase) | Deployment (7 services), Mobile Agent (13 services), Insights (`AlertsClient` + generic `query_resource`), ZTNA Connector v2.0 (37 ops), and ADEM Telemetry v2 (13 ops). |
 | [Prisma Access Browser](/products/browser) | Full Management Console API (`/seb-api/v1/*`, 79 paths / 126 operations) across Users, Devices, Applications, Multipart Assets, all 4 Policy Planes, User Requests, Evidences, Integrations, and Configuration/Terraform HCL export. |
 | [Strata Config & NGFW](/products/ngfw) | Operations (Commit/Jobs, Local Config, Device Operations), Setup (5), Objects (19), Security (12), Identity (6), Network (30), and Incidents (1). |
 | [Shared SCM services](/shared/oauth) | OAuth / Bearer auth, [DLP](/shared/dlp), full [IAM](/shared/iam), and [Tenancy & Subscription](/shared/tenancy-subscription). |
@@ -70,7 +77,7 @@ See the [release notes](/about/release-notes) for every change.
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.1" }
+scm = { package = "scm-sdk", version = "=0.10.0" }
 ```
 
 Start with [installation](/getting-started/installation) and the [quick start](/getting-started/quick-start). Select optional product features as needed. Use the [API reference](/reference/api/) for client families and Rust API documentation.

@@ -15,8 +15,9 @@ compiled executable, Rust version, host target, and execution time.
 ## Current read-only qualification
 
 No formal source-bound live acceptance receipt has been recorded since 0.2.5.
-The operations added in 0.3.0 and 0.5.0 and the 0.2.6 and 0.4.0 changes have
-offline contract coverage only. Interactive developer live checks — kept
+The operations added in 0.3.0, 0.5.0, and 0.10.0 (Shared Infrastructure Settings,
+Mobile Users Locations, and Mobile Users Enable) and the 0.2.6 and 0.4.0 changes
+have offline contract coverage only. Interactive developer live checks — kept
 explicitly separate from formal live acceptance receipts — also exercised 0.6.0
 and 0.7.0 IAM scope, Workspace Service binding (`resource_type: "airs_workspace"`
 + UUID), and access-policy workflows (see the

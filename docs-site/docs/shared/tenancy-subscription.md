@@ -12,7 +12,7 @@ Cloud Manager Tenancy Service Group (TSG) hierarchy management and Subscription
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.9.1", default-features = false, features = ["reqwest-transport", "tenancy", "subscription"] }
+scm = { package = "scm-sdk", version = "=0.10.0", default-features = false, features = ["reqwest-transport", "tenancy", "subscription"] }
 tokio = { version = "1", features = ["macros", "rt"] }
 ```
 
