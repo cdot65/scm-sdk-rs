@@ -9,9 +9,9 @@ Enable the umbrella `prisma-access` feature or granular service-plane features:
 | Feature | Included Planes | Model Feature |
 | --- | --- | --- |
 | `prisma-access` | `deployment`, `mobile_agent`, `insights` | All Prisma Access model crates |
-| `prisma-access-deployment` | `scm_sdk::prisma_access::deployment` (6 services) | `models-prisma-access-deployment` |
+| `prisma-access-deployment` | `scm_sdk::prisma_access::deployment` (7 services) | `models-prisma-access-deployment` |
 | `prisma-access-insights` | `scm_sdk::prisma_access::insights` (`AlertsClient`) | `models-prisma-access-insights` |
-| `prisma-access-mobile-agent` | `scm_sdk::prisma_access::mobile_agent` (11 services) | `models-prisma-access-mobile-agent` |
+| `prisma-access-mobile-agent` | `scm_sdk::prisma_access::mobile_agent` (13 services) | `models-prisma-access-mobile-agent` |
 
 ## Client Construction & Authentication
 
@@ -22,7 +22,7 @@ Enable the umbrella `prisma-access` feature or granular service-plane features:
 
 ### Explicit SASE Endpoint Opt-In (`DestinationPolicy`)
 
-Most Prisma Access configuration APIs run on `DEFAULT_STRATA_ENDPOINT` (`https://api.strata.paloaltonetworks.com`), whereas **Remote Networks** (`/sse/config/v1/remote-networks`) targets `DEFAULT_SASE_ENDPOINT` (`https://api.sase.paloaltonetworks.com`).
+Most Prisma Access configuration APIs run on `DEFAULT_STRATA_ENDPOINT` (`https://api.strata.paloaltonetworks.com`), whereas **Remote Networks** (`/sse/config/v1/remote-networks`), **Mobile Users Locations** (`/sse/config/v1/mobile-agent/locations`), and **Mobile Users Enablement** (`/sse/config/v1/mobile-agent/enable`) target `DEFAULT_SASE_ENDPOINT` (`https://api.sase.paloaltonetworks.com`).
 
 To preserve caller `DestinationPolicy` guarantees, `scm-sdk` never implicitly switches hosts:
 
@@ -59,6 +59,7 @@ Calling `pa.remote_networks()` without explicit `with_sase_endpoint(...)` or `wi
 | `BgpRoutingClient` | `pa.bgp_routing()` | `/config/deployment/v1/bgp-routing` | Singleton config: `get` (`GET`), `create`/`update` (`PUT` rejecting empty payloads locally), `delete` (`PUT` default reset payload). |
 | `InternalDnsServersClient` | `pa.internal_dns_servers()` | `/config/deployment/v1/internal-dns-servers` | Full CRUD, `list`, `list_all`, `fetch(name)` (no container query parameter). |
 | `NetworkLocationsClient` | `pa.network_locations()` | `/config/deployment/v1/locations` | Read-only: `list` decodes the direct JSON array response (`Vec<NetworkLocationModel>`), `fetch(value)` matches case-insensitively. |
+| `SharedInfrastructureSettingsClient` | `pa.shared_infrastructure_settings()` | `/config/deployment/v1/shared-infrastructure-settings` | Singleton config: `get` (`GET`) and `update` (`PUT`, rejecting empty payloads and oversized/blank connector CIDR block lists locally). |
 
 ## Insights Plane (`prisma_access::insights`)
 
@@ -79,7 +80,7 @@ All folder-scoped Mobile Agent configuration APIs operate within `MOBILE_USERS_F
 | --- | --- | --- | --- |
 | `AgentProfilesClient` | `pa.agent_profiles()` | `/config/mobile-agent/v1/agent-profiles` | Name-addressed (no `/{id}`): `create`/`update` (`?folder=Mobile Users`; `update` accepts empty `200 OK`), `list`/`list_all`/`fetch`, `delete(name)` (`?name=&folder=`). |
 | `AgentVersionsClient` | `pa.agent_versions()` | `/config/mobile-agent/v1/agent-versions` | Read-only: `get` (`AgentVersionsModel`), `list` (`Vec<String>`), `fetch(version)` (case-insensitive exact match). |
-| `AuthSettingsClient` | `pa.auth_settings()` | `/config/mobile-agent/v1/authentication-settings` | Full CRUD (`create` pops `folder` from body into `?folder=`), `list`/`list_all`/`fetch`, and `move_rule` (`POST /{encoded_name}:move?folder=Mobile Users` with local traversal & position validation). |
+| `AuthSettingsClient` | `pa.auth_settings()` | `/config/mobile-agent/v1/authentication-settings` | Name-addressed (API returns no `id`, no `/{id}` routes): `create`/`update` (`?folder=Mobile Users`, popping `folder` from body; `update` validates non-empty `name` locally and accepts empty `200 OK`), `get`/`fetch` (`?name=&folder=`), `list`/`list_all`, `delete(name)` (`?name=&folder=`), and `move_rule` (`POST /{encoded_name}:move?folder=Mobile Users`). |
 | `ForwardingProfilesClient` | `pa.forwarding_profiles()` | `/config/mobile-agent/v1/forwarding-profiles` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
 | `ForwardingProfileDestinationsClient` | `pa.forwarding_profile_destinations()` | `/config/mobile-agent/v1/forwarding-profile-destinations` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
 | `ForwardingProfileRegionalAndCustomProxiesClient` | `pa.forwarding_profile_regional_and_custom_proxies()` | `/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies` | Folder-scoped full CRUD + `list`/`list_all`/`fetch`. |
@@ -88,6 +89,8 @@ All folder-scoped Mobile Agent configuration APIs operate within `MOBILE_USERS_F
 | `GlobalSettingsClient` | `pa.global_settings()` | `/config/mobile-agent/v1/global-settings` | Singleton: `get` (`GET`) and `update` (`PUT`, rejecting empty payloads locally and accepting empty `200 OK`). |
 | `InfrastructureSettingsClient` | `pa.infrastructure_settings()` | `/config/mobile-agent/v1/infrastructure-settings` | Name-addressed (no `/{id}`): `create`/`update` (empty `201`/`200` supported), `list(name)` (requires `name` + `folder`, flattens nested arrays), `fetch(name)`, `delete(name)`. |
 | `TunnelProfilesClient` | `pa.tunnel_profiles()` | `/config/mobile-agent/v1/tunnel-profiles` | Name-addressed (no `/{id}`): `create`/`update` (`?folder=Mobile Users`), `list`/`list_all`/`fetch`, `delete(name)`. |
+| `MobileUsersLocationsClient` | `pa.mobile_users_locations()?` / `pa.mobile_users_locations_at(ep)?` | `/sse/config/v1/mobile-agent/locations` (SASE host) | `get`/`list` (`GET ?folder=Mobile Users`, accepting paginated envelope, array, or singleton object) and `update` (`PUT ?folder=Mobile Users`, accepting empty `200 OK`). |
+| `MobileUsersEnableClient` | `pa.mobile_users_enable()?` / `pa.mobile_users_enable_at(ep)?` | `/sse/config/v1/mobile-agent/enable` (SASE host) | `get` (`GET` → `MobileUsersEnableStatus`) and `enable` (`POST`, non-replayable, accepting empty `201 Created` or JSON status). |
 
 ## Safety & Verification Status
 

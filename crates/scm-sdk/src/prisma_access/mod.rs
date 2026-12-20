@@ -15,6 +15,7 @@ pub mod deployment {
     //! Native typed models for Prisma Access Deployment services.
     pub mod models {
         pub use crate::models::prisma_access_deployment::*;
+        pub use crate::models::prisma_access_shared_infrastructure as shared_infrastructure_settings;
     }
 }
 
@@ -41,6 +42,9 @@ pub mod mobile_agent {
     //! Native typed models for Prisma Access Mobile Agent services.
     pub mod models {
         pub use crate::models::prisma_access_mobile_agent::*;
+        pub use crate::models::prisma_access_mobile_users::{
+            mobile_users_enable, mobile_users_locations,
+        };
     }
 }
 
@@ -243,6 +247,13 @@ impl PrismaAccessClient {
         deployment::NetworkLocationsClient::from_validated(self.client.clone())
     }
 
+    /// Access singleton Prisma Access Shared Infrastructure Settings
+    /// (`/config/deployment/v1/shared-infrastructure-settings`).
+    #[cfg(feature = "prisma-access-deployment")]
+    pub fn shared_infrastructure_settings(&self) -> deployment::SharedInfrastructureSettingsClient {
+        deployment::SharedInfrastructureSettingsClient::from_validated(self.client.clone())
+    }
+
     /// Access Prisma Access Insights Alerts and generic Insights v3.0 query client.
     #[cfg(feature = "prisma-access-insights")]
     pub fn alerts(&self) -> insights::AlertsClient {
@@ -327,6 +338,62 @@ impl PrismaAccessClient {
     #[cfg(feature = "prisma-access-mobile-agent")]
     pub fn tunnel_profiles(&self) -> mobile_agent::TunnelProfilesClient {
         mobile_agent::TunnelProfilesClient::from_validated(self.client.clone())
+    }
+
+    /// Access Prisma Access Mobile Users locations (`/sse/config/v1/mobile-agent/locations`).
+    ///
+    /// Requires explicit SASE endpoint opt-in via [`Self::with_sase_endpoint`] or
+    /// [`Self::with_sase_client`]; otherwise returns [`crate::ErrorKind::Configuration`].
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn mobile_users_locations(&self) -> Result<mobile_agent::MobileUsersLocationsClient> {
+        let sase = self
+            .sase_client
+            .as_ref()
+            .ok_or_else(|| crate::Error::new(crate::ErrorKind::Configuration))?;
+        Ok(mobile_agent::MobileUsersLocationsClient::from_validated(
+            sase.clone(),
+        ))
+    }
+
+    /// Access Prisma Access Mobile Users locations using an explicit caller-admitted SASE endpoint.
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn mobile_users_locations_at(
+        &self,
+        endpoint: Endpoint,
+    ) -> Result<mobile_agent::MobileUsersLocationsClient> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        Ok(mobile_agent::MobileUsersLocationsClient::from_validated(
+            scoped,
+        ))
+    }
+
+    /// Access Prisma Access GlobalProtect Mobile Users enablement
+    /// (`/sse/config/v1/mobile-agent/enable`).
+    ///
+    /// Requires explicit SASE endpoint opt-in via [`Self::with_sase_endpoint`] or
+    /// [`Self::with_sase_client`]; otherwise returns [`crate::ErrorKind::Configuration`].
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn mobile_users_enable(&self) -> Result<mobile_agent::MobileUsersEnableClient> {
+        let sase = self
+            .sase_client
+            .as_ref()
+            .ok_or_else(|| crate::Error::new(crate::ErrorKind::Configuration))?;
+        Ok(mobile_agent::MobileUsersEnableClient::from_validated(
+            sase.clone(),
+        ))
+    }
+
+    /// Access Prisma Access GlobalProtect Mobile Users enablement using an explicit
+    /// caller-admitted SASE endpoint.
+    #[cfg(feature = "prisma-access-mobile-agent")]
+    pub fn mobile_users_enable_at(
+        &self,
+        endpoint: Endpoint,
+    ) -> Result<mobile_agent::MobileUsersEnableClient> {
+        let scoped = self.client.with_endpoint(endpoint)?;
+        Ok(mobile_agent::MobileUsersEnableClient::from_validated(
+            scoped,
+        ))
     }
 
     /// Access Prisma Access ZTNA Connector v2.0 (`/sse/connector/v2.0/api`).

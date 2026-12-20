@@ -144,6 +144,8 @@
         "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
         "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
         "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_users.rs",
+        "crates/scm-sdk/src/models/prisma_access_shared_infrastructure.rs",
         "crates/scm-sdk/src/models/strata_identity/authentication_profiles.rs",
         "crates/scm-sdk/src/models/strata_identity/kerberos_server_profiles.rs",
         "crates/scm-sdk/src/models/strata_identity/ldap_server_profiles.rs",
@@ -461,6 +463,8 @@
         "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
         "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
         "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
+        "crates/scm-sdk/src/models/prisma_access_mobile_users.rs",
+        "crates/scm-sdk/src/models/prisma_access_shared_infrastructure.rs",
         "crates/scm-sdk/src/models/strata_identity/authentication_profiles.rs",
         "crates/scm-sdk/src/models/strata_identity/kerberos_server_profiles.rs",
         "crates/scm-sdk/src/models/strata_identity/ldap_server_profiles.rs",
@@ -1157,6 +1161,8 @@
       "crates/scm-sdk/src/models/prisma_access_mobile_agent/infrastructure_settings.rs",
       "crates/scm-sdk/src/models/prisma_access_mobile_agent/mod.rs",
       "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
+      "crates/scm-sdk/src/models/prisma_access_mobile_users.rs",
+      "crates/scm-sdk/src/models/prisma_access_shared_infrastructure.rs",
       "crates/scm-sdk/src/models/red_team.rs",
       "crates/scm-sdk/src/models/red_team_data_plane.rs",
       "crates/scm-sdk/src/models/red_team_management.rs",
@@ -3182,7 +3188,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "6b00bb378f564c381db5f6fb5bea3a7762a25b2949739ce6d3d4b26e58ce7b13"
+      "sha256": "d650331c08bf2f76caac681c546fdf998addd5c56673dd27d0dfd267f23a54c1"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -3283,6 +3289,14 @@
     {
       "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
       "sha256": "b760de70822a2e50019f8381036d7535f680700d2e15e44fd8d6849bf3981b8e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_users.rs",
+      "sha256": "57d450a4bc185803b2dd462831fa608cb97157a067585e5caabcf398a456c211"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_shared_infrastructure.rs",
+      "sha256": "31eb0a36ecd29a29820266a44476c08b3074a597fadffc904f043c2fe3dc6300"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team.rs",
@@ -3678,7 +3692,7 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/deployment.rs",
-      "sha256": "cb839d094fc4f4d0a763678b19f461e2718aae56749a6ee7fc2504a076a665e5"
+      "sha256": "971238696ee82ecab3a3ed8abe84158f5081c2c2088f6ae5d1178604095ee9ce"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/insights.rs",
@@ -3686,11 +3700,11 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
-      "sha256": "3337ee0169aaa6363302b1c88a0674bf5854873a5f224027fe9ad78017b1f257"
+      "sha256": "086c838fca6538708a3ac2025a4b847eb2341aee65b6b2aef3f2f212d6e6fdc3"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "95e5967efbe927ae45ca720c4c7aaa381965cef6628587ab1adecaea1f483e68"
+      "sha256": "a65bee1f37c7160e159d46d74c361f026ed58dd23359d77b2d19820341b57e94"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/ztna.rs",
@@ -3958,7 +3972,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
-      "sha256": "c7da971e858566aa865aebc81d5b7dada63e431a6422fe38d4b2a962684f2b40"
+      "sha256": "04895d59833957decb0a3abb6fc73bbc7b8e6b07268d279d3155450493448713"
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
@@ -3966,7 +3980,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
-      "sha256": "eb1a214c139bec141cbfa888912ddf1724ea60fac5211b9df46e653cc73942a2"
+      "sha256": "f72c720aa3962907c2bd4221269699cbe063d7b23edfc2af08d44194320d4915"
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",
@@ -4550,7 +4564,7 @@
     }
   ],
   "rust_evidence_reuse": {
-    "added_rust_inputs": 207,
+    "added_rust_inputs": 209,
     "changed_rust_inputs": 72,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
@@ -5216,7 +5230,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/mod.rs",
-      "sha256": "6b00bb378f564c381db5f6fb5bea3a7762a25b2949739ce6d3d4b26e58ce7b13"
+      "sha256": "d650331c08bf2f76caac681c546fdf998addd5c56673dd27d0dfd267f23a54c1"
     },
     {
       "path": "crates/scm-sdk/src/models/model_security.rs",
@@ -5317,6 +5331,14 @@
     {
       "path": "crates/scm-sdk/src/models/prisma_access_mobile_agent/tunnel_profiles.rs",
       "sha256": "b760de70822a2e50019f8381036d7535f680700d2e15e44fd8d6849bf3981b8e"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_mobile_users.rs",
+      "sha256": "57d450a4bc185803b2dd462831fa608cb97157a067585e5caabcf398a456c211"
+    },
+    {
+      "path": "crates/scm-sdk/src/models/prisma_access_shared_infrastructure.rs",
+      "sha256": "31eb0a36ecd29a29820266a44476c08b3074a597fadffc904f043c2fe3dc6300"
     },
     {
       "path": "crates/scm-sdk/src/models/red_team.rs",
@@ -5712,7 +5734,7 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/deployment.rs",
-      "sha256": "cb839d094fc4f4d0a763678b19f461e2718aae56749a6ee7fc2504a076a665e5"
+      "sha256": "971238696ee82ecab3a3ed8abe84158f5081c2c2088f6ae5d1178604095ee9ce"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/insights.rs",
@@ -5720,11 +5742,11 @@
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mobile_agent.rs",
-      "sha256": "3337ee0169aaa6363302b1c88a0674bf5854873a5f224027fe9ad78017b1f257"
+      "sha256": "086c838fca6538708a3ac2025a4b847eb2341aee65b6b2aef3f2f212d6e6fdc3"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/mod.rs",
-      "sha256": "95e5967efbe927ae45ca720c4c7aaa381965cef6628587ab1adecaea1f483e68"
+      "sha256": "a65bee1f37c7160e159d46d74c361f026ed58dd23359d77b2d19820341b57e94"
     },
     {
       "path": "crates/scm-sdk/src/prisma_access/ztna.rs",
@@ -5992,7 +6014,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_deployment_contracts.rs",
-      "sha256": "c7da971e858566aa865aebc81d5b7dada63e431a6422fe38d4b2a962684f2b40"
+      "sha256": "04895d59833957decb0a3abb6fc73bbc7b8e6b07268d279d3155450493448713"
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_insights_contracts.rs",
@@ -6000,7 +6022,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_mobile_agent_contracts.rs",
-      "sha256": "eb1a214c139bec141cbfa888912ddf1724ea60fac5211b9df46e653cc73942a2"
+      "sha256": "f72c720aa3962907c2bd4221269699cbe063d7b23edfc2af08d44194320d4915"
     },
     {
       "path": "crates/scm-sdk/tests/prisma_access_ztna_adem_contracts.rs",

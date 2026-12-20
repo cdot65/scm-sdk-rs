@@ -39,6 +39,12 @@ pub mod prisma_access_insights;
 /// Pinned `pan-scm-sdk 0.15.1` Prisma Access mobile agent model contracts.
 #[cfg(feature = "models-prisma-access-mobile-agent")]
 pub mod prisma_access_mobile_agent;
+/// OpenAPI Prisma Access Mobile Users locations and enablement model contracts.
+#[cfg(feature = "models-prisma-access-mobile-agent")]
+pub mod prisma_access_mobile_users;
+/// OpenAPI Prisma Access shared infrastructure settings model contracts.
+#[cfg(feature = "models-prisma-access-deployment")]
+pub mod prisma_access_shared_infrastructure;
 #[cfg(feature = "models-red-team")]
 pub mod red_team;
 /// Current vendor dataplane model contracts.
