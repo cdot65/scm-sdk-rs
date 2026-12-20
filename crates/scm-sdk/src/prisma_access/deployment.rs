@@ -1,6 +1,6 @@
 //! Prisma Access Deployment configuration clients.
 //!
-//! Covers all 6 Prisma Access Deployment services from pinned `pan-scm-sdk 0.15.1`
+//! Covers all 7 Prisma Access Deployment services from pinned `pan-scm-sdk 0.15.1`
 //! and `pan.dev` OpenAPI contracts:
 //! - [`RemoteNetworksClient`] (`/sse/config/v1/remote-networks` on `api.sase.paloaltonetworks.com`)
 //! - [`ServiceConnectionsClient`] (`/config/deployment/v1/service-connections`)
@@ -8,9 +8,11 @@
 //! - [`BgpRoutingClient`] (`/config/deployment/v1/bgp-routing`)
 //! - [`InternalDnsServersClient`] (`/config/deployment/v1/internal-dns-servers`)
 //! - [`NetworkLocationsClient`] (`/config/deployment/v1/locations`)
+//! - [`SharedInfrastructureSettingsClient`] (`/config/deployment/v1/shared-infrastructure-settings`)
 
 use crate::{
     Client, Error, ErrorKind, RawRequest, RequestOptions, Result,
+    data::Patch,
     scm_config::{
         Container, ContainerPolicy, ListOptions, ListPage, crud_create, crud_delete,
         crud_delete_with_query, crud_fetch_by_name, crud_get, crud_list_all, crud_list_page,
@@ -23,6 +25,7 @@ use serde_json::json;
 /// Native typed models for Prisma Access Deployment services.
 pub mod models {
     pub use crate::models::prisma_access_deployment::*;
+    pub use crate::models::prisma_access_shared_infrastructure as shared_infrastructure_settings;
 }
 
 use models::{
@@ -42,6 +45,9 @@ use models::{
     service_connections::{
         ServiceConnectionCreateModel, ServiceConnectionResponseModel, ServiceConnectionUpdateModel,
     },
+    shared_infrastructure_settings::{
+        SharedInfrastructureSettingsResponseModel, SharedInfrastructureSettingsUpdateModel,
+    },
 };
 
 const REMOTE_NETWORKS_ENDPOINT: &str = "/sse/config/v1/remote-networks";
@@ -51,6 +57,9 @@ const BANDWIDTH_ALLOCATIONS_ENDPOINT: &str = "/config/deployment/v1/bandwidth-al
 const BGP_ROUTING_ENDPOINT: &str = "/config/deployment/v1/bgp-routing";
 const INTERNAL_DNS_SERVERS_ENDPOINT: &str = "/config/deployment/v1/internal-dns-servers";
 const NETWORK_LOCATIONS_ENDPOINT: &str = "/config/deployment/v1/locations";
+const SHARED_INFRASTRUCTURE_SETTINGS_ENDPOINT: &str =
+    "/config/deployment/v1/shared-infrastructure-settings";
+const MAX_CONNECTOR_CIDR_BLOCKS: usize = 100;
 
 /// Client for Prisma Access Remote Networks (`/sse/config/v1/remote-networks`).
 ///
@@ -783,5 +792,87 @@ impl NetworkLocationsClient {
         Ok(locations
             .into_iter()
             .find(|loc| loc.value.eq_ignore_ascii_case(value)))
+    }
+}
+
+/// Client for singleton Prisma Access Shared Infrastructure Settings
+/// (`/config/deployment/v1/shared-infrastructure-settings`).
+#[derive(Clone)]
+pub struct SharedInfrastructureSettingsClient {
+    client: Client,
+}
+
+impl std::fmt::Debug for SharedInfrastructureSettingsClient {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SharedInfrastructureSettingsClient")
+            .field("endpoint", self.client.endpoint())
+            .finish_non_exhaustive()
+    }
+}
+
+fn validate_connector_blocks(blocks: &Patch<Vec<String>>) -> Result<()> {
+    if let Patch::Value(entries) = blocks {
+        if entries.len() > MAX_CONNECTOR_CIDR_BLOCKS {
+            return Err(Error::new(ErrorKind::Validation));
+        }
+        for cidr in entries {
+            validate_query_text(cidr)?;
+        }
+    }
+    Ok(())
+}
+
+impl SharedInfrastructureSettingsClient {
+    /// Construct directly from a client pointed at the Strata API endpoint.
+    pub fn new(client: Client) -> Result<Self> {
+        client.require_auth(crate::engine::AuthKind::Strata)?;
+        Ok(Self { client })
+    }
+
+    pub(crate) fn from_validated(client: Client) -> Self {
+        Self { client }
+    }
+
+    /// Get the current Shared Infrastructure Settings
+    /// (`GET /config/deployment/v1/shared-infrastructure-settings`).
+    pub async fn get(
+        &self,
+        options: Option<&RequestOptions>,
+    ) -> Result<SharedInfrastructureSettingsResponseModel> {
+        let request = RawRequest::read(SHARED_INFRASTRUCTURE_SETTINGS_ENDPOINT)
+            .named("prisma_access.deployment.shared_infrastructure_settings.get");
+        self.client.send_json(request, options).await
+    }
+
+    /// Update Shared Infrastructure Settings
+    /// (`PUT /config/deployment/v1/shared-infrastructure-settings`).
+    ///
+    /// Rejects completely empty payloads and oversized/blank connector CIDR block
+    /// lists locally before authentication or transport dispatch.
+    pub async fn update(
+        &self,
+        request: &SharedInfrastructureSettingsUpdateModel,
+        options: Option<&RequestOptions>,
+    ) -> Result<SharedInfrastructureSettingsResponseModel> {
+        if request.infrastructure_subnet.is_unset()
+            && request.infrastructure_subnet_ipv6.is_unset()
+            && request.infra_bgp_as.is_unset()
+            && request.egress_ip_notification_url.is_unset()
+            && request.connector_connector_blocks.is_unset()
+            && request.connector_application_blocks.is_unset()
+            && request.extensions.is_empty()
+        {
+            return Err(Error::new(ErrorKind::Validation));
+        }
+        validate_connector_blocks(&request.connector_connector_blocks)?;
+        validate_connector_blocks(&request.connector_application_blocks)?;
+        crud_put_singleton(
+            &self.client,
+            SHARED_INFRASTRUCTURE_SETTINGS_ENDPOINT,
+            "prisma_access.deployment.shared_infrastructure_settings.update",
+            request,
+            options,
+        )
+        .await
     }
 }

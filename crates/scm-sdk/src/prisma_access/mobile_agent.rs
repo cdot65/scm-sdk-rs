@@ -1,10 +1,10 @@
 //! Prisma Access Mobile Agent (GlobalProtect) configuration clients.
 //!
-//! Covers all 11 Prisma Access Mobile Agent services from pinned `pan-scm-sdk 0.15.1`
+//! Covers all 13 Prisma Access Mobile Agent services from pinned `pan-scm-sdk 0.15.1`
 //! and `pan.dev` OpenAPI contracts:
 //! - [`AgentProfilesClient`] (`/config/mobile-agent/v1/agent-profiles`)
 //! - [`AgentVersionsClient`] (`/config/mobile-agent/v1/agent-versions`)
-//! - [`AuthSettingsClient`] (`/config/mobile-agent/v1/authentication-settings`)
+//! - [`AuthSettingsClient`] (`/config/mobile-agent/v1/authentication-settings`, name-addressed)
 //! - [`ForwardingProfilesClient`] (`/config/mobile-agent/v1/forwarding-profiles`)
 //! - [`ForwardingProfileDestinationsClient`] (`/config/mobile-agent/v1/forwarding-profile-destinations`)
 //! - [`ForwardingProfileRegionalAndCustomProxiesClient`] (`/config/mobile-agent/v1/forwarding-profile-regional-and-custom-proxies`)
@@ -13,10 +13,12 @@
 //! - [`GlobalSettingsClient`] (`/config/mobile-agent/v1/global-settings`)
 //! - [`InfrastructureSettingsClient`] (`/config/mobile-agent/v1/infrastructure-settings`)
 //! - [`TunnelProfilesClient`] (`/config/mobile-agent/v1/tunnel-profiles`)
+//! - [`MobileUsersLocationsClient`] (`/sse/config/v1/mobile-agent/locations` on `api.sase.paloaltonetworks.com`)
+//! - [`MobileUsersEnableClient`] (`/sse/config/v1/mobile-agent/enable` on `api.sase.paloaltonetworks.com`)
 
 use crate::{
     Client, Error, ErrorKind, RawRequest, RequestOptions, Result,
-    data::{JsonValue, Patch},
+    data::{Extensions, JsonValue, Optional, Patch},
     scm_config::{
         Container, ContainerPolicy, ListOptions, ListPage, crud_delete, crud_delete_with_query,
         crud_fetch_by_name, crud_get, crud_list_all_flexible, crud_list_page_flexible, crud_update,
@@ -28,6 +30,9 @@ use http::Method;
 /// Native typed models for Prisma Access Mobile Agent services.
 pub mod models {
     pub use crate::models::prisma_access_mobile_agent::*;
+    pub use crate::models::prisma_access_mobile_users::{
+        mobile_users_enable, mobile_users_locations,
+    };
 }
 
 use models::{
@@ -65,6 +70,8 @@ use models::{
         InfrastructureSettingsCreateModel, InfrastructureSettingsResponseModel,
         InfrastructureSettingsUpdateModel,
     },
+    mobile_users_enable::MobileUsersEnableStatus,
+    mobile_users_locations::MobileUsersLocationsModel,
     tunnel_profiles::{
         TunnelProfileCreateModel, TunnelProfileResponseModel, TunnelProfileUpdateModel,
     },
@@ -88,6 +95,8 @@ const FORWARDING_PROFILE_USER_LOCATIONS_ENDPOINT: &str =
 const GLOBAL_SETTINGS_ENDPOINT: &str = "/config/mobile-agent/v1/global-settings";
 const INFRASTRUCTURE_SETTINGS_ENDPOINT: &str = "/config/mobile-agent/v1/infrastructure-settings";
 const TUNNEL_PROFILES_ENDPOINT: &str = "/config/mobile-agent/v1/tunnel-profiles";
+const MOBILE_USERS_LOCATIONS_ENDPOINT: &str = "/sse/config/v1/mobile-agent/locations";
+const MOBILE_USERS_ENABLE_ENDPOINT: &str = "/sse/config/v1/mobile-agent/enable";
 
 fn validate_mobile_users_folder_patch(folder: &Patch<String>) -> Result<()> {
     match folder {
@@ -296,6 +305,9 @@ impl AgentVersionsClient {
 }
 
 /// Client for GlobalProtect Authentication Settings (`/config/mobile-agent/v1/authentication-settings`).
+///
+/// Authentication settings return no `id` and are addressed by `name` within
+/// `folder="Mobile Users"` (no `/{id}` routes).
 #[derive(Clone)]
 pub struct AuthSettingsClient {
     client: Client,
@@ -339,48 +351,56 @@ impl AuthSettingsClient {
         self.client.send_json(req, options).await
     }
 
-    /// Retrieve Authentication Settings by ID (`GET /config/mobile-agent/v1/authentication-settings/{id}`).
+    /// Retrieve Authentication Settings by exact `name` (`GET ?name=...&folder=Mobile+Users`).
+    ///
+    /// Alias for [`Self::fetch`]; returns `Ok(None)` when no setting with `name` exists.
     pub async fn get(
         &self,
-        id: &str,
+        name: &str,
         options: Option<&RequestOptions>,
-    ) -> Result<AuthSettingsResponseModel> {
-        crud_get(
-            &self.client,
-            AUTH_SETTINGS_ENDPOINT,
-            "prisma_access.mobile_agent.auth_settings.get",
-            id,
-            options,
-        )
-        .await
+    ) -> Result<Option<AuthSettingsResponseModel>> {
+        self.fetch(name, options).await
     }
 
-    /// Update Authentication Settings by ID (`PUT /config/mobile-agent/v1/authentication-settings/{id}`).
+    /// Update Authentication Settings by `name` in the request body
+    /// (`PUT /config/mobile-agent/v1/authentication-settings?folder=Mobile+Users`,
+    /// with `folder` omitted from the JSON body).
+    ///
+    /// Locally validates that `request.name` is set and non-empty before dispatch.
+    /// Returns `Ok(None)` when the API responds with `200 OK` and an empty body.
     pub async fn update(
         &self,
-        id: &str,
         request: &AuthSettingsUpdateModel,
         options: Option<&RequestOptions>,
-    ) -> Result<AuthSettingsResponseModel> {
+    ) -> Result<Option<AuthSettingsResponseModel>> {
         validate_mobile_users_folder_patch(&request.folder)?;
-        crud_update(
-            &self.client,
-            AUTH_SETTINGS_ENDPOINT,
-            "prisma_access.mobile_agent.auth_settings.update",
-            id,
-            request,
-            options,
-        )
-        .await
+        match &request.name {
+            Patch::Value(name) => validate_query_text(name)?,
+            Patch::Unset | Patch::Null => return Err(Error::new(ErrorKind::Validation)),
+        }
+        let mut payload =
+            serde_json::to_value(request).map_err(|_| Error::new(ErrorKind::Validation))?;
+        if let Some(map) = payload.as_object_mut() {
+            map.remove("folder");
+        }
+        let req = RawRequest::new(Method::PUT, AUTH_SETTINGS_ENDPOINT)
+            .named("prisma_access.mobile_agent.auth_settings.update")
+            .query(mobile_users_query())
+            .json(&payload, self.client.limits().max_request_bytes)?;
+        send_optional_json(&self.client, req, options).await
     }
 
-    /// Delete Authentication Settings by ID (`DELETE /config/mobile-agent/v1/authentication-settings/{id}`).
-    pub async fn delete(&self, id: &str, options: Option<&RequestOptions>) -> Result<()> {
-        crud_delete(
+    /// Delete Authentication Settings by `name` (`DELETE ?name=...&folder=Mobile+Users`).
+    pub async fn delete(&self, name: &str, options: Option<&RequestOptions>) -> Result<()> {
+        validate_query_text(name)?;
+        crud_delete_with_query(
             &self.client,
             AUTH_SETTINGS_ENDPOINT,
             "prisma_access.mobile_agent.auth_settings.delete",
-            id,
+            vec![
+                ("name".to_owned(), name.to_owned()),
+                ("folder".to_owned(), MOBILE_USERS_FOLDER.to_owned()),
+            ],
             options,
         )
         .await
@@ -1000,5 +1020,181 @@ impl TunnelProfilesClient {
             options,
         )
         .await
+    }
+}
+
+/// Client for Prisma Access Mobile Users locations (`/sse/config/v1/mobile-agent/locations`).
+///
+/// Targets `https://api.sase.paloaltonetworks.com` via an explicitly admitted SASE client.
+#[derive(Clone)]
+pub struct MobileUsersLocationsClient {
+    client: Client,
+}
+
+impl std::fmt::Debug for MobileUsersLocationsClient {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MobileUsersLocationsClient")
+            .field("endpoint", self.client.endpoint())
+            .finish_non_exhaustive()
+    }
+}
+
+fn validate_mobile_users_locations(request: &MobileUsersLocationsModel) -> Result<()> {
+    if request.region.is_unset() && request.extensions.is_empty() {
+        return Err(Error::new(ErrorKind::Validation));
+    }
+    if let Optional::Value(regions) = &request.region {
+        for region in regions {
+            if let Optional::Value(name) = &region.name {
+                validate_query_text(name)?;
+            }
+            if let Optional::Value(locations) = &region.locations {
+                for location in locations {
+                    validate_query_text(location)?;
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+impl MobileUsersLocationsClient {
+    /// Construct directly from a client pointed at the SASE API endpoint.
+    pub fn new(client: Client) -> Result<Self> {
+        client.require_auth(crate::engine::AuthKind::Strata)?;
+        Ok(Self { client })
+    }
+
+    pub(crate) fn from_validated(client: Client) -> Self {
+        Self { client }
+    }
+
+    /// Retrieve selected GlobalProtect Mobile Users locations
+    /// (`GET /sse/config/v1/mobile-agent/locations?folder=Mobile+Users`).
+    ///
+    /// Supports paginated `{"data": [...], "limit": ..., "offset": ..., "total": ...}`
+    /// envelopes, direct JSON arrays `[...]`, and singleton `{"region": [...]}` objects.
+    pub async fn get(
+        &self,
+        options: Option<&RequestOptions>,
+    ) -> Result<ListPage<MobileUsersLocationsModel>> {
+        let req = RawRequest::read(MOBILE_USERS_LOCATIONS_ENDPOINT)
+            .named("prisma_access.mobile_agent.mobile_users_locations.get")
+            .query(mobile_users_query());
+        let raw: JsonValue = self.client.send_json(req, options).await?;
+        let value = raw.into_value();
+        match value {
+            serde_json::Value::Array(items) => {
+                let data: Vec<MobileUsersLocationsModel> = items
+                    .into_iter()
+                    .map(|item| {
+                        crate::json_decode::from_value(item)
+                            .map_err(|_| Error::new(ErrorKind::Decode))
+                    })
+                    .collect::<Result<_>>()?;
+                let count = data.len() as u64;
+                Ok(ListPage {
+                    data,
+                    offset: Some(0),
+                    limit: Some(count),
+                    total: Some(count),
+                    extensions: Extensions::default(),
+                })
+            }
+            serde_json::Value::Object(ref map) if map.contains_key("data") => {
+                crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))
+            }
+            serde_json::Value::Object(_) => {
+                let single: MobileUsersLocationsModel = crate::json_decode::from_value(value)
+                    .map_err(|_| Error::new(ErrorKind::Decode))?;
+                Ok(ListPage {
+                    data: vec![single],
+                    offset: Some(0),
+                    limit: Some(1),
+                    total: Some(1),
+                    extensions: Extensions::default(),
+                })
+            }
+            _ => Err(Error::new(ErrorKind::Decode)),
+        }
+    }
+
+    /// Alias for [`Self::get`] matching OpenAPI `ListGlobalProtectLocations`.
+    pub async fn list(
+        &self,
+        options: Option<&RequestOptions>,
+    ) -> Result<ListPage<MobileUsersLocationsModel>> {
+        self.get(options).await
+    }
+
+    /// Update selected GlobalProtect Mobile Users locations
+    /// (`PUT /sse/config/v1/mobile-agent/locations?folder=Mobile+Users`).
+    ///
+    /// Rejects completely empty payloads or blank/control-character region/location
+    /// names locally before dispatch. Returns `Ok(None)` when the API responds with
+    /// `200 OK` and an empty body.
+    pub async fn update(
+        &self,
+        request: &MobileUsersLocationsModel,
+        options: Option<&RequestOptions>,
+    ) -> Result<Option<MobileUsersLocationsModel>> {
+        validate_mobile_users_locations(request)?;
+        let req = RawRequest::new(Method::PUT, MOBILE_USERS_LOCATIONS_ENDPOINT)
+            .named("prisma_access.mobile_agent.mobile_users_locations.update")
+            .query(mobile_users_query())
+            .json(request, self.client.limits().max_request_bytes)?;
+        send_optional_json(&self.client, req, options).await
+    }
+}
+
+/// Client for Prisma Access GlobalProtect Mobile Users enablement
+/// (`/sse/config/v1/mobile-agent/enable`).
+///
+/// Targets `https://api.sase.paloaltonetworks.com` via an explicitly admitted SASE client.
+#[derive(Clone)]
+pub struct MobileUsersEnableClient {
+    client: Client,
+}
+
+impl std::fmt::Debug for MobileUsersEnableClient {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MobileUsersEnableClient")
+            .field("endpoint", self.client.endpoint())
+            .finish_non_exhaustive()
+    }
+}
+
+impl MobileUsersEnableClient {
+    /// Construct directly from a client pointed at the SASE API endpoint.
+    pub fn new(client: Client) -> Result<Self> {
+        client.require_auth(crate::engine::AuthKind::Strata)?;
+        Ok(Self { client })
+    }
+
+    pub(crate) fn from_validated(client: Client) -> Self {
+        Self { client }
+    }
+
+    /// Get GlobalProtect Mobile Users enablement status
+    /// (`GET /sse/config/v1/mobile-agent/enable`).
+    pub async fn get(&self, options: Option<&RequestOptions>) -> Result<MobileUsersEnableStatus> {
+        let req = RawRequest::read(MOBILE_USERS_ENABLE_ENDPOINT)
+            .named("prisma_access.mobile_agent.mobile_users_enable.get");
+        self.client.send_json(req, options).await
+    }
+
+    /// Enable GlobalProtect Mobile Users on the tenant
+    /// (`POST /sse/config/v1/mobile-agent/enable`).
+    ///
+    /// Non-replayable mutation. Returns `Ok(None)` when the API responds with
+    /// `201 Created` / `200 OK` and an empty body, or `Ok(Some(status))` when a
+    /// JSON status payload is returned.
+    pub async fn enable(
+        &self,
+        options: Option<&RequestOptions>,
+    ) -> Result<Option<MobileUsersEnableStatus>> {
+        let req = RawRequest::new(Method::POST, MOBILE_USERS_ENABLE_ENDPOINT)
+            .named("prisma_access.mobile_agent.mobile_users_enable.enable");
+        send_optional_json(&self.client, req, options).await
     }
 }

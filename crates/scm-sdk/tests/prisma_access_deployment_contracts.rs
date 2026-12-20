@@ -5,7 +5,7 @@ use futures_util::{future::BoxFuture, stream};
 use http::{HeaderMap, HeaderValue, Method, StatusCode};
 use scm_sdk::{
     Client, Endpoint, ErrorKind, Limits, OriginPolicy, RemoteOutcome, Result, Secret,
-    data::{FiniteNumber, Nullable, Patch},
+    data::{FiniteNumber, JsonValue, Nullable, Optional, Patch},
     prisma_access::{
         Container, DEFAULT_SASE_ENDPOINT, DEFAULT_STRATA_ENDPOINT, ListOptions, PrismaAccessClient,
         deployment::models::{
@@ -16,6 +16,7 @@ use scm_sdk::{
             internal_dns_servers::{InternalDnsServersCreateModel, InternalDnsServersUpdateModel},
             remote_networks::{RemoteNetworkCreateModel, RemoteNetworkUpdateModel},
             service_connections::{ServiceConnectionCreateModel, ServiceConnectionUpdateModel},
+            shared_infrastructure_settings::SharedInfrastructureSettingsUpdateModel,
         },
     },
     transport::{Transport, TransportRequest, TransportResponse},
@@ -485,4 +486,139 @@ async fn remote_networks_paginates_list_all_and_accepts_direct_fetch_response() 
     assert_eq!(reqs.len(), 3);
     assert!(reqs[0].url().query().unwrap().contains("offset=0"));
     assert!(reqs[1].url().query().unwrap().contains("offset=2"));
+}
+
+#[tokio::test]
+async fn shared_infrastructure_settings_get_put_validation_redaction_and_non_replay() {
+    let transport = MockTransport::new(vec![
+        (
+            StatusCode::OK,
+            r#"{
+                "folder": "Shared",
+                "infra_bgp_as": "65534",
+                "infrastructure_subnet": "172.16.0.0/23",
+                "ipv6": false,
+                "infrastructure_subnet_ipv6": "2001:db8::/56",
+                "tunnel_monitor_ip_address": "169.254.0.1",
+                "captive_portal_redirect_ip_address": "10.0.0.1",
+                "loopback_ips": ["10.1.1.1"],
+                "egress_ip_notification_url": "https://hooks.example.test/egress",
+                "api_key": "synthetic-egress-api-key",
+                "connector-connector-blocks": ["10.200.0.0/24"],
+                "connector-application-blocks": ["10.201.0.0/24"],
+                "future_wire_field": "preserved"
+            }"#,
+        ),
+        (
+            StatusCode::OK,
+            r#"{
+                "folder": "Shared",
+                "infra_bgp_as": "65535",
+                "infrastructure_subnet": "172.16.0.0/23",
+                "connector-connector-blocks": ["10.200.0.0/24", "10.202.0.0/24"],
+                "connector-application-blocks": ["10.201.0.0/24"]
+            }"#,
+        ),
+        (StatusCode::INTERNAL_SERVER_ERROR, r#"{"error":"boom"}"#),
+    ]);
+
+    let pa = prisma_access_client(transport.clone(), false, 2);
+    let sis = pa.shared_infrastructure_settings();
+
+    // Local validation rejects empty update payloads before dispatch.
+    let empty_update = SharedInfrastructureSettingsUpdateModel::builder()
+        .build()
+        .unwrap();
+    let empty_err = sis.update(&empty_update, None).await.unwrap_err();
+    assert_eq!(empty_err.kind(), ErrorKind::Validation);
+    assert_eq!(empty_err.remote_outcome(), RemoteOutcome::NotSent);
+    assert_eq!(transport.count(), 0);
+
+    // Local validation rejects >100 connector CIDR blocks and blank CIDR entries.
+    let too_many = SharedInfrastructureSettingsUpdateModel::builder()
+        .connector_connector_blocks(Patch::Value(
+            (0..101).map(|i| format!("10.0.{i}.0/24")).collect(),
+        ))
+        .build()
+        .unwrap();
+    let too_many_err = sis.update(&too_many, None).await.unwrap_err();
+    assert_eq!(too_many_err.kind(), ErrorKind::Validation);
+    assert_eq!(too_many_err.remote_outcome(), RemoteOutcome::NotSent);
+
+    let blank_cidr = SharedInfrastructureSettingsUpdateModel::builder()
+        .connector_application_blocks(Patch::Value(vec!["  ".into()]))
+        .build()
+        .unwrap();
+    let blank_err = sis.update(&blank_cidr, None).await.unwrap_err();
+    assert_eq!(blank_err.kind(), ErrorKind::Validation);
+    assert_eq!(blank_err.remote_outcome(), RemoteOutcome::NotSent);
+    assert_eq!(transport.count(), 0);
+
+    // GET decodes all OpenAPI fields, hyphenated keys, unknown extensions, and redacts Debug.
+    let current = sis.get(None).await.unwrap();
+    assert_eq!(current.folder, Optional::Value("Shared".into()));
+    assert_eq!(current.infra_bgp_as, Optional::Value("65534".into()));
+    assert_eq!(
+        current.infrastructure_subnet,
+        Optional::Value("172.16.0.0/23".into())
+    );
+    assert_eq!(current.ipv6, Optional::Value(false));
+    assert_eq!(
+        current.connector_connector_blocks,
+        Optional::Value(vec!["10.200.0.0/24".into()])
+    );
+    assert_eq!(
+        current.connector_application_blocks,
+        Optional::Value(vec!["10.201.0.0/24".into()])
+    );
+    assert_eq!(
+        current.extensions.get("future_wire_field"),
+        Some(&JsonValue::from(serde_json::json!("preserved")))
+    );
+    let debug_str = format!("{current:?}");
+    assert!(!debug_str.contains("synthetic-egress-api-key"));
+    assert!(!debug_str.contains("172.16.0.0/23"));
+
+    // PUT serializes hyphenated keys, explicit null, and omits unset fields.
+    let update = SharedInfrastructureSettingsUpdateModel::builder()
+        .infra_bgp_as(Patch::Value("65535".into()))
+        .egress_ip_notification_url(Patch::Null)
+        .connector_connector_blocks(Patch::Value(vec![
+            "10.200.0.0/24".into(),
+            "10.202.0.0/24".into(),
+        ]))
+        .build()
+        .unwrap();
+    let updated = sis.update(&update, None).await.unwrap();
+    assert_eq!(updated.infra_bgp_as, Optional::Value("65535".into()));
+    assert_eq!(
+        updated.connector_connector_blocks,
+        Optional::Value(vec!["10.200.0.0/24".into(), "10.202.0.0/24".into()])
+    );
+
+    // Non-replayable PUT does not auto-retry even when max_retries = 2.
+    let before = transport.count();
+    let put_err = sis.update(&update, None).await.unwrap_err();
+    assert_eq!(put_err.remote_outcome(), RemoteOutcome::Unknown);
+    assert_eq!(transport.count(), before + 1);
+
+    let reqs = transport.requests.lock().unwrap();
+    assert_eq!(reqs[0].method(), &Method::GET);
+    assert_eq!(
+        reqs[0].url().path(),
+        "/config/deployment/v1/shared-infrastructure-settings"
+    );
+    assert_eq!(reqs[1].method(), &Method::PUT);
+    assert_eq!(
+        reqs[1].url().path(),
+        "/config/deployment/v1/shared-infrastructure-settings"
+    );
+    let put_body: serde_json::Value = serde_json::from_slice(reqs[1].body()).unwrap();
+    assert_eq!(put_body["infra_bgp_as"], "65535");
+    assert!(put_body["egress_ip_notification_url"].is_null());
+    assert!(put_body.get("infrastructure_subnet").is_none());
+    assert_eq!(
+        put_body["connector-connector-blocks"],
+        serde_json::json!(["10.200.0.0/24", "10.202.0.0/24"])
+    );
 }
