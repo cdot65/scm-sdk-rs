@@ -1,0 +1,49 @@
+{
+ "version": "0.10.0",
+ "source_commit": "d102bd170b78271ebf19256eaa001bff3b627306",
+ "sha256": "79e033a762080347d014566e6494a8598fa5331e13b99d5377e361fecc2a594b",
+ "bytes": 1629338,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "e8060b638ed28b68b32caf48d1fe14f7e55ec96f",
+ "tested_proofs": [
+  "docs/releases/0.10.0/package-qualification-1.99.0.json",
+  "docs/releases/0.10.0/package-qualification-1.89.0.json",
+  "docs/releases/0.10.0/cross-targets.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "d102bd170b78271ebf19256eaa001bff3b627306",
+  "reviewed_head": "30cd4d10c04c7659b10022c21973cdcf2aa4e10c",
+  "tree": "fc5ef2fe0a4f39fe9b14b9b9a7fd452581e270e2"
+ },
+ "published": true,
+ "registry": "crates.io",
+ "published_at": "2026-12-20T19:25:52.817051Z",
+ "registry_checksum": "79e033a762080347d014566e6494a8598fa5331e13b99d5377e361fecc2a594b",
+ "downloaded_bytes_identical": true,
+ "cargo_publish_exit_code": 0,
+ "publish_workflow": {
+  "workflow": ".forgejo/workflows/publish.yml",
+  "run_id": 6474,
+  "run_index": 16,
+  "url": "https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/16",
+  "status": "success"
+ },
+ "crates_io_metadata": {
+  "repository": "https://git.cdot.io/cdot.io/scm-sdk-rs",
+  "homepage": "https://cdot65.github.io/scm-sdk-rs/",
+  "documentation": "https://docs.rs/scm-sdk"
+ },
+ "limitations": [
+  "No protected private-material scan was executed or historical acceptance relabeled.",
+  "Native macOS ARM64 and Windows x86-64 execution were not run; cross-target verification is compile-only as recorded in docs/releases/0.10.0/cross-targets.json."
+ ],
+ "annotated_tag": "v0.10.0",
+ "remote_tag_refs": {
+  "refs/tags/v0.10.0": "5b455c63c67ea8ae2cb2f9e33987a7c08d072a07",
+  "refs/tags/v0.10.0^{}": "d102bd170b78271ebf19256eaa001bff3b627306"
+ }
+}

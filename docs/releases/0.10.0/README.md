@@ -49,6 +49,16 @@ bytes) with Cargo 1.89.0.
 
 Also checked:
 
+- **Publish workflow & registry verification.** Published to crates.io on
+  2026-12-20 via `.forgejo/workflows/publish.yml`
+  ([Run #16](https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/16)) on
+  annotated tag `v0.10.0` (`d102bd170b78271ebf19256eaa001bff3b627306`). The
+  downloaded `.crate` archive (`1,629,338` bytes, 332 files) matches the
+  crates.io SHA-256 checksum
+  `79e033a762080347d014566e6494a8598fa5331e13b99d5377e361fecc2a594b` and matches
+  the qualified package contents aside from `.cargo_vcs_info.json` pointing to
+  merge commit `d102bd170b78271ebf19256eaa001bff3b627306`
+  ([registry receipt](registry.json)).
 - **Publish dry run.** `cargo +1.99.0 publish -p scm-sdk --dry-run --locked`
   packaged 332 files (17.6 MiB uncompressed / 1.6 MiB compressed), compiled and
   verified cleanly, and stopped before upload ([output](publish-dry-run.txt)).

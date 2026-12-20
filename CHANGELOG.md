@@ -7,8 +7,9 @@ Consolidates canonical development into `https://git.cdot.io/cdot.io/scm-sdk-rs`
 CI and crates.io publication into dedicated Forgejo Actions workflows
 (`.forgejo/workflows/ci.yml` and `.forgejo/workflows/publish.yml`), adds three
 new Prisma Access clients, and fixes `AuthSettingsClient` to address resources
-by `name` matching the live GlobalProtect Authentication Settings API. See
-[0.10.0 release qualification](docs/releases/0.10.0/README.md).
+by `name` matching the live GlobalProtect Authentication Settings API. Published
+on 2026-12-20; see [0.10.0 release qualification](docs/releases/0.10.0/README.md)
+and [registry verification](docs/releases/0.10.0/registry.json).
 
 ### Added
 
