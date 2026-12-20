@@ -29,7 +29,13 @@ Access Browser Management Console API and is also
 `prisma_browser` `BulkDeleteApplicationsRequest` (`appIds`), `BrowserAssetUpload`
 typed asset IDs / `asset_id()`, `UserRequestActionRequest`, and
 `PublishDraftRequest` with live-verified wire contracts and is also
-[published and verified](releases/0.9.1/registry.json). The desktop
+[published and verified](releases/0.9.1/registry.json). 0.10.0 adds Prisma
+Access `SharedInfrastructureSettingsClient`, `MobileUsersLocationsClient`, and
+`MobileUsersEnableClient`, fixes `AuthSettingsClient` to be name-addressed,
+updates crate `repository`/`homepage`/`documentation` metadata to
+`https://git.cdot.io/cdot.io/scm-sdk-rs`, and introduces automated crates.io
+publishing via `.forgejo/workflows/publish.yml`
+([qualification](releases/0.10.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release publication to crates.io is automated via `.forgejo/workflows/publish.yml`
