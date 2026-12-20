@@ -1,18 +1,179 @@
-# Source candidate only; Actions/profile admission remains an operator gate.
-name: Credential-free SDK qualification
+name: SCM SDK CI
+
 on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
+
 permissions:
   contents: read
+
 concurrency:
-  group: sdk-source-${{ github.event.pull_request.number || github.ref }}
+  group: scm-sdk-ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  RUSTDOCFLAGS: -D warnings
+
+  CI_UV_VERSION: "0.13.1"
+
 jobs:
-  contracts-and-package:
-    name: contracts-and-package
-    uses: goshawks.io/build-infrastructure/.forgejo/workflows/node-check.yml@edd4a0fb8006765d0e227b055636c8d2aceab8ed
-    with:
-      project-directory: .
-      script: tools/check-source.cjs
-      script-sha256: 0eb04745c9551dec458b62b60cc62417ab1319635d9c0dfe5ffe6b7532048a38
-      node-version: 22.23.2
+  static-checks:
+    name: static-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: https://github.com/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Install pinned development-only Node
+        uses: https://github.com/actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.23.2"
+      - name: Select reviewed uv digests and a fresh tool cache
+        id: uv-integrity
+        shell: bash
+        run: node scripts/uv-integrity.cjs select
+      - name: Install pinned development-only uv
+        id: setup-uv
+        env:
+          RUNNER_TOOL_CACHE: ${{ steps.uv-integrity.outputs.tool-cache }}
+        uses: https://github.com/astral-sh/setup-uv@4959332f0f014c5280e7eac8b70c90cb574c9f9b # v6.6.0
+        with:
+          version: ${{ env.CI_UV_VERSION }}
+          checksum: ${{ steps.uv-integrity.outputs.checksum }}
+          enable-cache: false
+          github-token: ""
+      - name: Bootstrap pinned portable Python
+        shell: bash
+        env:
+          SCM_SDK_UV_EXECUTABLE: ${{ steps.setup-uv.outputs.uv-path }}
+          UV_PYTHON_INSTALL_DIR: ${{ runner.temp }}/scm-sdk-python
+          UV_PYTHON_BIN_DIR: ${{ runner.temp }}/scm-sdk-python-bin
+        run: bash scripts/bootstrap-python.sh
+      - name: Verify product readset and static source consistency
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 tools/current_readset.py --check
+          python3 tools/current_source.py --static
+      - name: Run Python tooling and workflow contract tests
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tools -p test_current_source.py -v
+          python3 -m unittest discover -s tools -p test_bootstrap_reference.py -v
+          python3 -m unittest discover -s tools -p test_bootstrap_tooling.py -v
+          python3 -m unittest discover -s tools -p test_ci.py -k CurrentCiContractTests -v
+
+  rust-1-99:
+    name: rust-1.99.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: https://github.com/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Ensure native build prerequisites
+        run: |
+          set -euo pipefail
+          if ! command -v cmake >/dev/null 2>&1 || ! command -v cc >/dev/null 2>&1; then
+            if command -v sudo >/dev/null 2>&1; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq cmake build-essential
+            elif command -v apt-get >/dev/null 2>&1; then
+              apt-get update -qq
+              apt-get install -y -qq cmake build-essential
+            fi
+          fi
+      - name: Install pinned Rust 1.99.0 and cross-compile targets
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+          if [ ! -x "$CARGO_HOME/bin/rustup" ]; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+              | sh -s -- -y --no-modify-path --profile minimal --default-toolchain none
+          fi
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$CARGO_HOME/bin:$PATH"
+          rustup toolchain install 1.99.0 --profile minimal --component rustfmt,clippy
+          rustup target add --toolchain 1.99.0 \
+            x86_64-unknown-linux-gnu \
+            aarch64-unknown-linux-gnu \
+            aarch64-apple-darwin \
+            x86_64-pc-windows-msvc
+          rustc +1.99.0 -vV
+          cargo +1.99.0 --version
+      - name: Check formatting
+        run: cargo +1.99.0 fmt --all -- --check
+      - name: Check minimal (no-default-features) build
+        run: cargo +1.99.0 check --workspace --all-targets --locked --no-default-features
+      - name: Run Clippy (default and all features)
+        run: |
+          set -euo pipefail
+          cargo +1.99.0 clippy --workspace --all-targets --locked -- -D warnings
+          cargo +1.99.0 clippy --workspace --all-targets --locked --all-features -- -D warnings
+      - name: Run workspace tests (all features)
+        run: cargo +1.99.0 test --workspace --locked --all-features
+      - name: Verify rustdoc build
+        run: cargo +1.99.0 doc --workspace --no-deps --locked --all-features
+      - name: Verify cross-target compilation
+        run: |
+          set -euo pipefail
+          cargo +1.99.0 fetch --locked
+          python3 scripts/check-cross.py --toolchain 1.99.0 --output .local/checks/cross-targets.json
+      - name: Dry-run crates.io package and publish
+        run: cargo +1.99.0 publish -p scm-sdk --dry-run --locked
+
+  rust-msrv-1-89:
+    name: rust-msrv-1.89.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: https://github.com/actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Ensure native build prerequisites
+        run: |
+          set -euo pipefail
+          if ! command -v cmake >/dev/null 2>&1 || ! command -v cc >/dev/null 2>&1; then
+            if command -v sudo >/dev/null 2>&1; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq cmake build-essential
+            elif command -v apt-get >/dev/null 2>&1; then
+              apt-get update -qq
+              apt-get install -y -qq cmake build-essential
+            fi
+          fi
+      - name: Install pinned MSRV Rust 1.89.0
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          export RUSTUP_HOME="${RUSTUP_HOME:-$HOME/.rustup}"
+          if [ ! -x "$CARGO_HOME/bin/rustup" ]; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+              | sh -s -- -y --no-modify-path --profile minimal --default-toolchain none
+          fi
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$CARGO_HOME/bin:$PATH"
+          rustup toolchain install 1.89.0 --profile minimal
+          rustc +1.89.0 -vV
+          cargo +1.89.0 --version
+      - name: Check MSRV build (minimal and all features)
+        run: |
+          set -euo pipefail
+          cargo +1.89.0 check --workspace --all-targets --locked --no-default-features
+          cargo +1.89.0 check --workspace --all-targets --locked --all-features
+      - name: Run MSRV library unit tests
+        run: cargo +1.89.0 test --package scm-sdk --lib --locked --all-features

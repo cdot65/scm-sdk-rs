@@ -16,7 +16,7 @@
     "path": "."
   },
   "consumer": {
-    "repository": "goshawks.io/scm-sdk-rs",
+    "repository": "cdot.io/scm-sdk-rs",
     "recipe": "tools/current_source.py"
   },
   "download_url": "https://git.cdot.io/api/packages/goshawks.io/generic/scm-sdk-uv-linux-amd64/0.13.1-eadd9d27c134ab5a-aa5138b9f0f3f7b9/capsule.tar.gz"

@@ -63,7 +63,7 @@ def load_manifest(root):
     require(type(record.get('schema_version')) is int and record['schema_version'] == 1, 'Invalid capsule schema')
     require(record.get('owner') == 'goshawks.io' and record.get('package') == 'scm-sdk-npm-tooling'
             and record.get('file') == 'capsule.tar.gz', 'Invalid capsule package identity')
-    require(record.get('consumer') == {'repository': 'goshawks.io/scm-sdk-rs', 'recipe': 'tools/bootstrap_reference.py'}, 'Invalid capsule consumer binding')
+    require(record.get('consumer') == {'repository': 'cdot.io/scm-sdk-rs', 'recipe': 'tools/bootstrap_reference.py'}, 'Invalid capsule consumer binding')
     require(re.fullmatch(r'lock-[0-9a-f]{16}-[0-9a-f]{16}', record.get('version', '')) is not None, 'Invalid capsule version')
     require(re.fullmatch(r'[0-9a-f]{64}', record.get('sha256', '')) is not None and record['sha256'] != '0' * 64, 'Invalid capsule digest')
     require(type(record.get('size')) is int and 0 < record['size'] <= MAX_INPUT_SIZE, 'Invalid capsule size')

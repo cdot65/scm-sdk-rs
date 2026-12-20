@@ -157,7 +157,7 @@ def package_delta(baseline, candidate, version):
 
 def fetch(url, limit):
     request = urllib.request.Request(url, headers={
-        "User-Agent": "scm-sdk maintainer artifact verification (https://git.cdot.io/cdot/scm-sdk-rs)",
+        "User-Agent": "scm-sdk maintainer artifact verification (https://git.cdot.io/cdot.io/scm-sdk-rs)",
     })
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read(limit + 1)

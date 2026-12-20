@@ -12,7 +12,7 @@ compiled executable, Rust version, host target, and execution time.
 
 ## Current read-only qualification
 
-The current maintenance run is [phase 31 attempt 02](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-31-live-attempt-02.json).
+The current maintenance run is [phase 31 attempt 02](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-31-live-attempt-02.json).
 It qualifies the 0.2.5 release-candidate runtime, not a published release.
 It verified **1 exact native method**, OAuth token exchange. All four single-page
 Red Team target-list probes (`NOT_STARTED`, `IN_PROGRESS`, `COMPLETED`, `FAILED`)
@@ -37,7 +37,7 @@ successes to the current runtime.
 
 ## Portkey MCP tags workflow
 
-The separately bounded [MCP tags receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-31-mcp-tags-live-attempt-02.json) for the 0.2.5 runtime
+The separately bounded [MCP tags receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-31-mcp-tags-live-attempt-02.json) for the 0.2.5 runtime
 verified all 19 recorded steps and completed cleanup of both disposable fixtures:
 integration create, tags filter inclusion and exclusion, typed read-back,
 replacement and null clearing, workspace enablement, plus server create, read-back,
@@ -50,7 +50,7 @@ The workflow is `examples/mcp_tags_live.rs`, run through `tools/mcp_tags_live.py
 
 ## Historical qualification
 
-The archived **0.2.2** run is [attempt 14](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-live-attempt-14.json),
+The archived **0.2.2** run is [attempt 14](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-08-live-attempt-14.json),
 retained through the [historical receipt reference](../contracts/historical/0.2.2-live-evidence.json).
 It verified **17 exact native methods** from 24 service requests and one token
 exchange. The synchronous scan-ID query and async lookup both returned complete,
@@ -84,7 +84,7 @@ historical observations. Earlier 0.1.0 receipts also verified 17 methods.
 
 The first 0.1.1 execution (attempt 07) completed 24 service requests with cleanup
 not needed, but the wrapper rejected its version because it was hardcoded to
-0.1.0. The [parser-attempt record](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-91-live-refresh-attempt-07.json)
+0.1.0. The [parser-attempt record](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-91-live-refresh-attempt-07.json)
 preserves that failure. The manifest-bound parser now rejects receipts for a
 different SDK version. No earlier failure was promoted.
 
@@ -209,12 +209,12 @@ and DLP service deployment are similarly assessed from actual receipts without
 assuming that management-console access grants product permissions.
 
 Native execution currently covers Linux x86_64 musl. See [platform evidence](PLATFORMS.md)
-for the separately labeled compile checks and [phase status](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json)
-for retained remote Forgejo qualification. The [registry publication receipt](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json)
+for the separately labeled compile checks and [phase status](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/phase-status.json)
+for retained remote Forgejo qualification. The [registry publication receipt](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/release-registry-0.1.0.json)
 separately records the published artifact and its exact source; publication does
 not expand live or native platform acceptance.
 
 The new Portkey access-policy methods were not called: the selected registration
 contains SCM OAuth credentials only. Their separate prerequisite/status is in
-[the access-policy live record](https://git.cdot.io/cdot/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-17-access-live.json). No access-policy
+[the access-policy live record](https://git.cdot.io/cdot.io/scm-sdk-rs/src/commit/f52675003208edcbb7fad5564405ebe3cf0903ea/docs/checks/phase-17-access-live.json). No access-policy
 authorization mutation was performed.

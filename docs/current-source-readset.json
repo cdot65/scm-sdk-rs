@@ -287,6 +287,7 @@
       ],
       "changed": [
         "Cargo.lock",
+        "Cargo.toml",
         "NOTICE",
         "contracts/compatibility/g25/audit.json",
         "contracts/compatibility/g25/comparison.json",
@@ -374,6 +375,7 @@
         "scripts/check-cross.py",
         "scripts/check-package.py",
         "scripts/check-rust.py",
+        "scripts/verify-publication.py",
         "tools/g25_audit.py",
         "tools/generate_models.py",
         "tools/generate_validation.py",
@@ -381,7 +383,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 430
+      "unchanged": 428
     },
     "rust_readset": {
       "added": [
@@ -1356,7 +1358,7 @@
     },
     {
       "path": "Cargo.toml",
-      "sha256": "37c43da56a265ea661edea0e7cc0cb9878b604073cab4d0c005eca887aa335e6"
+      "sha256": "d49fa90a79e8644356cbc0b2c11f5ea4dd125828f9e8bbd2c6a025aae59e6deb"
     },
     {
       "path": "LICENSE",
@@ -1744,19 +1746,19 @@
     },
     {
       "path": "contracts/inputs/npm-tooling.json",
-      "sha256": "bd3f8d03077e63336cd77ec55e878a9895491d05f035ad823d2a887c72c88d73"
+      "sha256": "71c56a3ae768c05f3f4880029acf203a8d8d880e7525486fbac842fb2ed1a508"
     },
     {
       "path": "contracts/inputs/python-linux-amd64.json",
-      "sha256": "ef0f386e9455220ce52915ba9d8080e2d665462ea714d2940d87672dcdd98769"
+      "sha256": "b2c7a3e6a352629cd8c5b9495bec4b92670bb2780bc704497ea8f101e59fb37a"
     },
     {
       "path": "contracts/inputs/typescript-reference.json",
-      "sha256": "6ce288b4875c979b58646b20fa321ac6fee755f4ab42c59959d003fc78907384"
+      "sha256": "5b60d4bf37cf3595d8fff10678b7ea61ce83c59934a6be5968d773893bcb1bd6"
     },
     {
       "path": "contracts/inputs/uv-linux-amd64.json",
-      "sha256": "d4ea55905e2e4d81405cd2116f7a7007f111661f6cc19cc01f57d05f2023bcfa"
+      "sha256": "575bd0db1d89612db9417041bd1f3a5df66da6ea10efd8aac4c3ef3947c1a622"
     },
     {
       "path": "contracts/licenses/legacy-portkey-8ab247e2d5be.LICENSE",
@@ -2536,7 +2538,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "2eec6a93c8b43ec60027dfc7b0196d02ca4c956a26487727b5267bb760666a89"
+      "sha256": "d488330fb40358d91b78600489671853462a9d02012f3ea5950d15de4796cac8"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -3816,7 +3818,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "d5a5fb6c0fb25a6932d03e01035c36ce9a9690972500e4b673f19850ce569f75"
+      "sha256": "faa5a990b56e619413542546524f991802f3033c09d7ce0b51372ac2d1f149b9"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
@@ -4120,7 +4122,7 @@
     },
     {
       "path": "scripts/verify-publication.py",
-      "sha256": "557323cc37bcffa4197f0da2eb323e87e45094ebe5e259e15c18f3de4825111d"
+      "sha256": "5694b41127ad3fc517bcfdc4a2b5ebda2f87d26b5466e509cc922c4e2d3fc4a7"
     },
     {
       "path": "tools/airs_drift.py",
@@ -4570,7 +4572,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "2eec6a93c8b43ec60027dfc7b0196d02ca4c956a26487727b5267bb760666a89"
+      "sha256": "d488330fb40358d91b78600489671853462a9d02012f3ea5950d15de4796cac8"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -5850,7 +5852,7 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "d5a5fb6c0fb25a6932d03e01035c36ce9a9690972500e4b673f19850ce569f75"
+      "sha256": "faa5a990b56e619413542546524f991802f3033c09d7ce0b51372ac2d1f149b9"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
