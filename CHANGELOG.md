@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.10.0 — Prisma Access Shared Infrastructure, Mobile Users Locations & Enablement, Name-Addressed Auth Settings, and `cdot.io/scm-sdk-rs` Consolidation
+
+Consolidates canonical development into `https://git.cdot.io/cdot.io/scm-sdk-rs`
+(updating Cargo `repository`, `homepage`, and `documentation` metadata), moves
+CI and crates.io publication into dedicated Forgejo Actions workflows
+(`.forgejo/workflows/ci.yml` and `.forgejo/workflows/publish.yml`), adds three
+new Prisma Access clients, and fixes `AuthSettingsClient` to address resources
+by `name` matching the live GlobalProtect Authentication Settings API. See
+[0.10.0 release qualification](docs/releases/0.10.0/README.md).
+
+### Added
+
+- **`prisma_access::deployment::SharedInfrastructureSettingsClient`** (#3):
+  Singleton `GET`/`PUT /config/deployment/v1/shared-infrastructure-settings`
+  client with `PrismaAccessClient::shared_infrastructure_settings()`, OpenAPI-
+  derived `SharedInfrastructureSettingsResponseModel` and
+  `SharedInfrastructureSettingsUpdateModel` (including hyphenated
+  `connector-connector-blocks` and `connector-application-blocks`), local
+  validation rejecting empty updates and >100/blank CIDR blocks, redacted
+  `Debug`, unknown-field preservation, and non-replayable `PUT`.
+- **`prisma_access::mobile_agent::MobileUsersLocationsClient`** (#4):
+  `GET`/`PUT /sse/config/v1/mobile-agent/locations?folder=Mobile+Users` on
+  caller-admitted SASE endpoints via
+  `PrismaAccessClient::mobile_users_locations()` /
+  `mobile_users_locations_at()`, with `MobileUsersLocationsModel` and
+  `MobileUsersLocationRegion` supporting paginated envelope, array, and
+  singleton `GET` responses and empty `200 OK` or JSON `PUT` responses.
+- **`prisma_access::mobile_agent::MobileUsersEnableClient`** (#5):
+  `GET`/`POST /sse/config/v1/mobile-agent/enable` on caller-admitted SASE
+  endpoints via `PrismaAccessClient::mobile_users_enable()` /
+  `mobile_users_enable_at()`, with `MobileUsersEnableStatus` and non-replayable
+  `POST` accepting empty `201 Created` or JSON status responses.
+- **Repository metadata & CI/CD:** Updated `Cargo.toml` `repository` to
+  `https://git.cdot.io/cdot.io/scm-sdk-rs`, `homepage` to
+  `https://cdot65.github.io/scm-sdk-rs/`, and `documentation` to
+  `https://docs.rs/scm-sdk`; added dedicated-runner Forgejo CI and automated
+  `v*`-tag crates.io publishing.
+
+### Changed (Breaking in `0.x`)
+
+- **`prisma_access::mobile_agent::AuthSettingsClient`** (#6): Switched from
+  non-existent `/{id}` routes to name-addressed routes matching the live
+  `/config/mobile-agent/v1/authentication-settings` contract (which returns no
+  `id`):
+  - `get(&self, name: &str, options) -> Result<Option<AuthSettingsResponseModel>>`
+    (`GET ?folder=Mobile+Users&name=...`, alias for `fetch`)
+  - `update(&self, request: &AuthSettingsUpdateModel, options) -> Result<Option<AuthSettingsResponseModel>>`
+    (`PUT ?folder=Mobile+Users`, validating non-empty `request.name` locally,
+    omitting `folder` from JSON body, accepting empty `200 OK` or JSON)
+  - `delete(&self, name: &str, options) -> Result<()>`
+    (`DELETE ?name=...&folder=Mobile+Users`)
+
 ## 0.9.1 — Live-verified Prisma Access Browser wire fixes and asset/draft/action ergonomics
 
 SemVer-compatible patch release incorporating wire-contract fixes surfaced by
