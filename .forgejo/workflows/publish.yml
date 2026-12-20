@@ -28,7 +28,7 @@ env:
 jobs:
   publish:
     name: publish-scm-sdk
-    runs-on: ubuntu-latest
+    runs-on: scm-sdk-rs
     timeout-minutes: 45
     steps:
       - name: Check out source

@@ -28,7 +28,7 @@ env:
 jobs:
   static-checks:
     name: static-checks
-    runs-on: ubuntu-latest
+    runs-on: scm-sdk-rs
     timeout-minutes: 15
     steps:
       - name: Check out source
@@ -76,7 +76,7 @@ jobs:
 
   rust-1-99:
     name: rust-1.99.0
-    runs-on: ubuntu-latest
+    runs-on: scm-sdk-rs
     timeout-minutes: 45
     steps:
       - name: Check out source
@@ -137,7 +137,7 @@ jobs:
 
   rust-msrv-1-89:
     name: rust-msrv-1.89.0
-    runs-on: ubuntu-latest
+    runs-on: scm-sdk-rs
     timeout-minutes: 45
     steps:
       - name: Check out source

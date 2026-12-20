@@ -2,9 +2,10 @@
 
 ## Active `cdot.io/scm-sdk-rs` workflows
 
-`cdot.io/scm-sdk-rs` runs two Forgejo Actions workflows on the `cdot.io`
-`ubuntu-latest` runner pool (`talos-legacy-cdot-io`), plus the GitHub Pages
-deploy workflow on the `docs/scm-github-pages` branch:
+`cdot.io/scm-sdk-rs` runs two Forgejo Actions workflows on its dedicated
+repository-scoped runners (`runs-on: scm-sdk-rs`: `talos-scm-sdk-rs-0` and
+`-1`, 4 slots each; not the shared `talos-legacy-cdot-io` org runner), plus
+the GitHub Pages deploy workflow on the `docs/scm-github-pages` branch:
 
 - **`.forgejo/workflows/ci.yml` (`SCM SDK CI`)** — runs on `push` to `main`,
   `pull_request` targeting `main`, and `workflow_dispatch` with

@@ -24,7 +24,7 @@ class CurrentCiContractTests(unittest.TestCase):
             re.findall(r"^  ([a-z][a-z0-9-]*):$", ci.split("\njobs:\n", 1)[1], re.M),
             ["static-checks", "rust-1-99", "rust-msrv-1-89"],
         )
-        self.assertIn("runs-on: ubuntu-latest", ci)
+        self.assertIn("runs-on: scm-sdk-rs", ci)
         self.assertIn("cargo +1.99.0 publish -p scm-sdk --dry-run --locked", ci)
         self.assertNotIn("goshawks.io/", ci)
 
