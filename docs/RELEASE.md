@@ -34,7 +34,8 @@ Access `SharedInfrastructureSettingsClient`, `MobileUsersLocationsClient`, and
 `MobileUsersEnableClient`, fixes `AuthSettingsClient` to be name-addressed,
 updates crate `repository`/`homepage`/`documentation` metadata to
 `https://git.cdot.io/cdot.io/scm-sdk-rs`, and introduces automated crates.io
-publishing via `.forgejo/workflows/publish.yml`
+publishing via `.forgejo/workflows/publish.yml` and is also
+[published and verified](releases/0.10.0/registry.json)
 ([qualification](releases/0.10.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
