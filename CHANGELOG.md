@@ -5,7 +5,9 @@
 Decodes AIRS scan and AgentGuard answers that failed before, rejects a scan
 answer that sends a field twice, and lists the latest custom topics by ID.
 Contains breaking changes. Nothing in this release is verified against the real
-service; see [0.11.0 release qualification](docs/releases/0.11.0/README.md).
+service. Published on 2026-12-23; see
+[0.11.0 release qualification](docs/releases/0.11.0/README.md) and
+[registry verification](docs/releases/0.11.0/registry.json).
 
 ### Added
 

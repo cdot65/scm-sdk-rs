@@ -39,7 +39,8 @@ publishing via `.forgejo/workflows/publish.yml` and is also
 ([qualification](releases/0.10.0/README.md)). 0.11.0 decodes incomplete and
 unfinished AIRS scan results and AgentGuard scans with a null `fingerprint` or
 `artifact_type`, rejects a scan answer with a field sent twice, and adds
-`TopicsClient::list_latest_by_id`, with breaking changes
+`TopicsClient::list_latest_by_id`, with breaking changes, and is also
+[published and verified](releases/0.11.0/registry.json)
 ([qualification](releases/0.11.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
