@@ -14,13 +14,13 @@
 use serde::{
     Deserialize, Deserializer,
     de::{
-        DeserializeSeed, EnumAccess, Error as _, IntoDeserializer, MapAccess, VariantAccess,
-        Visitor,
+        DeserializeSeed, EnumAccess, Error as _, IntoDeserializer, MapAccess, SeqAccess,
+        VariantAccess, Visitor,
         value::{MapDeserializer, SeqDeserializer, StringDeserializer},
     },
 };
 use serde_json::{Error, Value};
-use std::fmt;
+use std::{collections::HashSet, fmt};
 
 const MAX_BYTES: usize = 512 * 1024 * 1024;
 const MAX_DEPTH: usize = 128;
@@ -35,6 +35,65 @@ const RESERVED_KEYS: [&[u8]; 2] = [
 pub(crate) fn from_slice(bytes: &[u8]) -> Result<Value, Error> {
     guard_wire(bytes)?;
     serde_json::from_slice(bytes)
+}
+
+/// [`from_slice`], but a field sent twice in one object, at any depth, is an error.
+/// `Value` keeps only the last one, so this must read the wire bytes themselves.
+pub(crate) fn from_slice_unique(bytes: &[u8]) -> Result<Value, Error> {
+    let value = from_slice(bytes)?;
+    serde_json::from_slice::<UniqueFields>(bytes)?;
+    Ok(value)
+}
+
+// Walks a whole document and keeps nothing but the field names of the objects
+// that are open. serde_json unescapes a name before it is compared. The error
+// has no name and no value.
+struct UniqueFields;
+
+impl<'de> Deserialize<'de> for UniqueFields {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        struct Fields;
+        impl<'de> Visitor<'de> for Fields {
+            type Value = UniqueFields;
+            fn expecting(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+                formatter.write_str("JSON whose objects have unique fields")
+            }
+            fn visit_unit<E>(self) -> Result<UniqueFields, E> {
+                Ok(UniqueFields)
+            }
+            fn visit_bool<E>(self, _: bool) -> Result<UniqueFields, E> {
+                Ok(UniqueFields)
+            }
+            fn visit_i64<E>(self, _: i64) -> Result<UniqueFields, E> {
+                Ok(UniqueFields)
+            }
+            fn visit_u64<E>(self, _: u64) -> Result<UniqueFields, E> {
+                Ok(UniqueFields)
+            }
+            fn visit_f64<E>(self, _: f64) -> Result<UniqueFields, E> {
+                Ok(UniqueFields)
+            }
+            fn visit_str<E>(self, _: &str) -> Result<UniqueFields, E> {
+                Ok(UniqueFields)
+            }
+            fn visit_seq<A: SeqAccess<'de>>(self, mut items: A) -> Result<UniqueFields, A::Error> {
+                while items.next_element::<UniqueFields>()?.is_some() {}
+                Ok(UniqueFields)
+            }
+            // With arbitrary_precision a number also arrives here, as one field.
+            fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<UniqueFields, A::Error> {
+                let mut seen = HashSet::new();
+                while let Some(name) = map.next_key::<String>()? {
+                    if !seen.insert(name) {
+                        return Err(A::Error::custom("JSON object has a field twice"));
+                    }
+                    map.next_value::<UniqueFields>()?;
+                }
+                Ok(UniqueFields)
+            }
+        }
+        deserializer.deserialize_any(Fields)
+    }
 }
 
 pub(crate) fn from_str(text: &str) -> Result<Value, Error> {

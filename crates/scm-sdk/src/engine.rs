@@ -804,7 +804,7 @@ impl Client {
                 } else {
                     response.body.as_ref()
                 };
-                let value = crate::json_decode::from_slice(body).map_err(|_| {
+                let value = self.response_json(body).map_err(|_| {
                     Error::new(ErrorKind::Decode)
                         .with_diagnostic_stage(crate::error::DiagnosticStage::ResponseJson)
                 })?;
@@ -1375,6 +1375,19 @@ impl Client {
             .await
             .map_err(|e| response.annotate(e).with_operation(name))
     }
+    /// A scan answer decides about safety, so a field sent twice makes it unreadable:
+    /// keeping the last one could turn a block into an allow. Scan authentication,
+    /// which `Scanner` requires, selects this. Every other client keeps the last field.
+    fn response_json(
+        &self,
+        body: &[u8],
+    ) -> std::result::Result<serde_json::Value, serde_json::Error> {
+        if matches!(self.inner.auth, Authentication::Scan { .. }) {
+            crate::json_decode::from_slice_unique(body)
+        } else {
+            crate::json_decode::from_slice(body)
+        }
+    }
     pub async fn send_json<R: DeserializeOwned>(
         &self,
         request: RawRequest,
@@ -1385,7 +1398,7 @@ impl Client {
         let response = self.send_buffered(request, Some(&options)).await?;
         options
             .run(&self.inner.session, async {
-                crate::json_decode::from_slice(if response.body.is_empty() {
+                self.response_json(if response.body.is_empty() {
                     b"{}"
                 } else {
                     &response.body
@@ -1409,7 +1422,7 @@ impl Client {
         }
         options
             .run(&self.inner.session, async {
-                crate::json_decode::from_slice(&response.body)
+                self.response_json(&response.body)
                     .and_then(crate::json_decode::from_value)
                     .map(Some)
                     .map_err(|_| Error::new(ErrorKind::Decode))

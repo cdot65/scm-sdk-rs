@@ -12,12 +12,13 @@ use futures_util::future::BoxFuture;
 use hmac::{Hmac, Mac};
 use http::{HeaderMap, StatusCode};
 use scm_sdk::{
-    Client, Endpoint, ErrorKind, RemoteOutcome, RequestOptions, Secret,
+    Client, Endpoint, ErrorKind, RawRequest, RemoteOutcome, RequestOptions, Secret,
     airs::scan::{
         Content, Scanner, SyncScanOptions,
         models::{AiProfile, AsyncScanObject, ScanRequest},
     },
     auth::Authentication,
+    error::DiagnosticStage,
     transport::{Transport, TransportRequest, TransportResponse},
 };
 use serde_json::{Value, json};
@@ -43,7 +44,7 @@ fn cases() -> Vec<Value> {
 
 struct FixtureTransport {
     requests: Mutex<Vec<TransportRequest>>,
-    replies: Mutex<VecDeque<Value>>,
+    replies: Mutex<VecDeque<Bytes>>,
 }
 impl Transport for FixtureTransport {
     fn send<'a>(
@@ -61,15 +62,23 @@ impl Transport for FixtureTransport {
             Ok(TransportResponse::from_bytes(
                 StatusCode::OK,
                 HeaderMap::new(),
-                Bytes::from(serde_json::to_vec(&response).unwrap()),
+                response,
             ))
         })
     }
 }
 fn scanner(replies: impl IntoIterator<Item = Value>) -> (Scanner, Arc<FixtureTransport>) {
+    raw_scanner(
+        replies
+            .into_iter()
+            .map(|reply| serde_json::to_string(&reply).unwrap()),
+    )
+}
+/// Exact reply text: a `Value` cannot hold one field twice.
+fn raw_scanner(replies: impl IntoIterator<Item = String>) -> (Scanner, Arc<FixtureTransport>) {
     let transport = Arc::new(FixtureTransport {
         requests: Mutex::new(Vec::new()),
-        replies: Mutex::new(replies.into_iter().collect()),
+        replies: Mutex::new(replies.into_iter().map(Bytes::from).collect()),
     });
     let client = Client::builder(Endpoint::parse("https://scan-fixture.example.test").unwrap())
         .authentication(
@@ -360,6 +369,144 @@ async fn malformed_known_response_fields_are_rejected_safely() {
     assert_eq!(error.kind(), ErrorKind::Decode);
     assert!(!format!("{error:?} {error}").contains("private-invalid-value"));
     assert_eq!(transport.requests.lock().unwrap().len(), 1);
+}
+
+/// Put `members` before the existing members of the first object that starts at `at`.
+fn prepend(body: &str, at: &str, members: &str) -> String {
+    assert!(body.contains(at), "fixture has no {at}");
+    body.replacen(at, &format!("{at}{members},"), 1)
+}
+fn assert_unreadable(error: &scm_sdk::Error) {
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    assert_eq!(error.status(), Some(200));
+    assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
+    assert_eq!(
+        error.diagnostic().unwrap().stage(),
+        DiagnosticStage::ResponseJson
+    );
+    let text = format!("{error:?} {error} {:?}", error.diagnostic());
+    for private in ["private-first-value", "action", "future_object"] {
+        assert!(!text.contains(private));
+    }
+}
+
+#[tokio::test]
+async fn a_field_sent_twice_in_a_scan_answer_is_a_decode_error_without_replay() {
+    let case = cases().remove(0);
+    let body = case["responseBody"].to_string();
+    let request: ScanRequest = serde_json::from_value(case["body"].clone()).unwrap();
+    let options = RequestOptions::with_timeout(std::time::Duration::from_secs(5))
+        .unwrap()
+        .with_retries(5)
+        .unwrap();
+    for members in [
+        r#""action":"private-first-value""#,
+        // The same name after unescaping, in part and as a whole.
+        r#""\u0061ction":"private-first-value""#,
+        r#""\u0061\u0063\u0074\u0069\u006F\u006e":"private-first-value""#,
+        // Equal values are still a field sent twice.
+        r#""future_field":1,"future_field":1"#,
+        // Unknown objects, at any depth and inside arrays.
+        r#""future_object":{"a":"private-first-value","a":null}"#,
+        r#""future_object":[0,{"a":[{"b":{"c":1,"d":2,"c":3}}]}]"#,
+        r#""future_object":{"é":1,"\u00e9":2}"#,
+        r#""future_object":{"😀":1,"\ud83d\ude00":2}"#,
+        r#""future_object":{"":1,"":2}"#,
+    ] {
+        let (scanner, transport) = raw_scanner([prepend(&body, "{", members)]);
+        let error = scanner
+            .scan_request(&request, Some(&options))
+            .await
+            .expect_err(members);
+        assert_unreadable(&error);
+        assert_eq!(transport.requests.lock().unwrap().len(), 1);
+    }
+}
+
+#[tokio::test]
+async fn every_scanner_operation_rejects_a_field_sent_twice() {
+    let cases = cases();
+    let nested = |case: &Value, at: &str, members: &str| {
+        prepend(&case["responseBody"].to_string(), at, members)
+    };
+    let (scanner, transport) = raw_scanner([
+        nested(&cases[1], "{", r#""scan_id":"private-first-value""#),
+        nested(
+            &cases[2],
+            r#""result":{"#,
+            r#""action":"private-first-value""#,
+        ),
+        nested(
+            &cases[3],
+            r#""detection_results":[{"#,
+            r#""action":"private-first-value""#,
+        ),
+    ]);
+    let batch: Vec<AsyncScanObject> = serde_json::from_value(cases[1]["body"].clone()).unwrap();
+    assert_unreadable(&scanner.async_scan(&batch, None).await.unwrap_err());
+    assert_unreadable(
+        &scanner
+            .query_by_scan_ids(&ids(&cases[2], "scan_ids"), None)
+            .await
+            .unwrap_err(),
+    );
+    assert_unreadable(
+        &scanner
+            .query_by_report_ids(&ids(&cases[3], "report_ids"), None)
+            .await
+            .unwrap_err(),
+    );
+    assert_eq!(transport.requests.lock().unwrap().len(), 3);
+}
+
+#[tokio::test]
+async fn the_same_name_in_different_objects_of_a_scan_answer_is_accepted() {
+    let case = cases().remove(0);
+    let request: ScanRequest = serde_json::from_value(case["body"].clone()).unwrap();
+    let mut wire = case["responseBody"].clone();
+    wire["future_object"] = json!({
+        "action": "a", "Action": "b", "text": "\"action\":1,\"action\":2",
+        "rows": [{"action": 1, "n": -0.5}, {"action": 18446744073709551615u64, "n": null}],
+        "nested": {"action": {"action": [true, "action", "action"]}},
+    });
+    let (scanner, _) = scanner([wire.clone()]);
+    let response = scanner.scan_request(&request, None).await.unwrap();
+    assert_eq!(serde_json::to_value(response).unwrap(), wire);
+}
+
+#[tokio::test]
+async fn raw_json_calls_follow_the_client_authentication() {
+    const TWICE: &str = r#"{"action":"private-first-value","action":"allow"}"#;
+    let (scanner, _) = raw_scanner([TWICE.into(), TWICE.into()]);
+    let request = || RawRequest::read("/v1/scan/results");
+    for error in [
+        scanner
+            .client()
+            .send_json::<Value>(request(), None)
+            .await
+            .unwrap_err(),
+        scanner
+            .client()
+            .send_optional_json::<Value>(request(), None)
+            .await
+            .unwrap_err(),
+    ] {
+        assert_eq!(error.kind(), ErrorKind::Decode);
+        assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
+        assert!(!format!("{error:?} {error}").contains("private-first-value"));
+    }
+    // Every other service keeps the last field, as before.
+    let other = Client::builder(Endpoint::parse("https://other-fixture.example.test").unwrap())
+        .transport(Arc::new(FixtureTransport {
+            requests: Mutex::new(Vec::new()),
+            replies: Mutex::new([Bytes::from(TWICE)].into()),
+        }))
+        .build()
+        .unwrap();
+    assert_eq!(
+        other.send_json::<Value>(request(), None).await.unwrap(),
+        json!({"action": "allow"})
+    );
 }
 
 struct AmbiguousFailureTransport {

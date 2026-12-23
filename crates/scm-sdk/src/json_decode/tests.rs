@@ -67,6 +67,44 @@ fn harmless_keys_marker_values_and_json_escapes_remain_accepted() {
 }
 
 #[test]
+fn unique_decoding_rejects_only_a_field_sent_twice_in_one_object() {
+    for raw in [
+        r#"{"a":1,"a":2}"#,
+        r#"{"a":1,"b":2,"\u0061":1}"#,
+        r#"[{"x":[0,{"\/":1,"/":2}]}]"#,
+        r#"{"a":{"b":1,"b":1},"a2":0}"#,
+        r#"{"a":18446744073709552000,"a":1.5}"#,
+    ] {
+        assert!(super::from_slice(raw.as_bytes()).is_ok(), "{raw}");
+        let error = super::from_slice_unique(raw.as_bytes()).unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .starts_with("JSON object has a field twice")
+        );
+    }
+    for raw in [
+        r#"{"a":{"a":[{"a":1},{"a":2}]},"A":null,"\u00e9":"a","e\u0301":"a"}"#,
+        r#"[0,-0,-1,1.5,18446744073709551615,18446744073709552000,-9223372036854776000]"#,
+        r#"[1e-7,true,false,null,"a","a\n","\ud83d\ude42",{},[]]"#,
+        r#""a""#,
+        "null",
+    ] {
+        assert_eq!(
+            super::from_slice_unique(raw.as_bytes()).unwrap(),
+            super::from_slice(raw.as_bytes()).unwrap()
+        );
+    }
+    for invalid in ["", "{", "[1,]", "true false", r#"{"\ud800":1}"#] {
+        assert!(super::from_slice_unique(invalid.as_bytes()).is_err());
+    }
+    let deepest = format!("{}0{}", "[".repeat(127), "]".repeat(127));
+    assert!(super::from_slice_unique(deepest.as_bytes()).is_ok());
+    let raw = r#"{"$serde_json::private::Number":"0"}"#;
+    assert!(super::from_slice_unique(raw.as_bytes()).is_err());
+}
+
+#[test]
 fn programmatic_literal_protocol_objects_and_overdeep_values_fail_safely() {
     for key in [
         "$serde_json::private::RawValue",
