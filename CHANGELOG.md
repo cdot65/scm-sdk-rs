@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed (Breaking in `0.x`)
+
+- **Scan answers with a field sent twice** (#17): If a successful answer to a
+  client with scan authentication has the same field twice in one JSON object, at any depth,
+  `Scanner`, `Client::send_json` and `Client::send_optional_json` now return
+  `ErrorKind::Decode` with `RemoteOutcome::Unknown`. Before, the last field won
+  without an error, so a `block` followed by an `allow` was read as `allow`.
+  Names are compared after JSON unescaping. Other services are unchanged. See
+  [Typed AIRS scanning](docs/SCANNING.md#a-field-sent-twice).
+
 ## 0.10.0 — Prisma Access Shared Infrastructure, Mobile Users Locations & Enablement, Name-Addressed Auth Settings, and `cdot.io/scm-sdk-rs` Consolidation
 
 Consolidates canonical development into `https://git.cdot.io/cdot.io/scm-sdk-rs`

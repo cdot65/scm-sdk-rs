@@ -38,6 +38,10 @@ paths and refusals before a contract walk (including an empty alternative-schema
 list) may have no diagnostic; this is not a promise of stage metadata on every
 SDK error.
 
+A successful `Scanner` answer with the same field twice in one JSON object fails
+at `ResponseJson`, without a field issue; see
+[SCANNING.md](SCANNING.md#a-field-sent-twice).
+
 Field segments come from the trusted embedded schema. Array indices are numeric;
 arbitrary record keys use `MapMember`, and unexpected fields identify their known
 containing object. Input key names and scalar values are never retained. Paths
