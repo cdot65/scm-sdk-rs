@@ -15951,8 +15951,8 @@ pub struct GatewayIntegrationWorkspacesResponse {
     pub total: Optional<FiniteNumber>,
     #[serde(rename = "workspaces")]
     pub workspaces: Vec<GatewayIntegrationWorkspace>,
-    #[serde(rename = "global_workspace_access")]
-    pub global_workspace_access: GatewayGlobalWorkspaceAccess,
+    #[serde(rename = "global_workspace_access", default)]
+    pub global_workspace_access: Patch<GatewayGlobalWorkspaceAccess>,
     #[serde(rename = "object")]
     pub object: String,
     #[serde(flatten)]
@@ -15978,7 +15978,9 @@ impl Serialize for GatewayIntegrationWorkspacesResponse {
             map.serialize_entry("total", &self.total)?;
         }
         map.serialize_entry("workspaces", &self.workspaces)?;
-        map.serialize_entry("global_workspace_access", &self.global_workspace_access)?;
+        if !self.global_workspace_access.is_unset() {
+            map.serialize_entry("global_workspace_access", &self.global_workspace_access)?;
+        }
         map.serialize_entry("object", &self.object)?;
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -15990,7 +15992,7 @@ impl GatewayIntegrationWorkspacesResponse {
     pub fn builder() -> GatewayIntegrationWorkspacesResponseBuilder {
         GatewayIntegrationWorkspacesResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s007415";
+    pub const SCHEMA: &'static str = "s_adopt2612_s007415";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -15999,7 +16001,7 @@ impl GatewayIntegrationWorkspacesResponse {
 pub struct GatewayIntegrationWorkspacesResponseBuilder {
     total: Optional<FiniteNumber>,
     workspaces: Option<Vec<GatewayIntegrationWorkspace>>,
-    global_workspace_access: Option<GatewayGlobalWorkspaceAccess>,
+    global_workspace_access: Patch<GatewayGlobalWorkspaceAccess>,
     object: Option<String>,
     extensions: Extensions<JsonValue>,
 }
@@ -16012,8 +16014,8 @@ impl GatewayIntegrationWorkspacesResponseBuilder {
         self.workspaces = Some(value);
         self
     }
-    pub fn global_workspace_access(mut self, value: GatewayGlobalWorkspaceAccess) -> Self {
-        self.global_workspace_access = Some(value);
+    pub fn global_workspace_access(mut self, value: Patch<GatewayGlobalWorkspaceAccess>) -> Self {
+        self.global_workspace_access = value;
         self
     }
     pub fn object(mut self, value: String) -> Self {
@@ -16030,9 +16032,7 @@ impl GatewayIntegrationWorkspacesResponseBuilder {
             workspaces: self
                 .workspaces
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            global_workspace_access: self
-                .global_workspace_access
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            global_workspace_access: self.global_workspace_access,
             object: self
                 .object
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,

@@ -52,6 +52,22 @@ Resource identifiers follow their actual contracts. Key/integration/guardrail pa
 
 Typed responses validate required structure while preserving unknown fields and open response vocabulary. The source hydrates empty successful JSON bodies as `{}`: all-optional responses accept that value, while missing required structures fail. The six void deletes accept any successful body without JSON decoding. Creation/rotation receipts preserve one-time key material; ordinary model/client/query formatting is redacted.
 
+### Workspaces of an integration
+
+`integrations().get_workspaces` returns `global_workspace_access` as `Patch<GatewayGlobalWorkspaceAccess>`, like the answers for MCP integrations:
+
+| Service sends | Field | Meaning |
+| --- | --- | --- |
+| `null` | `Patch::Null` | The service reports no global access setting. Expect this for a new integration. |
+| nothing | `Patch::Unset` | The service did not say. |
+| `{"enabled": false}` | `Patch::Value(access)` with `access.enabled == false` | The global access is set and disabled. |
+
+Do not read `Null` or `Unset` as "disabled". On 2026-12-23 `null` was seen in live answers, for one of seven integrations and for one that had just been created; a missing field was not seen. The official specification does not declare the field on this answer, and it marks the same setting as `nullable` on the integration detail and on both MCP answers. A value without a boolean `enabled` fails with `ErrorKind::Decode`, and so does an answer without `workspaces` or `object`.
+
+To change workspaces with `set_workspaces` and make no change to the global access, leave `global_workspace_access` as `Optional::Unset`. The request then does not contain the field. This is also right after a read that returned `Null` or `Unset`; do not send `enabled: false` in its place. The request type has no `null`, because the specification does not allow one there, so the SDK offers no way to return a set access to `null`. At least one field is required. The specification does not say what the service does with a field that is left out: read the workspaces again after the change, and compare both the workspaces and the global access.
+
+`integrations().get` types the setting under its published name, `global_workspace_access_settings`. The recorded live answer sends `global_workspace_access` instead, which stays in `extensions`. An unset `global_workspace_access_settings` there does not mean that the service sent nothing; use `get_workspaces` to read the setting.
+
 MCP integration workspace access returns `McpIntegrationWorkspacesResponse`, a typed ordered union of the list and legacy envelopes. Both source branches have overlapping optional fields. The first matching branch wins, exactly as in the frozen Zod union; a legacy-only `workspaces` field can therefore reside in the list variant's preserved extensions. A second-branch-only match remains the `Legacy` variant. Both schemas are checked against one HTTP response within one validation budget; a failed branch never causes another API dispatch. Missing and empty-string `version` options remain distinct.
 
 All 44 mutation methods have no automatic replay. Ambiguous transport and post-send decoding failures retain `RemoteOutcome::Unknown`, including successful HTTP status metadata where available. Reconcile remote state before retrying creation, rotation, replacement, deletion, testing an MCP connection, or resetting usage. Existing traffic counters are not qualification fixtures. Per-method live and experimental labels are tracked separately from implementation and offline contract coverage.

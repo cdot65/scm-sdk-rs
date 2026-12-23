@@ -63,6 +63,12 @@ configures the sources and is called by `tools/generate_models.py`.
   route `/v1/artifact-scans`, publishes `fingerprint` and `artifact_type` as
   nullable, and a null `fingerprint` was recorded live on the AgentGuard route. The
   response clone accepts null in these two fields only, visible as `Nullable<T>`.
+- **Integration workspaces (added later, issue #22).** The frozen
+  `GatewayIntegrationWorkspacesResponseSchema` requires `global_workspace_access`.
+  The specification does not declare that field on `IntegrationWorkspacesResponse`,
+  and publishes the same setting as nullable on `IntegrationDetailResponse` and on
+  both MCP integration answers. `null` was observed live; a missing field
+  was not. The response clone accepts both, visible as `Patch<T>`.
 - **Requests stay strict; responses stay tolerant.** Length and numeric bounds
   bind requests only. Unknown response fields and vocabulary are preserved.
 - **Reviewed lowerings are explicit.** A `oneOf` without a discriminator is

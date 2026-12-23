@@ -318,6 +318,21 @@ RESPONSE_NULLABLE_FIELDS = (
         "artifact_type": "not recorded as `null` on the AgentGuard route",
     }),
 )
+# Required response fields that may arrive as `null` or not at all, visible as `Patch<T>`.
+# A value must still match the frozen schema, and requests keep the frozen requirement.
+# The pinned specification must not declare the field on the answer itself, so nothing
+# published requires it, and each named sibling must publish the same setting as
+# `nullable`. The detail's `nullable` stands beside a `$ref`, which OpenAPI 3.0 ignores;
+# the MCP answers carry the evidence alone if need be. `observed` records what is known of the route itself:
+# (frozen root, source, upstream schema, field, sibling schemas and fields, observed).
+RESPONSE_PATCH_FIELDS = (
+    ("GatewayIntegrationWorkspacesResponseSchema", "ai-gateway", "IntegrationWorkspacesResponse", "global_workspace_access",
+     (("IntegrationDetailResponse", "global_workspace_access_settings"),
+      ("McpIntegrationWorkspacesLegacyResponse", "global_workspace_access"),
+      ("McpIntegrationWorkspacesListResponse", "global_workspace_access")),
+     "`null` in GET /integrations/{id}/workspaces on 2026-12-23, for one of seven integrations and for a newly "
+     "created one; a missing field was not observed"),
+)
 # Frozen refinements whose clones reuse the original's reviewed binding
 # (`nonempty_object` on the integration update request).
 CLONED_SEMANTICS = {"s006366"}
@@ -343,6 +358,13 @@ def sha(data):
 def waiver(name, field):
     """Identity of the response-only wrapper around one cloned field."""
     return CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
+
+
+def patch_nodes(name, field, inner):
+    """The optional wrapper around a nullable one that the generator types as `Patch<T>`."""
+    nullable = waiver(name, field + ".null")
+    return {waiver(name, field): {"kind": "ZodOptional", "inner": {"$ref": nullable}},
+            nullable: {"kind": "ZodNullable", "inner": dict(inner)}}
 
 
 def references(value):
@@ -695,7 +717,7 @@ class Overlay:
             raise ValueError("Vendor schema identity namespaces overlap")
         # Frozen nodes whose validation must change, with their complete ancestors.
         changed = {self.target(name) for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
-        changed |= {self.target(row[0]) for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS + RESPONSE_NULLABLE_FIELDS}
+        changed |= {self.target(row[0]) for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS + RESPONSE_NULLABLE_FIELDS + RESPONSE_PATCH_FIELDS}
         for name, _ in RESPONSE_OPEN_UNIONS:
             union = self.baseline[self.frozen[name]]
             if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
@@ -745,6 +767,11 @@ class Overlay:
                 self.clone_nodes[waiver(name, field)] = {
                     "kind": "ZodNullable", "responseOnly": True,
                     "inner": dict(self.baseline[self.target(name)]["properties"][field]["schema"])}
+        for name, source, upstream, field, siblings, _ in RESPONSE_PATCH_FIELDS:
+            self.patch_evidence(name, source, upstream, field, siblings)
+            entry = self.baseline[self.target(name)]["properties"][field]
+            for sid, node in patch_nodes(name, field, entry["schema"]).items():
+                self.clone_nodes[sid] = {**node, "responseOnly": True}
         for name, source, upstream, fields in REQUEST_PROJECTIONS + RESPONSE_PROJECTIONS:
             for field in fields:
                 if field in self.baseline[self.target(name)]["properties"]:
@@ -759,6 +786,27 @@ class Overlay:
         published = self.sources[source].spec["components"]["schemas"][upstream]["properties"].get(field, {})
         if {"type": "null"} not in published.get("anyOf", []):
             raise ValueError(f"Nullable response field is not justified by the pinned specification: {name}.{field}")
+        return published
+
+    def patch_evidence(self, name, source, upstream, field, siblings):
+        """The pinned siblings that publish `null` for a field the answer itself does not declare."""
+        entry = self.baseline[self.target(name)]["properties"][field]
+        if (entry.get("inputPresence"), entry.get("inputNull")) != ("rejects", "rejects"):
+            raise ValueError(f"Patch response review no longer applies: {name}.{field}")
+        schemas = self.sources[source].spec["components"]["schemas"]
+        answer = [schemas[upstream], *schemas[upstream].get("allOf", [])]
+        if (any("$ref" in part for part in answer) or not any("properties" in part for part in answer)
+                or any(field in part.get("properties", {}) or field in part.get("required", []) for part in answer)):
+            raise ValueError(f"The pinned specification declares the field now; review it: {upstream}.{field}")
+        if not siblings:
+            raise ValueError(f"Patch response field needs a published sibling: {name}.{field}")
+        published = []
+        for schema, member in siblings:
+            parts = [schemas[schema], *schemas[schema].get("allOf", [])]
+            found = [part["properties"][member] for part in parts if member in part.get("properties", {})]
+            if len(found) != 1 or found[0].get("nullable") is not True:
+                raise ValueError(f"Patch response field is not justified by the pinned specification: {schema}.{member}")
+            published.append({"schema": schema, "field": member, "published": found[0]})
         return published
 
     def published_example(self, name, path, digest, example, fields):
@@ -839,6 +887,10 @@ class Overlay:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
                 properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)}, "inputNull": "accepts"}
+        for name, _, _, field, _, _ in RESPONSE_PATCH_FIELDS:
+            properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
+            properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)},
+                                 "inputPresence": "accepts", "inputNull": "accepts"}
         for name, source, upstream, fields in REQUEST_PROJECTIONS:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
@@ -901,12 +953,19 @@ class Overlay:
             entry["schema"] = {"$ref": waiver(name, field)}
             if (name, field, kind) in empty:
                 entry["emptyObjectAsNull"] = True
+        for name, _, _, field, _, _ in RESPONSE_PATCH_FIELDS:
+            sid = self.target(name)
+            generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
+            entry = generator.nodes[sid]["properties"][field]
+            generator.nodes.update(patch_nodes(name, field, entry["schema"]))
+            entry["schema"] = {"$ref": waiver(name, field)}
         # Typed models validate against their versioned clone, so `parse` and
         # `build_validated` accept exactly what the clients accept.
         overridden = [name for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS]
         overridden += [name for _, responses in RESPONSE_OPEN_UNIONS for name in responses]
         overridden += [row[0] for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS]
         overridden += [root for name, responses, _, _, _ in RESPONSE_NULLABLE_FIELDS for root in (name, *responses)]
+        overridden += [row[0] for row in RESPONSE_PATCH_FIELDS]
         for name in overridden:
             sid = self.frozen[name]
             if sid in generator.schema_overrides:
@@ -1026,6 +1085,11 @@ class Overlay:
                                   "fields": [{"field": field, "published": self.nullable_evidence(name, source, upstream, field),
                                               "observed": observed} for field, observed in fields.items()]}
                                  for name, responses, source, upstream, fields in RESPONSE_NULLABLE_FIELDS],
+                             "responsePatchFields": [
+                                 {"frozenRoot": name, "source": source, "upstreamSchema": upstream, "field": field,
+                                  "declaredUpstream": False,
+                                  "siblings": self.patch_evidence(name, source, upstream, field, siblings), "observed": observed}
+                                 for name, source, upstream, field, siblings, observed in RESPONSE_PATCH_FIELDS],
                              "responseOpenUnions": [{"frozenRoot": name, "responseRoots": list(responses)}
                                                     for name, responses in RESPONSE_OPEN_UNIONS]},
             "modelAdditions": getattr(self, "additions", None),

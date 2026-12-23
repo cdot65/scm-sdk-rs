@@ -183,6 +183,12 @@ impl AIGatewayIntegrationsClient {
             )
             .await
     }
+    /// Read the workspaces of an integration and its global workspace access.
+    ///
+    /// `global_workspace_access` is `Patch::Null` when the service sends `null`, as was
+    /// seen for a new integration, and `Patch::Unset` when the field is missing. Neither says that
+    /// the access is disabled; only `Patch::Value` carries an `enabled` flag. An answer
+    /// without `workspaces` or `object` fails with `ErrorKind::Decode`.
     pub async fn get_workspaces(
         &self,
         id: &str,
@@ -195,11 +201,18 @@ impl AIGatewayIntegrationsClient {
                     .segment(id)?
                     .segment("workspaces")?
                     .named("airs.gateway.integrations.get_workspaces"),
-                "GatewayIntegrationWorkspacesResponseSchema",
+                "adopted:2026-12:GatewayIntegrationWorkspacesResponseSchema",
                 options,
             )
             .await
     }
+    /// Change the workspaces of an integration, its global workspace access, or both.
+    ///
+    /// To make no change to the global access, leave `global_workspace_access` as
+    /// `Optional::Unset`: the request then does not contain the field. Do this also when
+    /// [`Self::get_workspaces`] returned `Patch::Null` or `Patch::Unset`; sending
+    /// `enabled: false` instead would ask the service to set it. The request cannot carry
+    /// `null`, and a body without any field fails before it is sent.
     pub async fn set_workspaces(
         &self,
         id: &str,
