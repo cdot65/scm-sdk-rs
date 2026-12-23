@@ -1,8 +1,6 @@
-use super::{
-    PaginationOptions, Scoped, models::*, next_offset, nonblank, optional_items, tenant, uuid,
-};
+use super::{PaginationOptions, Scoped, models::*, next_offset, nonblank, tenant, uuid};
 use crate::{
-    Client, Error, ErrorKind, RawRequest, RequestOptions, Result,
+    Client, Error, ErrorKind, RawRequest, RemoteOutcome, RequestOptions, Result,
     data::Optional,
     engine::AuthKind,
     pagination::{CollectOptions, CollectionResult, Page, Pages},
@@ -14,6 +12,12 @@ use std::collections::BTreeMap;
 pub struct TopicListOptions {
     pub offset: u64,
     pub limit: u32,
+    /// Walk all revisions and return the highest revision of each topic *name*.
+    ///
+    /// Grouping by name is kept for parity with the TypeScript SDK's `latestOnly`.
+    /// A topic is identified by its ID and can be renamed, so a renamed topic is
+    /// returned once per name, and topics that share a name are returned as one.
+    /// Use [`TopicsClient::list_latest_by_id`] for one row per topic.
     pub latest_only: bool,
 }
 impl Default for TopicListOptions {
@@ -117,7 +121,11 @@ impl TopicsClient {
             )
             .await
     }
-    /// Latest revision selection preserves first-seen name order and first revision ties.
+    /// List one page of topic revisions, or of the latest revision per topic name.
+    ///
+    /// With [`TopicListOptions::latest_only`], selection preserves first-seen name
+    /// order and first revision ties. See [`Self::list_latest_by_id`] to select per
+    /// topic ID instead.
     pub async fn list(
         &self,
         page: TopicListOptions,
@@ -132,6 +140,40 @@ impl TopicsClient {
         if !page.latest_only {
             return self.list_raw(pagination, options).await;
         }
+        self.list_latest(pagination, options, |topic| Some(&topic.topic_name))
+            .await
+    }
+    /// List the highest revision of each topic, identified by `topic_id`.
+    ///
+    /// This walks all revisions, then returns the requested page of the selection.
+    /// Topics keep the order in which their IDs first appear, and the first of equal
+    /// revisions wins. A renamed topic is returned once, under the name of its highest
+    /// revision; different topics that share a name are all returned. A row without a
+    /// `topic_id`, or with an empty one, cannot be matched to a topic and is returned
+    /// as it is. [`PaginationOptions::latest`] is not used.
+    ///
+    /// An incomplete walk is an error. With
+    /// [`RequestOptions::without_response_defaults`], so is a response page that lacks
+    /// `custom_topics`; by default such a page counts as empty.
+    pub async fn list_latest_by_id(
+        &self,
+        page: PaginationOptions,
+        options: Option<&RequestOptions>,
+    ) -> Result<CustomTopicListResponse> {
+        page.query(false)?;
+        self.list_latest(page, options, |topic| match &topic.topic_id {
+            Optional::Value(id) if !id.is_empty() => Some(id),
+            _ => None,
+        })
+        .await
+    }
+    /// Rows for which `key` returns `None` are never grouped.
+    async fn list_latest(
+        &self,
+        page: PaginationOptions,
+        options: Option<&RequestOptions>,
+        key: fn(&CustomTopic) -> Option<&String>,
+    ) -> Result<CustomTopicListResponse> {
         let options = self.client.operation_options(options)?;
         let collection = self
             .list_all(
@@ -149,12 +191,16 @@ impl TopicsClient {
         let mut positions = BTreeMap::<String, usize>::new();
         let mut topics = Vec::<CustomTopic>::new();
         for topic in collection.items {
-            if let Some(index) = positions.get(&topic.topic_name) {
+            let Some(key) = key(&topic) else {
+                topics.push(topic);
+                continue;
+            };
+            if let Some(index) = positions.get(key) {
                 if topic.revision.as_f64() > topics[*index].revision.as_f64() {
                     topics[*index] = topic;
                 }
             } else {
-                positions.insert(topic.topic_name.clone(), topics.len());
+                positions.insert(key.clone(), topics.len());
                 topics.push(topic);
             }
         }
@@ -174,6 +220,11 @@ impl TopicsClient {
         }
         Ok(response)
     }
+    /// Walk topic revisions page by page.
+    ///
+    /// With [`RequestOptions::without_response_defaults`], a response page that lacks
+    /// `custom_topics` fails with [`ErrorKind::Decode`], because an inventory with a
+    /// missing page is not complete. By default such a page counts as empty.
     pub fn pages(
         &self,
         page: PaginationOptions,
@@ -193,8 +244,14 @@ impl TopicsClient {
                     let response = client
                         .list_raw(PaginationOptions { offset, ..page }, Some(&options))
                         .await?;
+                    // Only unset without response defaults; otherwise the schema inserts `[]`.
+                    let Optional::Value(items) = response.custom_topics else {
+                        return Err(Error::new(ErrorKind::Decode)
+                            .with_operation("airs.management.topics.list")
+                            .with_outcome(RemoteOutcome::Unknown));
+                    };
                     Ok(Page {
-                        items: optional_items(response.custom_topics),
+                        items,
                         next: next_offset(response.next_offset)?,
                     })
                 }
