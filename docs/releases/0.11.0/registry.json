@@ -1,0 +1,50 @@
+{
+ "version": "0.11.0",
+ "source_commit": "c87c81ee30d159a280be303dc0bab543a11d0a06",
+ "sha256": "b2c35c75d53d194efcb6c101ea799772ab5313aa2eca0d52ca8e207714311ebd",
+ "bytes": 1633368,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "3dc700ff1846032a6c3e475bfc67050492e872b0",
+ "tested_proofs": [
+  "docs/releases/0.11.0/package-qualification-1.99.0.json",
+  "docs/releases/0.11.0/package-qualification-1.89.0.json",
+  "docs/releases/0.11.0/cross-targets.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "c87c81ee30d159a280be303dc0bab543a11d0a06",
+  "reviewed_head": "c6c9d160d345dc6aa9469cd5a1a512c3fcc66595",
+  "tree": "ad2d6015e910a4a16b3cc92021e04fb8697bd7fa"
+ },
+ "published": true,
+ "registry": "crates.io",
+ "published_at": "2026-12-23T12:40:23.933997Z",
+ "registry_checksum": "b2c35c75d53d194efcb6c101ea799772ab5313aa2eca0d52ca8e207714311ebd",
+ "downloaded_bytes_identical": true,
+ "cargo_publish_exit_code": 0,
+ "publish_workflow": {
+  "workflow": ".forgejo/workflows/publish.yml",
+  "run_id": 6729,
+  "run_index": 31,
+  "url": "https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/31",
+  "status": "success"
+ },
+ "crates_io_metadata": {
+  "repository": "https://git.cdot.io/cdot.io/scm-sdk-rs",
+  "homepage": "https://cdot65.github.io/scm-sdk-rs/",
+  "documentation": "https://docs.rs/scm-sdk"
+ },
+ "limitations": [
+  "No protected private-material scan was executed or historical acceptance relabeled.",
+  "Native macOS ARM64, Linux ARM64 and Windows x86-64 execution were not run; cross-target verification is compile-only as recorded in docs/releases/0.11.0/cross-targets.json.",
+  "Nothing in this release was verified against the real service."
+ ],
+ "annotated_tag": "v0.11.0",
+ "remote_tag_refs": {
+  "refs/tags/v0.11.0": "65d8ec95a049f12eab168fa203591f6b5b16460f",
+  "refs/tags/v0.11.0^{}": "c87c81ee30d159a280be303dc0bab543a11d0a06"
+ }
+}

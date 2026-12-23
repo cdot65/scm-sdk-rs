@@ -17,8 +17,8 @@ topic operation. It contains breaking changes:
   `RequestOptions::without_response_defaults()`, a topic walk fails on a page
   that lacks `custom_topics`.
 
-The [changelog](../../../CHANGELOG.md) has the full list. This record covers the
-candidate only. It does not establish publication.
+The [changelog](../../../CHANGELOG.md) has the full list. The
+[registry receipt](registry.json) records the publication.
 
 These are new qualification checks on one Linux x86-64 development host.
 Historical private-material, fleet, and live-service receipts remain historical
@@ -45,6 +45,15 @@ Compare the file contents then.
 
 Also checked:
 
+- **Publish workflow and registry verification.** Published to crates.io on
+  2026-12-23 via `.forgejo/workflows/publish.yml`
+  ([Run #31](https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/31)) on
+  annotated tag `v0.11.0` (`c87c81ee30d159a280be303dc0bab543a11d0a06`). The
+  downloaded `.crate` archive (`1,633,368` bytes, 332 files) matches the
+  crates.io SHA-256 checksum
+  `b2c35c75d53d194efcb6c101ea799772ab5313aa2eca0d52ca8e207714311ebd` and matches
+  the qualified package contents aside from `.cargo_vcs_info.json`, which names
+  the merge commit ([registry receipt](registry.json)).
 - **Rust matrix.** `scripts/check-rust-matrix.py` for `all` on 1.99.0 and 1.89.0
   (format, check, Clippy with `-D warnings`, tests, examples, and rustdoc with
   `-D warnings`). On each version, 682 tests and doctests passed, and then 12
@@ -83,7 +92,6 @@ threads, to limit the load and the disk use of the host.
 - Private-material admission.
 - Native macOS ARM64, Linux ARM64, and Windows x86-64 execution (compile-only
   cross-target checks only).
-- Publication. A registry receipt can only follow after it.
 
 ## Known limitation
 
