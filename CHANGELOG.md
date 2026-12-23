@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — Incomplete and Unfinished Scan Results, Null AgentGuard Fields, Duplicate Scan Fields, and Latest Topics by ID
+
+Decodes AIRS scan and AgentGuard answers that failed before, rejects a scan
+answer that sends a field twice, and lists the latest custom topics by ID.
+Contains breaking changes. Nothing in this release was tried against the real
+service; see [0.11.0 release qualification](docs/releases/0.11.0/README.md).
 
 ### Added
 
@@ -24,6 +29,12 @@
   `Patch<ScanResponse>` instead of `Optional<ScanResponse>`. Match
   `Patch::Value(result)` for a result with a verdict; `Patch::Null` and
   `Patch::Unset` mean that there is none yet.
+- **`SCHEMA` of four response models** (#12, #16): `AgentGuardScan::SCHEMA`,
+  `AgentGuardScanList::SCHEMA`, `ScanResponse::SCHEMA`, and
+  `ScanIdResult::SCHEMA` have new values and name the more tolerant response
+  contracts, which their `parse` methods use too. The tolerance applies to
+  response modes only. The frozen schema names, such as `ScanResponseSchema`,
+  keep their acceptance.
 - **Scan answers with a field sent twice** (#17): If a successful answer to a
   client with scan authentication has the same field twice in one JSON object, at any depth,
   `Scanner`, `Client::send_json` and `Client::send_optional_json` now return

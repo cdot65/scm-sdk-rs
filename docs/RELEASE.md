@@ -36,7 +36,11 @@ updates crate `repository`/`homepage`/`documentation` metadata to
 `https://git.cdot.io/cdot.io/scm-sdk-rs`, and introduces automated crates.io
 publishing via `.forgejo/workflows/publish.yml` and is also
 [published and verified](releases/0.10.0/registry.json)
-([qualification](releases/0.10.0/README.md)). The desktop
+([qualification](releases/0.10.0/README.md)). 0.11.0 decodes incomplete and
+unfinished AIRS scan results and AgentGuard scans with a null `fingerprint` or
+`artifact_type`, rejects a scan answer with a field sent twice, and adds
+`TopicsClient::list_latest_by_id`, with breaking changes
+([qualification](releases/0.11.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release publication to crates.io is automated via `.forgejo/workflows/publish.yml`
