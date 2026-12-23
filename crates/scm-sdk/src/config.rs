@@ -399,6 +399,7 @@ impl RequestOptions {
     /// `ws_response_timeout: 110`). Validation accepts and rejects exactly the
     /// documents the default policy does; defaulted fields that the service omitted
     /// stay unset, so the typed value reflects only the fields actually sent.
+    /// AIRS custom topic walks additionally fail on a page that omits `custom_topics`.
     ///
     /// The default keeps source-SDK parity and inserts defaults. This affects
     /// buffered contract responses and Gateway SSE contract events; it never

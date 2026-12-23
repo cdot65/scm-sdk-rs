@@ -36,7 +36,8 @@ Typed operations select it per call with
 `RequestOptions::without_response_defaults()`. It affects buffered JSON contract
 responses and Gateway SSE contract events. Realtime events, request validation and
 `Mode::Response` itself are unchanged, and source parity (defaults inserted)
-remains the default. The generated typed models represent every defaulted field
+remains the default. AIRS custom topic walks additionally fail on a page that
+omits `custom_topics`; see [management](MANAGEMENT.md). The generated typed models represent every defaulted field
 as `Optional`, so a value the service omitted stays `Optional::Unset`. For example,
 a Red Team target read keeps a WebSocket `connection_params` without
 `ws_response_timeout: 110` and a basic-auth `auth_config` without
