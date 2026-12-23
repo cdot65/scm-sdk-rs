@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.12.0 — Integration Workspaces Without a Global Workspace Access
+
+Decodes the workspaces of a gateway integration whose global workspace access is
+`null` or missing. Contains a breaking change. The fixed call was not tried
+against the real service as part of the qualification; see
+[0.12.0 release qualification](docs/releases/0.12.0/README.md).
 
 ### Changed (Breaking in `0.x`)
 

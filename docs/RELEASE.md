@@ -41,7 +41,9 @@ unfinished AIRS scan results and AgentGuard scans with a null `fingerprint` or
 `artifact_type`, rejects a scan answer with a field sent twice, and adds
 `TopicsClient::list_latest_by_id`, with breaking changes, and is also
 [published and verified](releases/0.11.0/registry.json)
-([qualification](releases/0.11.0/README.md)). The desktop
+([qualification](releases/0.11.0/README.md)). 0.12.0 decodes the workspaces of a
+gateway integration whose `global_workspace_access` is `null` or missing, with a
+breaking change ([qualification](releases/0.12.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release publication to crates.io is automated via `.forgejo/workflows/publish.yml`
