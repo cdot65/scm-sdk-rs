@@ -615,6 +615,249 @@ async fn all_twelve_integration_methods_preserve_catalog_resolution_and_model_wo
     );
     w.done();
 }
+fn workspaces_reply(access: Option<Value>) -> Value {
+    let mut reply = json!({"workspaces":[{"id":"workspace-slug","usage_limits":null,"rate_limits":null,"enabled":true,"status":"active","created_at":"created","last_updated_at":null,"last_reset_at":null}],"object":"workspaces"});
+    if let Some(access) = access {
+        reply["global_workspace_access"] = access;
+    }
+    reply
+}
+/// `null`, as seen for a new integration, a missing field and a disabled access stay apart.
+#[tokio::test]
+async fn integration_workspaces_keep_null_missing_and_disabled_global_access_apart() {
+    let (c, w, _) = clients();
+    let path = format!("/integrations/{ID}/workspaces");
+    let without_defaults = RequestOptions::with_timeout(Duration::from_secs(5))
+        .unwrap()
+        .without_response_defaults();
+    for options in [None, Some(&without_defaults)] {
+        for (access, wanted) in [
+            (Some(Value::Null), Patch::Null),
+            (None, Patch::Unset),
+            (Some(json!({"enabled":false})), Patch::Value(false)),
+        ] {
+            let actual = check!(
+                w,
+                Plane::Admin,
+                Method::GET,
+                &path,
+                &[],
+                None,
+                workspaces_reply(access),
+                c.integrations.get_workspaces(ID, options)
+            );
+            assert_eq!(actual.workspaces.len(), 1);
+            let enabled = match actual.global_workspace_access {
+                Patch::Value(access) => Patch::Value(access.enabled),
+                Patch::Null => Patch::Null,
+                Patch::Unset => Patch::Unset,
+            };
+            assert!(enabled == wanted);
+        }
+        // The same without any workspace.
+        for (access, wanted) in [(Some(Value::Null), Patch::Null), (None, Patch::Unset)] {
+            let mut reply = workspaces_reply(access);
+            reply["workspaces"] = json!([]);
+            let actual = check!(
+                w,
+                Plane::Admin,
+                Method::GET,
+                &path,
+                &[],
+                None,
+                reply,
+                c.integrations.get_workspaces(ID, options)
+            );
+            assert!(actual.workspaces.is_empty());
+            assert!(actual.global_workspace_access == wanted);
+        }
+    }
+    w.done();
+}
+/// Only the presence of the access itself is relaxed.
+#[tokio::test]
+async fn integration_workspaces_still_reject_other_missing_or_malformed_fields() {
+    let (c, w, _) = clients();
+    let path = format!("/integrations/{ID}/workspaces");
+    let mut replies: Vec<Value> = [
+        json!({}),
+        json!({"enabled":null}),
+        json!([]),
+        json!(false),
+        json!("none"),
+    ]
+    .into_iter()
+    .map(|access| workspaces_reply(Some(access)))
+    .collect();
+    for field in ["workspaces", "object"] {
+        let mut null = workspaces_reply(Some(Value::Null));
+        null[field] = Value::Null;
+        replies.push(null);
+        let mut missing = workspaces_reply(Some(Value::Null));
+        missing.as_object_mut().unwrap().remove(field);
+        replies.push(missing);
+    }
+    for reply in replies {
+        w.expect(
+            Plane::Admin,
+            Method::GET,
+            &path,
+            &[],
+            None,
+            Reply::Json(200, reply),
+        );
+        let error = c.integrations.get_workspaces(ID, None).await.unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Decode);
+    }
+    w.done();
+}
+/// The tolerance belongs to answers; the model's own checks use the same contract.
+#[test]
+fn integration_workspaces_model_accepts_unset_global_access_in_responses_only() {
+    use scm_sdk::validation::Mode;
+    for access in [None, Some(Value::Null)] {
+        let value = workspaces_reply(access);
+        let parsed =
+            GatewayIntegrationWorkspacesResponse::parse(value.clone(), Mode::Response).unwrap();
+        assert_eq!(serde_json::to_value(&parsed).unwrap(), value);
+        assert!(GatewayIntegrationWorkspacesResponse::parse(value.clone(), Mode::Request).is_err());
+        // The frozen contract keeps its acceptance.
+        assert!(
+            scm_sdk::validation::parse(
+                "GatewayIntegrationWorkspacesResponseSchema",
+                value,
+                Mode::Response
+            )
+            .is_err()
+        );
+    }
+    let built = GatewayIntegrationWorkspacesResponse::builder()
+        .workspaces(vec![])
+        .object("workspaces".into())
+        .build_validated(Mode::Response)
+        .unwrap();
+    assert!(built.global_workspace_access.is_unset());
+}
+/// Read, compare, change and read again without ever setting the global access.
+#[tokio::test]
+async fn set_workspaces_can_leave_a_never_set_global_access_out() {
+    let (c, w, token) = clients();
+    let path = format!("/integrations/{ID}/workspaces");
+    let before = check!(
+        w,
+        Plane::Admin,
+        Method::GET,
+        &path,
+        &[],
+        None,
+        workspaces_reply(Some(Value::Null)),
+        c.integrations.get_workspaces(ID, None)
+    );
+    assert!(before.global_workspace_access == Patch::Null);
+    let change = GatewayIntegrationWorkspacesBulkUpdateRequest::builder()
+        .workspaces(Optional::Value(vec![
+            GatewayWorkspaceBinding::builder()
+                .id("workspace-slug".into())
+                .enabled(false)
+                .build()
+                .unwrap(),
+        ]))
+        .build()
+        .unwrap();
+    // The exact body: no `global_workspace_access`, neither null nor disabled.
+    check!(
+        w,
+        Plane::Admin,
+        Method::PUT,
+        &path,
+        &[],
+        Some(json!({"workspaces":[{"id":"workspace-slug","enabled":false}]})),
+        json!({}),
+        c.integrations.set_workspaces(ID, &change, None)
+    );
+    let after = check!(
+        w,
+        Plane::Admin,
+        Method::GET,
+        &path,
+        &[],
+        None,
+        workspaces_reply(Some(Value::Null)),
+        c.integrations.get_workspaces(ID, None)
+    );
+    assert!(after.global_workspace_access == Patch::Null);
+    w.done();
+    // A body without any field is refused before authentication and dispatch.
+    let calls = token.calls.load(Ordering::SeqCst);
+    let empty = GatewayIntegrationWorkspacesBulkUpdateRequest::builder()
+        .build()
+        .unwrap();
+    let error = c
+        .integrations
+        .set_workspaces(ID, &empty, None)
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Validation);
+    assert_eq!(error.remote_outcome(), RemoteOutcome::NotSent);
+    assert_eq!(token.calls.load(Ordering::SeqCst), calls);
+}
+/// The neighbouring answers for an integration without workspaces, models or global
+/// access. A regression guard with the keys and nulls that matter here, following the
+/// answers recorded in the frozen `live-responses.json` fixture; it is not a full copy.
+#[tokio::test]
+async fn neighbouring_integration_answers_decode_without_workspaces_models_or_global_access() {
+    let (c, w, _) = clients();
+    let mut detail = integration();
+    detail["global_workspace_access"] = Value::Null;
+    detail["allow_all_models"] = json!(true);
+    detail["type"] = json!("organisation");
+    detail["masked_key"] = json!("masked");
+    detail["configurations"] = json!({"provider_auth_type":"apiKey"});
+    detail["pricing_adjustments"] = Value::Null;
+    detail["secret_mappings"] = Value::Null;
+    let detail = check!(
+        w,
+        Plane::Admin,
+        Method::GET,
+        &format!("/integrations/{ID}"),
+        &[],
+        None,
+        detail,
+        c.integrations.get(ID, None)
+    );
+    // The recorded detail uses another name than the typed, published field.
+    assert!(detail.global_workspace_access_settings.is_unset());
+    assert!(
+        detail
+            .extensions
+            .keys()
+            .any(|key| key == "global_workspace_access")
+    );
+    let mut row = integration();
+    row["workspaces_count"] = json!(0);
+    check!(
+        w,
+        Plane::Admin,
+        Method::GET,
+        "/integrations",
+        &[],
+        None,
+        list(json!([row])),
+        c.integrations.list(None)
+    );
+    let models = check!(
+        w,
+        Plane::Admin,
+        Method::GET,
+        &format!("/integrations/{ID}/models"),
+        &[],
+        None,
+        json!({"models":[],"allow_all_models":true,"object":"models"}),
+        c.integrations.get_models(ID, None)
+    );
+    assert!(models.models.is_empty() && models.allow_all_models);
+    w.done();
+}
 #[tokio::test]
 async fn all_twelve_mcp_server_methods_preserve_opaque_paths_queries_and_partial_updates() {
     let (c, w, _) = clients();

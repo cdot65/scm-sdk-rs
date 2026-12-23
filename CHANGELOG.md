@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+
+### Changed (Breaking in `0.x`)
+
+- **`airs::gateway::models::GatewayIntegrationWorkspacesResponse`** (#22):
+  `global_workspace_access` is now `Patch<GatewayGlobalWorkspaceAccess>`, and the
+  builder setter takes that type. Match `Patch::Value(access)`; `Patch::Null` means
+  that the service sent `null`, and `Patch::Unset` that it did not send the field.
+  Neither means `enabled: false`. `build()` no longer fails when the field was not
+  set, and an unset field is left out when the response is serialized. `SCHEMA` has a
+  new value and names the more tolerant response contract, which `parse` uses too.
+  The tolerance applies to response modes only, and the frozen
+  `GatewayIntegrationWorkspacesResponseSchema` keeps its acceptance.
+
+### Fixed
+
+- **`AIGatewayIntegrationsClient::get_workspaces`** (#22): An integration whose global
+  workspace access the service reports as `null`, as seen for a newly created one, no
+  longer fails with `ErrorKind::Decode`. A `null` and a missing `global_workspace_access` both
+  decode. `workspaces` and `object` stay required. To leave the global access alone in
+  `set_workspaces`, keep its `global_workspace_access` as `Optional::Unset`; that type
+  did not change. See
+  [Workspaces of an integration](docs/GATEWAY_CONTROL.md#workspaces-of-an-integration).
+
 ## 0.11.0 — Incomplete and Unfinished Scan Results, Null AgentGuard Fields, Duplicate Scan Fields, and Latest Topics by ID
 
 Decodes AIRS scan and AgentGuard answers that failed before, rejects a scan

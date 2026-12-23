@@ -322,6 +322,31 @@ class AdoptionTests(unittest.TestCase):
         text = (ROOT / "crates/scm-sdk/src/airs/agentguard/client.rs").read_text()
         self.assertEqual((text.count('"adopted:2026-12:AgentGuardScanListSchema"'), text.count('"AgentGuardScanListSchema"')), (1, 0))
 
+    def test_integration_workspaces_patch_is_response_only_and_justified_by_the_siblings(self):
+        nodes, roots = self.graph["nodes"], self.graph["roots"]
+        ((name, source, upstream, field, siblings, _),) = adoption.RESPONSE_PATCH_FIELDS
+        self.assertEqual((name, field), ("GatewayIntegrationWorkspacesResponseSchema", "global_workspace_access"))
+        clone, frozen = nodes[roots["adopted:2026-12:" + name]], nodes[roots[name]]
+        for other, entry in frozen["properties"].items():
+            if other != field:
+                self.assertEqual(clone["properties"][other], entry)
+        self.assertEqual((frozen["properties"][field]["inputPresence"], frozen["properties"][field]["inputNull"]), ("rejects", "rejects"))
+        relaxed = clone["properties"][field]
+        self.assertEqual((relaxed["inputPresence"], relaxed["inputNull"]), ("accepts", "accepts"))
+        optional = nodes[relaxed["schema"]["$ref"]]
+        self.assertEqual((optional["kind"], optional["responseOnly"]), ("ZodOptional", True))
+        self.assertEqual(nodes[optional["inner"]["$ref"]],
+                         {"kind": "ZodNullable", "inner": frozen["properties"][field]["schema"], "responseOnly": True})
+        self.assertEqual(len(self.overlay.patch_evidence(name, source, upstream, field, siblings)), 3)
+        for wrong in ((name, source, "McpIntegrationWorkspacesListResponse", field, siblings),  # declares the field
+                      (name, source, upstream, field, ()),
+                      (name, source, upstream, field, (("BulkUpdateWorkspacesRequest", field),)),  # not nullable
+                      (name, source, upstream, "total", siblings)):  # already optional
+            with self.assertRaises(ValueError):
+                self.overlay.patch_evidence(*wrong)
+        text = (ROOT / "crates/scm-sdk/src/airs/gateway/integrations.rs").read_text()
+        self.assertEqual((text.count(f'"adopted:2026-12:{name}"'), text.count(f'"{name}"')), (1, 0))
+
     def test_open_union_clone_serves_responses_while_requests_stay_closed(self):
         union = self.graph["nodes"][self.graph["roots"]["adopted:2026-12:DetectionRuleSchema"]]
         self.assertTrue(union["preserveUnknownResponse"])

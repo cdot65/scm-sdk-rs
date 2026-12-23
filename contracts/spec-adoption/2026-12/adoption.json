@@ -58,7 +58,7 @@
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "73f824ac1842180dba007e09ae1de61cd926acdf5913600cfaa82872335ba1b5",
+    "tools/spec_adoption.py": "2420e02825c088fe0c0937e977f915246bb2ea42d4da7b85cdfa2827c2ef7d0a",
     "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
@@ -2730,6 +2730,7 @@
       "adopted:2026-12:DetectionRuleSchema": "s_adopt2612_s008539",
       "adopted:2026-12:GatewayIntegrationCreateRequestSchema": "s_adopt2612_s006351",
       "adopted:2026-12:GatewayIntegrationUpdateRequestSchema": "s_adopt2612_s006366",
+      "adopted:2026-12:GatewayIntegrationWorkspacesResponseSchema": "s_adopt2612_s007415",
       "adopted:2026-12:ListModelSecurityRuleInstancesResponseSchema": "s_adopt2612_s010258",
       "adopted:2026-12:ListModelSecurityRulesResponseSchema": "s_adopt2612_s010203",
       "adopted:2026-12:ModelSecurityRuleInstanceResponseSchema": "s_adopt2612_s010206",
@@ -2745,6 +2746,7 @@
       "s006351": "s_adopt2612_s006351",
       "s006366": "s_adopt2612_s006366",
       "s006367": "s_adopt2612_s006367",
+      "s007415": "s_adopt2612_s007415",
       "s008539": "s_adopt2612_s008539",
       "s008540": "s_adopt2612_s008540",
       "s008543": "s_adopt2612_s008543",
@@ -2927,6 +2929,43 @@
             "observed": "not recorded as `null` on the AgentGuard route"
           }
         ]
+      }
+    ],
+    "responsePatchFields": [
+      {
+        "frozenRoot": "GatewayIntegrationWorkspacesResponseSchema",
+        "source": "ai-gateway",
+        "upstreamSchema": "IntegrationWorkspacesResponse",
+        "field": "global_workspace_access",
+        "declaredUpstream": false,
+        "siblings": [
+          {
+            "schema": "IntegrationDetailResponse",
+            "field": "global_workspace_access_settings",
+            "published": {
+              "type": "object",
+              "nullable": true,
+              "$ref": "#/components/schemas/GlobalWorkspaceAccess"
+            }
+          },
+          {
+            "schema": "McpIntegrationWorkspacesLegacyResponse",
+            "field": "global_workspace_access",
+            "published": {
+              "type": "object",
+              "nullable": true
+            }
+          },
+          {
+            "schema": "McpIntegrationWorkspacesListResponse",
+            "field": "global_workspace_access",
+            "published": {
+              "type": "object",
+              "nullable": true
+            }
+          }
+        ],
+        "observed": "`null` in GET /integrations/{id}/workspaces on 2026-12-23, for one of seven integrations and for a newly created one; a missing field was not observed"
       }
     ],
     "responseOpenUnions": [
