@@ -304,6 +304,20 @@ RESPONSE_OPTIONAL_FIELDS = (
 # service has a value. Both decode as `Patch::Null`. No published example shows
 # this; it is a reviewed tolerance: (frozen root, field).
 RESPONSE_EMPTY_OBJECTS = (("ScanIdResultSchema", "result"),)
+# Required response fields that may arrive as `null`, visible as `Nullable<T>`. Omission
+# and other types still fail, and requests keep the frozen requirement. AgentGuard has no
+# published specification. The Model Security data plane publishes the skill scan of its
+# `/v1/artifact-scans` route, and only a field that is nullable there qualifies. That is
+# evidence from a sibling route, not a contract of this one; `observed` records what is
+# known of the AgentGuard route itself. The sibling's `total_items` is nullable too and is
+# deliberately not adopted, so a page without its total still fails:
+# (frozen root, response roots that validate through it, source, sibling schema, {field: observed}).
+RESPONSE_NULLABLE_FIELDS = (
+    ("AgentGuardScanSchema", ("AgentGuardScanListSchema",), "model-security-dp", "ArtifactScanDetailResponseSchema", {
+        "fingerprint": "`null` in at least one row of GET /v1/scans, recorded live by prisma-airs-cli on 2026-10-20",
+        "artifact_type": "not recorded as `null` on the AgentGuard route",
+    }),
+)
 # Frozen refinements whose clones reuse the original's reviewed binding
 # (`nonempty_object` on the integration update request).
 CLONED_SEMANTICS = {"s006366"}
@@ -681,7 +695,7 @@ class Overlay:
             raise ValueError("Vendor schema identity namespaces overlap")
         # Frozen nodes whose validation must change, with their complete ancestors.
         changed = {self.target(name) for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
-        changed |= {self.target(row[0]) for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS}
+        changed |= {self.target(row[0]) for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS + RESPONSE_NULLABLE_FIELDS}
         for name, _ in RESPONSE_OPEN_UNIONS:
             union = self.baseline[self.frozen[name]]
             if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
@@ -723,11 +737,29 @@ class Overlay:
             self.clone_nodes[waiver(name, field)] = {
                 "kind": "ZodNullable", "responseOnly": True, "emptyObjectAsNull": True,
                 "inner": remap(entry["schema"], self.mapping)}
+        for name, responses, source, upstream, fields in RESPONSE_NULLABLE_FIELDS:
+            if any(self.target(response) not in closure for response in responses):
+                raise ValueError("Nullable response root does not reach its frozen schema: " + name)
+            for field in fields:
+                self.nullable_evidence(name, source, upstream, field)
+                self.clone_nodes[waiver(name, field)] = {
+                    "kind": "ZodNullable", "responseOnly": True,
+                    "inner": dict(self.baseline[self.target(name)]["properties"][field]["schema"])}
         for name, source, upstream, fields in REQUEST_PROJECTIONS + RESPONSE_PROJECTIONS:
             for field in fields:
                 if field in self.baseline[self.target(name)]["properties"]:
                     raise ValueError(f"Frozen schema already declares {name}.{field}")
                 self.sources[source].property_schema(upstream, field)
+
+    def nullable_evidence(self, name, source, upstream, field):
+        """The pinned sibling property that permits `null` where the frozen root does not."""
+        entry = self.baseline[self.target(name)]["properties"][field]
+        if (entry.get("inputPresence"), entry.get("inputNull")) != ("rejects", "rejects"):
+            raise ValueError(f"Nullable response review no longer applies: {name}.{field}")
+        published = self.sources[source].spec["components"]["schemas"][upstream]["properties"].get(field, {})
+        if {"type": "null"} not in published.get("anyOf", []):
+            raise ValueError(f"Nullable response field is not justified by the pinned specification: {name}.{field}")
+        return published
 
     def published_example(self, name, path, digest, example, fields):
         """The pinned example that omits the fields its own schema requires."""
@@ -803,6 +835,10 @@ class Overlay:
         for name, field in RESPONSE_EMPTY_OBJECTS:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)}, "inputNull": "accepts"}
+        for name, _, _, _, fields in RESPONSE_NULLABLE_FIELDS:
+            properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
+            for field in fields:
+                properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)}, "inputNull": "accepts"}
         for name, source, upstream, fields in REQUEST_PROJECTIONS:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
@@ -854,20 +890,23 @@ class Overlay:
             for field in fields:
                 generator.nodes[sid]["properties"][field]["responsePresenceWaiver"] = True
         relaxed = [(name, field, "ZodOptional") for name, _, _, _, fields in RESPONSE_OPTIONAL_FIELDS for field in fields]
-        relaxed += [(name, field, "ZodNullable") for name, field in RESPONSE_EMPTY_OBJECTS]
+        empty = [(name, field, "ZodNullable") for name, field in RESPONSE_EMPTY_OBJECTS]
+        relaxed += empty
+        relaxed += [(name, field, "ZodNullable") for name, _, _, _, fields in RESPONSE_NULLABLE_FIELDS for field in fields]
         for name, field, kind in relaxed:
             sid = self.target(name)
             generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
             entry = generator.nodes[sid]["properties"][field]
             generator.nodes[waiver(name, field)] = {"kind": kind, "inner": entry["schema"]}
             entry["schema"] = {"$ref": waiver(name, field)}
-            if kind == "ZodNullable":
+            if (name, field, kind) in empty:
                 entry["emptyObjectAsNull"] = True
         # Typed models validate against their versioned clone, so `parse` and
         # `build_validated` accept exactly what the clients accept.
         overridden = [name for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS]
         overridden += [name for _, responses in RESPONSE_OPEN_UNIONS for name in responses]
         overridden += [row[0] for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS]
+        overridden += [root for name, responses, _, _, _ in RESPONSE_NULLABLE_FIELDS for root in (name, *responses)]
         for name in overridden:
             sid = self.frozen[name]
             if sid in generator.schema_overrides:
@@ -982,6 +1021,11 @@ class Overlay:
                                  for name, path, digest, example, fields in RESPONSE_OPTIONAL_FIELDS],
                              "responseEmptyObjects": [{"frozenRoot": name, "field": field, "publishedExample": False}
                                                       for name, field in RESPONSE_EMPTY_OBJECTS],
+                             "responseNullableFields": [
+                                 {"frozenRoot": name, "responseRoots": list(responses), "source": source, "upstreamSchema": upstream,
+                                  "fields": [{"field": field, "published": self.nullable_evidence(name, source, upstream, field),
+                                              "observed": observed} for field, observed in fields.items()]}
+                                 for name, responses, source, upstream, fields in RESPONSE_NULLABLE_FIELDS],
                              "responseOpenUnions": [{"frozenRoot": name, "responseRoots": list(responses)}
                                                     for name, responses in RESPONSE_OPEN_UNIONS]},
             "modelAdditions": getattr(self, "additions", None),

@@ -12,6 +12,10 @@
 
 ### Changed (Breaking in `0.x`)
 
+- **`airs::agentguard::models::AgentGuardScan`** (#12): `fingerprint` and
+  `artifact_type` are now `Nullable<String>`, and the builder setters take that
+  type. Match `Nullable::Value(text)`; `Nullable::Null` means that the service
+  sent `null`. A scan without the key still fails.
 - **`airs::scan::models::ScanResponse`** (#16): `timeout`, `error`, and `errors`
   are now `Optional<bool>`, `Optional<bool>`, and `Optional<Vec<ContentError>>`,
   and the builder setters take those types. `Optional::Unset` means that the
@@ -30,6 +34,11 @@
 
 ### Fixed
 
+- **`AgentGuardClient::list_scans`** (#12): A scan with a null `fingerprint` or
+  `artifact_type` no longer fails the whole list. A null in any other required
+  field, and a page without its total or its rows, still fails with
+  `ErrorKind::Decode`. See [AgentGuard](docs/AGENTGUARD.md) for the evidence of
+  each field.
 - **Incomplete scan results** (#16): `Scanner::query_by_scan_ids`, `sync_scan`,
   and `scan_request` decode a result without `timeout`, `error`, or `errors`, as
   in the published `ExampleAsyncScanResults`. `query_by_scan_ids` also accepts a

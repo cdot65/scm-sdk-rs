@@ -58,7 +58,7 @@
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "ab0e2c7e2b1182e338b26a9ed37d798d28f4b2a7da042c5c79724df1b913cfbd",
+    "tools/spec_adoption.py": "73f824ac1842180dba007e09ae1de61cd926acdf5913600cfaa82872335ba1b5",
     "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
@@ -2722,6 +2722,8 @@
     "rootPrefix": "adopted:2026-12:",
     "roots": {
       "adopted:2026-12:AdvancedDataProfileRequestSchema": "s_adopt2612_s008540",
+      "adopted:2026-12:AgentGuardScanListSchema": "s_adopt2612_s000149",
+      "adopted:2026-12:AgentGuardScanSchema": "s_adopt2612_s000106",
       "adopted:2026-12:CustomRuleCreateRequestSchema": "s_adopt2612_s009696",
       "adopted:2026-12:DataProfilePatchRequestSchema": "s_adopt2612_s008548",
       "adopted:2026-12:DataProfileResponseSchema": "s_adopt2612_s008557",
@@ -2737,6 +2739,9 @@
       "adopted:2026-12:ScanResponseSchema": "s_adopt2612_s012920"
     },
     "nodes": {
+      "s000106": "s_adopt2612_s000106",
+      "s000149": "s_adopt2612_s000149",
+      "s000151": "s_adopt2612_s000151",
       "s006351": "s_adopt2612_s006351",
       "s006366": "s_adopt2612_s006366",
       "s006367": "s_adopt2612_s006367",
@@ -2875,6 +2880,53 @@
         "frozenRoot": "ScanIdResultSchema",
         "field": "result",
         "publishedExample": false
+      }
+    ],
+    "responseNullableFields": [
+      {
+        "frozenRoot": "AgentGuardScanSchema",
+        "responseRoots": [
+          "AgentGuardScanListSchema"
+        ],
+        "source": "model-security-dp",
+        "upstreamSchema": "ArtifactScanDetailResponseSchema",
+        "fields": [
+          {
+            "field": "fingerprint",
+            "published": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Content fingerprint; null until the archive is analyzed",
+              "title": "Fingerprint"
+            },
+            "observed": "`null` in at least one row of GET /v1/scans, recorded live by prisma-airs-cli on 2026-10-20"
+          },
+          {
+            "field": "artifact_type",
+            "published": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SupplyChainArtifactType"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The artifact's type, SKILL once classified; null until then",
+              "title": "Artifact Type"
+            },
+            "observed": "not recorded as `null` on the AgentGuard route"
+          }
+        ]
       }
     ],
     "responseOpenUnions": [

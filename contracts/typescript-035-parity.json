@@ -6,7 +6,7 @@
   "sourceManifestSha256": "0c77c29a564771ad07f482027569f137c9d6ea3db8cc78cc8e9dd76ec796b2b7",
   "sourceBindings": {
     "contracts/sources/typescript-0.35.0/src/models/mgmt-security-profile.ts": "1d2fb2e9eef85e77cf6b8a5c7f7a5271808e3214c6c09ae921b0333040cefa7e",
-    "crates/scm-sdk/tests/management_contracts.rs": "f5dd5b2a0aca6f6f8b92af8493f6c801a959b44fa87615db6e54db65d36e95de",
+    "crates/scm-sdk/tests/management_contracts.rs": "b001408982f514a7b1191558f1f7f3bbe01d81cf3e1674193532326a5c9110fd",
     "tools/typescript035_profiles.py": "4d7070e1de11dc956022b6710d54945efe3876cac6abfed949d37100f7b62a7a",
     "tools/generate_models.py": "9dd37867cf711f041e7622444ef016ef7fcc4f1274e174acd1d13e2301e8f6d0",
     "tools/generate_validation.py": "cda36e045957fbd36ec196a88c4a84b3f72e043b5e481e003eac7f381c2c2a7c",

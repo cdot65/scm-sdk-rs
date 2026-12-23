@@ -4,10 +4,15 @@ use bytes::Bytes;
 use futures_util::future::BoxFuture;
 use http::{HeaderMap, Method, StatusCode};
 use scm_sdk::{
-    Client, Endpoint, ErrorKind, OriginPolicy, RequestOptions, Result, Secret,
-    airs::agentguard::{AgentGuardClient, models::AgentGuardStatsOptions},
+    Client, Endpoint, Error, ErrorKind, OriginPolicy, RequestOptions, Result, Secret,
+    airs::agentguard::{
+        AgentGuardClient,
+        models::{AgentGuardScan, AgentGuardScanList, AgentGuardStatsOptions, Nullable},
+    },
     auth::{AuthContext, Authentication, TokenLease, TokenProvider},
+    error::DiagnosticPathSegment,
     transport::{Transport, TransportRequest, TransportResponse},
+    validation::Mode,
 };
 use serde::de::DeserializeOwned;
 use serde_json::{Value, json};
@@ -157,6 +162,9 @@ fn clients() -> (AgentGuardClient, Arc<Wire>, Arc<Token>) {
         wire,
         token,
     )
+}
+fn options() -> RequestOptions {
+    RequestOptions::with_timeout(Duration::from_secs(10)).unwrap()
 }
 fn body<T: DeserializeOwned>(value: Value) -> T {
     serde_json::from_value(value).unwrap()
@@ -340,6 +348,218 @@ async fn malformed_known_response_fields_missing_nulls_and_negative_counts_are_r
             .kind(),
         ErrorKind::Decode
     );
+    w.done();
+}
+/// `page` with a null at one field.
+fn with_null(mut page: Value, pointer: &str) -> Value {
+    *page.pointer_mut(pointer).expect("fixture field") = Value::Null;
+    page
+}
+#[tokio::test]
+async fn one_scan_without_fingerprint_or_artifact_type_does_not_fail_the_list() {
+    let (c, w, _) = clients();
+    let mut page = scan_list();
+    let complete = page["scans"][0].clone();
+    let mut unfinished = complete.clone();
+    unfinished["fingerprint"] = Value::Null;
+    unfinished["artifact_type"] = Value::Null;
+    page["scans"] = json!([complete, unfinished]);
+    for policy in [options(), options().without_response_defaults()] {
+        w.expect(false, "/v1/scans", &[], page.clone());
+        let list = c.list_scans(&body(json!({})), Some(&policy)).await.unwrap();
+        assert_eq!(
+            list.scans[0].fingerprint,
+            Nullable::Value("sensitive-fingerprint".into())
+        );
+        assert_eq!(
+            list.scans[0].artifact_type,
+            Nullable::Value("FUTURE_ARTIFACT".into())
+        );
+        assert_eq!(list.scans[1].fingerprint, Nullable::Null);
+        assert_eq!(list.scans[1].artifact_type, Nullable::Null);
+        // The null stays a null: it is neither dropped nor turned into "".
+        assert_eq!(serde_json::to_value(&list).unwrap(), page);
+        assert!(!format!("{list:?}").contains("sensitive"));
+    }
+    w.done();
+    // The models accept in `parse` what the client accepts, in responses only.
+    assert!(AgentGuardScanList::parse(page.clone(), Mode::Response).is_ok());
+    assert!(AgentGuardScanList::parse(page.clone(), Mode::Request).is_err());
+    assert!(AgentGuardScan::parse(page["scans"][1].clone(), Mode::Response).is_ok());
+    assert!(AgentGuardScan::parse(page["scans"][1].clone(), Mode::Request).is_err());
+}
+/// The answer is refused and the diagnostic ends at the field that caused it.
+fn assert_names_field(error: &Error, field: &str) {
+    assert_eq!(error.kind(), ErrorKind::Decode, "{field}");
+    assert_eq!(
+        error.diagnostic().and_then(|issue| issue.path().last()),
+        Some(&DiagnosticPathSegment::Field(field.into()))
+    );
+}
+#[tokio::test]
+async fn nulls_without_evidence_still_fail_the_answer() {
+    let (c, w, _) = clients();
+    for field in [
+        "uuid",
+        "tsg_id",
+        "created_at",
+        "updated_at",
+        "name",
+        "status",
+        "is_batch",
+        "child_scan_uuids",
+    ] {
+        let page = with_null(scan_list(), &format!("/scans/0/{field}"));
+        w.expect(false, "/v1/scans", &[], page);
+        let error = c.list_scans(&body(json!({})), None).await.unwrap_err();
+        assert_names_field(&error, field);
+    }
+    let mut evaluated = scan_list();
+    evaluated["scans"][0]["eval_summary"] = json!({"total_rules":3,"blocked":1,"allowed":2});
+    evaluated["scans"][0]["eval_details"] = json!({"rule_outcomes":[{"rule_instance_uuid":ID,"rule_name":"rule","vulnerability_types":["FUTURE_TYPE"],"state":"FUTURE_STATE","outcome":"FUTURE_OUTCOME","description":"description","remediation":"remediation","vulnerability_count":1}],"skill_override_applied":false,"unknown_findings":[]});
+    w.expect(false, "/v1/scans", &[], evaluated.clone());
+    c.list_scans(&body(json!({})), None).await.unwrap();
+    for pointer in [
+        "summary/vulnerability_count",
+        "summary/attack_chain_count",
+        "eval_summary/total_rules",
+        "eval_summary/blocked",
+        "eval_summary/allowed",
+        "eval_details/rule_outcomes",
+        "eval_details/skill_override_applied",
+        "eval_details/unknown_findings",
+        "eval_details/rule_outcomes/0/rule_instance_uuid",
+        "eval_details/rule_outcomes/0/rule_name",
+        "eval_details/rule_outcomes/0/vulnerability_types",
+        "eval_details/rule_outcomes/0/state",
+        "eval_details/rule_outcomes/0/outcome",
+        "eval_details/rule_outcomes/0/description",
+        "eval_details/rule_outcomes/0/remediation",
+        "eval_details/rule_outcomes/0/vulnerability_count",
+    ] {
+        let page = with_null(evaluated.clone(), &format!("/scans/0/{pointer}"));
+        w.expect(false, "/v1/scans", &[], page);
+        let error = c.list_scans(&body(json!({})), None).await.unwrap_err();
+        assert_names_field(&error, pointer.rsplit('/').next().unwrap());
+    }
+    // Null is accepted; a missing key or another type is not.
+    for field in ["fingerprint", "artifact_type"] {
+        let mut missing = scan_list();
+        missing["scans"][0].as_object_mut().unwrap().remove(field);
+        let mut number = scan_list();
+        number["scans"][0][field] = json!(1);
+        for page in [missing, number] {
+            w.expect(false, "/v1/scans", &[], page);
+            let error = c.list_scans(&body(json!({})), None).await.unwrap_err();
+            assert_names_field(&error, field);
+        }
+    }
+    let path = format!("/v1/scans/{ID}/vulnerabilities");
+    for field in [
+        "uuid",
+        "tsg_id",
+        "created_at",
+        "updated_at",
+        "scan_uuid",
+        "title",
+        "description",
+        "vulnerability_type",
+        "file_path",
+        "attack_chain_count",
+        "attack_chain_uuids",
+        "type_description",
+    ] {
+        let page = with_null(vulnerabilities(), &format!("/vulnerabilities/0/{field}"));
+        w.expect(false, &path, &[], page);
+        let error = c.list_scan_vulnerabilities(ID, None).await.unwrap_err();
+        assert_names_field(&error, field);
+    }
+    for field in [
+        "uuid",
+        "name",
+        "vulnerability_types",
+        "default_state",
+        "description",
+        "remediation",
+    ] {
+        let page = with_null(rules(), &format!("/rules/0/{field}"));
+        w.expect(true, "/v1/rules", &[], page);
+        let error = c.list_rules(&body(json!({})), None).await.unwrap_err();
+        assert_names_field(&error, field);
+    }
+    let mut found = stats();
+    found["top_vulnerability"] = json!({"vulnerability_type":"FUTURE_TYPE","finding_count":2});
+    for pointer in [
+        "/unique_skills_scanned",
+        "/unique_skills_scanned/count",
+        "/total_vulnerabilities_found",
+        "/total_vulnerabilities_found/count",
+        "/top_vulnerability/vulnerability_type",
+        "/top_vulnerability/finding_count",
+    ] {
+        w.expect(
+            false,
+            "/v1/stats/scans",
+            &[("time_period", "30_DAYS")],
+            with_null(found.clone(), pointer),
+        );
+        let error = c.get_scan_stats(&body(json!({})), None).await.unwrap_err();
+        assert_names_field(&error, pointer.rsplit('/').next().unwrap());
+    }
+    w.done();
+}
+/// No AgentGuard response contract has a default, so a page never looks complete or empty
+/// because the service left out its total or its rows, whatever the response policy is.
+#[tokio::test]
+async fn pages_without_a_total_or_rows_fail_under_both_response_policies() {
+    let (c, w, _) = clients();
+    let findings = format!("/v1/scans/{ID}/vulnerabilities");
+    for (management, path, rows, page) in [
+        (false, "/v1/scans", "scans", scan_list()),
+        (
+            false,
+            findings.as_str(),
+            "vulnerabilities",
+            vulnerabilities(),
+        ),
+        (true, "/v1/rules", "rules", rules()),
+    ] {
+        let mut broken = vec![
+            with_null(page.clone(), "/pagination"),
+            with_null(page.clone(), "/pagination/total_items"),
+            with_null(page.clone(), &format!("/{rows}")),
+        ];
+        for (parent, key) in [
+            ("", "pagination"),
+            ("/pagination", "total_items"),
+            ("", rows),
+        ] {
+            let mut missing = page.clone();
+            let object = missing.pointer_mut(parent).unwrap();
+            object.as_object_mut().unwrap().remove(key).unwrap();
+            broken.push(missing);
+        }
+        for answer in broken {
+            for policy in [options(), options().without_response_defaults()] {
+                w.expect(management, path, &[], answer.clone());
+                let result = match rows {
+                    "scans" => c
+                        .list_scans(&body(json!({})), Some(&policy))
+                        .await
+                        .map(drop),
+                    "rules" => c
+                        .list_rules(&body(json!({})), Some(&policy))
+                        .await
+                        .map(drop),
+                    _ => c
+                        .list_scan_vulnerabilities(ID, Some(&policy))
+                        .await
+                        .map(drop),
+                };
+                assert_eq!(result.unwrap_err().kind(), ErrorKind::Decode, "{path}");
+            }
+        }
+    }
     w.done();
 }
 #[test]

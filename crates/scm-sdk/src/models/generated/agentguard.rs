@@ -436,7 +436,7 @@ pub struct AgentGuardScan {
     #[serde(rename = "git_url")]
     pub git_url: Nullable<String>,
     #[serde(rename = "artifact_type")]
-    pub artifact_type: String,
+    pub artifact_type: Nullable<String>,
     #[serde(rename = "status")]
     pub status: String,
     #[serde(rename = "error_message")]
@@ -452,7 +452,7 @@ pub struct AgentGuardScan {
     #[serde(rename = "duration_seconds")]
     pub duration_seconds: Nullable<FiniteNumber>,
     #[serde(rename = "fingerprint")]
-    pub fingerprint: String,
+    pub fingerprint: Nullable<String>,
     #[serde(rename = "scanner_version")]
     pub scanner_version: Nullable<String>,
     #[serde(rename = "device_metadata")]
@@ -539,7 +539,7 @@ impl AgentGuardScan {
     pub fn builder() -> AgentGuardScanBuilder {
         AgentGuardScanBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s000106";
+    pub const SCHEMA: &'static str = "s_adopt2612_s000106";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -552,7 +552,7 @@ pub struct AgentGuardScanBuilder {
     updated_at: Option<String>,
     name: Option<String>,
     git_url: Option<Nullable<String>>,
-    artifact_type: Option<String>,
+    artifact_type: Option<Nullable<String>>,
     status: Option<String>,
     error_message: Option<Nullable<String>>,
     summary: Option<Nullable<AgentGuardScanSummary>>,
@@ -560,7 +560,7 @@ pub struct AgentGuardScanBuilder {
     eval_summary: Option<Nullable<AgentGuardScanEvalSummary>>,
     eval_details: Option<Nullable<AgentGuardScanEvalDetails>>,
     duration_seconds: Option<Nullable<FiniteNumber>>,
-    fingerprint: Option<String>,
+    fingerprint: Option<Nullable<String>>,
     scanner_version: Option<Nullable<String>>,
     device_metadata: Option<Nullable<TypedMap<JsonValue>>>,
     parent_uuid: Option<Nullable<String>>,
@@ -594,7 +594,7 @@ impl AgentGuardScanBuilder {
         self.git_url = Some(value);
         self
     }
-    pub fn artifact_type(mut self, value: String) -> Self {
+    pub fn artifact_type(mut self, value: Nullable<String>) -> Self {
         self.artifact_type = Some(value);
         self
     }
@@ -626,7 +626,7 @@ impl AgentGuardScanBuilder {
         self.duration_seconds = Some(value);
         self
     }
-    pub fn fingerprint(mut self, value: String) -> Self {
+    pub fn fingerprint(mut self, value: Nullable<String>) -> Self {
         self.fingerprint = Some(value);
         self
     }
@@ -1163,7 +1163,7 @@ impl AgentGuardScanList {
     pub fn builder() -> AgentGuardScanListBuilder {
         AgentGuardScanListBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s000149";
+    pub const SCHEMA: &'static str = "s_adopt2612_s000149";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
