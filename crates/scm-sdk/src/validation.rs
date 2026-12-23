@@ -693,7 +693,23 @@ impl<'a> Context<'a> {
                     reached_core = true;
                     break;
                 }
-                "ZodNullable" if input.is_some_and(Value::is_null) => {
+                // Reviewed response clones only: `{}` is "no value yet", like null.
+                "ZodNullable"
+                    if self.mode.is_response()
+                        && node.get("emptyObjectAsNull") == Some(&Value::Bool(true))
+                        && input
+                            .and_then(Value::as_object)
+                            .is_some_and(serde_json::Map::is_empty) =>
+                {
+                    terminal = Some(Some(Value::Null));
+                    reached_core = true;
+                    break;
+                }
+                "ZodNullable"
+                    if input.is_some_and(Value::is_null)
+                        && (self.mode.is_response()
+                            || node.get("responseOnly") != Some(&Value::Bool(true))) =>
+                {
                     terminal = Some(Some(Value::Null));
                     reached_core = true;
                     break;

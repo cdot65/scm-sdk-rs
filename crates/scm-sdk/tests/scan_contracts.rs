@@ -15,11 +15,13 @@ use scm_sdk::{
     Client, Endpoint, ErrorKind, RawRequest, RemoteOutcome, RequestOptions, Secret,
     airs::scan::{
         Content, Scanner, SyncScanOptions,
-        models::{AiProfile, AsyncScanObject, ScanRequest},
+        models::{AiProfile, AsyncScanObject, ScanIdResult, ScanRequest, ScanResponse},
     },
     auth::Authentication,
+    data::{Optional, Patch},
     error::DiagnosticStage,
     transport::{Transport, TransportRequest, TransportResponse},
+    validation::{self, Mode},
 };
 use serde_json::{Value, json};
 use sha2::Sha256;
@@ -582,4 +584,173 @@ async fn sync_and_async_ambiguous_failures_remain_unknown_and_are_never_replayed
     let diagnostics = format!("{sync:?} {sync} {asynchronous:?} {asynchronous}");
     assert!(!diagnostics.contains(API_KEY));
     assert!(!diagnostics.contains(API_TOKEN));
+}
+
+const SCAN_ID: &str = "550e8400-e29b-41d4-a716-446655440000";
+
+/// `ExampleAsyncScanResults`, copied by the generator from the pinned specification.
+fn published_example() -> Value {
+    let ledger: Value = serde_json::from_str(include_str!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../contracts/spec-adoption/2026-12/adoption.json"
+    )))
+    .unwrap();
+    let example = ledger["frozenClones"]["responseOptionalFields"][0]["example"]["value"].clone();
+    assert_eq!(example.as_array().expect("published example").len(), 2);
+    example
+}
+fn complete_result() -> Value {
+    json!({"report_id":"R-1","scan_id":SCAN_ID,"category":"benign","action":"allow",
+        "timeout":false,"error":false,"errors":[]})
+}
+fn row(result: Value) -> Value {
+    json!({"req_id":1,"scan_id":SCAN_ID,"status":"complete","result":result})
+}
+async fn query(answer: Value) -> scm_sdk::Result<Vec<ScanIdResult>> {
+    let (scanner, _) = scanner([answer]);
+    scanner.query_by_scan_ids(&[SCAN_ID.to_owned()], None).await
+}
+
+#[tokio::test]
+async fn published_example_and_each_missing_field_decode_without_invented_values() {
+    let example = published_example();
+    let rows = query(example.clone()).await.unwrap();
+    assert_eq!(serde_json::to_value(&rows).unwrap(), example);
+    for field in ["timeout", "error", "errors"] {
+        let mut result = complete_result();
+        result.as_object_mut().unwrap().remove(field);
+        let wire = json!([row(result)]);
+        let rows = query(wire.clone()).await.unwrap();
+        assert_eq!(serde_json::to_value(&rows).unwrap(), wire, "{field}");
+        let Patch::Value(result) = &rows[0].result else {
+            panic!("finished result expected without {field}");
+        };
+        // Only the missing field is unset; the sent ones keep their explicit values.
+        let expect = |name, value| {
+            if name == field {
+                Optional::Unset
+            } else {
+                Optional::Value(value)
+            }
+        };
+        assert!(result.timeout == expect("timeout", false), "{field}");
+        assert!(result.error == expect("error", false), "{field}");
+        assert_eq!(result.errors.is_unset(), field == "errors", "{field}");
+    }
+}
+
+#[tokio::test]
+async fn one_answer_mixes_finished_incomplete_and_unfinished_results_in_order() {
+    let mut without_error = complete_result();
+    without_error.as_object_mut().unwrap().remove("error");
+    let mut omitted = row(json!(null));
+    omitted.as_object_mut().unwrap().remove("result");
+    let wire = json!([
+        row(complete_result()),
+        row(json!(null)),
+        row(without_error),
+        row(json!({})),
+        omitted
+    ]);
+    for options in [
+        None,
+        Some(
+            RequestOptions::with_timeout(std::time::Duration::from_secs(5))
+                .unwrap()
+                .without_response_defaults(),
+        ),
+    ] {
+        let (scanner, _) = scanner([wire.clone()]);
+        let rows = scanner
+            .query_by_scan_ids(&[SCAN_ID.to_owned()], options.as_ref())
+            .await
+            .unwrap();
+        assert_eq!(rows.len(), 5);
+        assert!(
+            matches!(&rows[0].result, Patch::Value(result) if result.error == Optional::Value(false))
+        );
+        assert!(rows[1].result.is_null());
+        assert!(matches!(&rows[2].result, Patch::Value(result) if result.error.is_unset()));
+        assert!(rows[3].result.is_null());
+        assert!(rows[4].result.is_unset());
+        // `{}` is normalized to the one documented "no result yet" value.
+        let mut expected = wire.clone();
+        expected[3]["result"] = json!(null);
+        assert_eq!(serde_json::to_value(&rows).unwrap(), expected);
+    }
+}
+
+#[tokio::test]
+async fn a_result_with_content_still_requires_its_verdict_and_identity() {
+    for field in ["action", "category", "report_id", "scan_id"] {
+        for replacement in [None, Some(json!(null))] {
+            let mut result = complete_result();
+            result.as_object_mut().unwrap().remove(field);
+            if let Some(value) = replacement {
+                result[field] = value;
+            }
+            assert!(serde_json::from_value::<ScanIdResult>(row(result.clone())).is_err());
+            let error = query(json!([row(complete_result()), row(result)]))
+                .await
+                .unwrap_err();
+            assert_eq!(error.kind(), ErrorKind::Decode, "{field}");
+        }
+    }
+    // Content that carries only unknown or status data is not an empty result.
+    for result in [
+        json!({"state":"running"}),
+        json!([]),
+        json!(""),
+        json!(false),
+    ] {
+        assert!(serde_json::from_value::<ScanIdResult>(row(result.clone())).is_err());
+        assert!(query(json!([row(result)])).await.is_err());
+    }
+    // Omission is tolerated; an explicit null in the three fields is not.
+    for field in ["timeout", "error", "errors"] {
+        let mut result = complete_result();
+        result[field] = json!(null);
+        assert!(query(json!([row(result)])).await.is_err(), "{field}");
+    }
+}
+
+#[tokio::test]
+async fn a_synchronous_verdict_without_the_three_fields_decodes_but_an_empty_one_does_not() {
+    let wire = json!({"report_id":"R-1","scan_id":SCAN_ID,"category":"malicious","action":"block"});
+    let (scanner, _) = scanner([wire.clone(), json!({})]);
+    let profile = AiProfile::builder()
+        .profile_name(Optional::Value("fixture".into()))
+        .build()
+        .unwrap();
+    let content = Content::builder().prompt("fixture").build().unwrap();
+    let response = scanner.sync_scan(&profile, &content, None).await.unwrap();
+    assert!(response.timeout.is_unset() && response.error.is_unset() && response.errors.is_unset());
+    assert_eq!(serde_json::to_value(&response).unwrap(), wire);
+    let error = scanner
+        .sync_scan(&profile, &content, None)
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+}
+
+#[test]
+fn scan_tolerance_is_response_only_and_frozen_roots_are_unchanged() {
+    let mut partial = complete_result();
+    partial.as_object_mut().unwrap().remove("errors");
+    for mode in [Mode::Response, Mode::ResponseWithoutDefaults] {
+        ScanResponse::parse(partial.clone(), mode).unwrap();
+        for empty in [json!(null), json!({})] {
+            let parsed = ScanIdResult::parse(row(empty.clone()), mode).unwrap();
+            assert!(parsed.result.is_null());
+            let direct: ScanIdResult = serde_json::from_value(row(empty.clone())).unwrap();
+            assert!(direct.result.is_null());
+            assert!(validation::parse("ScanIdResultSchema", row(empty), mode).is_err());
+        }
+        assert!(validation::parse("ScanResponseSchema", partial.clone(), mode).is_err());
+    }
+    assert!(ScanResponse::parse(partial, Mode::Request).is_err());
+    for empty in [json!(null), json!({})] {
+        assert!(ScanIdResult::parse(row(empty), Mode::Request).is_err());
+    }
+    ScanIdResult::parse(row(complete_result()), Mode::Request).unwrap();
 }

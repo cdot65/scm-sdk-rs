@@ -12,6 +12,14 @@
 
 ### Changed (Breaking in `0.x`)
 
+- **`airs::scan::models::ScanResponse`** (#16): `timeout`, `error`, and `errors`
+  are now `Optional<bool>`, `Optional<bool>`, and `Optional<Vec<ContentError>>`,
+  and the builder setters take those types. `Optional::Unset` means that the
+  service did not send the field; it is not `false` or an empty list.
+- **`airs::scan::models::ScanIdResult`** (#16): `result` is now
+  `Patch<ScanResponse>` instead of `Optional<ScanResponse>`. Match
+  `Patch::Value(result)` for a result with a verdict; `Patch::Null` and
+  `Patch::Unset` mean that there is none yet.
 - **Scan answers with a field sent twice** (#17): If a successful answer to a
   client with scan authentication has the same field twice in one JSON object, at any depth,
   `Scanner`, `Client::send_json` and `Client::send_optional_json` now return
@@ -22,6 +30,12 @@
 
 ### Fixed
 
+- **Incomplete scan results** (#16): `Scanner::query_by_scan_ids`, `sync_scan`,
+  and `scan_request` decode a result without `timeout`, `error`, or `errors`, as
+  in the published `ExampleAsyncScanResults`. `query_by_scan_ids` also accepts a
+  `null` or empty `result`, so one unfinished scan no longer fails the whole
+  answer. `action`, `category`, `report_id`, and `scan_id` stay required in a
+  result with content. See [scanning](docs/SCANNING.md).
 - **`airs::management::TopicsClient` walks** (#18): With
   `RequestOptions::without_response_defaults()`, a page that lacks
   `custom_topics` now fails with `ErrorKind::Decode` in `pages`, `list_all`,

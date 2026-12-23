@@ -36,6 +36,36 @@ including after an authentication failure or an ambiguous transport failure.
 Use remote-outcome metadata and application reconciliation when a write may have
 reached the server.
 
+The published specification requires `timeout`, `error`, and `errors` in every
+result, but its own example of finished results omits them. `ScanResponse` therefore
+exposes them as `Optional`: `Optional::Unset` means that the service did not send
+the field. Do not read it as `false` or as an empty list. `action`, `category`,
+`report_id`, and `scan_id` stay required, and a result with content that lacks one
+fails the whole answer rather than looking like a verdict. An explicit `null` in
+any of these fields is also rejected.
+
+`ScanIdResult.result` is a `Patch`. `Patch::Value` is a result with a verdict.
+`Patch::Null` is a result that arrived as `null` or `{}`; `Patch::Unset` is one that
+was omitted. Both mean that there is no verdict yet, and the row's `status` stays
+available. An empty object is normalized, so it serializes again as `null`.
+
+```rust,ignore
+for row in scanner.query_by_scan_ids(&ids, None).await? {
+    let Patch::Value(result) = &row.result else {
+        continue; // no verdict yet: query again later
+    };
+    let completed_without_error = result.error == Optional::Value(false)
+        && result.timeout == Optional::Value(false)
+        && matches!(&result.errors, Optional::Value(errors) if errors.is_empty());
+    // `false` covers both a reported problem and a field that was not sent.
+    // The verdict itself is in `result.action` and `result.category`.
+}
+```
+
+This tolerance applies to responses only. The frozen `ScanResponseSchema` and
+`ScanIdResultSchema` roots keep their TypeScript 0.34.0 acceptance. That the service
+sends `null` or `{}` for an unfinished scan is an assumption, not an observation.
+
 Unknown response fields and enum vocabulary survive decoding. Scan action/category
 are strings in the frozen source and retain unfamiliar values. Applications must
 make an explicit enforcement decision; this SDK never maps an unfamiliar outcome
