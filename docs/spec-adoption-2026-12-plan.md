@@ -58,6 +58,11 @@ configures the sources and is called by `tools/generate_models.py`.
   schema requires. The response clone makes them optional and visible as
   `Optional<T>`. `ScanIdResult.result` also accepts `null` and `{}`, both as
   `Patch::Null`; no published example shows that form.
+- **AgentGuard scans (added later, issue #12).** AgentGuard has no published
+  specification. `ArtifactScanDetailResponseSchema`, the skill scan of the sibling
+  route `/v1/artifact-scans`, publishes `fingerprint` and `artifact_type` as
+  nullable, and a null `fingerprint` was recorded live on the AgentGuard route. The
+  response clone accepts null in these two fields only, visible as `Nullable<T>`.
 - **Requests stay strict; responses stay tolerant.** Length and numeric bounds
   bind requests only. Unknown response fields and vocabulary are preserved.
 - **Reviewed lowerings are explicit.** A `oneOf` without a discriminator is

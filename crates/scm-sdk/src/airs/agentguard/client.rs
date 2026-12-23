@@ -44,6 +44,11 @@ impl AgentGuardClient {
         &self.management
     }
     /// Fetch one scan page with explicit query omission, bounds and request options.
+    ///
+    /// `fingerprint` and `artifact_type` of a scan are `Nullable::Null` when the service
+    /// sends `null`; a missing key still fails. A null in a field whose type is not
+    /// `Nullable` or `Patch`, or a page without its `total_items` or `scans`, fails too,
+    /// with `ErrorKind::Decode`.
     pub async fn list_scans(
         &self,
         query: &AgentGuardScanListOptions,
@@ -69,7 +74,7 @@ impl AgentGuardClient {
                 RawRequest::read("/v1/scans")
                     .named("airs.agentguard.list_scans")
                     .query(query),
-                "AgentGuardScanListSchema",
+                "adopted:2026-12:AgentGuardScanListSchema",
                 Some(&options),
             )
             .await

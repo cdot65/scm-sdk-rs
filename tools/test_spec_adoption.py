@@ -297,6 +297,31 @@ class AdoptionTests(unittest.TestCase):
         text = (ROOT / "crates/scm-sdk/src/airs/scan/scanner.rs").read_text()
         self.assertEqual((text.count('"adopted:2026-12:ScanResponseSchema"'), text.count('"adopted:2026-12:ScanIdResultSchema[]"')), (2, 1))
 
+    def test_agentguard_nulls_are_response_only_and_justified_by_the_sibling_schema(self):
+        nodes, roots = self.graph["nodes"], self.graph["roots"]
+        clone, frozen = nodes[roots["adopted:2026-12:AgentGuardScanSchema"]], nodes[roots["AgentGuardScanSchema"]]
+        ((name, responses, source, upstream, fields),) = adoption.RESPONSE_NULLABLE_FIELDS
+        self.assertEqual((name, responses, set(fields)), ("AgentGuardScanSchema", ("AgentGuardScanListSchema",), {"fingerprint", "artifact_type"}))
+        for field, entry in frozen["properties"].items():
+            if field not in fields:
+                self.assertEqual(clone["properties"][field], entry)
+                continue
+            self.assertEqual((entry["inputPresence"], entry["inputNull"]), ("rejects", "rejects"))
+            self.assertEqual((clone["properties"][field]["inputPresence"], clone["properties"][field]["inputNull"]), ("rejects", "accepts"))
+            self.assertEqual(nodes[clone["properties"][field]["schema"]["$ref"]],
+                             {"kind": "ZodNullable", "responseOnly": True, "inner": entry["schema"]})
+        # The sibling schema requires the identity and state of a scan, and says nothing of the batch fields.
+        published = self.overlay.sources[source].spec["components"]["schemas"][upstream]
+        self.assertLessEqual({"uuid", "tsg_id", "created_at", "updated_at", "name", "status"}, set(published["required"]))
+        for field in ("uuid", "tsg_id", "created_at", "updated_at", "name", "status", "is_batch", "child_scan_uuids"):
+            with self.assertRaises(ValueError):
+                self.overlay.nullable_evidence(name, source, upstream, field)
+        # Already nullable in the frozen contract: nothing to waive.
+        with self.assertRaises(ValueError):
+            self.overlay.nullable_evidence(name, source, upstream, "eval_outcome")
+        text = (ROOT / "crates/scm-sdk/src/airs/agentguard/client.rs").read_text()
+        self.assertEqual((text.count('"adopted:2026-12:AgentGuardScanListSchema"'), text.count('"AgentGuardScanListSchema"')), (1, 0))
+
     def test_open_union_clone_serves_responses_while_requests_stay_closed(self):
         union = self.graph["nodes"][self.graph["roots"]["adopted:2026-12:DetectionRuleSchema"]]
         self.assertTrue(union["preserveUnknownResponse"])
