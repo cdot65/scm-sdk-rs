@@ -9,9 +9,10 @@ topic operation. It contains breaking changes:
 - **Scan results** (#16): `ScanResponse.timeout`, `error`, and `errors` are
   `Optional`, and `ScanIdResult.result` is `Patch<ScanResponse>`. A result
   without the three fields decodes, and so does a `null` or empty `result`.
-- **Fields sent twice** (#17): a successful answer to a client with scan
-  authentication that has the same field twice in one JSON object fails with
-  `ErrorKind::Decode`. Before, the last field won.
+- **Fields sent twice** (#17): on a client with scan authentication, `Scanner`,
+  `send_json`, and `send_optional_json` fail with `ErrorKind::Decode` if a
+  successful answer has the same field twice in one JSON object. Before, the last
+  field won.
 - **Latest topics** (#18): new `TopicsClient::list_latest_by_id`. With
   `RequestOptions::without_response_defaults()`, a topic walk fails on a page
   that lacks `custom_topics`.
@@ -60,15 +61,19 @@ Also checked:
   and Node 22.23.2. `tools/test_bootstrap_reference.py` (11 tests) and
   `tools/test_bootstrap_tooling.py` (14 tests, 1 skipped) pass too.
 
+After the candidate, only `CHANGELOG.md` and this directory changed. Neither is
+in the package or among the Rust inputs.
+
 The Rust checks ran with `CARGO_INCREMENTAL=0`, six build jobs, and six test
 threads, to limit the load and the disk use of the host.
 
 ## Not checked
 
-- **The real service.** Nothing in this release was tried against it. The one
-  attempt to read the AgentGuard lists on a development tenant, with the merged
-  fix, was refused with HTTP 403 for every route, so it proves nothing. All
-  behavior above is verified only offline, with synthetic answers.
+- **The real service.** Nothing in this release was tried against it with a
+  result. The one attempt to read the AgentGuard lists on a development tenant,
+  with the merged fix, was refused with HTTP 403 for every route, so it proves
+  nothing. It was not part of this qualification, and no receipt of it is kept
+  here. All behavior above is verified only offline, with synthetic answers.
 - Whether the service sends `null` or `{}` for an unfinished scan result, a null
   `artifact_type` on the AgentGuard route, a field twice, or a topic page without
   `custom_topics`. These are assumptions or precautions, not observations.
@@ -79,3 +84,9 @@ threads, to limit the load and the disk use of the host.
 - Native macOS ARM64, Linux ARM64, and Windows x86-64 execution (compile-only
   cross-target checks only).
 - Publication. A registry receipt can only follow after it.
+
+## Known limitation
+
+Unchanged since 0.10.0: the walks of security profiles, API keys, and
+customer apps still take a page without its list for an empty page, so an
+incomplete list can look complete. #18 changed this for custom topics only.
