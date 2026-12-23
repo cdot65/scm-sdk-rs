@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 — Incomplete and Unfinished Scan Results, Null AgentGuard Fields, Duplicate Scan Fields, and Latest Topics by ID
+
+Decodes AIRS scan and AgentGuard answers that failed before, rejects a scan
+answer that sends a field twice, and lists the latest custom topics by ID.
+Contains breaking changes. Nothing in this release is verified against the real
+service; see [0.11.0 release qualification](docs/releases/0.11.0/README.md).
 
 ### Added
 
@@ -19,11 +24,21 @@
 - **`airs::scan::models::ScanResponse`** (#16): `timeout`, `error`, and `errors`
   are now `Optional<bool>`, `Optional<bool>`, and `Optional<Vec<ContentError>>`,
   and the builder setters take those types. `Optional::Unset` means that the
-  service did not send the field; it is not `false` or an empty list.
+  service did not send the field; it is not `false` or an empty list. `build()`
+  no longer fails when one of them was not set, and an unset field is left out
+  when the response is serialized.
 - **`airs::scan::models::ScanIdResult`** (#16): `result` is now
-  `Patch<ScanResponse>` instead of `Optional<ScanResponse>`. Match
+  `Patch<ScanResponse>` instead of `Optional<ScanResponse>`, and the builder
+  setter takes that type. Match
   `Patch::Value(result)` for a result with a verdict; `Patch::Null` and
-  `Patch::Unset` mean that there is none yet.
+  `Patch::Unset` mean that there is none yet. An empty `result` object becomes
+  `Patch::Null` and serializes again as `null`.
+- **`SCHEMA` of four response models** (#12, #16): `AgentGuardScan::SCHEMA`,
+  `AgentGuardScanList::SCHEMA`, `ScanResponse::SCHEMA`, and
+  `ScanIdResult::SCHEMA` have new values and name the more tolerant response
+  contracts, which their `parse` methods use too. The tolerance applies to
+  response modes only. The frozen schema names, such as `ScanResponseSchema`,
+  keep their acceptance.
 - **Scan answers with a field sent twice** (#17): If a successful answer to a
   client with scan authentication has the same field twice in one JSON object, at any depth,
   `Scanner`, `Client::send_json` and `Client::send_optional_json` now return
@@ -35,9 +50,9 @@
 ### Fixed
 
 - **`AgentGuardClient::list_scans`** (#12): A scan with a null `fingerprint` or
-  `artifact_type` no longer fails the whole list. A null in any other required
-  field, and a page without its total or its rows, still fails with
-  `ErrorKind::Decode`. See [AgentGuard](docs/AGENTGUARD.md) for the evidence of
+  `artifact_type` no longer fails the whole list. A null in a field whose
+  type is not `Nullable` or `Patch`, and a page without its total or its rows,
+  still fail with `ErrorKind::Decode`. See [AgentGuard](docs/AGENTGUARD.md) for the evidence of
   each field.
 - **Incomplete scan results** (#16): `Scanner::query_by_scan_ids`, `sync_scan`,
   and `scan_request` decode a result without `timeout`, `error`, or `errors`, as

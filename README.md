@@ -5,7 +5,7 @@ Native async Rust SDK for Palo Alto Networks **Strata Cloud Manager**, covering 
 - **Source repository:** https://git.cdot.io/cdot.io/scm-sdk-rs (GitHub mirror: https://github.com/cdot65/scm-sdk-rs)
 - **Documentation site:** https://cdot65.github.io/scm-sdk-rs/
 - **API reference:** https://docs.rs/scm-sdk
-- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.10.0**
+- **Package:** https://crates.io/crates/scm-sdk — Crate version: **0.11.0**
 - **Minimum Rust version:** `1.89.0` (qualified on `1.89.0` and `1.99.0`)
 
 Applications own their async Tokio runtime, credential storage, and destination policy. Project-owned `unsafe` code is forbidden (`#![forbid(unsafe_code)]`), ordinary `Debug`/`Display` formatting is redacted, and response models preserve omission, explicit `null`, and unknown fields losslessly.
@@ -20,7 +20,7 @@ Add `scm-sdk` to `Cargo.toml` (the short `scm` dependency alias is optional):
 
 ```toml
 [dependencies]
-scm = { package = "scm-sdk", version = "=0.10.0", features = ["scan", "management", "iam"] }
+scm = { package = "scm-sdk", version = "=0.11.0", features = ["scan", "management", "iam"] }
 ```
 
 ### Cargo features
@@ -199,8 +199,8 @@ See [examples/prisma_access.rs](crates/scm-sdk/examples/prisma_access.rs), [exam
 
 ## Releases & Qualification
 
-- **Latest release:** `0.10.0` — adds Prisma Access `SharedInfrastructureSettingsClient` (`/config/deployment/v1/shared-infrastructure-settings`), `MobileUsersLocationsClient` (`/sse/config/v1/mobile-agent/locations`), and `MobileUsersEnableClient` (`/sse/config/v1/mobile-agent/enable`), fixes `AuthSettingsClient` to be name-addressed (matching the live API), updates crate metadata to `https://git.cdot.io/cdot.io/scm-sdk-rs`, and publishes via Forgejo Actions. See [CHANGELOG.md](CHANGELOG.md) and [0.10.0 release qualification](docs/releases/0.10.0/README.md).
-- **Previous releases:** `0.9.1` ([qualification](docs/releases/0.9.1/README.md), [registry](docs/releases/0.9.1/registry.json)), `0.9.0` ([qualification](docs/releases/0.9.0/README.md), [registry](docs/releases/0.9.0/registry.json)), `0.8.0` ([qualification](docs/releases/0.8.0/README.md), [registry](docs/releases/0.8.0/registry.json)), `0.7.0` ([qualification](docs/releases/0.7.0/README.md), [registry](docs/releases/0.7.0/registry.json)), `0.6.0` ([qualification](docs/releases/0.6.0/README.md), [registry](docs/releases/0.6.0/registry.json)), `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
+- **Latest release:** `0.11.0` — decodes incomplete and unfinished AIRS scan results (`ScanResponse.timeout`/`error`/`errors` are `Optional`, `ScanIdResult.result` is `Patch`), decodes AgentGuard scans with a null `fingerprint` or `artifact_type`, rejects a scan answer with a field sent twice, and adds `TopicsClient::list_latest_by_id`. Contains breaking changes. See [CHANGELOG.md](CHANGELOG.md) and [0.11.0 release qualification](docs/releases/0.11.0/README.md).
+- **Previous releases:** `0.10.0` ([qualification](docs/releases/0.10.0/README.md), [registry](docs/releases/0.10.0/registry.json)), `0.9.1` ([qualification](docs/releases/0.9.1/README.md), [registry](docs/releases/0.9.1/registry.json)), `0.9.0` ([qualification](docs/releases/0.9.0/README.md), [registry](docs/releases/0.9.0/registry.json)), `0.8.0` ([qualification](docs/releases/0.8.0/README.md), [registry](docs/releases/0.8.0/registry.json)), `0.7.0` ([qualification](docs/releases/0.7.0/README.md), [registry](docs/releases/0.7.0/registry.json)), `0.6.0` ([qualification](docs/releases/0.6.0/README.md), [registry](docs/releases/0.6.0/registry.json)), `0.5.0` ([qualification](docs/releases/0.5.0/README.md), [registry](docs/releases/0.5.0/registry.json)), `0.4.0` ([qualification](docs/releases/0.4.0/README.md)), `0.3.0` ([qualification](docs/releases/0.3.0/README.md)), `0.2.6` ([registry](docs/releases/0.2.6/registry.json)). Historical baseline parity covers all 448 concrete methods and 3,820 exports in frozen `@cdot65/prisma-airs-sdk` `0.34.0` ([operation matrix](contracts/native-operations.json), [export ledger](contracts/native-exports.json)).
 - **Qualification boundaries:** Offline contract suites, platform evidence ([PLATFORMS.md](docs/PLATFORMS.md)), dependency policy ([DEPENDENCIES.md](docs/DEPENDENCIES.md)), packaging verification ([PACKAGING.md](docs/PACKAGING.md)), live acceptance ([LIVE_ACCEPTANCE.md](docs/LIVE_ACCEPTANCE.md)), stability ([STABILITY.md](docs/STABILITY.md)), and security ([SECURITY.md](docs/SECURITY.md)) are recorded separately.
 
 ---
