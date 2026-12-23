@@ -19,7 +19,7 @@
     "crates/scm-sdk/src/airs/red_team/reports.rs": "4ef7f0829d39f11ffb0c875aa4852dbfd319faf99190d7f999142466de2ffae6",
     "crates/scm-sdk/src/airs/red_team/scans.rs": "9f53a17cd4ac0c5554cc52a38862e2d3b23b9e008067476c59be48ab43fb4711",
     "crates/scm-sdk/src/airs/red_team/targets.rs": "fd0e1c27fc07b5a53a36e7c26cf5abc0e5852bb5421f084cc4e3b778b48db562",
-    "crates/scm-sdk/src/validation/schema_graph.json": "d2641391ed79e20b0022d7b48b9e146c8702d0af7cf444edf0c47937c4037659"
+    "crates/scm-sdk/src/validation/schema_graph.json": "aa075aa1d5112fe68e0d7085505c1a655741391c297e61a639332dbe483ff3d7"
   },
   "operations": [
     {

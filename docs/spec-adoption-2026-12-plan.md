@@ -53,6 +53,11 @@ configures the sources and is called by `tools/generate_models.py`.
   that does not fit a view stays in `extensions`.
 - **Frozen contracts that must change** are cloned under `adopted:2026-12:` roots
   with their complete ancestor closure, as the Portkey MCP tags overlay does.
+- **Scan results (added later, issue #16).** The scan specification is unchanged,
+  but its `ExampleAsyncScanResults` omits `timeout`, `error` and `errors`, which its
+  schema requires. The response clone makes them optional and visible as
+  `Optional<T>`. `ScanIdResult.result` also accepts `null` and `{}`, both as
+  `Patch::Null`; no published example shows that form.
 - **Requests stay strict; responses stay tolerant.** Length and numeric bounds
   bind requests only. Unknown response fields and vocabulary are preserved.
 - **Reviewed lowerings are explicit.** A `oneOf` without a discriminator is

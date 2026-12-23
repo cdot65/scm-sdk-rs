@@ -3121,8 +3121,12 @@ pub struct ScanIdResult {
     pub status: Optional<String>,
     #[serde(rename = "scan_id", default)]
     pub scan_id: Optional<String>,
-    #[serde(rename = "result", default)]
-    pub result: Optional<ScanResponse>,
+    #[serde(
+        rename = "result",
+        default,
+        deserialize_with = "crate::data::empty_object_as_null"
+    )]
+    pub result: Patch<ScanResponse>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -3167,7 +3171,7 @@ impl ScanIdResult {
     pub fn builder() -> ScanIdResultBuilder {
         ScanIdResultBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s012909";
+    pub const SCHEMA: &'static str = "s_adopt2612_s012909";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -3178,7 +3182,7 @@ pub struct ScanIdResultBuilder {
     req_id: Optional<FiniteNumber>,
     status: Optional<String>,
     scan_id: Optional<String>,
-    result: Optional<ScanResponse>,
+    result: Patch<ScanResponse>,
     extensions: Extensions<JsonValue>,
 }
 impl ScanIdResultBuilder {
@@ -3198,7 +3202,7 @@ impl ScanIdResultBuilder {
         self.scan_id = value;
         self
     }
-    pub fn result(mut self, value: Optional<ScanResponse>) -> Self {
+    pub fn result(mut self, value: Patch<ScanResponse>) -> Self {
         self.result = value;
         self
     }
@@ -3524,12 +3528,12 @@ pub struct ScanResponse {
     pub category: String,
     #[serde(rename = "action")]
     pub action: String,
-    #[serde(rename = "timeout")]
-    pub timeout: bool,
-    #[serde(rename = "error")]
-    pub error: bool,
-    #[serde(rename = "errors")]
-    pub errors: Vec<ContentError>,
+    #[serde(rename = "timeout", default)]
+    pub timeout: Optional<bool>,
+    #[serde(rename = "error", default)]
+    pub error: Optional<bool>,
+    #[serde(rename = "errors", default)]
+    pub errors: Optional<Vec<ContentError>>,
     #[serde(rename = "prompt_detected", default)]
     pub prompt_detected: Optional<PromptDetected>,
     #[serde(rename = "response_detected", default)]
@@ -3608,9 +3612,15 @@ impl Serialize for ScanResponse {
         }
         map.serialize_entry("category", &self.category)?;
         map.serialize_entry("action", &self.action)?;
-        map.serialize_entry("timeout", &self.timeout)?;
-        map.serialize_entry("error", &self.error)?;
-        map.serialize_entry("errors", &self.errors)?;
+        if !self.timeout.is_unset() {
+            map.serialize_entry("timeout", &self.timeout)?;
+        }
+        if !self.error.is_unset() {
+            map.serialize_entry("error", &self.error)?;
+        }
+        if !self.errors.is_unset() {
+            map.serialize_entry("errors", &self.errors)?;
+        }
         if !self.prompt_detected.is_unset() {
             map.serialize_entry("prompt_detected", &self.prompt_detected)?;
         }
@@ -3651,7 +3661,7 @@ impl ScanResponse {
     pub fn builder() -> ScanResponseBuilder {
         ScanResponseBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s012920";
+    pub const SCHEMA: &'static str = "s_adopt2612_s012920";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -3667,9 +3677,9 @@ pub struct ScanResponseBuilder {
     profile_name: Optional<String>,
     category: Option<String>,
     action: Option<String>,
-    timeout: Option<bool>,
-    error: Option<bool>,
-    errors: Option<Vec<ContentError>>,
+    timeout: Optional<bool>,
+    error: Optional<bool>,
+    errors: Optional<Vec<ContentError>>,
     prompt_detected: Optional<PromptDetected>,
     response_detected: Optional<ResponseDetected>,
     prompt_masked_data: Optional<MaskedData>,
@@ -3718,16 +3728,16 @@ impl ScanResponseBuilder {
         self.action = Some(value);
         self
     }
-    pub fn timeout(mut self, value: bool) -> Self {
-        self.timeout = Some(value);
+    pub fn timeout(mut self, value: Optional<bool>) -> Self {
+        self.timeout = value;
         self
     }
-    pub fn error(mut self, value: bool) -> Self {
-        self.error = Some(value);
+    pub fn error(mut self, value: Optional<bool>) -> Self {
+        self.error = value;
         self
     }
-    pub fn errors(mut self, value: Vec<ContentError>) -> Self {
-        self.errors = Some(value);
+    pub fn errors(mut self, value: Optional<Vec<ContentError>>) -> Self {
+        self.errors = value;
         self
     }
     pub fn prompt_detected(mut self, value: Optional<PromptDetected>) -> Self {
@@ -3789,15 +3799,9 @@ impl ScanResponseBuilder {
             action: self
                 .action
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            timeout: self
-                .timeout
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            error: self
-                .error
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            errors: self
-                .errors
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            timeout: self.timeout,
+            error: self.error,
+            errors: self.errors,
             prompt_detected: self.prompt_detected,
             response_detected: self.response_detected,
             prompt_masked_data: self.prompt_masked_data,

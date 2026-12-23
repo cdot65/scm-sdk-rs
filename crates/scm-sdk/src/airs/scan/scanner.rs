@@ -143,7 +143,7 @@ impl Scanner {
                 RawRequest::new(Method::POST, "/v1/scan/sync/request").named("airs.scan.sync"),
                 &body,
                 "ScanRequestSchema",
-                "ScanResponseSchema",
+                "adopted:2026-12:ScanResponseSchema",
                 options.request.as_ref(),
             )
             .await
@@ -164,7 +164,7 @@ impl Scanner {
                 RawRequest::new(Method::POST, "/v1/scan/sync/request").named("airs.scan.sync"),
                 request,
                 "ScanRequestSchema",
-                "ScanResponseSchema",
+                "adopted:2026-12:ScanResponseSchema",
                 options,
             )
             .await
@@ -198,6 +198,9 @@ impl Scanner {
     /// Query 1–5 scan UUIDs and return result rows in server order.
     ///
     /// Input order and duplicate IDs are preserved; results are not sorted or deduplicated.
+    /// A row whose `result` is omitted, `null`, or `{}` has no verdict yet: `result` is then
+    /// `Patch::Unset` or `Patch::Null`. A verdict without `timeout`, `error`, or `errors`
+    /// leaves them `Optional::Unset`; treat that as unknown, not as "no error".
     pub async fn query_by_scan_ids(
         &self,
         ids: &[String],
@@ -209,7 +212,7 @@ impl Scanner {
                 RawRequest::read("/v1/scan/results")
                     .named("airs.scan.results")
                     .query([("scan_ids".into(), ids.join(","))]),
-                "ScanIdResultSchema[]",
+                "adopted:2026-12:ScanIdResultSchema[]",
                 options,
             )
             .await

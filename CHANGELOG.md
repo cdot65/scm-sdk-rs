@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Changed (Breaking in `0.x`)
+
+- **`airs::scan::models::ScanResponse`** (#16): `timeout`, `error`, and `errors`
+  are now `Optional<bool>`, `Optional<bool>`, and `Optional<Vec<ContentError>>`,
+  and the builder setters take those types. `Optional::Unset` means that the
+  service did not send the field; it is not `false` or an empty list.
+- **`airs::scan::models::ScanIdResult`** (#16): `result` is now
+  `Patch<ScanResponse>` instead of `Optional<ScanResponse>`. Match
+  `Patch::Value(result)` for a result with a verdict; `Patch::Null` and
+  `Patch::Unset` mean that there is none yet.
+
+### Fixed
+
+- **Incomplete scan results** (#16): `Scanner::query_by_scan_ids`, `sync_scan`,
+  and `scan_request` decode a result without `timeout`, `error`, or `errors`, as
+  in the published `ExampleAsyncScanResults`. `query_by_scan_ids` also accepts a
+  `null` or empty `result`, so one unfinished scan no longer fails the whole
+  answer. `action`, `category`, `report_id`, and `scan_id` stay required in a
+  result with content. See [scanning](docs/SCANNING.md).
+
 ## 0.10.0 — Prisma Access Shared Infrastructure, Mobile Users Locations & Enablement, Name-Addressed Auth Settings, and `cdot.io/scm-sdk-rs` Consolidation
 
 Consolidates canonical development into `https://git.cdot.io/cdot.io/scm-sdk-rs`

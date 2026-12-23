@@ -495,10 +495,14 @@ class Generator:
             raise ValueError("Presence waivers apply only to required model fields")
         if any(not optional for wire, _, _, optional in fields if wire in projections):
             raise ValueError("Vendor response projections must remain optional")
+        # `null` and `{}` both mean that an optional object has no value yet.
+        empty = {wire for wire, entry in properties.items() if entry.get("emptyObjectAsNull")}
+        if empty and (projections or any(not typed.startswith("Patch<") for wire, _, typed, _ in fields if wire in empty)):
+            raise ValueError("Empty response objects apply only to Patch fields without vendor projections")
         body = f"#[derive(Clone, PartialEq" + ("" if projections else ", Deserialize") + f")]\n#[non_exhaustive]\npub struct {name} {{\n"
         for wire, field, typed, optional in fields:
             if not projections:
-                body += f"#[serde(rename={quoted(wire)}" + (",default" if optional or wire in waived else "") + ")]\n"
+                body += f"#[serde(rename={quoted(wire)}" + (",default" if optional or wire in waived else "") + (',deserialize_with="crate::data::empty_object_as_null"' if wire in empty else "") + ")]\n"
             body += f"pub {field}:{typed},\n"
         if not projections:
             body += "#[serde(flatten)]\n"

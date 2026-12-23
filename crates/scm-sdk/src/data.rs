@@ -186,6 +186,18 @@ impl<'de, T: Deserialize<'de>> Deserialize<'de> for Patch<T> {
     }
 }
 
+/// Decode a response object that is `null` or `{}` until the service has a value.
+#[cfg(feature = "models-scan")]
+pub(crate) fn empty_object_as_null<'de, D: Deserializer<'de>, T: Deserialize<'de>>(
+    deserializer: D,
+) -> std::result::Result<Patch<T>, D::Error> {
+    let value = Value::deserialize(deserializer)?;
+    if value.as_object().is_some_and(serde_json::Map::is_empty) {
+        return Ok(Patch::Null);
+    }
+    Patch::deserialize(value).map_err(|_| D::Error::custom("field value invalid"))
+}
+
 /// A finite JSON number. Integer constraints belong to the schema validator.
 #[derive(Clone, PartialEq, Eq)]
 pub struct FiniteNumber(Number);

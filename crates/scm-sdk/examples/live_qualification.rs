@@ -31,7 +31,7 @@ mod qualification {
             scan::{Content, Region, Scanner, SyncScanOptions, models::*},
         },
         auth::{AuthContext, Authentication, OAuthProvider},
-        data::{FiniteNumber, Optional},
+        data::{FiniteNumber, Optional, Patch},
         shared::iam::{IamScopesClient, models::*},
         transport::{ReqwestTransport, Transport, TransportRequest, TransportResponse},
     };
@@ -404,20 +404,32 @@ mod qualification {
             last.classification = "incomplete_or_uncorrelated_receipt";
         }
     }
+    /// A field the service did not send is neither a reported failure nor a success.
+    fn sync_scan_problem(response: &ScanResponse) -> Option<&'static str> {
+        if response.error == Optional::Value(true) || response.timeout == Optional::Value(true) {
+            Some("service_reported_scan_failure")
+        } else if response.error.is_unset()
+            || response.timeout.is_unset()
+            || response.errors.is_unset()
+        {
+            Some("incomplete_or_uncorrelated_receipt")
+        } else {
+            None
+        }
+    }
     fn scan_results_match(rows: &[ScanIdResult], scan: &str, report: Option<&str>) -> bool {
         rows.iter().any(|row| {
-            row.scan_id
-                .as_ref()
-                .into_option()
-                .is_some_and(|id| id == scan)
-                && row.result.as_ref().into_option().is_some_and(|result| {
-                    result.scan_id == scan
-                        && report.is_none_or(|id| result.report_id == id)
-                        && !result.report_id.is_empty()
-                        && !result.error
-                        && !result.timeout
-                        && result.errors.is_empty()
-                })
+            let Patch::Value(result) = &row.result else {
+                return false;
+            };
+            // An omitted error, timeout, or error list is not evidence of success.
+            row.scan_id == Optional::Value(scan.to_owned())
+                && result.scan_id == scan
+                && report.is_none_or(|id| result.report_id == id)
+                && !result.report_id.is_empty()
+                && result.error == Optional::Value(false)
+                && result.timeout == Optional::Value(false)
+                && matches!(&result.errors, Optional::Value(errors) if errors.is_empty())
         })
     }
     fn report_matches(rows: &[ThreatScanReport], scan: &str, report: &str) -> bool {
@@ -859,11 +871,11 @@ mod qualification {
                         .sync_scan(&ai_profile, &content, Some(&sync_options))
                         .await,
                 ) {
-                    if (response.error || response.timeout)
+                    if let Some(classification) = sync_scan_problem(&response)
                         && let Some(last) = report.probes.last_mut()
                     {
                         last.workflow_accepted = false;
-                        last.classification = "service_reported_scan_failure";
+                        last.classification = classification;
                     }
                     recovery.scan_ids.push(response.scan_id.clone());
                     recovery.report_ids.push(response.report_id.clone());
@@ -1535,6 +1547,26 @@ mod qualification {
         }
 
         #[test]
+        fn sync_scan_separates_reported_failures_from_omitted_fields() {
+            let complete = json!({"scan_id":"scan", "report_id":"report", "category":"benign",
+                "action":"allow", "error":false, "timeout":false, "errors":[]});
+            let problem = |value: serde_json::Value| {
+                sync_scan_problem(&serde_json::from_value(value).unwrap())
+            };
+            assert_eq!(problem(complete.clone()), None);
+            for field in ["error", "timeout"] {
+                let mut failed = complete.clone();
+                failed[field] = json!(true);
+                assert_eq!(problem(failed), Some("service_reported_scan_failure"));
+            }
+            for field in ["error", "timeout", "errors"] {
+                let mut omitted = complete.clone();
+                omitted.as_object_mut().unwrap().remove(field);
+                assert_eq!(problem(omitted), Some("incomplete_or_uncorrelated_receipt"));
+            }
+        }
+
+        #[test]
         fn result_acceptance_requires_correlated_completed_non_error_scan() {
             let complete = json!({"scan_id":"owned-scan", "report_id":"owned-report",
                 "category":"unknown-future-value", "action":"unknown-future-value",
@@ -1551,6 +1583,8 @@ mod qualification {
                 json!([{}]),
                 json!([{"scan_id":"owned-scan", "status":"pending"}]),
                 json!([{"scan_id":"other", "result":complete}]),
+                json!([{"scan_id":"owned-scan", "result":null}]),
+                json!([{"scan_id":"owned-scan", "result":{}}]),
             ] {
                 let rows: Vec<ScanIdResult> = serde_json::from_value(bad).unwrap();
                 assert!(!scan_results_match(
@@ -1563,6 +1597,16 @@ mod qualification {
                 let mut failed = row.clone();
                 failed["result"][field] = json!(true);
                 let rows: Vec<ScanIdResult> = serde_json::from_value(json!([failed])).unwrap();
+                assert!(!scan_results_match(
+                    &rows,
+                    "owned-scan",
+                    Some("owned-report")
+                ));
+            }
+            for field in ["error", "timeout", "errors"] {
+                let mut incomplete = row.clone();
+                incomplete["result"].as_object_mut().unwrap().remove(field);
+                let rows: Vec<ScanIdResult> = serde_json::from_value(json!([incomplete])).unwrap();
                 assert!(!scan_results_match(
                     &rows,
                     "owned-scan",

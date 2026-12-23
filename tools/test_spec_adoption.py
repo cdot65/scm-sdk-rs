@@ -275,6 +275,28 @@ class AdoptionTests(unittest.TestCase):
         current = self.overlay.sources["model-security-mgmt"].spec["components"]["schemas"]["ModelSecurityRuleResponseSchema"]
         self.assertFalse({"editable_fields", "constant_values", "default_values"} & set(current["required"]))
 
+    def test_scan_result_tolerance_is_response_only_and_justified_by_the_published_example(self):
+        nodes, roots = self.graph["nodes"], self.graph["roots"]
+        clone, frozen = nodes[roots["adopted:2026-12:ScanResponseSchema"]], nodes[roots["ScanResponseSchema"]]
+        changed = {field for field in frozen["properties"] if nodes[clone["properties"][field]["schema"]["$ref"]].get("responseOnly")}
+        self.assertEqual(changed, {"timeout", "error", "errors"})
+        for field in changed:
+            wrapper = nodes[clone["properties"][field]["schema"]["$ref"]]
+            self.assertEqual((wrapper["kind"], wrapper["inner"]), ("ZodOptional", frozen["properties"][field]["schema"]))
+        for field in set(frozen["properties"]) - changed:
+            self.assertEqual(clone["properties"][field], frozen["properties"][field])
+        result = nodes[nodes[roots["adopted:2026-12:ScanIdResultSchema"]]["properties"]["result"]["schema"]["$ref"]]
+        self.assertEqual((result["kind"], result["responseOnly"], result["emptyObjectAsNull"]), ("ZodNullable", True, True))
+        self.assertEqual([sid for sid, node in nodes.items() if "emptyObjectAsNull" in node],
+                         [adoption.waiver("ScanIdResultSchema", "result")])
+        name, path, digest, example, fields = adoption.RESPONSE_OPTIONAL_FIELDS[0]
+        for wrong in ((name, path, "0" * 64, example, fields), (name, path, digest, example, (*fields, "action")),
+                      (name, path, digest, example, fields[:2])):
+            with self.assertRaises(ValueError):
+                self.overlay.published_example(*wrong)
+        text = (ROOT / "crates/scm-sdk/src/airs/scan/scanner.rs").read_text()
+        self.assertEqual((text.count('"adopted:2026-12:ScanResponseSchema"'), text.count('"adopted:2026-12:ScanIdResultSchema[]"')), (2, 1))
+
     def test_open_union_clone_serves_responses_while_requests_stay_closed(self):
         union = self.graph["nodes"][self.graph["roots"]["adopted:2026-12:DetectionRuleSchema"]]
         self.assertTrue(union["preserveUnknownResponse"])

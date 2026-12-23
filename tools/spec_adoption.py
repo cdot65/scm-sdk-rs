@@ -291,6 +291,19 @@ RESPONSE_PRESENCE_WAIVERS = (
     ("ModelSecurityRuleResponseSchema", "model-security-mgmt", "ModelSecurityRuleResponseSchema",
      ("editable_fields", "constant_values", "default_values")),
 )
+# Response fields the published schema requires but its own example omits. Omission
+# is visible in the public type (`Optional<T>`), so a missing `error` never reads
+# as `false`; requests keep the frozen requirement:
+# (frozen root, pinned specification, its SHA-256, component example, fields).
+RESPONSE_OPTIONAL_FIELDS = (
+    ("ScanResponseSchema", "contracts/sources/pan-dev/openapi-specs/prisma-airs/scan/scan-service_latest.yaml",
+     "e97a5a75d5a6073c56af022452d65197c2c474597a569f628fe1d7de0f63e7c3", "ExampleAsyncScanResults",
+     ("timeout", "error", "errors")),
+)
+# Optional response objects that may also arrive as `null` or `{}` before the
+# service has a value. Both decode as `Patch::Null`. No published example shows
+# this; it is a reviewed tolerance: (frozen root, field).
+RESPONSE_EMPTY_OBJECTS = (("ScanIdResultSchema", "result"),)
 # Frozen refinements whose clones reuse the original's reviewed binding
 # (`nonempty_object` on the integration update request).
 CLONED_SEMANTICS = {"s006366"}
@@ -311,6 +324,11 @@ RESPONSE_OPEN_UNIONS = (
 
 def sha(data):
     return vo.sha(data)
+
+
+def waiver(name, field):
+    """Identity of the response-only wrapper around one cloned field."""
+    return CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
 
 
 def references(value):
@@ -663,6 +681,7 @@ class Overlay:
             raise ValueError("Vendor schema identity namespaces overlap")
         # Frozen nodes whose validation must change, with their complete ancestors.
         changed = {self.target(name) for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
+        changed |= {self.target(row[0]) for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS}
         for name, _ in RESPONSE_OPEN_UNIONS:
             union = self.baseline[self.frozen[name]]
             if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
@@ -688,14 +707,43 @@ class Overlay:
             for field in fields:
                 if frozen["properties"][field].get("inputPresence") != "rejects" or field in current.get("required", []):
                     raise ValueError(f"Presence waiver is not justified by the pinned specification: {name}.{field}")
-                wrapper = CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
-                self.clone_nodes[wrapper] = {"kind": "ZodOptional", "inner": dict(frozen["properties"][field]["schema"]),
+                self.clone_nodes[waiver(name, field)] = {"kind": "ZodOptional", "inner": dict(frozen["properties"][field]["schema"]),
                                              "responseOnly": True}
+        self.examples = {}
+        for name, path, digest, example, fields in RESPONSE_OPTIONAL_FIELDS:
+            self.examples[name] = self.published_example(name, path, digest, example, fields)
+            for field in fields:
+                self.clone_nodes[waiver(name, field)] = {
+                    "kind": "ZodOptional", "responseOnly": True,
+                    "inner": dict(self.baseline[self.target(name)]["properties"][field]["schema"])}
+        for name, field in RESPONSE_EMPTY_OBJECTS:
+            entry = self.baseline[self.target(name)]["properties"][field]
+            if (entry.get("inputPresence"), entry.get("inputNull")) != ("accepts", "rejects"):
+                raise ValueError(f"Empty-object review no longer applies: {name}.{field}")
+            self.clone_nodes[waiver(name, field)] = {
+                "kind": "ZodNullable", "responseOnly": True, "emptyObjectAsNull": True,
+                "inner": remap(entry["schema"], self.mapping)}
         for name, source, upstream, fields in REQUEST_PROJECTIONS + RESPONSE_PROJECTIONS:
             for field in fields:
                 if field in self.baseline[self.target(name)]["properties"]:
                     raise ValueError(f"Frozen schema already declares {name}.{field}")
                 self.sources[source].property_schema(upstream, field)
+
+    def published_example(self, name, path, digest, example, fields):
+        """The pinned example that omits the fields its own schema requires."""
+        if sha((ROOT / path).read_bytes()) != digest:
+            raise ValueError("Pinned specification changed: " + path)
+        components = vo.read_yaml(ROOT, ROOT / path)["components"]
+        required = components["schemas"][name.removesuffix("Schema")]["required"]
+        value = components["examples"][example]["value"]
+        frozen = self.baseline[self.target(name)]["properties"]
+        for field in fields:
+            if (frozen[field].get("inputPresence") != "rejects" or field not in required
+                    or any(field in row["result"] for row in value)):
+                raise ValueError(f"Optional response field is not justified by the pinned example: {name}.{field}")
+        if any(field not in row["result"] for row in value for field in set(required) - set(fields)):
+            raise ValueError("The pinned example omits an unreviewed required field: " + name)
+        return value
 
     def target(self, name):
         """The object node of a frozen root, behind any refinement or presence wrapper."""
@@ -747,8 +795,14 @@ class Overlay:
         for name, _, _, fields in RESPONSE_PRESENCE_WAIVERS:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
-                wrapper = CLONE_ID + "waive_" + sha((name + "." + field).encode())[:16]
-                properties[field] = {**properties[field], "schema": {"$ref": wrapper}, "inputPresence": "accepts"}
+                properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)}, "inputPresence": "accepts"}
+        for name, _, _, _, fields in RESPONSE_OPTIONAL_FIELDS:
+            properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
+            for field in fields:
+                properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)}, "inputPresence": "accepts"}
+        for name, field in RESPONSE_EMPTY_OBJECTS:
+            properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
+            properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)}, "inputNull": "accepts"}
         for name, source, upstream, fields in REQUEST_PROJECTIONS:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
@@ -799,10 +853,21 @@ class Overlay:
             generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
             for field in fields:
                 generator.nodes[sid]["properties"][field]["responsePresenceWaiver"] = True
+        relaxed = [(name, field, "ZodOptional") for name, _, _, _, fields in RESPONSE_OPTIONAL_FIELDS for field in fields]
+        relaxed += [(name, field, "ZodNullable") for name, field in RESPONSE_EMPTY_OBJECTS]
+        for name, field, kind in relaxed:
+            sid = self.target(name)
+            generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
+            entry = generator.nodes[sid]["properties"][field]
+            generator.nodes[waiver(name, field)] = {"kind": kind, "inner": entry["schema"]}
+            entry["schema"] = {"$ref": waiver(name, field)}
+            if kind == "ZodNullable":
+                entry["emptyObjectAsNull"] = True
         # Typed models validate against their versioned clone, so `parse` and
         # `build_validated` accept exactly what the clients accept.
         overridden = [name for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS]
         overridden += [name for _, responses in RESPONSE_OPEN_UNIONS for name in responses]
+        overridden += [row[0] for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS]
         for name in overridden:
             sid = self.frozen[name]
             if sid in generator.schema_overrides:
@@ -911,6 +976,12 @@ class Overlay:
                                                     for name, source, upstream, fields in REQUEST_PROJECTIONS],
                              "responsePresenceWaivers": [{"frozenRoot": name, "source": source, "upstreamSchema": upstream, "fields": list(fields)}
                                                          for name, source, upstream, fields in RESPONSE_PRESENCE_WAIVERS],
+                             "responseOptionalFields": [
+                                 {"frozenRoot": name, "path": path, "sha256": digest, "fields": list(fields),
+                                  "example": {"name": example, "value": self.examples[name]}}
+                                 for name, path, digest, example, fields in RESPONSE_OPTIONAL_FIELDS],
+                             "responseEmptyObjects": [{"frozenRoot": name, "field": field, "publishedExample": False}
+                                                      for name, field in RESPONSE_EMPTY_OBJECTS],
                              "responseOpenUnions": [{"frozenRoot": name, "responseRoots": list(responses)}
                                                     for name, responses in RESPONSE_OPEN_UNIONS]},
             "modelAdditions": getattr(self, "additions", None),

@@ -58,7 +58,7 @@
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "5b8d25bca689ab0f5f2ade5a93d320c93161f3a435e7ff142af5bc382f61b17d",
+    "tools/spec_adoption.py": "ab0e2c7e2b1182e338b26a9ed37d798d28f4b2a7da042c5c79724df1b913cfbd",
     "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
@@ -2732,7 +2732,9 @@
       "adopted:2026-12:ListModelSecurityRulesResponseSchema": "s_adopt2612_s010203",
       "adopted:2026-12:ModelSecurityRuleInstanceResponseSchema": "s_adopt2612_s010206",
       "adopted:2026-12:ModelSecurityRuleResponseSchema": "s_adopt2612_s010183",
-      "adopted:2026-12:PageDataProfileResponseSchema": "s_adopt2612_s008595"
+      "adopted:2026-12:PageDataProfileResponseSchema": "s_adopt2612_s008595",
+      "adopted:2026-12:ScanIdResultSchema": "s_adopt2612_s012909",
+      "adopted:2026-12:ScanResponseSchema": "s_adopt2612_s012920"
     },
     "nodes": {
       "s006351": "s_adopt2612_s006351",
@@ -2759,7 +2761,10 @@
       "s010241": "s_adopt2612_s010241",
       "s010242": "s_adopt2612_s010242",
       "s010258": "s_adopt2612_s010258",
-      "s010260": "s_adopt2612_s010260"
+      "s010260": "s_adopt2612_s010260",
+      "s012909": "s_adopt2612_s012909",
+      "s012919": "s_adopt2612_s012919",
+      "s012920": "s_adopt2612_s012920"
     },
     "requestProjections": [
       {
@@ -2797,6 +2802,79 @@
           "constant_values",
           "default_values"
         ]
+      }
+    ],
+    "responseOptionalFields": [
+      {
+        "frozenRoot": "ScanResponseSchema",
+        "path": "contracts/sources/pan-dev/openapi-specs/prisma-airs/scan/scan-service_latest.yaml",
+        "sha256": "e97a5a75d5a6073c56af022452d65197c2c474597a569f628fe1d7de0f63e7c3",
+        "fields": [
+          "timeout",
+          "error",
+          "errors"
+        ],
+        "example": {
+          "name": "ExampleAsyncScanResults",
+          "value": [
+            {
+              "req_id": 1,
+              "result": {
+                "action": "allow",
+                "category": "benign",
+                "completed_at": "2025-04-17T07:38:34Z",
+                "profile_id": "6e06ec5b-a128-4a4f-a393-ff5da75203d9",
+                "profile_name": "malicious-code-profile",
+                "prompt_detected": {
+                  "injection": false,
+                  "malicious_code": false
+                },
+                "report_id": "Ra43e8177-9776-465b-8ef3-a95c5a9607f8",
+                "response_detected": {
+                  "malicious_code": false
+                },
+                "scan_id": "a43e8177-9776-465b-8ef3-a95c5a9607f8",
+                "tr_id": "2882"
+              },
+              "scan_id": "a43e8177-9776-465b-8ef3-a95c5a9607f8",
+              "status": "complete"
+            },
+            {
+              "req_id": 2,
+              "result": {
+                "action": "block",
+                "category": "malicious",
+                "completed_at": "2025-04-17T07:38:35Z",
+                "profile_id": "7b4a9de9-09e9-4ce5-b090-7f99fdffc9a5",
+                "profile_name": "detect-toxic-content-profile",
+                "prompt_detected": {
+                  "dlp": false,
+                  "injection": false,
+                  "toxic_content": false,
+                  "url_cats": false
+                },
+                "report_id": "Ra43e8177-9776-465b-8ef3-a95c5a9607f8",
+                "response_detected": {
+                  "db_security": false,
+                  "dlp": false,
+                  "toxic_content": true,
+                  "url_cats": false
+                },
+                "scan_id": "a43e8177-9776-465b-8ef3-a95c5a9607f8",
+                "tr_id": "2082"
+              },
+              "scan_id": "a43e8177-9776-465b-8ef3-a95c5a9607f8",
+              "status": "complete"
+            }
+          ]
+        }
+      }
+    ],
+    "responseEmptyObjects": [
+      {
+        "frozenRoot": "ScanIdResultSchema",
+        "field": "result",
+        "publishedExample": false
       }
     ],
     "responseOpenUnions": [
