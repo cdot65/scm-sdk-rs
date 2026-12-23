@@ -56,6 +56,9 @@ impl fmt::Debug for SyncScanOptions {
 ///
 /// Enable `scan`; the application owns credentials, its async runtime and policy
 /// decisions based on returned actions. Unfamiliar actions require explicit handling.
+///
+/// A successful answer with the same field twice in one JSON object is an [`ErrorKind::Decode`]
+/// error; the SDK does not choose between a `block` and an `allow`.
 #[derive(Clone, Debug)]
 pub struct Scanner {
     client: Client,

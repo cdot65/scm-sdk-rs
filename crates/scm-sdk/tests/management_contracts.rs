@@ -2084,3 +2084,220 @@ async fn profile_wire_defaults_and_empty_terminal_pages_follow_request_options()
         wire.done();
     }
 }
+
+const TOPICS: &str = "/v1/mgmt/topics/tsg/123456789";
+const WALK: &[(&str, &str)] = &[("offset", "0"), ("limit", "200")];
+fn topic_rows(response: &CustomTopicListResponse) -> Vec<(Option<&str>, &str, Option<u64>)> {
+    let Optional::Value(topics) = &response.custom_topics else {
+        panic!("expected a topic list");
+    };
+    topics
+        .iter()
+        .map(|topic| {
+            let id = match &topic.topic_id {
+                Optional::Value(id) => Some(id.as_str()),
+                Optional::Unset => None,
+            };
+            (id, topic.topic_name.as_str(), topic.revision.as_u64())
+        })
+        .collect()
+}
+#[tokio::test]
+async fn latest_topics_by_id_follow_renames_and_keep_equal_names_apart() {
+    let (management, wire, _) = clients();
+    let client = management.topics();
+    // "a" was renamed on the second page; "b" and "c" share one name; "b" repeats a revision.
+    let expect_walk = || {
+        wire.expect(
+            Method::GET,
+            TOPICS,
+            WALK,
+            None,
+            json!({"custom_topics":[topic("a","old",1),topic("b","same",2),topic("c","same",1)],"next_offset":3}),
+        );
+        wire.expect(
+            Method::GET,
+            TOPICS,
+            &[("offset", "3"), ("limit", "200")],
+            None,
+            json!({"custom_topics":[topic("b","tie",2),topic("a","new",3),topic("a","older",2)]}),
+        );
+    };
+    expect_walk();
+    let all = client
+        .list_latest_by_id(PaginationOptions::default(), None)
+        .await
+        .unwrap();
+    assert_eq!(
+        topic_rows(&all),
+        [
+            (Some("a"), "new", Some(3)),
+            (Some("b"), "same", Some(2)),
+            (Some("c"), "same", Some(1)),
+        ]
+    );
+    assert!(all.next_offset.is_unset());
+
+    // The requested page is cut from the selection, not from the revisions.
+    let mut page = PaginationOptions::default();
+    page.limit = 2;
+    expect_walk();
+    let first = client.list_latest_by_id(page, None).await.unwrap();
+    assert_eq!(topic_rows(&first).len(), 2);
+    let next = first.next_offset.into_option().unwrap().as_u64().unwrap();
+    assert_eq!(next, 2);
+    page.offset = next;
+    expect_walk();
+    let last = client.list_latest_by_id(page, None).await.unwrap();
+    assert_eq!(topic_rows(&last), [(Some("c"), "same", Some(1))]);
+    assert!(last.next_offset.is_unset());
+
+    // `latest_only` keeps the grouping by name of the TypeScript SDK.
+    expect_walk();
+    let mut by_name = TopicListOptions::default();
+    by_name.latest_only = true;
+    let by_name = client.list(by_name, None).await.unwrap();
+    assert_eq!(
+        topic_rows(&by_name)
+            .iter()
+            .map(|row| row.1)
+            .collect::<Vec<_>>(),
+        ["old", "same", "tie", "new", "older"]
+    );
+    wire.done();
+}
+#[tokio::test]
+async fn latest_topics_by_id_never_merge_rows_without_an_id() {
+    let (management, wire, _) = clients();
+    let mut absent = topic("removed", "same", 1);
+    absent.as_object_mut().unwrap().remove("topic_id");
+    let empty = topic("", "same", 1);
+    wire.expect(
+        Method::GET,
+        TOPICS,
+        WALK,
+        None,
+        json!({"custom_topics":[empty.clone(),absent.clone(),topic("a","same",1),absent,empty]}),
+    );
+    let all = management
+        .topics()
+        .list_latest_by_id(PaginationOptions::default(), None)
+        .await
+        .unwrap();
+    assert_eq!(
+        topic_rows(&all).iter().map(|row| row.0).collect::<Vec<_>>(),
+        [Some(""), None, Some("a"), None, Some("")]
+    );
+    wire.done();
+}
+#[tokio::test]
+async fn latest_topics_by_id_reject_invalid_pages_and_incomplete_walks() {
+    let (management, wire, token) = clients();
+    let mut page = PaginationOptions::default();
+    page.limit = 0;
+    let error = management
+        .topics()
+        .list_latest_by_id(page, None)
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Validation);
+    assert_eq!(token.calls.load(Ordering::SeqCst), 0);
+    let topics: Vec<_> = (0..10_001)
+        .map(|index| topic(&format!("id-{index}"), "same", 1))
+        .collect();
+    wire.expect(
+        Method::GET,
+        TOPICS,
+        WALK,
+        None,
+        json!({"custom_topics":topics}),
+    );
+    let error = management
+        .topics()
+        .list_latest_by_id(PaginationOptions::default(), None)
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Limit);
+    wire.done();
+}
+#[tokio::test]
+async fn topic_walks_without_response_defaults_reject_a_page_that_lacks_the_list() {
+    let strict = || {
+        RequestOptions::with_timeout(Duration::from_secs(10))
+            .unwrap()
+            .without_response_defaults()
+    };
+    let (management, wire, _) = clients();
+    let client = management.topics();
+    let mut by_name = TopicListOptions::default();
+    by_name.latest_only = true;
+    let expect_walk = |limit: &str, last: Value| {
+        wire.expect(
+            Method::GET,
+            TOPICS,
+            &[("offset", "0"), ("limit", limit)],
+            None,
+            json!({"custom_topics":[topic("a","A",1)],"next_offset":1}),
+        );
+        wire.expect(
+            Method::GET,
+            TOPICS,
+            &[("offset", "1"), ("limit", limit)],
+            None,
+            last,
+        );
+    };
+
+    expect_walk("200", json!({"future":false}));
+    let error = client
+        .list_latest_by_id(PaginationOptions::default(), Some(&strict()))
+        .await
+        .unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    expect_walk("200", json!({"future":false}));
+    let error = client.list(by_name, Some(&strict())).await.unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    // The page was received, so the error must not claim that nothing was sent.
+    assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
+    assert_eq!(error.operation(), Some("airs.management.topics.list"));
+    expect_walk("100", json!({"future":false}));
+    let error = client.get_by_name("A", Some(&strict())).await.unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    expect_walk("100", json!({"future":false}));
+    let error = client.get("absent", Some(&strict())).await.unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    // The rows read before the failure and the position to resume from stay available.
+    expect_walk("100", json!({"future":false}));
+    let error = client
+        .list_all(TopicListAllOptions::default(), Some(&strict()))
+        .await
+        .unwrap_err();
+    assert_eq!(error.error().kind(), ErrorKind::Decode);
+    assert_eq!(error.partial().items.len(), 1);
+    assert!(!error.partial().is_complete());
+    let resume = error.partial().resume.as_ref().unwrap();
+    assert_eq!((resume.cursor, resume.item_offset), (1, 0));
+
+    // An explicit empty list is an empty page under both policies.
+    expect_walk("200", json!({"custom_topics":[]}));
+    let explicit = client
+        .list_latest_by_id(PaginationOptions::default(), Some(&strict()))
+        .await
+        .unwrap();
+    assert_eq!(topic_rows(&explicit).len(), 1);
+    // The default policy inserts the schema's empty list, as the TypeScript SDK does.
+    expect_walk("200", json!({"future":false}));
+    let inserted = client
+        .list_latest_by_id(PaginationOptions::default(), None)
+        .await
+        .unwrap();
+    assert_eq!(topic_rows(&inserted).len(), 1);
+    // A single page is returned as sent, so the caller sees the omission.
+    wire.expect(Method::GET, TOPICS, PAGE, None, json!({"future":false}));
+    let single = client
+        .list(TopicListOptions::default(), Some(&strict()))
+        .await
+        .unwrap();
+    assert!(single.custom_topics.is_unset());
+    wire.done();
+}

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- **`airs::management::TopicsClient::list_latest_by_id`** (#18): Lists the
+  highest revision of each custom topic, grouped by `topic_id`. A renamed topic
+  is returned once and topics that share a name stay apart.
+  `TopicListOptions::latest_only` still groups by name, for parity with the
+  TypeScript SDK, and now documents that.
+
 ### Changed (Breaking in `0.x`)
 
 - **`airs::scan::models::ScanResponse`** (#16): `timeout`, `error`, and `errors`
@@ -12,6 +20,13 @@
   `Patch<ScanResponse>` instead of `Optional<ScanResponse>`. Match
   `Patch::Value(result)` for a result with a verdict; `Patch::Null` and
   `Patch::Unset` mean that there is none yet.
+- **Scan answers with a field sent twice** (#17): If a successful answer to a
+  client with scan authentication has the same field twice in one JSON object, at any depth,
+  `Scanner`, `Client::send_json` and `Client::send_optional_json` now return
+  `ErrorKind::Decode` with `RemoteOutcome::Unknown`. Before, the last field won
+  without an error, so a `block` followed by an `allow` was read as `allow`.
+  Names are compared after JSON unescaping. Other services are unchanged. See
+  [Typed AIRS scanning](docs/SCANNING.md#a-field-sent-twice).
 
 ### Fixed
 
@@ -21,6 +36,12 @@
   `null` or empty `result`, so one unfinished scan no longer fails the whole
   answer. `action`, `category`, `report_id`, and `scan_id` stay required in a
   result with content. See [scanning](docs/SCANNING.md).
+- **`airs::management::TopicsClient` walks** (#18): With
+  `RequestOptions::without_response_defaults()`, a page that lacks
+  `custom_topics` now fails with `ErrorKind::Decode` in `pages`, `list_all`,
+  `get`, `get_by_name`, `list` with `latest_only`, and `list_latest_by_id`. It
+  was taken for an empty page, so an incomplete list could look complete. The
+  default response policy is unchanged.
 
 ## 0.10.0 — Prisma Access Shared Infrastructure, Mobile Users Locations & Enablement, Name-Addressed Auth Settings, and `cdot.io/scm-sdk-rs` Consolidation
 
