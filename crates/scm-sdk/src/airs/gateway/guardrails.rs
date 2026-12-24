@@ -52,6 +52,13 @@ impl AIGatewayGuardrailsClient {
             )
             .await
     }
+    /// Read a guardrail with its checks and actions.
+    ///
+    /// The service leaves out fields that nobody set. A missing `async`, `sequential` or
+    /// `deny` of the actions and a missing `is_enabled` of a check arrive as
+    /// `Optional::Unset`, which says neither `false` nor `true`. An answer without
+    /// `actions` or `checks`, or with `null` in one of the four fields, fails with
+    /// `ErrorKind::Decode`.
     pub async fn get(
         &self,
         id: &str,
@@ -63,7 +70,7 @@ impl AIGatewayGuardrailsClient {
                 RawRequest::read("/guardrails")
                     .segment(id)?
                     .named("airs.gateway.guardrails.get"),
-                "GatewayGuardrailDetailSchema",
+                "adopted:2026-12:GatewayGuardrailDetailSchema",
                 options,
             )
             .await

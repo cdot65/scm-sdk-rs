@@ -21,7 +21,7 @@ def _portkey_versioned_roots():
 def _adoption_versioned_roots():
     """Frozen gateway roots cloned by the 2026-12 specification adoption."""
     import spec_adoption
-    rows = spec_adoption.REQUEST_PROJECTIONS + spec_adoption.RESPONSE_PATCH_FIELDS
+    rows = spec_adoption.REQUEST_PROJECTIONS + spec_adoption.RESPONSE_PATCH_FIELDS + spec_adoption.RESPONSE_OPTIONAL_MEMBERS
     return {spec_adoption.CLONE_PREFIX + row[0]: row[0] for row in rows if row[1] == "ai-gateway"}
 
 

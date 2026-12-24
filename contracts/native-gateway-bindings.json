@@ -5,7 +5,7 @@
   "inputs": [
     {
       "path": "tools/verify_gateway_bindings.py",
-      "sha256": "6a0cc4b104b859ee6a3be5b897e715bfb99010334e0f8d65caf3a308f4e25dd8"
+      "sha256": "f29b63d75a3537cf7bf0cd31f1cf174138225d044f72b74df31fdfe18b3261d9"
     },
     {
       "path": "contracts/operations.json",
@@ -1362,7 +1362,7 @@
         "create"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails"
       ],
@@ -1399,7 +1399,7 @@
         "delete"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails/{}"
       ],
@@ -1429,6 +1429,13 @@
       "implementationSha256": "8fee6096cd6d8b0faffdb8d37e515b5a12d14e55e8f95c1fd3f6c2c6148e6e7d",
       "namedHelperProofs": [],
       "schemaDecompositions": [],
+      "versionedSchemaRoots": [
+        {
+          "versionedRoot": "adopted:2026-12:GatewayGuardrailDetailSchema",
+          "frozenRoot": "GatewayGuardrailDetailSchema",
+          "source": "contracts/spec-adoption/2026-12/adoption.json"
+        }
+      ],
       "frozenSchemaRoots": [
         "GatewayGuardrailDetailSchema"
       ],
@@ -1439,14 +1446,14 @@
         "get"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails/{}"
       ],
       "nativeHelperProofs": [
         {
           "method": "get",
-          "tokensSha256": "bd55a4ce538536458c06eb1d99ccf03d55eb343ff0eb27f392df5298bb6cc1d5"
+          "tokensSha256": "03fd5d965ff283a5ede2716edb56a5f24d8515c58ef9800762495804ed9bde58"
         }
       ],
       "tests": [
@@ -1478,7 +1485,7 @@
         "get_catalog"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/utils/static-resources/schema"
       ],
@@ -1517,7 +1524,7 @@
         "get_mcp_servers"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails/{}/mcp-servers"
       ],
@@ -1557,7 +1564,7 @@
         "list"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails"
       ],
@@ -1598,7 +1605,7 @@
         "sync_mcp_servers"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails/{}/mcp-servers"
       ],
@@ -1642,7 +1649,7 @@
         "update"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails/{}"
       ],
@@ -1685,7 +1692,7 @@
         "upsert_mcp_server"
       ],
       "nativeSource": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "nativeSourceSha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec",
+      "nativeSourceSha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f",
       "nativeRouteTemplates": [
         "/guardrails/{}/mcp-servers/{}"
       ],

@@ -6,7 +6,7 @@
   "sources": {
     "contracts/typescript.json": "213cce0477275f166a4185a3a5e109b70f5393608543545d3fd5b50ecc7fe1b0",
     "contracts/native-models.json": "6faf7376e796298dda3c2002e7ed9a9aea1db170eef22192c67400fdeb299de0",
-    "crates/scm-sdk/src/validation/schema_graph.json": "2f0a7549a00a59a6374433a6774b00a010e36af1bea036f1de3020a359ebd80e",
+    "crates/scm-sdk/src/validation/schema_graph.json": "6a28034de2199d8f0297e41289a6966d57a4c3a6c58b68f802cf8e2089c3d55c",
     "crates/scm-sdk/src/validation/semantics.json": "113c6874187850a57b4e4bf2f89fbdaf61ed87413581b5e0a76e9f1c1700ee54"
   },
   "rustOnlyAdditions": [

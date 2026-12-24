@@ -69,6 +69,14 @@ configures the sources and is called by `tools/generate_models.py`.
   and publishes the same setting as nullable on `IntegrationDetailResponse` and on
   both MCP integration answers. `null` was observed live; a missing field
   was not. The response clone accepts both, visible as `Patch<T>`.
+- **Guardrail detail (added later, issue #30).** The frozen
+  `GatewayGuardrailDetailSchema` requires `async`, `sequential` and `deny` in
+  `actions` and `is_enabled` in each check. The specification uses one schema for
+  requests and answers: it requires `async` and `deny`, does not declare
+  `sequential`, and leaves `is_enabled` optional. An answer without `async`,
+  `sequential` and `is_enabled` was observed live; one without `deny` was not. The
+  response clone lets the four be missing, visible as `Optional<T>`; `null` still
+  fails, because nothing published or observed shows it.
 - **Requests stay strict; responses stay tolerant.** Length and numeric bounds
   bind requests only. Unknown response fields and vocabulary are preserved.
 - **Reviewed lowerings are explicit.** A `oneOf` without a discriminator is

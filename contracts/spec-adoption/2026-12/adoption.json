@@ -58,7 +58,7 @@
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "2420e02825c088fe0c0937e977f915246bb2ea42d4da7b85cdfa2827c2ef7d0a",
+    "tools/spec_adoption.py": "4d7fa00de5a0701d3745879a9d62dd9da3de87adc81a2055d0fde49d82cb6017",
     "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
@@ -2728,6 +2728,7 @@
       "adopted:2026-12:DataProfilePatchRequestSchema": "s_adopt2612_s008548",
       "adopted:2026-12:DataProfileResponseSchema": "s_adopt2612_s008557",
       "adopted:2026-12:DetectionRuleSchema": "s_adopt2612_s008539",
+      "adopted:2026-12:GatewayGuardrailDetailSchema": "s_adopt2612_s007146",
       "adopted:2026-12:GatewayIntegrationCreateRequestSchema": "s_adopt2612_s006351",
       "adopted:2026-12:GatewayIntegrationUpdateRequestSchema": "s_adopt2612_s006366",
       "adopted:2026-12:GatewayIntegrationWorkspacesResponseSchema": "s_adopt2612_s007415",
@@ -2746,6 +2747,10 @@
       "s006351": "s_adopt2612_s006351",
       "s006366": "s_adopt2612_s006366",
       "s006367": "s_adopt2612_s006367",
+      "s007146": "s_adopt2612_s007146",
+      "s007149": "s_adopt2612_s007149",
+      "s007150": "s_adopt2612_s007150",
+      "s007156": "s_adopt2612_s007156",
       "s007415": "s_adopt2612_s007415",
       "s008539": "s_adopt2612_s008539",
       "s008540": "s_adopt2612_s008540",
@@ -2966,6 +2971,66 @@
           }
         ],
         "observed": "`null` in GET /integrations/{id}/workspaces on 2026-12-23, for one of seven integrations and for a newly created one; a missing field was not observed"
+      }
+    ],
+    "responseOptionalMembers": [
+      {
+        "frozenRoot": "GatewayGuardrailDetailSchema",
+        "source": "ai-gateway",
+        "path": [
+          "actions"
+        ],
+        "upstreamSchema": "GuardrailActions",
+        "field": "async",
+        "declaration": "required",
+        "published": {
+          "type": "boolean",
+          "default": false
+        },
+        "observed": "missing in GET /guardrails/{id} on 2026-12-23, for a guardrail created with only `deny` in its actions"
+      },
+      {
+        "frozenRoot": "GatewayGuardrailDetailSchema",
+        "source": "ai-gateway",
+        "path": [
+          "actions"
+        ],
+        "upstreamSchema": "GuardrailActions",
+        "field": "sequential",
+        "declaration": "undeclared",
+        "published": null,
+        "observed": "missing in GET /guardrails/{id} on 2026-12-23, for a guardrail created with only `deny` in its actions"
+      },
+      {
+        "frozenRoot": "GatewayGuardrailDetailSchema",
+        "source": "ai-gateway",
+        "path": [
+          "actions"
+        ],
+        "upstreamSchema": "GuardrailActions",
+        "field": "deny",
+        "declaration": "required",
+        "published": {
+          "type": "boolean",
+          "default": false
+        },
+        "observed": "a missing field was not observed; requests may leave it out like the other fields"
+      },
+      {
+        "frozenRoot": "GatewayGuardrailDetailSchema",
+        "source": "ai-gateway",
+        "path": [
+          "checks",
+          "[]"
+        ],
+        "upstreamSchema": "GuardrailCheck",
+        "field": "is_enabled",
+        "declaration": "optional",
+        "published": {
+          "type": "boolean",
+          "default": true
+        },
+        "observed": "missing in GET /guardrails/{id} on 2026-12-23, for a guardrail created with only `deny` in its actions"
       }
     ],
     "responseOpenUnions": [
