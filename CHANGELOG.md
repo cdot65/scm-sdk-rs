@@ -5,8 +5,9 @@
 Decodes a gateway guardrail that lacks fields which nobody set, and keeps a
 responses stream going at an event type that the SDK does not know. Contains
 breaking changes. The fixed calls were not tried against the real service as part
-of the qualification; see
-[0.13.0 release qualification](docs/releases/0.13.0/README.md).
+of the qualification. Published on 2026-12-24; see
+[0.13.0 release qualification](docs/releases/0.13.0/README.md) and
+[registry verification](docs/releases/0.13.0/registry.json).
 
 ### Changed (Breaking in `0.x`)
 
