@@ -2500,6 +2500,70 @@ async fn typed_stream_and_sse_parser_errors_keep_allowlisted_correlation_without
     }
 }
 
+/// The schema decides which event types are known. If the typed model still falls back to
+/// its unknown variant for one of them, the event is broken and must not pass as unknown.
+#[cfg(feature = "gateway")]
+#[tokio::test]
+async fn typed_stream_rejects_a_declared_event_that_the_model_reports_as_unknown() {
+    let schema = "adopted:2026-12:GatewayInferenceResponseStreamEventSchema";
+    for (kind, declared) in [
+        ("response.audio.done", true),
+        ("response.example_new", false),
+    ] {
+        let event = serde_json::json!({"type":kind,"private":"event-secret"});
+        assert_eq!(
+            crate::validation::declares_event(schema, &event).unwrap(),
+            declared
+        );
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            http::header::CONTENT_TYPE,
+            HeaderValue::from_static("text/event-stream"),
+        );
+        let transport = Scripted::new(vec![Reply::Http(
+            StatusCode::OK,
+            headers,
+            Bytes::from(format!("data: {event}\n\n")),
+        )]);
+        let mut stream = runtime_client(transport)
+            .send_contract_stream::<serde_json::Value>(
+                RawRequest::new(Method::POST, "inference"),
+                schema,
+                crate::streaming::TerminalPolicy::Responses,
+                None,
+            )
+            .await
+            .unwrap()
+            .with_unknown(|_| true);
+        let result = stream.next().await;
+        if !declared {
+            assert_eq!(result.unwrap(), Some(event));
+            continue;
+        }
+        let error = result.unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Decode);
+        assert_eq!(
+            error.diagnostic().unwrap().stage(),
+            crate::error::DiagnosticStage::ResponseModel
+        );
+        assert!(!format!("{error:?} {error} {stream:?}").contains("event-secret"));
+    }
+    // A closed union, an object and a value without the tag declare no event.
+    for (schema, value) in [
+        (
+            "GatewayInferenceResponseStreamEventSchema",
+            serde_json::json!({"type":"error"}),
+        ),
+        (
+            "GatewayRealtimeEventSchema",
+            serde_json::json!({"type":"error"}),
+        ),
+        (schema, serde_json::json!({"private":1})),
+    ] {
+        assert!(!crate::validation::declares_event(schema, &value).unwrap());
+    }
+}
+
 #[cfg(feature = "gateway")]
 #[tokio::test]
 async fn contract_sse_events_use_the_operation_response_default_policy() {

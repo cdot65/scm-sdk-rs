@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "auditSha256": "929270fcafb38b54b3e40d9dd3f1766ebcbbcc931667b3bc13ac953e1728e97e",
+  "auditSha256": "988c3b7bf7c2b0b50ba31ecfd6ea868921aab0857b522ab951d62fc6402ad5b8",
   "semantics": "Grouped paths are navigation aids. Exact branch paths, requiredness, nullability, types, checks and unknown-field policies remain in each descriptor. Local descriptions do not establish whole-document semantic equivalence.",
   "operations": [
     {

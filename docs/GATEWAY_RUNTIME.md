@@ -50,6 +50,23 @@ Use `create_completion_stream`, `create_prompt_completion_stream`, `create_chat_
 
 Streams are caller-driven, bounded and cancellable, with typed schema validation for each event. Completion, prompt-completion and chat streams require `[DONE]`; Responses streams require a typed `response.completed`, `response.failed` or `response.incomplete` terminal event. Those terminal events remain visible to the caller. `[DONE]` is not accepted as a Responses terminal. EOF before the required terminal, malformed JSON, invalid known events, provider error events and interrupted transport produce a sanitized error. Allowlisted request IDs and HTTP status remain available on stream errors. Successful headers permanently end replay eligibility.
 
+### Unknown events of a responses stream
+
+`create_response_stream` decides by the `type` of each event:
+
+| Event | Result |
+| --- | --- |
+| A `type` that the pinned specification declares, and the event fits its schema | The typed variant |
+| A declared `type`, but the event does not fit | `ErrorKind::Decode`; the stream is closed |
+| Any other nonempty `type` | `GatewayInferenceResponseStreamEvent::Unknown` with the whole event; the stream goes on |
+| No `type`, an empty one, or one that is not a string | `ErrorKind::Protocol`; the stream is closed |
+
+An unknown event is never the end of the answer, whatever its name. A stream that ends without `response.completed`, `response.failed` or `response.incomplete` fails with `ErrorKind::Protocol`, also when it had only unknown events. An unknown event can carry part of the answer that the SDK cannot interpret, so decide whether to show, log or ignore it. A truthy `error` field and a frame named `error` stay errors under any type.
+
+The limits on one event and on the whole stream hold for unknown events too, and so do the validation limits. `Debug` shows nothing of an unknown event; `serde_json::to_value` gives its content on purpose. When an event does not fit, `Error::diagnostic` names the field and the JSON kind without the value; inside a nested union it stops at the union. Malformed JSON gives only the stage, and a truthy `error` field gives no diagnostic.
+
+Only the event type is open. A new item type inside a known event, for example in `response.output_item.added`, does not fit the schema and fails, as it does in `create_response`. Completion, prompt-completion and chat chunks have no `type` and no unknown variant, so a chunk that does not fit its schema fails, also one with another `object` value; unfamiliar fields, roles and finish reasons are kept. Realtime events keep every nonempty `type` already.
+
 The default `RuntimeReplay::Never` sends each operation once, including GET resources. `RequestOptions::with_retries` alone cannot enable runtime replay. A transport failure after dispatch reports `RemoteOutcome::Unknown`; applications reconcile before repeating work.
 
 Applications may explicitly opt in with `with_replay(RuntimeReplay::bounded(n)?)`, where `n` is zero through five additional attempts within the original total deadline. Only transport failure before successful headers and HTTP 500, 502, 503 or 504 qualify. HTTP 429, malformed successful responses and interrupted successful bodies do not. Prepared body bytes and routing remain identical across attempts. Explicit replay can duplicate computation, remote mutations and charges when an earlier result was lost. The explicit runtime permit controls this budget; the safe-read retry override does not alter it.

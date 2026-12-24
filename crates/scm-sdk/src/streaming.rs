@@ -12,6 +12,7 @@ pub struct ContractStream<T> {
     session: Session,
     failure: Option<Error>,
     lifecycle: crate::observability::Lifecycle,
+    unknown: Option<fn(&T) -> bool>,
     marker: std::marker::PhantomData<T>,
 }
 #[cfg(feature = "gateway")]
@@ -42,8 +43,15 @@ impl<T: serde::de::DeserializeOwned> ContractStream<T> {
             options,
             session,
             failure: None,
+            unknown: None,
             marker: std::marker::PhantomData,
         }
+    }
+    /// Tell the stream how its event type marks an unknown event. An event whose type the
+    /// schema declares then never arrives as an unknown one: it fails instead.
+    pub(crate) fn with_unknown(mut self, unknown: fn(&T) -> bool) -> Self {
+        self.unknown = Some(unknown);
+        self
     }
     pub fn close(&mut self) {
         self.lifecycle.closed();
@@ -103,9 +111,15 @@ impl<T: serde::de::DeserializeOwned> ContractStream<T> {
                 }
             }
         };
+        let unknown = self.unknown;
         let result = self
             .options
             .run(&self.session, async {
+                let model_failure = || {
+                    Error::new(ErrorKind::Decode).with_diagnostic(ValidationDiagnostic::at_stage(
+                        DiagnosticStage::ResponseModel,
+                    ))
+                };
                 let value = event.json::<serde_json::Value>()?;
                 let value = crate::validation::parse_with_limits(
                     self.contract.schema,
@@ -113,14 +127,14 @@ impl<T: serde::de::DeserializeOwned> ContractStream<T> {
                     self.options.response_mode(),
                     &self.contract.limits,
                 )
-                .map_err(|error| {
-                    Error::new(if error.kind() == ErrorKind::Limit {
-                        ErrorKind::Limit
-                    } else {
-                        ErrorKind::Decode
-                    })
-                })?;
-                crate::json_decode::from_value(value).map_err(|_| Error::new(ErrorKind::Decode))
+                .map_err(crate::engine::contract_response_failure)?;
+                let declared = unknown.is_some()
+                    && crate::validation::declares_event(self.contract.schema, &value)?;
+                let event = crate::json_decode::from_value(value).map_err(|_| model_failure())?;
+                if declared && unknown.is_some_and(|unknown| unknown(&event)) {
+                    return Err(model_failure());
+                }
+                Ok(event)
             })
             .await;
         match result {
@@ -148,6 +162,8 @@ impl<T> fmt::Debug for ContractStream<T> {
     }
 }
 
+#[cfg(feature = "gateway")]
+use crate::error::{DiagnosticStage, ValidationDiagnostic};
 use crate::{
     Error, ErrorKind, Limits, RemoteOutcome, RequestOptions, Result, Session, transport::BodyStream,
 };

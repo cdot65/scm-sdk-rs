@@ -1233,6 +1233,210 @@ async fn all_nine_data_guardrail_methods_keep_admin_catalog_and_distinct_mapping
     );
     w.done();
 }
+/// A detail with one check and every one of the four fields that may be missing.
+fn complete_guardrail() -> Value {
+    let mut value = guardrail();
+    value["checks"] = json!([{"id":"default.wordCount","name":"fixture","parameters":{"minWords":1},"is_enabled":true}]);
+    value["actions"] = json!({"deny":true,"async":true,"sequential":true});
+    value
+}
+/// Where each of the four fields is in the answer.
+const GUARDRAIL_OPTIONAL: [(&str, &str); 4] = [
+    ("/actions", "async"),
+    ("/actions", "sequential"),
+    ("/actions", "deny"),
+    ("/checks/0", "is_enabled"),
+];
+fn guardrail_field(detail: &GatewayGuardrailDetail, field: &str) -> Optional<bool> {
+    match field {
+        "async" => detail.actions.r#async.clone(),
+        "sequential" => detail.actions.sequential.clone(),
+        "deny" => detail.actions.deny.clone(),
+        _ => detail.checks[0].is_enabled.clone(),
+    }
+}
+/// A missing field, `false` and `true` stay apart, for each field alone.
+#[tokio::test]
+async fn guardrail_detail_keeps_missing_false_and_true_apart() {
+    let (c, w, _) = clients();
+    let path = format!("/guardrails/{ID}");
+    let without_defaults = RequestOptions::with_timeout(Duration::from_secs(5))
+        .unwrap()
+        .without_response_defaults();
+    for options in [None, Some(&without_defaults)] {
+        for (parent, field) in GUARDRAIL_OPTIONAL {
+            for wanted in [
+                Optional::Unset,
+                Optional::Value(false),
+                Optional::Value(true),
+            ] {
+                let mut reply = complete_guardrail();
+                let object = reply.pointer_mut(parent).unwrap().as_object_mut().unwrap();
+                match &wanted {
+                    Optional::Value(value) => object.insert(field.into(), json!(value)),
+                    Optional::Unset => object.remove(field),
+                };
+                let detail = check!(
+                    w,
+                    Plane::Data,
+                    Method::GET,
+                    &path,
+                    &[],
+                    None,
+                    reply,
+                    c.guardrails.get(ID, options)
+                );
+                assert!(guardrail_field(&detail, field) == wanted, "{field}");
+                for (_, other) in GUARDRAIL_OPTIONAL {
+                    assert!(
+                        other == field || guardrail_field(&detail, other) == Optional::Value(true)
+                    );
+                }
+            }
+        }
+    }
+    w.done();
+}
+/// The shape seen on 2026-12-23 for a guardrail made with `"actions": {"deny": true}`.
+#[tokio::test]
+async fn guardrail_detail_decodes_the_observed_sparse_answer() {
+    let (c, w, _) = clients();
+    let mut reply = complete_guardrail();
+    reply["actions"] = json!({"deny":true});
+    reply["checks"][0]
+        .as_object_mut()
+        .unwrap()
+        .remove("is_enabled");
+    let detail = check!(
+        w,
+        Plane::Data,
+        Method::GET,
+        &format!("/guardrails/{ID}"),
+        &[],
+        None,
+        reply,
+        c.guardrails.get(ID, None)
+    );
+    assert!(detail.actions.deny == Optional::Value(true));
+    assert!(detail.actions.r#async.is_unset() && detail.actions.sequential.is_unset());
+    assert!(detail.checks[0].is_enabled.is_unset());
+    assert!(detail.updated_by.is_null());
+    // None of the four was sent.
+    let mut reply = complete_guardrail();
+    reply["actions"] = json!({});
+    let detail = check!(
+        w,
+        Plane::Data,
+        Method::GET,
+        &format!("/guardrails/{ID}"),
+        &[],
+        None,
+        reply,
+        c.guardrails.get(ID, None)
+    );
+    assert!(detail.actions.deny.is_unset());
+    w.done();
+}
+/// Only the absence of the four fields is accepted; `null` and other types are not.
+#[tokio::test]
+async fn guardrail_detail_still_rejects_other_missing_null_or_malformed_fields() {
+    let (c, w, _) = clients();
+    let mut replies = Vec::new();
+    for (parent, field) in GUARDRAIL_OPTIONAL {
+        for wrong in [Value::Null, json!("true"), json!(1)] {
+            let mut reply = complete_guardrail();
+            reply.pointer_mut(parent).unwrap()[field] = wrong;
+            replies.push(reply);
+        }
+    }
+    for (parent, field) in [
+        ("", "actions"),
+        ("", "checks"),
+        ("", "version_id"),
+        ("/checks/0", "id"),
+        ("/checks/0", "parameters"),
+    ] {
+        let mut null = complete_guardrail();
+        null.pointer_mut(parent).unwrap()[field] = Value::Null;
+        replies.push(null);
+        let mut missing = complete_guardrail();
+        missing
+            .pointer_mut(parent)
+            .unwrap()
+            .as_object_mut()
+            .unwrap()
+            .remove(field);
+        replies.push(missing);
+    }
+    for reply in replies {
+        w.expect(
+            Plane::Data,
+            Method::GET,
+            &format!("/guardrails/{ID}"),
+            &[],
+            None,
+            Reply::Json(200, reply),
+        );
+        let error = c.guardrails.get(ID, None).await.unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Decode);
+    }
+    w.done();
+}
+/// The tolerance belongs to answers; each model's own checks use the same contract.
+#[test]
+fn guardrail_detail_models_accept_missing_fields_in_responses_only() {
+    use scm_sdk::validation::Mode;
+    let mut value = complete_guardrail();
+    value["actions"] = json!({"deny":true});
+    let parsed = GatewayGuardrailDetail::parse(value.clone(), Mode::Response).unwrap();
+    assert_eq!(serde_json::to_value(&parsed).unwrap(), value);
+    assert!(GatewayGuardrailDetail::parse(value.clone(), Mode::Request).is_err());
+    // The frozen contract keeps its acceptance.
+    assert!(
+        scm_sdk::validation::parse("GatewayGuardrailDetailSchema", value, Mode::Response).is_err()
+    );
+    let actions = GatewayGuardrailDetailActions::builder()
+        .build_validated(Mode::Response)
+        .unwrap();
+    assert_eq!(serde_json::to_value(&actions).unwrap(), json!({}));
+    let mut check = complete_guardrail()["checks"][0].clone();
+    check.as_object_mut().unwrap().remove("is_enabled");
+    let item = GatewayGuardrailDetailChecksItem::parse(check.clone(), Mode::Response).unwrap();
+    assert!(item.is_enabled.is_unset());
+    assert_eq!(serde_json::to_value(&item).unwrap(), check);
+}
+/// The tenant-wide answers already accept the fields as missing. A regression guard.
+#[tokio::test]
+async fn admin_guardrail_detail_already_keeps_missing_fields_unset() {
+    let (c, w, _) = clients();
+    let mut reply = complete_guardrail();
+    reply["actions"] = json!({"sequential":false});
+    reply["checks"][0]
+        .as_object_mut()
+        .unwrap()
+        .remove("is_enabled");
+    let detail = check!(
+        w,
+        Plane::Admin,
+        Method::GET,
+        &format!("/guardrails/{ID}"),
+        &[],
+        None,
+        reply,
+        c.admin_guardrails.get(ID, None)
+    );
+    let Optional::Value(actions) = &detail.actions else {
+        panic!("actions were sent");
+    };
+    assert!(actions.deny.is_unset() && actions.r#async.is_unset());
+    // This model has no typed `sequential`; the value stays readable.
+    assert!(actions.extensions.keys().any(|key| key == "sequential"));
+    let Optional::Value(checks) = &detail.checks else {
+        panic!("checks were sent");
+    };
+    assert!(checks[0].is_enabled.is_unset());
+    w.done();
+}
 #[tokio::test]
 async fn all_eight_admin_guardrail_methods_preserve_admin_identity_and_paging_keys() {
     let (c, w, _) = clients();

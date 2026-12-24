@@ -28,6 +28,9 @@ The chat `[DONE]` sentinel takes precedence over a named `error` event, matching
 the frozen parser; a Responses stream still requires its typed terminal.
 Full product event-schema validation belongs to the corresponding typed client;
 recognizing a framing terminator does not establish successful service execution.
+A Responses event of a type that the SDK does not know is delivered and is no terminal;
+an event without a nonempty string `type` is a protocol error. See
+[Unknown events of a responses stream](GATEWAY_RUNTIME.md#unknown-events-of-a-responses-stream).
 
 The decoder verifies a single `text/event-stream` media type before reading the
 payload and accepts UTF-8 with an optional UTF-8 charset parameter. It handles a

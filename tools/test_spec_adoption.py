@@ -347,6 +347,60 @@ class AdoptionTests(unittest.TestCase):
         text = (ROOT / "crates/scm-sdk/src/airs/gateway/integrations.rs").read_text()
         self.assertEqual((text.count(f'"adopted:2026-12:{name}"'), text.count(f'"{name}"')), (1, 0))
 
+    def test_event_union_clone_dispatches_by_tag_and_stays_closed_in_the_frozen_contract(self):
+        nodes, roots = self.graph["nodes"], self.graph["roots"]
+        ((name, source, upstream, tag),) = adoption.RESPONSE_OPEN_EVENTS
+        clone, frozen = (nodes[nodes[roots[root]]["target"]["$ref"]] for root in ("adopted:2026-12:" + name, name))
+        self.assertEqual((frozen["kind"], clone["kind"]), ("ZodUnion", "ZodDiscriminatedUnion"))
+        self.assertNotIn("preserveUnknownResponse", frozen)
+        self.assertTrue(clone["preserveUnknownResponse"])
+        # The same variants, untouched and in the same order.
+        self.assertEqual(clone["variants"], frozen["variants"])
+        self.assertEqual([row["schema"] for row in clone["discriminatorMapping"]], frozen["variants"])
+        known = [row["value"] for row in clone["discriminatorMapping"]]
+        self.assertEqual((len(known), len(set(known))), (32, 32))
+        # Every event that ends an answer is a known one.
+        self.assertLessEqual({"response.completed", "response.failed", "response.incomplete"}, set(known))
+        for wrong in ((name, source, upstream, "item_id"), (name, source, "Response", tag),
+                      ("GatewayGuardrailDetailSchema", source, upstream, tag)):
+            with self.assertRaises((ValueError, KeyError)):
+                self.overlay.event_union(*wrong)
+        text = (ROOT / "crates/scm-sdk/src/airs/gateway/runtime.rs").read_text()
+        self.assertEqual((text.count(f'"adopted:2026-12:{name}"'), text.count(f'"{name}"')), (1, 0))
+
+    def test_guardrail_members_are_response_only_and_follow_the_pinned_declarations(self):
+        nodes, roots = self.graph["nodes"], self.graph["roots"]
+        ((name, source, members),) = adoption.RESPONSE_OPTIONAL_MEMBERS
+        self.assertEqual(name, "GatewayGuardrailDetailSchema")
+        clone, frozen = nodes[roots["adopted:2026-12:" + name]], nodes[roots[name]]
+        for field, entry in frozen["properties"].items():
+            expected = dict(entry, schema=clone["properties"][field]["schema"]) if field in ("actions", "checks") else entry
+            self.assertEqual(clone["properties"][field], expected)
+        checks = [nodes[node["properties"]["checks"]["schema"]["$ref"]]["element"]["$ref"] for node in (clone, frozen)]
+        actions = [node["properties"]["actions"]["schema"]["$ref"] for node in (clone, frozen)]
+        for (current, original), relaxed in ((actions, {"async", "sequential", "deny"}), (checks, {"is_enabled"})):
+            current, original = nodes[current], nodes[original]
+            self.assertEqual({field for field in original["properties"] if current["properties"][field] != original["properties"][field]}, relaxed)
+            for field in relaxed:
+                entry, before = current["properties"][field], original["properties"][field]
+                self.assertEqual((before["inputPresence"], entry["inputPresence"], entry["inputNull"]), ("rejects", "accepts", "rejects"))
+                self.assertEqual(nodes[entry["schema"]["$ref"]],
+                                 {"kind": "ZodOptional", "responseOnly": True, "inner": before["schema"]})
+        rows = list(self.overlay.optional_members())
+        self.assertEqual({row[4]: row[5] for row in rows},
+                         {"async": "required", "sequential": "undeclared", "deny": "required", "is_enabled": "optional"})
+        for _, _, path, upstream, field, disposition, _ in rows:
+            self.overlay.member_evidence(name, source, path, upstream, field, disposition)
+            for wrong in {"required", "undeclared", "optional"} - {disposition}:
+                with self.assertRaises(ValueError):
+                    self.overlay.member_evidence(name, source, path, upstream, field, wrong)
+        with self.assertRaises(ValueError):  # already optional in the frozen contract
+            self.overlay.member_evidence(name, source, ("checks", "[]"), "GuardrailCheck", "name", "optional")
+        with self.assertRaises(ValueError):
+            self.overlay.member(name, ("checks",))
+        text = (ROOT / "crates/scm-sdk/src/airs/gateway/guardrails.rs").read_text()
+        self.assertEqual((text.count(f'"adopted:2026-12:{name}"'), text.count(f'"{name}"')), (1, 0))
+
     def test_open_union_clone_serves_responses_while_requests_stay_closed(self):
         union = self.graph["nodes"][self.graph["roots"]["adopted:2026-12:DetectionRuleSchema"]]
         self.assertTrue(union["preserveUnknownResponse"])

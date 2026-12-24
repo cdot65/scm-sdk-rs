@@ -364,9 +364,12 @@
         "crates/scm-sdk/src/models/support.rs",
         "crates/scm-sdk/src/models/tests.rs",
         "crates/scm-sdk/src/multipart.rs",
+        "crates/scm-sdk/src/observability/tests.rs",
         "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/shared/iam/scopes.rs",
         "crates/scm-sdk/src/shared/mod.rs",
+        "crates/scm-sdk/src/streaming.rs",
+        "crates/scm-sdk/src/streaming/sse.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
@@ -375,6 +378,7 @@
         "crates/scm-sdk/tests/facade_contracts.rs",
         "crates/scm-sdk/tests/gateway_control_contracts.rs",
         "crates/scm-sdk/tests/gateway_provision_contracts.rs",
+        "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
         "crates/scm-sdk/tests/iam_contracts.rs",
         "crates/scm-sdk/tests/management_contracts.rs",
         "crates/scm-sdk/tests/red_team_contracts.rs",
@@ -393,7 +397,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 420
+      "unchanged": 416
     },
     "rust_readset": {
       "added": [
@@ -669,9 +673,12 @@
         "crates/scm-sdk/src/models/support.rs",
         "crates/scm-sdk/src/models/tests.rs",
         "crates/scm-sdk/src/multipart.rs",
+        "crates/scm-sdk/src/observability/tests.rs",
         "crates/scm-sdk/src/shared/iam/mod.rs",
         "crates/scm-sdk/src/shared/iam/scopes.rs",
         "crates/scm-sdk/src/shared/mod.rs",
+        "crates/scm-sdk/src/streaming.rs",
+        "crates/scm-sdk/src/streaming/sse.rs",
         "crates/scm-sdk/src/validation.rs",
         "crates/scm-sdk/src/validation/schema_graph.json",
         "crates/scm-sdk/src/validation/semantics.json",
@@ -680,6 +687,7 @@
         "crates/scm-sdk/tests/facade_contracts.rs",
         "crates/scm-sdk/tests/gateway_control_contracts.rs",
         "crates/scm-sdk/tests/gateway_provision_contracts.rs",
+        "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
         "crates/scm-sdk/tests/iam_contracts.rs",
         "crates/scm-sdk/tests/management_contracts.rs",
         "crates/scm-sdk/tests/red_team_contracts.rs",
@@ -690,7 +698,7 @@
         "scripts/check-rust.py"
       ],
       "removed": [],
-      "unchanged": 101
+      "unchanged": 97
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -1412,7 +1420,7 @@
     },
     {
       "path": "contracts/compatibility/g25/audit.json",
-      "sha256": "929270fcafb38b54b3e40d9dd3f1766ebcbbcc931667b3bc13ac953e1728e97e"
+      "sha256": "988c3b7bf7c2b0b50ba31ecfd6ea868921aab0857b522ab951d62fc6402ad5b8"
     },
     {
       "path": "contracts/compatibility/g25/cases.json",
@@ -1420,7 +1428,7 @@
     },
     {
       "path": "contracts/compatibility/g25/comparison.json",
-      "sha256": "f392dc7f4bb01815f11856d28a7bc937190b8adfe93f5a6b986bd7e3572772fb"
+      "sha256": "222fae7d37a0c7654da32ccc5ad1f5fe180475034bdd50d77e6fe417ed84690c"
     },
     {
       "path": "contracts/compatibility/g25/outcomes.json",
@@ -1868,7 +1876,7 @@
     },
     {
       "path": "contracts/native-gateway-bindings.json",
-      "sha256": "43e8df3ddc3102057109ab9867368f2efa19fe91eecbdf43640b75ba5f9529da"
+      "sha256": "8215dce37970bc043ba1d3d2ac1207b1b2e188a073a4449ddb37c0d48d919265"
     },
     {
       "path": "contracts/native-models.json",
@@ -1972,7 +1980,7 @@
     },
     {
       "path": "contracts/red-team-management-model-overlay.json",
-      "sha256": "caef61da68896e384ed5fabb83cab91813c852680ba23485ca94642f5d5509b8"
+      "sha256": "216d7854c593ca2b1c6b5b817b4fb10d783805072981ca635e61ef20b2c2a715"
     },
     {
       "path": "contracts/red-team-management-union-extensions.json",
@@ -1980,7 +1988,7 @@
     },
     {
       "path": "contracts/response-defaults.json",
-      "sha256": "d8fbca6fac1b2469de35225559747a005c6d49578cb0e2abc6df43633bbd099e"
+      "sha256": "e55ef726069f1860ed68d6429732d90fec4d2df89930eb0aa86632f98638ad76"
     },
     {
       "path": "contracts/sources/PROVENANCE.md",
@@ -2204,7 +2212,7 @@
     },
     {
       "path": "contracts/spec-adoption/2026-12/adoption.json",
-      "sha256": "9d7562d7c2aeff350814cd2c00dce3f40e60f2db258f2c09b6146e02b32fd5eb"
+      "sha256": "d5e3e5de16903d04bdf9ee8ac75e141c071f0718578888b2af133b88fbd14404"
     },
     {
       "path": "contracts/spec-adoption/2026-12/red-team-workspace-scope.json",
@@ -2692,7 +2700,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "sha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec"
+      "sha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/helpers.rs",
@@ -2752,7 +2760,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/runtime.rs",
-      "sha256": "9ba8ed71489e938672c5415ea765c2d7f73d44b41b9646c4bfe0c1f19f8a5e51"
+      "sha256": "48a129027544dfb7e4254e3b055690e16afa635964af4ecfbf20c2c9cfbe22dd"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/runtime_audio.rs",
@@ -3036,11 +3044,11 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "c9dc351d9ad2303e3ecf6980deadb735c8f9e3d80f2d7c35f3a573a18687d927"
+      "sha256": "b718a226593633ce76cab24fc2e345cefe872ae8406e8bf70df4fb70378bcb0d"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
-      "sha256": "24ddb869cf3d8f55b1c832a0815d568d0992f70140fad3fa35f3c0cd0ca9f8e4"
+      "sha256": "afb6828dfa3bc155b16d46740ad757ed92b7e4219a81cc8f3bd21b40b77cd8c9"
     },
     {
       "path": "crates/scm-sdk/src/environment.rs",
@@ -3132,7 +3140,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/generated/gateway_2.rs",
-      "sha256": "3a8802b6dbffcbf65d241f6891e41be1671a1d720cf82e170a96977c98bf6117"
+      "sha256": "aabcf5909870d006d66836e0867c8cdffdc0a18657f181f222ca939ed32e0a91"
     },
     {
       "path": "crates/scm-sdk/src/models/generated/gateway_3.rs",
@@ -3692,7 +3700,7 @@
     },
     {
       "path": "crates/scm-sdk/src/observability/tests.rs",
-      "sha256": "02c33f6ebb99ff03e835a60d5ad257de3166655ce9adb5c7269d6f4820b2d812"
+      "sha256": "1a0c309c54c85f7f00b296d2c38680d1fd0d22b05d3504348aa5e3ff4f992c2d"
     },
     {
       "path": "crates/scm-sdk/src/pagination.rs",
@@ -3832,11 +3840,11 @@
     },
     {
       "path": "crates/scm-sdk/src/streaming.rs",
-      "sha256": "27aae97e2fedcefdcfcbd91e842509f0b12e5fe277c0b78a195d0ca56fe9db08"
+      "sha256": "5ce22f5c7db5a701430aaa302e4a860b901cc1bb6ec80a7366cbd742708dc45a"
     },
     {
       "path": "crates/scm-sdk/src/streaming/sse.rs",
-      "sha256": "090d386427f9508e953df83f0844e750e606fb1284982e8727a680ea6863294b"
+      "sha256": "21d22f1bb39efebb88f2a3980ee446e4a7e9e5ce4165e8ff5ebaeae327b79b90"
     },
     {
       "path": "crates/scm-sdk/src/streaming/sse/tests.rs",
@@ -3848,11 +3856,11 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "cd49a7d3e6872da91ad7491370c02f15cb89a5a30c651bdd39dea396930a4ccf"
+      "sha256": "f3a6721a2d37f00e3ba20eb795575a60cad6a5ee776e4f39a60bf027fa489691"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
-      "sha256": "2f0a7549a00a59a6374433a6774b00a010e36af1bea036f1de3020a359ebd80e"
+      "sha256": "ba7d45a5ac73c6746ed5fd4fabb4cadfed4cb0cdacb14a2f302b08451a052929"
     },
     {
       "path": "crates/scm-sdk/src/validation/semantics.json",
@@ -3908,7 +3916,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/gateway_control_contracts.rs",
-      "sha256": "8736cdcb87aea627110395eac6d15ffb259c3b47e1ca8ed87f0b8ed9d6a5a7ac"
+      "sha256": "7cda4a6fd4d6ca03c4556add5be1e7a246cbd9dec9c85499e85ffb789b5f255b"
     },
     {
       "path": "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
@@ -3924,7 +3932,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
-      "sha256": "ca4fbb7752ff468ae39999b7c0c0e4a9dab77f03d836e2a55f34124afccdeb10"
+      "sha256": "30714d340dd671852178848ac9a03364bff041ed34d5ba8ee49ab35fc57745f7"
     },
     {
       "path": "crates/scm-sdk/tests/helpers_contracts.rs",
@@ -4348,7 +4356,7 @@
     },
     {
       "path": "tools/spec_adoption.py",
-      "sha256": "2420e02825c088fe0c0937e977f915246bb2ea42d4da7b85cdfa2827c2ef7d0a"
+      "sha256": "df636d181b39130ee3ebffd192f049427f4de176dce6a12238af2456f1383cc4"
     },
     {
       "path": "tools/test_airs_drift.py",
@@ -4516,7 +4524,7 @@
     },
     {
       "path": "tools/test_spec_adoption.py",
-      "sha256": "fbfeb31a1cb92c807ab1ccc743ee05309e67ca83d724f50ee4d8220e6778fc95"
+      "sha256": "66ea7afa52249b7af1e7f7e2c9974a5f76604695fa553b4d78d078b897107b41"
     },
     {
       "path": "tools/test_typescript035_governance.py",
@@ -4568,7 +4576,7 @@
     },
     {
       "path": "tools/verify_gateway_bindings.py",
-      "sha256": "6a0cc4b104b859ee6a3be5b897e715bfb99010334e0f8d65caf3a308f4e25dd8"
+      "sha256": "1e9f5cf4419754f53dd0e5040aca2b654cb636cd44e47c4cc88610cea51106c9"
     },
     {
       "path": "tools/verify_native_fixtures.py",
@@ -4581,7 +4589,7 @@
   ],
   "rust_evidence_reuse": {
     "added_rust_inputs": 209,
-    "changed_rust_inputs": 80,
+    "changed_rust_inputs": 84,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -4734,7 +4742,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/guardrails.rs",
-      "sha256": "6ed736459153f15e970b8b34085fd29a64867463541c0825251b8c4764a924ec"
+      "sha256": "4588130a0e7f49eb320154a0f5002223da55ad86128b4162ef2ca0e324f3690f"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/helpers.rs",
@@ -4794,7 +4802,7 @@
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/runtime.rs",
-      "sha256": "9ba8ed71489e938672c5415ea765c2d7f73d44b41b9646c4bfe0c1f19f8a5e51"
+      "sha256": "48a129027544dfb7e4254e3b055690e16afa635964af4ecfbf20c2c9cfbe22dd"
     },
     {
       "path": "crates/scm-sdk/src/airs/gateway/runtime_audio.rs",
@@ -5078,11 +5086,11 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "c9dc351d9ad2303e3ecf6980deadb735c8f9e3d80f2d7c35f3a573a18687d927"
+      "sha256": "b718a226593633ce76cab24fc2e345cefe872ae8406e8bf70df4fb70378bcb0d"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
-      "sha256": "24ddb869cf3d8f55b1c832a0815d568d0992f70140fad3fa35f3c0cd0ca9f8e4"
+      "sha256": "afb6828dfa3bc155b16d46740ad757ed92b7e4219a81cc8f3bd21b40b77cd8c9"
     },
     {
       "path": "crates/scm-sdk/src/environment.rs",
@@ -5174,7 +5182,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/generated/gateway_2.rs",
-      "sha256": "3a8802b6dbffcbf65d241f6891e41be1671a1d720cf82e170a96977c98bf6117"
+      "sha256": "aabcf5909870d006d66836e0867c8cdffdc0a18657f181f222ca939ed32e0a91"
     },
     {
       "path": "crates/scm-sdk/src/models/generated/gateway_3.rs",
@@ -5734,7 +5742,7 @@
     },
     {
       "path": "crates/scm-sdk/src/observability/tests.rs",
-      "sha256": "02c33f6ebb99ff03e835a60d5ad257de3166655ce9adb5c7269d6f4820b2d812"
+      "sha256": "1a0c309c54c85f7f00b296d2c38680d1fd0d22b05d3504348aa5e3ff4f992c2d"
     },
     {
       "path": "crates/scm-sdk/src/pagination.rs",
@@ -5874,11 +5882,11 @@
     },
     {
       "path": "crates/scm-sdk/src/streaming.rs",
-      "sha256": "27aae97e2fedcefdcfcbd91e842509f0b12e5fe277c0b78a195d0ca56fe9db08"
+      "sha256": "5ce22f5c7db5a701430aaa302e4a860b901cc1bb6ec80a7366cbd742708dc45a"
     },
     {
       "path": "crates/scm-sdk/src/streaming/sse.rs",
-      "sha256": "090d386427f9508e953df83f0844e750e606fb1284982e8727a680ea6863294b"
+      "sha256": "21d22f1bb39efebb88f2a3980ee446e4a7e9e5ce4165e8ff5ebaeae327b79b90"
     },
     {
       "path": "crates/scm-sdk/src/streaming/sse/tests.rs",
@@ -5890,11 +5898,11 @@
     },
     {
       "path": "crates/scm-sdk/src/validation.rs",
-      "sha256": "cd49a7d3e6872da91ad7491370c02f15cb89a5a30c651bdd39dea396930a4ccf"
+      "sha256": "f3a6721a2d37f00e3ba20eb795575a60cad6a5ee776e4f39a60bf027fa489691"
     },
     {
       "path": "crates/scm-sdk/src/validation/schema_graph.json",
-      "sha256": "2f0a7549a00a59a6374433a6774b00a010e36af1bea036f1de3020a359ebd80e"
+      "sha256": "ba7d45a5ac73c6746ed5fd4fabb4cadfed4cb0cdacb14a2f302b08451a052929"
     },
     {
       "path": "crates/scm-sdk/src/validation/semantics.json",
@@ -5950,7 +5958,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/gateway_control_contracts.rs",
-      "sha256": "8736cdcb87aea627110395eac6d15ffb259c3b47e1ca8ed87f0b8ed9d6a5a7ac"
+      "sha256": "7cda4a6fd4d6ca03c4556add5be1e7a246cbd9dec9c85499e85ffb789b5f255b"
     },
     {
       "path": "crates/scm-sdk/tests/gateway_diagnostics_api.rs",
@@ -5966,7 +5974,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/gateway_runtime_contracts.rs",
-      "sha256": "ca4fbb7752ff468ae39999b7c0c0e4a9dab77f03d836e2a55f34124afccdeb10"
+      "sha256": "30714d340dd671852178848ac9a03364bff041ed34d5ba8ee49ab35fc57745f7"
     },
     {
       "path": "crates/scm-sdk/tests/helpers_contracts.rs",

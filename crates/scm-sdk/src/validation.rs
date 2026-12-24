@@ -198,6 +198,29 @@ pub fn parse_with_limits(
     parse_optional_with_limits(schema, Some(input), mode, limits)?.ok_or_else(invalid)
 }
 
+/// Whether an open event union declares this value's tag. A schema that is not such a
+/// union declares nothing. Reads the tag only and copies nothing.
+#[cfg(feature = "gateway")]
+pub(crate) fn declares_event(schema: &str, value: &Value) -> Result<bool> {
+    let registry = registry()?;
+    let mut schema = sid(registry, schema)?;
+    for _ in 0..MAX_DEPTH {
+        let node = registry.graph.nodes.get(schema).ok_or_else(invalid)?;
+        if node["kind"] != "ZodLazy" {
+            let tag = node["discriminator"]
+                .as_str()
+                .and_then(|tag| value.get(tag));
+            return Ok(tag.is_some_and(|tag| {
+                node["discriminatorMapping"]
+                    .as_array()
+                    .is_some_and(|mapping| mapping.iter().any(|row| row["value"] == *tag))
+            }));
+        }
+        schema = child(node, "target")?;
+    }
+    Err(invalid())
+}
+
 /// Ordered alternatives share one preflight, work counter and allocation budget.
 /// The first matching schema wins, including overlapping optional object shapes.
 pub fn parse_one_of_with_limits(

@@ -1,5 +1,41 @@
 # Changelog
 
+## Unreleased
+
+### Changed (Breaking in `0.x`)
+
+- **`airs::gateway::models::GatewayGuardrailDetail`** (#30): `async`, `sequential` and
+  `deny` of `GatewayGuardrailDetailActions` and `is_enabled` of
+  `GatewayGuardrailDetailChecksItem` are now `Optional<bool>` instead of `bool`, and the
+  builder setters take that type. Match `Optional::Value(flag)`; `Optional::Unset` means
+  that the service did not send the field, which says neither `false` nor `true`.
+  `build()` no longer fails when one of them was not set, and an unset field is left out
+  when the response is serialized. `SCHEMA` of the three types has a new value and names
+  the more tolerant response contract, which `parse` uses too. The tolerance applies to
+  response modes only, and the frozen `GatewayGuardrailDetailSchema` keeps its acceptance.
+
+- **`RuntimeClient::create_response_stream`** (#23): The stream now yields
+  `GatewayInferenceResponseStreamEvent::Unknown` for an event type that the SDK does not
+  know, where it ended with `ErrorKind::Decode` before. The enum did not change. A caller
+  that treats `Unknown` as impossible must handle it; it is never the end of the answer.
+
+### Fixed
+
+- **`RuntimeClient::create_response_stream`** (#23): An event of an unknown type no longer
+  breaks off the stream. An event of a known type that does not fit its schema and an event
+  without a usable `type` still end it with an error, and so does a stream without a known
+  final event. For all typed Gateway streams, `Error::diagnostic` now gives the same
+  value-free metadata as for a buffered response: the field that did not fit, where the
+  schema can tell it. A prompt-completion chunk that fits neither of its two forms gives
+  only a reason. `validation::parse` with the frozen
+  `GatewayInferenceResponseStreamEventSchema` keeps its acceptance. See
+  [Unknown events of a responses stream](docs/GATEWAY_RUNTIME.md#unknown-events-of-a-responses-stream).
+- **`AIGatewayGuardrailsClient::get`** (#30): A guardrail whose actions lack `async`,
+  `sequential` or `deny`, or whose checks lack `is_enabled`, no longer fails with
+  `ErrorKind::Decode`. The service leaves out fields that nobody set. `actions` and
+  `checks` stay required, and `null` in one of the four fields still fails. See
+  [Guardrail fields that nobody set](docs/GATEWAY_CONTROL.md#guardrail-fields-that-nobody-set).
+
 ## 0.12.0 — Integration Workspaces Without a Global Workspace Access
 
 Decodes the workspaces of a gateway integration whose global workspace access is

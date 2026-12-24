@@ -68,6 +68,21 @@ To change workspaces with `set_workspaces` and make no change to the global acce
 
 `integrations().get` types the setting under its published name, `global_workspace_access_settings`. The recorded live answer sends `global_workspace_access` instead, which stays in `extensions`. An unset `global_workspace_access_settings` there does not mean that the service sent nothing; use `get_workspaces` to read the setting.
 
+### Guardrail fields that nobody set
+
+The service leaves fields out of a guardrail when nobody set them. `guardrails().get` returns these four as `Optional<bool>`:
+
+| Field | Seen missing | Published declaration |
+| --- | --- | --- |
+| `actions.async` | yes | required, default `false` |
+| `actions.sequential` | yes | not declared |
+| `actions.deny` | no | required, default `false` |
+| `checks[].is_enabled` | yes | optional, default `true` |
+
+`Optional::Unset` means that the service did not send the field; it is neither `false` nor `true`. The SDK does not fill in a default. In particular, do not read an unset `is_enabled` as a disabled check: its published default is `true`. The live answer was seen on 2026-12-23, for a guardrail created with `"actions": {"deny": true}`. `null` in one of the four fields fails with `ErrorKind::Decode`, and so does an answer without `actions` or `checks`, or a check without `id` or `parameters`.
+
+`admin_guardrails().get`, for a tenant-wide guardrail, already returned `actions`, `checks`, `deny`, `async` and `is_enabled` as `Optional`. Its actions have no typed `sequential`; a value that the service sends is in `extensions`. The answers to `list`, `create` and `update` have no typed actions or checks.
+
 MCP integration workspace access returns `McpIntegrationWorkspacesResponse`, a typed ordered union of the list and legacy envelopes. Both source branches have overlapping optional fields. The first matching branch wins, exactly as in the frozen Zod union; a legacy-only `workspaces` field can therefore reside in the list variant's preserved extensions. A second-branch-only match remains the `Legacy` variant. Both schemas are checked against one HTTP response within one validation budget; a failed branch never causes another API dispatch. Missing and empty-string `version` options remain distinct.
 
 All 44 mutation methods have no automatic replay. Ambiguous transport and post-send decoding failures retain `RemoteOutcome::Unknown`, including successful HTTP status metadata where available. Reconcile remote state before retrying creation, rotation, replacement, deletion, testing an MCP connection, or resetting usage. Existing traffic counters are not qualification fixtures. Per-method live and experimental labels are tracked separately from implementation and offline contract coverage.

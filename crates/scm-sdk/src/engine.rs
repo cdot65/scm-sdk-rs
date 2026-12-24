@@ -1463,7 +1463,7 @@ fn auth_rejection(status: StatusCode, headers: &HeaderMap) -> bool {
     feature = "red-team",
     feature = "agentguard"
 ))]
-fn contract_response_failure(error: Error) -> Error {
+pub(crate) fn contract_response_failure(error: Error) -> Error {
     let kind = if error.kind() == ErrorKind::Limit {
         ErrorKind::Limit
     } else {

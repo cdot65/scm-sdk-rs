@@ -333,6 +333,26 @@ RESPONSE_PATCH_FIELDS = (
      "`null` in GET /integrations/{id}/workspaces on 2026-12-23, for one of seven integrations and for a newly "
      "created one; a missing field was not observed"),
 )
+# Required fields of objects inside a response that the service leaves out when nobody
+# set them, visible as `Optional<T>`. Only omission is accepted: `null` and other types
+# still fail, the containing objects stay required, and requests keep the frozen
+# requirement. The pinned specification alone does not justify this. It uses one schema
+# for requests and answers, and an answer without `async` was observed although that
+# schema requires it. So each row states what the pinned schema says about the field
+# ("optional", "required" or "undeclared"), which fails when it changes, and `observed`
+# records what is known of the route itself. A row without an observation of its own is a
+# reviewed tolerance: (frozen root, source, ((path, upstream schema, {field: (published, observed)}), ...)).
+SPARSE_GUARDRAIL = "missing in GET /guardrails/{id} on 2026-12-23, for a guardrail created with only `deny` in its actions"
+RESPONSE_OPTIONAL_MEMBERS = (
+    ("GatewayGuardrailDetailSchema", "ai-gateway", (
+        (("actions",), "GuardrailActions", {
+            "async": ("required", SPARSE_GUARDRAIL),
+            "sequential": ("undeclared", SPARSE_GUARDRAIL),
+            "deny": ("required", "a missing field was not observed; requests may leave it out like the other fields"),
+        }),
+        (("checks", "[]"), "GuardrailCheck", {"is_enabled": ("optional", SPARSE_GUARDRAIL)}),
+    )),
+)
 # Frozen refinements whose clones reuse the original's reviewed binding
 # (`nonempty_object` on the integration update request).
 CLONED_SEMANTICS = {"s006366"}
@@ -348,6 +368,12 @@ def semantic_aliases():
 # Request validation keeps using the closed frozen roots.
 RESPONSE_OPEN_UNIONS = (
     ("DetectionRuleSchema", ("DataProfileResponseSchema", "PageDataProfileResponseSchema")),
+)
+# Frozen closed unions of stream events that must not end a stream when the service sends a
+# new event type. The clone selects a variant by its literal tag, so a known type that does
+# not fit its schema still fails, and names the field: (frozen root, source, upstream schema, tag).
+RESPONSE_OPEN_EVENTS = (
+    ("GatewayInferenceResponseStreamEventSchema", "ai-gateway", "ResponseStreamEvent", "type"),
 )
 
 
@@ -365,6 +391,11 @@ def patch_nodes(name, field, inner):
     nullable = waiver(name, field + ".null")
     return {waiver(name, field): {"kind": "ZodOptional", "inner": {"$ref": nullable}},
             nullable: {"kind": "ZodNullable", "inner": dict(inner)}}
+
+
+def member_waiver(name, path, field):
+    """Identity of the response-only wrapper around one field of a nested object."""
+    return waiver(name, ".".join((*path, field)))
 
 
 def references(value):
@@ -718,11 +749,13 @@ class Overlay:
         # Frozen nodes whose validation must change, with their complete ancestors.
         changed = {self.target(name) for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS}
         changed |= {self.target(row[0]) for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS + RESPONSE_NULLABLE_FIELDS + RESPONSE_PATCH_FIELDS}
+        changed |= {self.member(name, path) for name, _, members in RESPONSE_OPTIONAL_MEMBERS for path, _, _ in members}
         for name, _ in RESPONSE_OPEN_UNIONS:
             union = self.baseline[self.frozen[name]]
             if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
                 raise ValueError("Open-union review no longer applies: " + name)
             changed.add(self.frozen[name])
+        changed |= {self.unwrapped(self.frozen[name]) for name, _, _, _ in RESPONSE_OPEN_EVENTS}
         closure = set(changed)
         while True:
             expanded = closure | {sid for sid, node in self.baseline.items() if closure.intersection(references(node))}
@@ -745,6 +778,7 @@ class Overlay:
                     raise ValueError(f"Presence waiver is not justified by the pinned specification: {name}.{field}")
                 self.clone_nodes[waiver(name, field)] = {"kind": "ZodOptional", "inner": dict(frozen["properties"][field]["schema"]),
                                              "responseOnly": True}
+        self.event_unions = {self.mapping[self.unwrapped(self.frozen[row[0]])]: self.event_union(*row) for row in RESPONSE_OPEN_EVENTS}
         self.examples = {}
         for name, path, digest, example, fields in RESPONSE_OPTIONAL_FIELDS:
             self.examples[name] = self.published_example(name, path, digest, example, fields)
@@ -772,6 +806,11 @@ class Overlay:
             entry = self.baseline[self.target(name)]["properties"][field]
             for sid, node in patch_nodes(name, field, entry["schema"]).items():
                 self.clone_nodes[sid] = {**node, "responseOnly": True}
+        for name, source, path, upstream, field, disposition, _ in self.optional_members():
+            self.member_evidence(name, source, path, upstream, field, disposition)
+            self.clone_nodes[member_waiver(name, path, field)] = {
+                "kind": "ZodOptional", "responseOnly": True,
+                "inner": dict(self.baseline[self.member(name, path)]["properties"][field]["schema"])}
         for name, source, upstream, fields in REQUEST_PROJECTIONS + RESPONSE_PROJECTIONS:
             for field in fields:
                 if field in self.baseline[self.target(name)]["properties"]:
@@ -809,6 +848,56 @@ class Overlay:
             published.append({"schema": schema, "field": member, "published": found[0]})
         return published
 
+    @staticmethod
+    def optional_members():
+        """One row for each field of `RESPONSE_OPTIONAL_MEMBERS`."""
+        for name, source, members in RESPONSE_OPTIONAL_MEMBERS:
+            for path, upstream, fields in members:
+                for field, (disposition, observed) in fields.items():
+                    yield name, source, path, upstream, field, disposition, observed
+
+    def member_evidence(self, name, source, path, upstream, field, disposition):
+        """What the pinned schema of a nested object publishes about a field the frozen one requires."""
+        entry = self.baseline[self.member(name, path)]["properties"][field]
+        if (entry.get("inputPresence"), entry.get("inputNull")) != ("rejects", "rejects"):
+            raise ValueError(f"Optional member review no longer applies: {name}.{field}")
+        schema = self.sources[source].spec["components"]["schemas"][upstream]
+        if schema.get("type") != "object" or "properties" not in schema or {"allOf", "$ref"} & set(schema):
+            raise ValueError("Optional member schema is not a plain object: " + upstream)
+        published = schema["properties"].get(field)
+        required = field in schema.get("required", [])
+        actual = "required" if required else "undeclared" if published is None else "optional"
+        if actual != disposition:
+            raise ValueError(f"The pinned specification says something else now; review it: {upstream}.{field}")
+        return published
+
+    def unwrapped(self, sid):
+        """The node behind any lazy references."""
+        while self.baseline[sid]["kind"] == "ZodLazy":
+            sid = self.baseline[sid]["target"]["$ref"]
+        return sid
+
+    def event_union(self, name, source, upstream, tag):
+        """The frozen event union, dispatched by the literal tag each variant requires."""
+        union = self.baseline[self.unwrapped(self.frozen[name])]
+        if union["kind"] != "ZodUnion":
+            raise ValueError("Open-event review no longer applies: " + name)
+        mapping = []
+        for variant in union["variants"]:
+            node = self.baseline[self.unwrapped(variant["$ref"])]
+            entry = node.get("properties", {}).get(tag, {})
+            literal = self.baseline[self.unwrapped(entry["schema"]["$ref"])] if entry else {}
+            if (node["kind"], literal.get("kind"), entry.get("inputPresence")) != ("ZodObject", "ZodLiteral", "rejects"):
+                raise ValueError("Stream event variant has no required literal tag: " + name)
+            mapping.append({"value": literal["value"], "schema": dict(variant)})
+        tags = [row["value"] for row in mapping]
+        schemas = self.sources[source].spec["components"]["schemas"]
+        published = [schemas[row["$ref"].rsplit("/", 1)[-1]]["properties"][tag]["enum"] for row in schemas[upstream]["anyOf"]]
+        if len(set(tags)) != len(tags) or not all(isinstance(value, str) and value for value in tags) or [[value] for value in tags] != published:
+            raise ValueError("Stream event tags differ from the pinned specification: " + name)
+        return {"kind": "ZodDiscriminatedUnion", "discriminator": tag, "variants": copy.deepcopy(union["variants"]),
+                "discriminatorMapping": mapping, "preserveUnknownResponse": True}
+
     def published_example(self, name, path, digest, example, fields):
         """The pinned example that omits the fields its own schema requires."""
         if sha((ROOT / path).read_bytes()) != digest:
@@ -832,6 +921,16 @@ class Overlay:
             sid = self.baseline[sid]["inner"]["$ref"]
         if self.baseline[sid]["kind"] != "ZodObject":
             raise ValueError("Frozen root is not an object: " + name)
+        return sid
+
+    def member(self, name, path):
+        """The object node a path reaches from a frozen root; `[]` steps into an array."""
+        sid = self.target(name)
+        for step in path:
+            node = self.baseline[sid]
+            sid = (node["element"] if step == "[]" else node["properties"][step]["schema"])["$ref"]
+        if self.baseline[sid]["kind"] != "ZodObject":
+            raise ValueError(f"Frozen member is not an object: {name}.{'.'.join(path)}")
         return sid
 
     # -- validation graph -------------------------------------------------
@@ -891,6 +990,10 @@ class Overlay:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             properties[field] = {**properties[field], "schema": {"$ref": waiver(name, field)},
                                  "inputPresence": "accepts", "inputNull": "accepts"}
+        for name, _, path, _, field, _, _ in self.optional_members():
+            properties = result["nodes"][self.mapping[self.member(name, path)]]["properties"]
+            properties[field] = {**properties[field], "schema": {"$ref": member_waiver(name, path, field)},
+                                 "inputPresence": "accepts"}
         for name, source, upstream, fields in REQUEST_PROJECTIONS:
             properties = result["nodes"][self.mapping[self.target(name)]]["properties"]
             for field in fields:
@@ -900,6 +1003,7 @@ class Overlay:
                 properties[field] = {"schema": {"$ref": child}, "inputPresence": "accepts", "inputNull": "rejects"}
         for name, _ in RESPONSE_OPEN_UNIONS:
             result["nodes"][self.mapping[self.frozen[name]]]["preserveUnknownResponse"] = True
+        result["nodes"].update(copy.deepcopy(self.event_unions))
         result["roots"].update(roots)
         if any(result["nodes"][sid] != node for sid, node in graph["nodes"].items()):
             raise ValueError("Adoption changed a historical node")
@@ -959,15 +1063,21 @@ class Overlay:
             entry = generator.nodes[sid]["properties"][field]
             generator.nodes.update(patch_nodes(name, field, entry["schema"]))
             entry["schema"] = {"$ref": waiver(name, field)}
+        for name, _, path, _, field, _, _ in self.optional_members():
+            sid = self.member(name, path)
+            generator.nodes[sid] = copy.deepcopy(generator.nodes[sid])
+            entry = generator.nodes[sid]["properties"][field]
+            generator.nodes[member_waiver(name, path, field)] = {"kind": "ZodOptional", "inner": entry["schema"]}
+            entry["schema"] = {"$ref": member_waiver(name, path, field)}
         # Typed models validate against their versioned clone, so `parse` and
         # `build_validated` accept exactly what the clients accept.
         overridden = [name for name, _, _, _ in REQUEST_PROJECTIONS + RESPONSE_PRESENCE_WAIVERS]
         overridden += [name for _, responses in RESPONSE_OPEN_UNIONS for name in responses]
         overridden += [row[0] for row in RESPONSE_OPTIONAL_FIELDS + RESPONSE_EMPTY_OBJECTS]
         overridden += [root for name, responses, _, _, _ in RESPONSE_NULLABLE_FIELDS for root in (name, *responses)]
-        overridden += [row[0] for row in RESPONSE_PATCH_FIELDS]
-        for name in overridden:
-            sid = self.frozen[name]
+        overridden += [row[0] for row in RESPONSE_PATCH_FIELDS + RESPONSE_OPTIONAL_MEMBERS]
+        nested = {self.member(name, path) for name, _, members in RESPONSE_OPTIONAL_MEMBERS for path, _, _ in members}
+        for sid in [self.frozen[name] for name in overridden] + sorted(nested):
             if sid in generator.schema_overrides:
                 raise ValueError("Schema override collision: " + sid)
             generator.schema_overrides[sid] = self.mapping[sid]
@@ -1090,8 +1200,17 @@ class Overlay:
                                   "declaredUpstream": False,
                                   "siblings": self.patch_evidence(name, source, upstream, field, siblings), "observed": observed}
                                  for name, source, upstream, field, siblings, observed in RESPONSE_PATCH_FIELDS],
+                             "responseOptionalMembers": [
+                                 {"frozenRoot": name, "source": source, "path": list(path), "upstreamSchema": upstream, "field": field,
+                                  "declaration": disposition,
+                                  "published": self.member_evidence(name, source, path, upstream, field, disposition), "observed": observed}
+                                 for name, source, path, upstream, field, disposition, observed in self.optional_members()],
                              "responseOpenUnions": [{"frozenRoot": name, "responseRoots": list(responses)}
-                                                    for name, responses in RESPONSE_OPEN_UNIONS]},
+                                                    for name, responses in RESPONSE_OPEN_UNIONS],
+                             "responseOpenEvents": [
+                                 {"frozenRoot": name, "source": source, "upstreamSchema": upstream, "tag": tag,
+                                  "known": [row["value"] for row in self.event_union(name, source, upstream, tag)["discriminatorMapping"]]}
+                                 for name, source, upstream, tag in RESPONSE_OPEN_EVENTS]},
             "modelAdditions": getattr(self, "additions", None),
             "reviewedLowerings": {name: {
                 "orderedOneOf": sorted(source.compiler.used_one_of),

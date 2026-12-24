@@ -1567,7 +1567,7 @@ impl GatewayGuardrailDetail {
     pub fn builder() -> GatewayGuardrailDetailBuilder {
         GatewayGuardrailDetailBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s007146";
+    pub const SCHEMA: &'static str = "s_adopt2612_s007146";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -1734,12 +1734,12 @@ impl fmt::Debug for GatewayGuardrailDetail {
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct GatewayGuardrailDetailActions {
-    #[serde(rename = "deny")]
-    pub deny: bool,
-    #[serde(rename = "async")]
-    pub r#async: bool,
-    #[serde(rename = "sequential")]
-    pub sequential: bool,
+    #[serde(rename = "deny", default)]
+    pub deny: Optional<bool>,
+    #[serde(rename = "async", default)]
+    pub r#async: Optional<bool>,
+    #[serde(rename = "sequential", default)]
+    pub sequential: Optional<bool>,
     #[serde(rename = "on_success", default)]
     pub on_success: Patch<GatewayGuardrailDetailActionsOnSuccess>,
     #[serde(rename = "on_fail", default)]
@@ -1763,9 +1763,15 @@ impl Serialize for GatewayGuardrailDetailActions {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        map.serialize_entry("deny", &self.deny)?;
-        map.serialize_entry("async", &self.r#async)?;
-        map.serialize_entry("sequential", &self.sequential)?;
+        if !self.deny.is_unset() {
+            map.serialize_entry("deny", &self.deny)?;
+        }
+        if !self.r#async.is_unset() {
+            map.serialize_entry("async", &self.r#async)?;
+        }
+        if !self.sequential.is_unset() {
+            map.serialize_entry("sequential", &self.sequential)?;
+        }
         if !self.on_success.is_unset() {
             map.serialize_entry("on_success", &self.on_success)?;
         }
@@ -1782,31 +1788,31 @@ impl GatewayGuardrailDetailActions {
     pub fn builder() -> GatewayGuardrailDetailActionsBuilder {
         GatewayGuardrailDetailActionsBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s007156";
+    pub const SCHEMA: &'static str = "s_adopt2612_s007156";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
 }
 #[derive(Default)]
 pub struct GatewayGuardrailDetailActionsBuilder {
-    deny: Option<bool>,
-    r#async: Option<bool>,
-    sequential: Option<bool>,
+    deny: Optional<bool>,
+    r#async: Optional<bool>,
+    sequential: Optional<bool>,
     on_success: Patch<GatewayGuardrailDetailActionsOnSuccess>,
     on_fail: Patch<GatewayGuardrailDetailActionsOnSuccess>,
     extensions: Extensions<JsonValue>,
 }
 impl GatewayGuardrailDetailActionsBuilder {
-    pub fn deny(mut self, value: bool) -> Self {
-        self.deny = Some(value);
+    pub fn deny(mut self, value: Optional<bool>) -> Self {
+        self.deny = value;
         self
     }
-    pub fn r#async(mut self, value: bool) -> Self {
-        self.r#async = Some(value);
+    pub fn r#async(mut self, value: Optional<bool>) -> Self {
+        self.r#async = value;
         self
     }
-    pub fn sequential(mut self, value: bool) -> Self {
-        self.sequential = Some(value);
+    pub fn sequential(mut self, value: Optional<bool>) -> Self {
+        self.sequential = value;
         self
     }
     pub fn on_success(mut self, value: Patch<GatewayGuardrailDetailActionsOnSuccess>) -> Self {
@@ -1823,15 +1829,9 @@ impl GatewayGuardrailDetailActionsBuilder {
     }
     pub fn build(self) -> crate::Result<GatewayGuardrailDetailActions> {
         Ok(GatewayGuardrailDetailActions {
-            deny: self
-                .deny
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            r#async: self
-                .r#async
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            sequential: self
-                .sequential
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            deny: self.deny,
+            r#async: self.r#async,
+            sequential: self.sequential,
             on_success: self.on_success,
             on_fail: self.on_fail,
             extensions: self.extensions,
@@ -2055,8 +2055,8 @@ pub struct GatewayGuardrailDetailChecksItem {
     pub parameters: GatewayCatalogGuardrailParameters,
     #[serde(rename = "name", default)]
     pub name: Optional<String>,
-    #[serde(rename = "is_enabled")]
-    pub is_enabled: bool,
+    #[serde(rename = "is_enabled", default)]
+    pub is_enabled: Optional<bool>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -2081,7 +2081,9 @@ impl Serialize for GatewayGuardrailDetailChecksItem {
         if !self.name.is_unset() {
             map.serialize_entry("name", &self.name)?;
         }
-        map.serialize_entry("is_enabled", &self.is_enabled)?;
+        if !self.is_enabled.is_unset() {
+            map.serialize_entry("is_enabled", &self.is_enabled)?;
+        }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
         }
@@ -2092,7 +2094,7 @@ impl GatewayGuardrailDetailChecksItem {
     pub fn builder() -> GatewayGuardrailDetailChecksItemBuilder {
         GatewayGuardrailDetailChecksItemBuilder::default()
     }
-    pub const SCHEMA: &'static str = "s007150";
+    pub const SCHEMA: &'static str = "s_adopt2612_s007150";
     pub fn parse(value: serde_json::Value, mode: crate::validation::Mode) -> crate::Result<Self> {
         super::support::parse(Self::SCHEMA, value, mode)
     }
@@ -2102,7 +2104,7 @@ pub struct GatewayGuardrailDetailChecksItemBuilder {
     id: Option<String>,
     parameters: Option<GatewayCatalogGuardrailParameters>,
     name: Optional<String>,
-    is_enabled: Option<bool>,
+    is_enabled: Optional<bool>,
     extensions: Extensions<JsonValue>,
 }
 impl GatewayGuardrailDetailChecksItemBuilder {
@@ -2118,8 +2120,8 @@ impl GatewayGuardrailDetailChecksItemBuilder {
         self.name = value;
         self
     }
-    pub fn is_enabled(mut self, value: bool) -> Self {
-        self.is_enabled = Some(value);
+    pub fn is_enabled(mut self, value: Optional<bool>) -> Self {
+        self.is_enabled = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -2135,9 +2137,7 @@ impl GatewayGuardrailDetailChecksItemBuilder {
                 .parameters
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             name: self.name,
-            is_enabled: self
-                .is_enabled
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            is_enabled: self.is_enabled,
             extensions: self.extensions,
         })
     }
