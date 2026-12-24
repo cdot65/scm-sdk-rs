@@ -65,9 +65,10 @@ of the host.
 
 - **The fixed call against the real service.** It was not part of this
   qualification. What was seen on a development tenant on 2026-12-23, with 0.11.0,
-  is only that the service sends `null` for the global workspace access of a new
-  integration. The decoding in 0.12.0 is verified here only offline, with
-  synthetic answers.
+  is that the service sends `null` for the global workspace access of a new
+  integration. Issue #22 also records a `null` for one of seven integrations, read
+  on the same day. Both show what the service sends, not that 0.12.0 decodes it.
+  The decoding in 0.12.0 is verified here only offline, with synthetic answers.
 - Whether the service ever leaves the field out. That was not seen; accepting it
   is a precaution.
 - The source generator check `tools/spec_adoption.py --check`, although #22 changed
