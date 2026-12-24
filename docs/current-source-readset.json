@@ -1376,7 +1376,7 @@
   "retained_product_readset": [
     {
       "path": "Cargo.lock",
-      "sha256": "8eabd7ef6906734a2c61c44537bad62962d3a1a930875676634f18c09f519754"
+      "sha256": "2c9f58e0c4e24b32f2f71b07d25dea556c1c904a155ec8eb253b4e02adcaf0a0"
     },
     {
       "path": "Cargo.toml",
@@ -1936,7 +1936,7 @@
     },
     {
       "path": "contracts/native-probes/Cargo.lock",
-      "sha256": "9e8f8b7ccf02a938b81329e8e1fc0b0b6b9a7fc1f033481c8d968b43378b2ccd"
+      "sha256": "f6f95b65f61ecd7d8f1851e560661c71ec09ca662b48ae3917940a7bd04eee67"
     },
     {
       "path": "contracts/native-probes/Cargo.toml",
@@ -2560,7 +2560,7 @@
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "665306bb69a324b013788f6587f473d405a34c4ce93ee9d0ce1ae8a79a906cf7"
+      "sha256": "3f07142ed19df7c0ff8537da8c8abd8c0d373da8a8f84bf45937440c815032c9"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
@@ -4598,11 +4598,11 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "8eabd7ef6906734a2c61c44537bad62962d3a1a930875676634f18c09f519754"
+      "sha256": "2c9f58e0c4e24b32f2f71b07d25dea556c1c904a155ec8eb253b4e02adcaf0a0"
     },
     {
       "path": "crates/scm-sdk/Cargo.toml",
-      "sha256": "665306bb69a324b013788f6587f473d405a34c4ce93ee9d0ce1ae8a79a906cf7"
+      "sha256": "3f07142ed19df7c0ff8537da8c8abd8c0d373da8a8f84bf45937440c815032c9"
     },
     {
       "path": "crates/scm-sdk/LICENSE",
