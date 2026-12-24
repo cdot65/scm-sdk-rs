@@ -1,0 +1,50 @@
+{
+ "version": "0.13.0",
+ "source_commit": "feeaa1758b79d43eca1497e07152c8d186e40205",
+ "sha256": "94b83a302cf8873d079b4ef57e2284c5f0ae54218c3bd82e6f61759a38ef9ba5",
+ "bytes": 1636514,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "1729d102cce58245fcffda325711ebb47f303ad2",
+ "tested_proofs": [
+  "docs/releases/0.13.0/package-qualification-1.99.0.json",
+  "docs/releases/0.13.0/package-qualification-1.89.0.json",
+  "docs/releases/0.13.0/cross-targets.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "feeaa1758b79d43eca1497e07152c8d186e40205",
+  "reviewed_head": "95099082554277c6b00bee8c023b158a8180beb9",
+  "tree": "d479c2b76d37bc7ddeb54d7c21f75e013cfedf33"
+ },
+ "published": true,
+ "registry": "crates.io",
+ "published_at": "2026-12-24T11:58:25.813913Z",
+ "registry_checksum": "94b83a302cf8873d079b4ef57e2284c5f0ae54218c3bd82e6f61759a38ef9ba5",
+ "downloaded_bytes_identical": true,
+ "cargo_publish_exit_code": 0,
+ "publish_workflow": {
+  "workflow": ".forgejo/workflows/publish.yml",
+  "run_id": 6816,
+  "run_index": 46,
+  "url": "https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/46",
+  "status": "success"
+ },
+ "crates_io_metadata": {
+  "repository": "https://git.cdot.io/cdot.io/scm-sdk-rs",
+  "homepage": "https://cdot65.github.io/scm-sdk-rs/",
+  "documentation": "https://docs.rs/scm-sdk"
+ },
+ "limitations": [
+  "No protected private-material scan was executed or historical acceptance relabeled.",
+  "Native macOS ARM64, Linux ARM64 and Windows x86-64 execution were not run; cross-target verification is compile-only as recorded in docs/releases/0.13.0/cross-targets.json.",
+  "Neither fixed call was verified against the real service. A guardrail without `deny` and an unknown stream event were never seen from it."
+ ],
+ "annotated_tag": "v0.13.0",
+ "remote_tag_refs": {
+  "refs/tags/v0.13.0": "9c054654a1454a14298c0ef022b5fbcb1513e265",
+  "refs/tags/v0.13.0^{}": "feeaa1758b79d43eca1497e07152c8d186e40205"
+ }
+}

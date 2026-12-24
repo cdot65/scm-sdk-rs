@@ -16,8 +16,8 @@
   unknown event is never the end of the answer. An event of a known type that does
   not fit its schema still ends the stream with an error.
 
-The [changelog](../../../CHANGELOG.md) has the full list. This record does not
-claim a publication; a registry receipt can only follow after it.
+The [changelog](../../../CHANGELOG.md) has the full list. The
+[registry receipt](registry.json) records the publication.
 
 These are new qualification checks on one Linux x86-64 development host.
 Historical private-material, fleet, and live-service receipts remain historical
@@ -44,6 +44,15 @@ Compare the file contents then.
 
 Also checked:
 
+- **Publish workflow and registry verification.** Published to crates.io on
+  2026-12-24 via `.forgejo/workflows/publish.yml`
+  ([Run #46](https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/46)) on
+  annotated tag `v0.13.0` (`feeaa1758b79d43eca1497e07152c8d186e40205`). The
+  downloaded `.crate` archive (`1,636,514` bytes, 332 files) matches the
+  crates.io SHA-256 checksum
+  `94b83a302cf8873d079b4ef57e2284c5f0ae54218c3bd82e6f61759a38ef9ba5` and matches
+  the qualified package contents aside from `.cargo_vcs_info.json`, which names
+  the merge commit ([registry receipt](registry.json)).
 - **Rust matrix.** `scripts/check-rust-matrix.py` for `all` on 1.99.0 and 1.89.0
   (format, check, Clippy with `-D warnings`, tests, examples, and rustdoc with
   `-D warnings`). On each version, 700 tests and doctests passed, and then 12
