@@ -13,7 +13,10 @@ use serde::{
 use serde_json::Value;
 
 use super::ResponseStream;
-use crate::{Error, ErrorKind, RemoteOutcome, Result};
+use crate::{
+    Error, ErrorKind, RemoteOutcome, Result,
+    error::{DiagnosticReason, DiagnosticStage, JsonKind, ValidationDiagnostic},
+};
 
 /// The remote evidence required before a stream is considered complete.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -59,8 +62,12 @@ impl SseEvent {
     /// Decode explicitly accessed event data without retaining parse errors or
     /// echoing upstream payloads. Gateway error envelopes are rejected safely.
     pub fn json<T: DeserializeOwned>(&self) -> Result<T> {
-        let value =
-            crate::json_decode::from_str(&self.data).map_err(|_| self.error(ErrorKind::Decode))?;
+        let value = crate::json_decode::from_str(&self.data).map_err(|_| {
+            self.error(ErrorKind::Decode)
+                .with_diagnostic(ValidationDiagnostic::at_stage(
+                    DiagnosticStage::ResponseJson,
+                ))
+        })?;
         if raw_error_truthy(&self.data).map_err(|_| self.error(ErrorKind::Decode))? {
             return Err(self.error(ErrorKind::Protocol));
         }
@@ -84,6 +91,32 @@ impl fmt::Debug for SseEvent {
             .field("has_retry", &self.retry.is_some())
             .finish_non_exhaustive()
     }
+}
+
+/// Why a Responses event has no usable `type`. Holds JSON kinds only, no value.
+fn untyped_event(value: &Value) -> ValidationDiagnostic {
+    let issue = |reason, expected, received| {
+        ValidationDiagnostic::issue(
+            DiagnosticStage::ResponseValidation,
+            None,
+            reason,
+            Some(expected),
+            received,
+        )
+    };
+    if !value.is_object() {
+        let received = JsonKind::of(Some(value));
+        return issue(DiagnosticReason::WrongType, JsonKind::Object, received);
+    }
+    let received = JsonKind::of(value.get("type"));
+    let reason = match received {
+        JsonKind::Missing => DiagnosticReason::Required,
+        JsonKind::String => DiagnosticReason::Constraint,
+        _ => DiagnosticReason::WrongType,
+    };
+    let mut diagnostic = issue(reason, JsonKind::String, received);
+    diagnostic.prepend_field("type");
+    diagnostic
 }
 
 fn raw_error_truthy(data: &str) -> std::result::Result<bool, serde_json::Error> {
@@ -328,7 +361,9 @@ impl SseStream {
                                     .and_then(Value::as_str)
                                     .filter(|value| !value.is_empty())
                                 else {
-                                    let error = self.error(ErrorKind::Protocol);
+                                    let error = self
+                                        .error(ErrorKind::Protocol)
+                                        .with_diagnostic(untyped_event(&value));
                                     return Err(self.fail(error));
                                 };
                                 if matches!(

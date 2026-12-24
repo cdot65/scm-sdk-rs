@@ -350,6 +350,14 @@ impl RuntimeClient {
             .send_contract(request, "GatewayInferenceResponseSchema", Some(&options))
             .await
     }
+    /// Create a response and read its events as they arrive.
+    ///
+    /// An event of a type that this SDK does not know arrives as
+    /// `GatewayInferenceResponseStreamEvent::Unknown`, and the stream goes on. Such an
+    /// event is never the end of the answer: only `response.completed`,
+    /// `response.failed` and `response.incomplete` are. An event of a known type that does
+    /// not fit its schema, and an event without a usable `type`, end the stream with an
+    /// error; `Error::diagnostic` names the field without its value.
     pub async fn create_response_stream(
         &self,
         body: &GatewayInferenceInputCreateResponse,
@@ -367,10 +375,15 @@ impl RuntimeClient {
         self.client
             .send_contract_stream(
                 request,
-                "GatewayInferenceResponseStreamEventSchema",
+                "adopted:2026-12:GatewayInferenceResponseStreamEventSchema",
                 TerminalPolicy::Responses,
                 Some(&options),
             )
             .await
+            .map(|stream| {
+                stream.with_unknown(|event| {
+                    matches!(event, GatewayInferenceResponseStreamEvent::Unknown(_))
+                })
+            })
     }
 }

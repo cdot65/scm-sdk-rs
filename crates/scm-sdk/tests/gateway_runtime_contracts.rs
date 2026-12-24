@@ -11,6 +11,7 @@ use scm_sdk::{
         models::*,
     },
     auth::Authentication,
+    error::{DiagnosticPathSegment, DiagnosticReason, DiagnosticStage},
     transport::{Transport, TransportRequest, TransportResponse},
 };
 use serde::de::DeserializeOwned;
@@ -1096,6 +1097,304 @@ async fn streaming_failures_keep_safe_metadata_and_never_replay_after_success_he
         .unwrap();
     assert!(stream.next().await.is_err());
     assert_eq!(wire.requests.lock().unwrap().len(), 1);
+}
+
+/// Every event type that the official specification declares for a responses stream, with
+/// a required field of its schema (`None` when only the type is required).
+const RESPONSE_EVENTS: [(&str, Option<&str>); 32] = [
+    ("response.audio.delta", Some("delta")),
+    ("response.audio.done", None),
+    ("response.audio.transcript.delta", Some("delta")),
+    ("response.audio.transcript.done", None),
+    ("response.code_interpreter_call.code.delta", Some("delta")),
+    ("response.code_interpreter_call.code.done", Some("code")),
+    (
+        "response.code_interpreter_call.completed",
+        Some("code_interpreter_call"),
+    ),
+    (
+        "response.code_interpreter_call.in_progress",
+        Some("code_interpreter_call"),
+    ),
+    (
+        "response.code_interpreter_call.interpreting",
+        Some("code_interpreter_call"),
+    ),
+    ("response.completed", Some("response")),
+    ("response.content_part.added", Some("part")),
+    ("response.content_part.done", Some("part")),
+    ("response.created", Some("response")),
+    ("error", Some("message")),
+    ("response.file_search_call.completed", Some("item_id")),
+    ("response.file_search_call.in_progress", Some("item_id")),
+    ("response.file_search_call.searching", Some("item_id")),
+    ("response.function_call_arguments.delta", Some("delta")),
+    ("response.function_call_arguments.done", Some("arguments")),
+    ("response.in_progress", Some("response")),
+    ("response.failed", Some("response")),
+    ("response.incomplete", Some("response")),
+    ("response.output_item.added", Some("item")),
+    ("response.output_item.done", Some("item")),
+    ("response.refusal.delta", Some("delta")),
+    ("response.refusal.done", Some("refusal")),
+    ("response.output_text.annotation.added", Some("annotation")),
+    ("response.output_text.delta", Some("delta")),
+    ("response.output_text.done", Some("text")),
+    ("response.web_search_call.completed", Some("item_id")),
+    ("response.web_search_call.in_progress", Some("item_id")),
+    ("response.web_search_call.searching", Some("item_id")),
+];
+type ResponseEvent = GatewayInferenceResponseStreamEvent;
+fn text_delta(delta: &str) -> Value {
+    json!({"type":"response.output_text.delta","item_id":"item","output_index":0,"content_index":0,"delta":delta})
+}
+fn unknown_event() -> Value {
+    json!({"type":"response.example_new.delta","sequence_number":2,"delta":"event-secret","nested":{"key-secret":[1,null,true]}})
+}
+fn completed() -> Value {
+    json!({"type":"response.completed","response":response("createResponse")})
+}
+fn frames(events: &[Value]) -> String {
+    events
+        .iter()
+        .map(|event| format!("data: {event}\n\n"))
+        .collect()
+}
+async fn responses(
+    body: String,
+    limits: Limits,
+) -> scm_sdk::streaming::ContractStream<ResponseEvent> {
+    let (client, _) = setup_limits(vec![Reply::Sse(body)], limits);
+    client
+        .create_response_stream(&model(streamed("createResponse")), None)
+        .await
+        .unwrap()
+}
+/// Unknown events arrive in order and unchanged, and the known ones around them still do.
+#[tokio::test]
+async fn responses_stream_yields_unknown_events_and_goes_on() {
+    let wire = [
+        text_delta("one"),
+        unknown_event(),
+        json!({"type":"response.example_new.done"}),
+        text_delta("two"),
+        completed(),
+    ];
+    let mut stream = responses(frames(&wire), Limits::default()).await;
+    for (index, wanted) in wire.iter().enumerate() {
+        let event = stream.next().await.unwrap().unwrap();
+        assert_eq!(
+            matches!(event, ResponseEvent::Unknown(_)),
+            index == 1 || index == 2
+        );
+        assert!(!format!("{event:?} {stream:?}").contains("secret"));
+        assert_eq!(&serde_json::to_value(event).unwrap(), wanted);
+    }
+    assert!(stream.next().await.unwrap().is_none());
+}
+/// Integers, fractions and large numbers do not turn a known event into an unknown one,
+/// also when another crate enables `serde_json/arbitrary_precision`.
+#[tokio::test]
+async fn responses_stream_keeps_known_events_known_whatever_their_numbers() {
+    let mut terminal = completed();
+    terminal["response"]["created_at"] = json!(1.5);
+    terminal["response"]["future_number"] = json!(u64::MAX);
+    let mut delta = text_delta("one");
+    delta["sequence_number"] = json!(u64::MAX);
+    let wire = [delta, terminal];
+    let mut stream = responses(frames(&wire), Limits::default()).await;
+    for wanted in &wire {
+        let event = stream.next().await.unwrap().unwrap();
+        assert!(!matches!(event, ResponseEvent::Unknown(_)));
+        assert_eq!(&serde_json::to_value(event).unwrap(), wanted);
+    }
+    assert!(stream.next().await.unwrap().is_none());
+}
+/// An unknown event is no evidence of completion, not even with a name that sounds final.
+#[tokio::test]
+async fn responses_stream_of_unknown_events_ends_as_unfinished() {
+    for kind in [
+        "response.example_new.delta",
+        "response.example_new.completed",
+        "response.cancelled",
+        "response.completed ",
+        "Response.Completed",
+        "response.done",
+    ] {
+        let mut event = unknown_event();
+        event["type"] = json!(kind);
+        let body = frames(&[event.clone(), event]);
+        let mut stream = responses(body, Limits::default()).await;
+        for _ in 0..2 {
+            let event = stream.next().await.unwrap().unwrap();
+            assert!(matches!(event, ResponseEvent::Unknown(_)));
+        }
+        // The same failure as a stream of known events without a final one.
+        let mut known = responses(frames(&[text_delta("one")]), Limits::default()).await;
+        known.next().await.unwrap().unwrap();
+        for error in [
+            stream.next().await.unwrap_err(),
+            known.next().await.unwrap_err(),
+        ] {
+            assert_eq!(error.kind(), ErrorKind::Protocol);
+            assert_eq!(error.remote_outcome(), RemoteOutcome::Unknown);
+            assert_eq!(error.request_id(), Some("safe-runtime-id"));
+        }
+        assert!(stream.next().await.is_err());
+    }
+}
+/// A broken known event is an error for every declared type, and names the field only.
+#[tokio::test]
+async fn responses_stream_rejects_every_known_event_that_does_not_fit() {
+    for (kind, required) in RESPONSE_EVENTS {
+        // Every scalar field that some event requires, so that only one is missing.
+        let mut event = json!({"type":kind,"item_id":"item","output_index":0,"content_index":0,"annotation_index":0,"delta":"event-secret","code":"event-secret","param":"event-secret","message":"event-secret","text":"event-secret","refusal":"event-secret","arguments":"event-secret","future":"event-secret"});
+        if let Some(required) = required {
+            event.as_object_mut().unwrap().remove(required);
+        }
+        let mut stream = responses(frames(&[event, completed()]), Limits::default()).await;
+        let Some(required) = required else {
+            let event = stream.next().await.unwrap().unwrap();
+            assert!(!matches!(event, ResponseEvent::Unknown(_)), "{kind}");
+            continue;
+        };
+        let error = stream.next().await.unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Decode, "{kind}");
+        assert_eq!(error.status(), Some(200));
+        assert_eq!(error.operation(), Some("gateway.response_stream"));
+        let diagnostic = error.diagnostic().unwrap();
+        assert_eq!(diagnostic.reason(), Some(DiagnosticReason::Required));
+        assert_eq!(
+            diagnostic.path(),
+            [DiagnosticPathSegment::Field(required.into())],
+            "{kind}"
+        );
+        assert!(!format!("{error:?} {error} {stream:?}").contains("event-secret"));
+        // The stream stays closed: nothing after the broken event is delivered.
+        assert_eq!(stream.next().await.unwrap_err().kind(), ErrorKind::Decode);
+    }
+    for (event, path) in [
+        (
+            json!({"type":"response.output_text.delta","item_id":"item","output_index":0,"content_index":0,"delta":["event-secret"]}),
+            "delta",
+        ),
+        (
+            json!({"type":"response.completed","response":{"id":"event-secret"}}),
+            "response",
+        ),
+        // Only the event type is open: a new item type inside a known event still fails.
+        (
+            json!({"type":"response.output_item.added","output_index":0,"item":{"type":"event-secret"}}),
+            "item",
+        ),
+    ] {
+        let mut stream = responses(frames(&[event]), Limits::default()).await;
+        let error = stream.next().await.unwrap_err();
+        assert_eq!(error.kind(), ErrorKind::Decode);
+        let diagnostic = error.diagnostic().unwrap();
+        assert_eq!(
+            diagnostic.path().first(),
+            Some(&DiagnosticPathSegment::Field(path.into()))
+        );
+        assert!(!format!("{error:?} {error} {stream:?}").contains("event-secret"));
+        assert!(!format!("{:?}", diagnostic.path()).contains("event-secret"));
+    }
+}
+/// Without a usable type nothing says whether the event is a known one.
+#[tokio::test]
+async fn responses_stream_rejects_events_without_a_usable_type() {
+    for (event, kind, reason) in [
+        (
+            json!({"private":"event-secret"}),
+            ErrorKind::Protocol,
+            Some(DiagnosticReason::Required),
+        ),
+        (
+            json!({"type":null,"private":"event-secret"}),
+            ErrorKind::Protocol,
+            Some(DiagnosticReason::WrongType),
+        ),
+        (
+            json!({"type":7,"private":"event-secret"}),
+            ErrorKind::Protocol,
+            Some(DiagnosticReason::WrongType),
+        ),
+        (
+            json!({"type":["event-secret"]}),
+            ErrorKind::Protocol,
+            Some(DiagnosticReason::WrongType),
+        ),
+        (
+            json!({"type":"","private":"event-secret"}),
+            ErrorKind::Protocol,
+            Some(DiagnosticReason::Constraint),
+        ),
+        (
+            json!(["event-secret"]),
+            ErrorKind::Protocol,
+            Some(DiagnosticReason::WrongType),
+        ),
+        // A Gateway error envelope stays an error under any event type.
+        (
+            json!({"type":"response.example_new.delta","error":{"message":"event-secret"}}),
+            ErrorKind::Protocol,
+            None,
+        ),
+    ] {
+        let mut stream = responses(frames(&[event.clone(), completed()]), Limits::default()).await;
+        let error = stream.next().await.unwrap_err();
+        assert_eq!(error.kind(), kind, "{event}");
+        assert_eq!(
+            error.diagnostic().and_then(|value| value.reason()),
+            reason,
+            "{event}"
+        );
+        assert!(!format!("{error:?} {error} {stream:?}").contains("event-secret"));
+        assert!(stream.next().await.is_err());
+    }
+    let mut stream = responses(
+        "data: {\"type\":\"response.example_new\",event-secret\n\n".into(),
+        Limits::default(),
+    )
+    .await;
+    let error = stream.next().await.unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    assert_eq!(
+        error.diagnostic().unwrap().stage(),
+        DiagnosticStage::ResponseJson
+    );
+}
+/// The limits on one event and on the whole stream do not ask for the type.
+#[tokio::test]
+async fn responses_stream_limits_hold_for_unknown_events() {
+    let mut large = unknown_event();
+    large["delta"] = json!("x".repeat(4096));
+    let mut limits = Limits::default();
+    limits.max_event_bytes = 1024;
+    let mut stream = responses(frames(&[unknown_event(), large]), limits).await;
+    assert!(stream.next().await.unwrap().is_some());
+    assert_eq!(stream.next().await.unwrap_err().kind(), ErrorKind::Limit);
+    assert_eq!(stream.next().await.unwrap_err().kind(), ErrorKind::Limit);
+    // The bytes of the whole stream.
+    let mut limits = Limits::default();
+    limits.max_response_bytes = 2048;
+    let many = vec![unknown_event(); 64];
+    let mut stream = responses(frames(&many), limits).await;
+    let error = loop {
+        match stream.next().await {
+            Ok(event) => assert!(event.is_some()),
+            Err(error) => break error,
+        }
+    };
+    assert_eq!(error.kind(), ErrorKind::Limit);
+    // Nesting depth, checked by the validator before anything is copied.
+    let mut deep = json!(1);
+    for _ in 0..100 {
+        deep = json!([deep]);
+    }
+    let event = json!({"type":"response.example_new.delta","deep":deep});
+    let mut stream = responses(frames(&[event]), Limits::default()).await;
+    assert_eq!(stream.next().await.unwrap_err().kind(), ErrorKind::Limit);
 }
 
 #[tokio::test(start_paused = true)]

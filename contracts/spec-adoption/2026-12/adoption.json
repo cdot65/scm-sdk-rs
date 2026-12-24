@@ -58,7 +58,7 @@
     }
   },
   "generator": {
-    "tools/spec_adoption.py": "4d7fa00de5a0701d3745879a9d62dd9da3de87adc81a2055d0fde49d82cb6017",
+    "tools/spec_adoption.py": "df636d181b39130ee3ebffd192f049427f4de176dce6a12238af2456f1383cc4",
     "tools/vendor_openapi.py": "9b8710d160918d6a28029c9dab4eef6adb49653a94df7c7fcc62582e1bc28c47"
   },
   "frozenBaselineCommit": "4a80dbdb3dc14365e1c25d838ac0bd139485d48c",
@@ -2729,6 +2729,7 @@
       "adopted:2026-12:DataProfileResponseSchema": "s_adopt2612_s008557",
       "adopted:2026-12:DetectionRuleSchema": "s_adopt2612_s008539",
       "adopted:2026-12:GatewayGuardrailDetailSchema": "s_adopt2612_s007146",
+      "adopted:2026-12:GatewayInferenceResponseStreamEventSchema": "s_adopt2612_s004321",
       "adopted:2026-12:GatewayIntegrationCreateRequestSchema": "s_adopt2612_s006351",
       "adopted:2026-12:GatewayIntegrationUpdateRequestSchema": "s_adopt2612_s006366",
       "adopted:2026-12:GatewayIntegrationWorkspacesResponseSchema": "s_adopt2612_s007415",
@@ -2744,6 +2745,8 @@
       "s000106": "s_adopt2612_s000106",
       "s000149": "s_adopt2612_s000149",
       "s000151": "s_adopt2612_s000151",
+      "s004321": "s_adopt2612_s004321",
+      "s004322": "s_adopt2612_s004322",
       "s006351": "s_adopt2612_s006351",
       "s006366": "s_adopt2612_s006366",
       "s006367": "s_adopt2612_s006367",
@@ -3039,6 +3042,48 @@
         "responseRoots": [
           "DataProfileResponseSchema",
           "PageDataProfileResponseSchema"
+        ]
+      }
+    ],
+    "responseOpenEvents": [
+      {
+        "frozenRoot": "GatewayInferenceResponseStreamEventSchema",
+        "source": "ai-gateway",
+        "upstreamSchema": "ResponseStreamEvent",
+        "tag": "type",
+        "known": [
+          "response.audio.delta",
+          "response.audio.done",
+          "response.audio.transcript.delta",
+          "response.audio.transcript.done",
+          "response.code_interpreter_call.code.delta",
+          "response.code_interpreter_call.code.done",
+          "response.code_interpreter_call.completed",
+          "response.code_interpreter_call.in_progress",
+          "response.code_interpreter_call.interpreting",
+          "response.completed",
+          "response.content_part.added",
+          "response.content_part.done",
+          "response.created",
+          "error",
+          "response.file_search_call.completed",
+          "response.file_search_call.in_progress",
+          "response.file_search_call.searching",
+          "response.function_call_arguments.delta",
+          "response.function_call_arguments.done",
+          "response.in_progress",
+          "response.failed",
+          "response.incomplete",
+          "response.output_item.added",
+          "response.output_item.done",
+          "response.refusal.delta",
+          "response.refusal.done",
+          "response.output_text.annotation.added",
+          "response.output_text.delta",
+          "response.output_text.done",
+          "response.web_search_call.completed",
+          "response.web_search_call.in_progress",
+          "response.web_search_call.searching"
         ]
       }
     ]

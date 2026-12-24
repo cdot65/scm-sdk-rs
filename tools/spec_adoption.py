@@ -369,6 +369,12 @@ def semantic_aliases():
 RESPONSE_OPEN_UNIONS = (
     ("DetectionRuleSchema", ("DataProfileResponseSchema", "PageDataProfileResponseSchema")),
 )
+# Frozen closed unions of stream events that must not end a stream when the service sends a
+# new event type. The clone selects a variant by its literal tag, so a known type that does
+# not fit its schema still fails, and names the field: (frozen root, source, upstream schema, tag).
+RESPONSE_OPEN_EVENTS = (
+    ("GatewayInferenceResponseStreamEventSchema", "ai-gateway", "ResponseStreamEvent", "type"),
+)
 
 
 def sha(data):
@@ -749,6 +755,7 @@ class Overlay:
             if union["kind"] != "ZodDiscriminatedUnion" or union.get("preserveUnknownResponse"):
                 raise ValueError("Open-union review no longer applies: " + name)
             changed.add(self.frozen[name])
+        changed |= {self.unwrapped(self.frozen[name]) for name, _, _, _ in RESPONSE_OPEN_EVENTS}
         closure = set(changed)
         while True:
             expanded = closure | {sid for sid, node in self.baseline.items() if closure.intersection(references(node))}
@@ -771,6 +778,7 @@ class Overlay:
                     raise ValueError(f"Presence waiver is not justified by the pinned specification: {name}.{field}")
                 self.clone_nodes[waiver(name, field)] = {"kind": "ZodOptional", "inner": dict(frozen["properties"][field]["schema"]),
                                              "responseOnly": True}
+        self.event_unions = {self.mapping[self.unwrapped(self.frozen[row[0]])]: self.event_union(*row) for row in RESPONSE_OPEN_EVENTS}
         self.examples = {}
         for name, path, digest, example, fields in RESPONSE_OPTIONAL_FIELDS:
             self.examples[name] = self.published_example(name, path, digest, example, fields)
@@ -862,6 +870,33 @@ class Overlay:
         if actual != disposition:
             raise ValueError(f"The pinned specification says something else now; review it: {upstream}.{field}")
         return published
+
+    def unwrapped(self, sid):
+        """The node behind any lazy references."""
+        while self.baseline[sid]["kind"] == "ZodLazy":
+            sid = self.baseline[sid]["target"]["$ref"]
+        return sid
+
+    def event_union(self, name, source, upstream, tag):
+        """The frozen event union, dispatched by the literal tag each variant requires."""
+        union = self.baseline[self.unwrapped(self.frozen[name])]
+        if union["kind"] != "ZodUnion":
+            raise ValueError("Open-event review no longer applies: " + name)
+        mapping = []
+        for variant in union["variants"]:
+            node = self.baseline[self.unwrapped(variant["$ref"])]
+            entry = node.get("properties", {}).get(tag, {})
+            literal = self.baseline[self.unwrapped(entry["schema"]["$ref"])] if entry else {}
+            if (node["kind"], literal.get("kind"), entry.get("inputPresence")) != ("ZodObject", "ZodLiteral", "rejects"):
+                raise ValueError("Stream event variant has no required literal tag: " + name)
+            mapping.append({"value": literal["value"], "schema": dict(variant)})
+        tags = [row["value"] for row in mapping]
+        schemas = self.sources[source].spec["components"]["schemas"]
+        published = [schemas[row["$ref"].rsplit("/", 1)[-1]]["properties"][tag]["enum"] for row in schemas[upstream]["anyOf"]]
+        if len(set(tags)) != len(tags) or not all(isinstance(value, str) and value for value in tags) or [[value] for value in tags] != published:
+            raise ValueError("Stream event tags differ from the pinned specification: " + name)
+        return {"kind": "ZodDiscriminatedUnion", "discriminator": tag, "variants": copy.deepcopy(union["variants"]),
+                "discriminatorMapping": mapping, "preserveUnknownResponse": True}
 
     def published_example(self, name, path, digest, example, fields):
         """The pinned example that omits the fields its own schema requires."""
@@ -968,6 +1003,7 @@ class Overlay:
                 properties[field] = {"schema": {"$ref": child}, "inputPresence": "accepts", "inputNull": "rejects"}
         for name, _ in RESPONSE_OPEN_UNIONS:
             result["nodes"][self.mapping[self.frozen[name]]]["preserveUnknownResponse"] = True
+        result["nodes"].update(copy.deepcopy(self.event_unions))
         result["roots"].update(roots)
         if any(result["nodes"][sid] != node for sid, node in graph["nodes"].items()):
             raise ValueError("Adoption changed a historical node")
@@ -1170,7 +1206,11 @@ class Overlay:
                                   "published": self.member_evidence(name, source, path, upstream, field, disposition), "observed": observed}
                                  for name, source, path, upstream, field, disposition, observed in self.optional_members()],
                              "responseOpenUnions": [{"frozenRoot": name, "responseRoots": list(responses)}
-                                                    for name, responses in RESPONSE_OPEN_UNIONS]},
+                                                    for name, responses in RESPONSE_OPEN_UNIONS],
+                             "responseOpenEvents": [
+                                 {"frozenRoot": name, "source": source, "upstreamSchema": upstream, "tag": tag,
+                                  "known": [row["value"] for row in self.event_union(name, source, upstream, tag)["discriminatorMapping"]]}
+                                 for name, source, upstream, tag in RESPONSE_OPEN_EVENTS]},
             "modelAdditions": getattr(self, "additions", None),
             "reviewedLowerings": {name: {
                 "orderedOneOf": sorted(source.compiler.used_one_of),

@@ -456,6 +456,34 @@ async fn typed_stream_validation_failure_is_distinct_from_successful_http_body()
     assert!(capture.contains("sdk.stream.typed", "failure", "decode", "unknown", "200"));
     capture.safe();
 }
+/// Unknown events leave nothing in a trace, and never record a complete answer.
+#[cfg(feature = "gateway")]
+#[tokio::test]
+async fn unknown_stream_events_are_not_traced_and_do_not_complete_the_stream() {
+    let capture = Capture::default();
+    let dispatch = tracing::Dispatch::new(capture.clone());
+    let _guard = tracing::dispatcher::set_default(&dispatch);
+    let w = Wire::new(vec![Reply::Bytes(
+        StatusCode::OK,
+        Bytes::from_static(
+            b"data: {\"type\":\"response.type-secret\",\"payload\":\"event-secret\"}\n\n",
+        ),
+    )]);
+    let mut body = client(w)
+        .send_contract_stream::<serde_json::Value>(
+            secret_request(),
+            "adopted:2026-12:GatewayInferenceResponseStreamEventSchema",
+            crate::streaming::TerminalPolicy::Responses,
+            None,
+        )
+        .await
+        .unwrap();
+    assert!(body.next().await.unwrap().is_some());
+    body.next().await.unwrap_err();
+    assert!(capture.contains("sdk.stream.typed", "failure", "protocol", "unknown", "200"));
+    assert!(!capture.contains("sdk.stream.typed", "complete", "none", "success", "200"));
+    capture.safe();
+}
 #[cfg(feature = "realtime")]
 mod realtime {
     use super::*;

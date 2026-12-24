@@ -347,6 +347,27 @@ class AdoptionTests(unittest.TestCase):
         text = (ROOT / "crates/scm-sdk/src/airs/gateway/integrations.rs").read_text()
         self.assertEqual((text.count(f'"adopted:2026-12:{name}"'), text.count(f'"{name}"')), (1, 0))
 
+    def test_event_union_clone_dispatches_by_tag_and_stays_closed_in_the_frozen_contract(self):
+        nodes, roots = self.graph["nodes"], self.graph["roots"]
+        ((name, source, upstream, tag),) = adoption.RESPONSE_OPEN_EVENTS
+        clone, frozen = (nodes[nodes[roots[root]]["target"]["$ref"]] for root in ("adopted:2026-12:" + name, name))
+        self.assertEqual((frozen["kind"], clone["kind"]), ("ZodUnion", "ZodDiscriminatedUnion"))
+        self.assertNotIn("preserveUnknownResponse", frozen)
+        self.assertTrue(clone["preserveUnknownResponse"])
+        # The same variants, untouched and in the same order.
+        self.assertEqual(clone["variants"], frozen["variants"])
+        self.assertEqual([row["schema"] for row in clone["discriminatorMapping"]], frozen["variants"])
+        known = [row["value"] for row in clone["discriminatorMapping"]]
+        self.assertEqual((len(known), len(set(known))), (32, 32))
+        # Every event that ends an answer is a known one.
+        self.assertLessEqual({"response.completed", "response.failed", "response.incomplete"}, set(known))
+        for wrong in ((name, source, upstream, "item_id"), (name, source, "Response", tag),
+                      ("GatewayGuardrailDetailSchema", source, upstream, tag)):
+            with self.assertRaises((ValueError, KeyError)):
+                self.overlay.event_union(*wrong)
+        text = (ROOT / "crates/scm-sdk/src/airs/gateway/runtime.rs").read_text()
+        self.assertEqual((text.count(f'"adopted:2026-12:{name}"'), text.count(f'"{name}"')), (1, 0))
+
     def test_guardrail_members_are_response_only_and_follow_the_pinned_declarations(self):
         nodes, roots = self.graph["nodes"], self.graph["roots"]
         ((name, source, members),) = adoption.RESPONSE_OPTIONAL_MEMBERS

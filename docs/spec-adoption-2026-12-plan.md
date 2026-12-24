@@ -77,6 +77,11 @@ configures the sources and is called by `tools/generate_models.py`.
   `sequential` and `is_enabled` was observed live; one without `deny` was not. The
   response clone lets the four be missing, visible as `Optional<T>`; `null` still
   fails, because nothing published or observed shows it.
+- **Responses stream events (added later, issue #23).** The frozen
+  `GatewayInferenceResponseStreamEventSchema` is a closed union of 32 events, the same
+  that `ResponseStreamEvent` publishes. Its clone selects the variant by the literal
+  `type` and keeps an event of any other type. The variants are unchanged, so an event
+  of a published type is accepted or refused as before.
 - **Requests stay strict; responses stay tolerant.** Length and numeric bounds
   bind requests only. Unknown response fields and vocabulary are preserved.
 - **Reviewed lowerings are explicit.** A `oneOf` without a discriminator is

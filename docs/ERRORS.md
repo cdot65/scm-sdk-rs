@@ -33,8 +33,10 @@ hint more specific. Missing and null are distinct. Accepted payloads and primary
 policy; post-send decoding diagnostics preserve status, correlation and remote
 outcome. Stage coverage applies to native contract validation, buffered contract
 response decoding and typed contract-model parsing. JSON/model failures in those
-paths can provide a stage without a field issue. Raw/text/stream/WebSocket decode
-paths and refusals before a contract walk (including an empty alternative-schema
+paths can provide a stage without a field issue. Typed Gateway streams provide the
+same diagnostics for an event as a buffered response, and a Responses event without a
+usable `type` names that field. Raw/text/WebSocket decode
+paths, other stream failures and refusals before a contract walk (including an empty alternative-schema
 list) may have no diagnostic; this is not a promise of stage metadata on every
 SDK error.
 
