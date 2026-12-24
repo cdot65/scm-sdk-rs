@@ -36,6 +36,10 @@ of the qualification; see
   only a reason. `validation::parse` with the frozen
   `GatewayInferenceResponseStreamEventSchema` keeps its acceptance. See
   [Unknown events of a responses stream](docs/GATEWAY_RUNTIME.md#unknown-events-of-a-responses-stream).
+- **`streaming::SseEvent::json` and `streaming::SseStream`** (#23): The errors for malformed
+  JSON in `json`, and for an event without a usable `type` under
+  `TerminalPolicy::Responses`, now carry a value-free `Error::diagnostic` too. The error
+  kinds did not change.
 - **`AIGatewayGuardrailsClient::get`** (#30): A guardrail whose actions lack `async`,
   `sequential` or `deny`, or whose checks lack `is_enabled`, no longer fails with
   `ErrorKind::Decode`. The service leaves out fields that nobody set. `actions` and

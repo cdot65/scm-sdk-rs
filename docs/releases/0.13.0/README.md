@@ -60,8 +60,9 @@ Also checked:
   Python 3.14.7 and Node 22.23.2. `tools/test_bootstrap_reference.py` (11 tests)
   and `tools/test_bootstrap_tooling.py` (14 tests) pass too.
 
-After the candidate, only this directory changed. It is not in the package or
-among the Rust inputs.
+After the candidate, only this directory and one entry of the changelog, about the
+diagnostics of the raw SSE types, changed. Neither is in the package or among the
+Rust inputs.
 
 The Rust checks ran with `CARGO_INCREMENTAL=0`, at most two builds at a time, and
 six build jobs and six test threads for each, to limit the load and the disk use
