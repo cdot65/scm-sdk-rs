@@ -4,8 +4,9 @@
 
 Decodes the workspaces of a gateway integration whose global workspace access is
 `null` or missing. Contains a breaking change. The fixed call was not tried
-against the real service as part of the qualification; see
-[0.12.0 release qualification](docs/releases/0.12.0/README.md).
+against the real service as part of the qualification. Published on 2026-12-24;
+see [0.12.0 release qualification](docs/releases/0.12.0/README.md) and
+[registry verification](docs/releases/0.12.0/registry.json).
 
 ### Changed (Breaking in `0.x`)
 

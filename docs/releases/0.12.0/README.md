@@ -10,8 +10,8 @@
   `workspaces` and `object` stay required. The `SCHEMA` of the model has a new
   value.
 
-The [changelog](../../../CHANGELOG.md) has the full list. This record does not
-claim a publication; a registry receipt can only follow after it.
+The [changelog](../../../CHANGELOG.md) has the full list. The
+[registry receipt](registry.json) records the publication.
 
 These are new qualification checks on one Linux x86-64 development host.
 Historical private-material, fleet, and live-service receipts remain historical
@@ -38,6 +38,15 @@ Compare the file contents then.
 
 Also checked:
 
+- **Publish workflow and registry verification.** Published to crates.io on
+  2026-12-24 via `.forgejo/workflows/publish.yml`
+  ([Run #39](https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/39)) on
+  annotated tag `v0.12.0` (`cb08d64707a35e90351e8f4d63f53ad3fa10ef80`). The
+  downloaded `.crate` archive (`1,633,745` bytes, 332 files) matches the
+  crates.io SHA-256 checksum
+  `d6937647d38840ea41db6ee66eeba9353561d050a97265c9ffcbf12f608242ee` and matches
+  the qualified package contents aside from `.cargo_vcs_info.json`, which names
+  the merge commit ([registry receipt](registry.json)).
 - **Rust matrix.** `scripts/check-rust-matrix.py` for `all` on 1.99.0 and 1.89.0
   (format, check, Clippy with `-D warnings`, tests, examples, and rustdoc with
   `-D warnings`). On each version, 687 tests and doctests passed, and then 12
@@ -78,7 +87,6 @@ of the host.
 - Private-material admission.
 - Native macOS ARM64, Linux ARM64, and Windows x86-64 execution (compile-only
   cross-target checks only).
-- Publication. A registry receipt can only follow after it.
 
 ## Known limitation
 
