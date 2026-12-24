@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.13.0 — Guardrails With Unset Fields and Unknown Events of a Responses Stream
+
+Decodes a gateway guardrail that lacks fields which nobody set, and keeps a
+responses stream going at an event type that the SDK does not know. Contains
+breaking changes. The fixed calls were not tried against the real service as part
+of the qualification; see
+[0.13.0 release qualification](docs/releases/0.13.0/README.md).
 
 ### Changed (Breaking in `0.x`)
 
