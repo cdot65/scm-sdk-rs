@@ -1,0 +1,50 @@
+{
+ "version": "0.12.0",
+ "source_commit": "cb08d64707a35e90351e8f4d63f53ad3fa10ef80",
+ "sha256": "d6937647d38840ea41db6ee66eeba9353561d050a97265c9ffcbf12f608242ee",
+ "bytes": 1633745,
+ "toolchain": "cargo 1.99.0",
+ "tested_source_commit": "728e9f1b1a4a21cd0d4e666ec910c4365bebac09",
+ "tested_proofs": [
+  "docs/releases/0.12.0/package-qualification-1.99.0.json",
+  "docs/releases/0.12.0/package-qualification-1.89.0.json",
+  "docs/releases/0.12.0/cross-targets.json"
+ ],
+ "changed_since_qualified_package": [
+  ".cargo_vcs_info.json"
+ ],
+ "package_contents_match_qualified_checks": true,
+ "source_tree_equals_reviewed_head": {
+  "merge_commit": "cb08d64707a35e90351e8f4d63f53ad3fa10ef80",
+  "reviewed_head": "6f9f217b8eb7eace614f82b90572dcd73af77cf4",
+  "tree": "151112048fee299bf8409a4ba76ae6d181f4ae58"
+ },
+ "published": true,
+ "registry": "crates.io",
+ "published_at": "2026-12-24T00:26:15.482758Z",
+ "registry_checksum": "d6937647d38840ea41db6ee66eeba9353561d050a97265c9ffcbf12f608242ee",
+ "downloaded_bytes_identical": true,
+ "cargo_publish_exit_code": 0,
+ "publish_workflow": {
+  "workflow": ".forgejo/workflows/publish.yml",
+  "run_id": 6788,
+  "run_index": 39,
+  "url": "https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/39",
+  "status": "success"
+ },
+ "crates_io_metadata": {
+  "repository": "https://git.cdot.io/cdot.io/scm-sdk-rs",
+  "homepage": "https://cdot65.github.io/scm-sdk-rs/",
+  "documentation": "https://docs.rs/scm-sdk"
+ },
+ "limitations": [
+  "No protected private-material scan was executed or historical acceptance relabeled.",
+  "Native macOS ARM64, Linux ARM64 and Windows x86-64 execution were not run; cross-target verification is compile-only as recorded in docs/releases/0.12.0/cross-targets.json.",
+  "The fixed call was not verified against a real null from the service. With a build from this source, the workspaces of seven existing integrations of a development tenant were read, with the same result as with 0.11.0; none of them had the null then."
+ ],
+ "annotated_tag": "v0.12.0",
+ "remote_tag_refs": {
+  "refs/tags/v0.12.0": "efc84a3d6142603acbdffc8ca8072ad27f1e7914",
+  "refs/tags/v0.12.0^{}": "cb08d64707a35e90351e8f4d63f53ad3fa10ef80"
+ }
+}
