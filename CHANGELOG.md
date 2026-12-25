@@ -5,8 +5,9 @@
 Reads the code, the request ID and the documented message of an error answer in the
 `_errors` form. Nothing breaks for callers: no signature changed, and the other error
 forms are read as before. Nobody has seen the body of a real refusal, so it is not proven
-that refusals have this form, and nothing was tried against the real service; see
-[0.13.1 release qualification](docs/releases/0.13.1/README.md).
+that refusals have this form, and nothing was tried against the real service. Published on
+2026-12-25; see [0.13.1 release qualification](docs/releases/0.13.1/README.md) and
+[registry verification](docs/releases/0.13.1/registry.json).
 
 ### Fixed
 
