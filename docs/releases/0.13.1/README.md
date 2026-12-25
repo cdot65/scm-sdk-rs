@@ -55,6 +55,9 @@ Also checked:
   Python 3.14.7 and Node 22.23.2. `tools/test_bootstrap_reference.py` (11 tests)
   and `tools/test_bootstrap_tooling.py` (14 tests) pass too.
 
+The records of the cross targets and of the dry run do not name a commit. Both checks ran
+on the clean candidate, right after the package checks.
+
 After the candidate, only this directory and the wording of the changelog and of
 `docs/ERRORS.md` changed. None of them is in the package or among the Rust inputs.
 
