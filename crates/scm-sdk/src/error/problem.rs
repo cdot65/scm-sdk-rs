@@ -407,6 +407,57 @@ mod tests {
         assert!(ProblemDetails::parse(&vec![b' '; 1024 * 1024 + 1]).is_err());
     }
     #[test]
+    fn a_message_of_scm_survives_only_if_it_is_documented() {
+        for text in SCM_TEXT {
+            let body = json!({"_errors":[{"code":"E003","message":text}]});
+            let problem = ProblemDetails::from_value(&body).unwrap();
+            assert_eq!(problem.detail(), Some(*text));
+            assert!(!problem.redacted());
+        }
+        let near = [
+            "Object Not Present: secret",
+            "object not present",
+            " Bad XPath",
+        ];
+        // The texts of the other forms are not those of this one.
+        for text in near.into_iter().chain(["Validation failed"]) {
+            let body = json!({"_errors":[
+                {"message":text, "details":{"secret":"secret"}, "help":"secret"},
+                {"message":"Invalid Object"},
+            ]});
+            let problem = ProblemDetails::from_value(&body).unwrap();
+            assert_eq!(problem.detail(), Some(WITHHELD));
+            assert!(problem.redacted());
+            let shown = serde_json::to_string(&problem).unwrap() + &format!("{problem:?}");
+            assert!(!shown.contains("secret"));
+        }
+        let title = ProblemDetails::from_value(&json!({"title":"Object Not Present"})).unwrap();
+        assert_eq!(title.title(), Some(WITHHELD));
+    }
+    #[test]
+    fn errors_of_scm_are_read_only_without_another_form() {
+        let entry = json!([{"code":"E005","message":"Object Not Present"}]);
+        assert!(scm_errors(&json!({"_errors":entry})).is_some());
+        for key in OTHER_FORMS {
+            assert!(
+                scm_errors(&json!({"_errors":entry, *key:null})).is_none(),
+                "{key}"
+            );
+        }
+        for errors in [
+            json!(null),
+            json!([]),
+            json!({}),
+            json!("text"),
+            json!([null]),
+            json!([["E005"]]),
+            json!([{}]),
+            json!([{"message":null}]),
+        ] {
+            assert!(ProblemDetails::from_value(&json!({"_errors":errors})).is_none());
+        }
+    }
+    #[test]
     fn body_retry_metadata_is_bounded_and_does_not_authorize_replay() {
         for (unit, expected) in [("MS", 0.002), ("seconds", 2.0), ("MIN", 120.0)] {
             let bytes =

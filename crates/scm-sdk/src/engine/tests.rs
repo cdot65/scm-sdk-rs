@@ -184,6 +184,54 @@ async fn http_problem_fields_and_body_retry_guidance_are_sanitized_metadata_only
 }
 
 #[tokio::test]
+async fn a_refusal_of_scm_has_its_code_request_id_and_documented_message() {
+    async fn refused(header: Option<&'static str>, body: serde_json::Value) -> crate::Error {
+        let mut headers = HeaderMap::new();
+        if let Some(id) = header {
+            headers.insert("x-request-id", HeaderValue::from_static(id));
+        }
+        let body = Bytes::from(serde_json::to_vec(&body).unwrap());
+        let transport = Scripted::new(vec![Reply::Http(StatusCode::BAD_REQUEST, headers, body)]);
+        client(transport)
+            .send_bytes(RawRequest::read("/refused"), None)
+            .await
+            .unwrap_err()
+    }
+    let body = serde_json::json!({
+        "_errors": [
+            {"code": "E005", "message": "Object Not Present", "details": "secret", "help": "secret"},
+            {"code": "E003", "message": "Invalid Object"},
+        ],
+        "_request_id": "from-body",
+    });
+    let error = refused(None, body.clone()).await;
+    assert_eq!(error.service_code(), Some("E005"));
+    assert_eq!(error.request_id(), Some("from-body"));
+    assert_eq!(
+        error.problem().unwrap().detail(),
+        Some("Object Not Present")
+    );
+    assert!(!format!("{error:?} {error} {:?}", error.metadata()).contains("secret"));
+    let error = refused(Some("from-header"), body.clone()).await;
+    assert_eq!(error.request_id(), Some("from-header"));
+
+    // What does not look like a code or an ID could be anything.
+    let odd = serde_json::json!({"_errors": [{"code": "a secret"}], "_request_id": "a secret"});
+    let error = refused(None, odd).await;
+    assert_eq!((error.service_code(), error.request_id()), (None, None));
+    assert!(error.problem().is_none());
+
+    // An answer of another form is read as before, also if it gives no code.
+    let mut other = body;
+    other["message"] = "secret".into();
+    let error = refused(None, other.clone()).await;
+    assert_eq!((error.service_code(), error.request_id()), (None, None));
+    assert!(error.problem().is_none());
+    other["code"] = "AB01".into();
+    assert_eq!(refused(None, other).await.service_code(), Some("AB01"));
+}
+
+#[tokio::test]
 async fn failure_origin_is_preserved_even_after_successful_response_headers() {
     let error = client(Scripted::new(vec![Reply::BrokenBody]))
         .send_bytes(RawRequest::read("/body"), None)
