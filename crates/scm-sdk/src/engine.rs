@@ -1544,13 +1544,17 @@ pub(crate) fn error_metadata(
                 .filter(|v| valid_metadata(v))
                 .map(str::to_owned)
         })
-        .or_else(|| body.as_ref()?.get("_request_id").and_then(allowed));
+        .or_else(|| {
+            let body = body.as_ref()?;
+            crate::error::scm_errors(body)?;
+            body.get("_request_id").and_then(allowed)
+        });
     let code = body.as_ref().and_then(|v| {
         v.get("code")
             .or_else(|| v.get("error").and_then(|v| v.get("code")))
             .or_else(|| v.get("data").and_then(|v| v.get("errorCode")))
             .or_else(|| v.get("errorCode"))
-            .or_else(|| v.get("_errors")?.get(0)?.get("code"))
+            .or_else(|| crate::error::scm_errors(v)?.get(0)?.get("code"))
             .and_then(allowed)
     });
     (request_id, code)

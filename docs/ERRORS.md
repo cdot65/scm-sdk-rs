@@ -95,7 +95,8 @@ SCM configuration and operations services answer a refused request with
   configuration.
 
 `details`, `help` and further entries are discarded. An answer that also has a key of
-another error form keeps the code and problem of that form.
+another error form is read only as that form: nothing is taken from `_errors` or
+`_request_id`, even if that form gives no code.
 
 ## Application errors and formatting
 

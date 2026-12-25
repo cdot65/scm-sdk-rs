@@ -1,7 +1,7 @@
 //! Small allowlisted diagnostics. Arbitrary service text and extensions never survive.
 use super::{Error, ErrorKind, Result};
 use serde::Serialize;
-use serde_json::{Map, Value};
+use serde_json::Value;
 use std::{fmt, time::Duration};
 
 const WITHHELD: &str = "[withheld]";
@@ -61,6 +61,8 @@ const SCM_TEXT: &[&str] = &[
 ];
 /// Keys of the other error forms. An answer that has one of them is not read as `_errors`.
 const OTHER_FORMS: &[&str] = &[
+    "title",
+    "detail",
     "errors",
     "message",
     "error_message",
@@ -94,6 +96,15 @@ const SAFE_PROPERTIES: &[&str] = &[
     "supportedConfidenceLevels",
     "supported_confidence_levels",
 ];
+
+/// The value of `_errors`, if the answer has no key of another error form.
+pub(crate) fn scm_errors(value: &Value) -> Option<&Value> {
+    let record = value.as_object()?;
+    if OTHER_FORMS.iter().any(|key| record.contains_key(*key)) {
+        return None;
+    }
+    record.get("_errors")
+}
 
 /// Failure origin. A failed response-body read is a network failure even with a status.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -177,7 +188,7 @@ impl ProblemDetails {
                     .iter()
                     .any(|key| record.contains_key(*key)))
         {
-            return Self::from_scm_errors(record);
+            return Self::from_scm_errors(value);
         }
         let mut result = Self::EMPTY;
         if let Some(value) = record.get("title").filter(|value| !value.is_null()) {
@@ -212,11 +223,8 @@ impl ProblemDetails {
         Some(result)
     }
     /// The message of the first entry of `_errors`; its `details` and `help` never survive.
-    fn from_scm_errors(record: &Map<String, Value>) -> Option<Self> {
-        if OTHER_FORMS.iter().any(|key| record.contains_key(*key)) {
-            return None;
-        }
-        let message = record.get("_errors")?.get(0)?.get("message")?;
+    fn from_scm_errors(value: &Value) -> Option<Self> {
+        let message = scm_errors(value)?.get(0)?.get("message")?;
         if message.is_null() {
             return None;
         }
