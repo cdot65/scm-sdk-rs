@@ -82,6 +82,22 @@ guidance is diagnostic metadata: it does not enable replay or extend the
 operation budget. Safe-read and explicit runtime replay policies remain separate.
 Allowlisted service codes include the SCM `data.errorCode` envelope.
 
+### The `_errors` form of SCM
+
+SCM configuration and operations services answer a refused request with
+`{"_errors": [{"code", "message", "details", "help"}], "_request_id"}`. Of this form:
+
+- `service_code()` is the `code` of the first entry.
+- `request_id()` is `_request_id`, unless a response header gave an ID.
+- `problem()` has the `message` of the first entry as its `detail()`, if it is exactly one
+  of the messages in the frozen SCM specifications, such as `Object Not Present`. Any
+  other message becomes `[withheld]` and sets `redacted()`, because it can quote
+  configuration.
+
+`details`, `help` and further entries are discarded. An answer that also has a key of
+another error form is read only as that form: nothing is taken from `_errors` or
+`_request_id`, even if that form gives no code.
+
 ## Application errors and formatting
 
 `Error::custom(message, error_type, metadata)` accepts an explicit application

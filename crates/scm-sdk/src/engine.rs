@@ -1532,6 +1532,9 @@ pub(crate) fn error_metadata(
     headers: &HeaderMap,
     body: Option<&[u8]>,
 ) -> (Option<String>, Option<String>) {
+    let body: Option<serde_json::Value> = body.and_then(|v| crate::json_decode::from_slice(v).ok());
+    let allowed =
+        |v: &serde_json::Value| v.as_str().filter(|v| valid_metadata(v)).map(str::to_owned);
     let request_id = ["x-request-id", "x-correlation-id", "request-id"]
         .iter()
         .find_map(|k| {
@@ -1540,18 +1543,20 @@ pub(crate) fn error_metadata(
                 .and_then(|v| v.to_str().ok())
                 .filter(|v| valid_metadata(v))
                 .map(str::to_owned)
+        })
+        .or_else(|| {
+            let body = body.as_ref()?;
+            crate::error::scm_errors(body)?;
+            body.get("_request_id").and_then(allowed)
         });
-    let code = body
-        .and_then(|v| crate::json_decode::from_slice(v).ok())
-        .and_then(|v| {
-            v.get("code")
-                .or_else(|| v.get("error").and_then(|v| v.get("code")))
-                .or_else(|| v.get("data").and_then(|v| v.get("errorCode")))
-                .or_else(|| v.get("errorCode"))
-                .and_then(|v| v.as_str())
-                .filter(|v| valid_metadata(v))
-                .map(str::to_owned)
-        });
+    let code = body.as_ref().and_then(|v| {
+        v.get("code")
+            .or_else(|| v.get("error").and_then(|v| v.get("code")))
+            .or_else(|| v.get("data").and_then(|v| v.get("errorCode")))
+            .or_else(|| v.get("errorCode"))
+            .or_else(|| crate::error::scm_errors(v)?.get(0)?.get("code"))
+            .and_then(allowed)
+    });
     (request_id, code)
 }
 fn valid_metadata(value: &str) -> bool {

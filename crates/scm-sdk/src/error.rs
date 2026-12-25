@@ -8,8 +8,8 @@ mod problem;
 pub use diagnostic::{
     DiagnosticPathSegment, DiagnosticReason, DiagnosticStage, JsonKind, ValidationDiagnostic,
 };
-pub(crate) use problem::body_retry_after;
 pub use problem::{ErrorMetadata, ErrorType, FailureKind, ProblemDetails, ProblemFieldError};
+pub(crate) use problem::{body_retry_after, scm_errors};
 
 /// SDK result type.
 pub type Result<T> = std::result::Result<T, Error>;

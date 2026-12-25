@@ -31,6 +31,47 @@ const SAFE_TEXT: &[&str] = &[
     "Content-Type 'application/octet-stream' is not supported",
     "Content-Type 'text/plain' is not supported",
 ];
+/// Every message that the frozen SCM specifications document for an entry of `_errors`.
+/// Apart from `SAFE_TEXT`, so that the texts of other services stay as they are.
+const SCM_TEXT: &[&str] = &[
+    "Action Not Supported: move",
+    "Bad XPath",
+    "Input Format Mismatch: input-format=json",
+    "Invalid Command",
+    "Invalid Credential",
+    "Invalid Object",
+    "Invalid Query Parameter: location=invalid",
+    "Key Expired",
+    "Key Too Long",
+    "Malformed Command",
+    "Method Not Supported",
+    "Missing Body",
+    "Missing Query Parameter: folder",
+    "Missing Query Parameter: name",
+    "Name Not Unique",
+    "Not Authenticated",
+    "Object Not Present",
+    "Object Not Unique",
+    "Output Format Mismatch: output-format=json Accept=xml",
+    "Reference Not Zero",
+    "Session Timeout",
+    "The password needs to be changed.",
+    "Unauthorized",
+    "Version Not Supported",
+];
+/// Keys of the other error forms. An answer that has one of them is not read as `_errors`.
+const OTHER_FORMS: &[&str] = &[
+    "title",
+    "detail",
+    "errors",
+    "message",
+    "error_message",
+    "msg",
+    "data",
+    "error",
+    "code",
+    "errorCode",
+];
 const SAFE_PROPERTIES: &[&str] = &[
     "name",
     "category",
@@ -55,6 +96,15 @@ const SAFE_PROPERTIES: &[&str] = &[
     "supportedConfidenceLevels",
     "supported_confidence_levels",
 ];
+
+/// The value of `_errors`, if the answer has no key of another error form.
+pub(crate) fn scm_errors(value: &Value) -> Option<&Value> {
+    let record = value.as_object()?;
+    if OTHER_FORMS.iter().any(|key| record.contains_key(*key)) {
+        return None;
+    }
+    record.get("_errors")
+}
 
 /// Failure origin. A failed response-body read is a network failure even with a status.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -122,6 +172,12 @@ pub struct ProblemDetails {
     redacted: bool,
 }
 impl ProblemDetails {
+    const EMPTY: Self = Self {
+        title: None,
+        detail: None,
+        errors: None,
+        redacted: false,
+    };
     /// Recognize a problem envelope and preserve only exact frozen protocol vocabulary.
     pub fn from_value(value: &Value) -> Option<Self> {
         let record = value.as_object()?;
@@ -132,14 +188,9 @@ impl ProblemDetails {
                     .iter()
                     .any(|key| record.contains_key(*key)))
         {
-            return None;
+            return Self::from_scm_errors(value);
         }
-        let mut result = Self {
-            title: None,
-            detail: None,
-            errors: None,
-            redacted: false,
-        };
+        let mut result = Self::EMPTY;
         if let Some(value) = record.get("title").filter(|value| !value.is_null()) {
             result.title = Some(sanitize(value, SAFE_TEXT, &mut result.redacted));
         }
@@ -169,6 +220,16 @@ impl ProblemDetails {
         } else if record.get("errors").is_some_and(|value| !value.is_null()) {
             result.redacted = true;
         }
+        Some(result)
+    }
+    /// The message of the first entry of `_errors`; its `details` and `help` never survive.
+    fn from_scm_errors(value: &Value) -> Option<Self> {
+        let message = scm_errors(value)?.get(0)?.get("message")?;
+        if message.is_null() {
+            return None;
+        }
+        let mut result = Self::EMPTY;
+        result.detail = Some(sanitize(message, SCM_TEXT, &mut result.redacted));
         Some(result)
     }
     /// Parse at most 1 MiB; malformed or unrelated JSON is not a problem envelope.
@@ -344,6 +405,57 @@ mod tests {
         assert_eq!(problem.errors().unwrap().len(), 20);
         assert!(problem.redacted());
         assert!(ProblemDetails::parse(&vec![b' '; 1024 * 1024 + 1]).is_err());
+    }
+    #[test]
+    fn a_message_of_scm_survives_only_if_it_is_documented() {
+        for text in SCM_TEXT {
+            let body = json!({"_errors":[{"code":"E003","message":text}]});
+            let problem = ProblemDetails::from_value(&body).unwrap();
+            assert_eq!(problem.detail(), Some(*text));
+            assert!(!problem.redacted());
+        }
+        let near = [
+            "Object Not Present: secret",
+            "object not present",
+            " Bad XPath",
+        ];
+        // The texts of the other forms are not those of this one.
+        for text in near.into_iter().chain(["Validation failed"]) {
+            let body = json!({"_errors":[
+                {"message":text, "details":{"secret":"secret"}, "help":"secret"},
+                {"message":"Invalid Object"},
+            ]});
+            let problem = ProblemDetails::from_value(&body).unwrap();
+            assert_eq!(problem.detail(), Some(WITHHELD));
+            assert!(problem.redacted());
+            let shown = serde_json::to_string(&problem).unwrap() + &format!("{problem:?}");
+            assert!(!shown.contains("secret"));
+        }
+        let title = ProblemDetails::from_value(&json!({"title":"Object Not Present"})).unwrap();
+        assert_eq!(title.title(), Some(WITHHELD));
+    }
+    #[test]
+    fn errors_of_scm_are_read_only_without_another_form() {
+        let entry = json!([{"code":"E005","message":"Object Not Present"}]);
+        assert!(scm_errors(&json!({"_errors":entry})).is_some());
+        for key in OTHER_FORMS {
+            assert!(
+                scm_errors(&json!({"_errors":entry, *key:null})).is_none(),
+                "{key}"
+            );
+        }
+        for errors in [
+            json!(null),
+            json!([]),
+            json!({}),
+            json!("text"),
+            json!([null]),
+            json!([["E005"]]),
+            json!([{}]),
+            json!([{"message":null}]),
+        ] {
+            assert!(ProblemDetails::from_value(&json!({"_errors":errors})).is_none());
+        }
     }
     #[test]
     fn body_retry_metadata_is_bounded_and_does_not_authorize_replay() {

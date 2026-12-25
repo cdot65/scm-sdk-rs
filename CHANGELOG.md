@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+Nothing breaks for callers: no signature changed, and the other error forms are read as
+before. The calls were not tried against the real service.
+
+### Fixed
+
+- **`Error::service_code`, `Error::request_id` and `Error::problem`** (#46): The `_errors`
+  form, with which SCM configuration and operations services refuse a request, is now
+  read, where a caller learned only the HTTP status before. The code is that of the first
+  entry, and `_request_id` counts if no header gave an ID. `problem()` has the message as
+  its detail only if the frozen SCM specifications document exactly that message; any
+  other is withheld and marked as redacted. `details` and `help` are never retained.
+  `ProblemDetails::from_value` and `parse` recognize the form too. See
+  [The `_errors` form of SCM](docs/ERRORS.md#the-_errors-form-of-scm).
+
 ## 0.13.0 — Guardrails With Unset Fields and Unknown Events of a Responses Stream
 
 Decodes a gateway guardrail that lacks fields which nobody set, and keeps a

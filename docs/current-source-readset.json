@@ -354,6 +354,7 @@
         "crates/scm-sdk/src/engine.rs",
         "crates/scm-sdk/src/engine/tests.rs",
         "crates/scm-sdk/src/error.rs",
+        "crates/scm-sdk/src/error/problem.rs",
         "crates/scm-sdk/src/helpers.rs",
         "crates/scm-sdk/src/json_decode.rs",
         "crates/scm-sdk/src/json_decode/tests.rs",
@@ -397,7 +398,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 416
+      "unchanged": 415
     },
     "rust_readset": {
       "added": [
@@ -663,6 +664,7 @@
         "crates/scm-sdk/src/engine.rs",
         "crates/scm-sdk/src/engine/tests.rs",
         "crates/scm-sdk/src/error.rs",
+        "crates/scm-sdk/src/error/problem.rs",
         "crates/scm-sdk/src/helpers.rs",
         "crates/scm-sdk/src/json_decode.rs",
         "crates/scm-sdk/src/json_decode/tests.rs",
@@ -698,7 +700,7 @@
         "scripts/check-rust.py"
       ],
       "removed": [],
-      "unchanged": 97
+      "unchanged": 96
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -3044,11 +3046,11 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "b718a226593633ce76cab24fc2e345cefe872ae8406e8bf70df4fb70378bcb0d"
+      "sha256": "a61a6a37a982aa2c500457cdeb2192d7ce70dfdfe44f83be3f1ddeca37aca6fd"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
-      "sha256": "afb6828dfa3bc155b16d46740ad757ed92b7e4219a81cc8f3bd21b40b77cd8c9"
+      "sha256": "3c3068aa4846a21eb144cb5332572b62cc4b403abb70cf051ca9f32bc4aa3125"
     },
     {
       "path": "crates/scm-sdk/src/environment.rs",
@@ -3056,7 +3058,7 @@
     },
     {
       "path": "crates/scm-sdk/src/error.rs",
-      "sha256": "136d6e0ef12b46a6baf65ec48cece6f975423d72eb8b5d199ba2ce42f3a91ee8"
+      "sha256": "bebf8a48d501050510ca7b43fbdbcd99e11b0c9be50c4e6fb43ab27e853aa9d5"
     },
     {
       "path": "crates/scm-sdk/src/error/diagnostic.rs",
@@ -3064,7 +3066,7 @@
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
-      "sha256": "a519b25ef84c2fbb45868b148ad061e880b55dc89e9b8d78739d633d4d19476c"
+      "sha256": "368ba00be2e7a1eae0e7e76e1161c579d2437efe2a67643a6abd118212dbf9c9"
     },
     {
       "path": "crates/scm-sdk/src/fixtures/gateway-contracts.json",
@@ -4589,7 +4591,7 @@
   ],
   "rust_evidence_reuse": {
     "added_rust_inputs": 209,
-    "changed_rust_inputs": 84,
+    "changed_rust_inputs": 85,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -5086,11 +5088,11 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "b718a226593633ce76cab24fc2e345cefe872ae8406e8bf70df4fb70378bcb0d"
+      "sha256": "a61a6a37a982aa2c500457cdeb2192d7ce70dfdfe44f83be3f1ddeca37aca6fd"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
-      "sha256": "afb6828dfa3bc155b16d46740ad757ed92b7e4219a81cc8f3bd21b40b77cd8c9"
+      "sha256": "3c3068aa4846a21eb144cb5332572b62cc4b403abb70cf051ca9f32bc4aa3125"
     },
     {
       "path": "crates/scm-sdk/src/environment.rs",
@@ -5098,7 +5100,7 @@
     },
     {
       "path": "crates/scm-sdk/src/error.rs",
-      "sha256": "136d6e0ef12b46a6baf65ec48cece6f975423d72eb8b5d199ba2ce42f3a91ee8"
+      "sha256": "bebf8a48d501050510ca7b43fbdbcd99e11b0c9be50c4e6fb43ab27e853aa9d5"
     },
     {
       "path": "crates/scm-sdk/src/error/diagnostic.rs",
@@ -5106,7 +5108,7 @@
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
-      "sha256": "a519b25ef84c2fbb45868b148ad061e880b55dc89e9b8d78739d633d4d19476c"
+      "sha256": "368ba00be2e7a1eae0e7e76e1161c579d2437efe2a67643a6abd118212dbf9c9"
     },
     {
       "path": "crates/scm-sdk/src/fixtures/gateway-contracts.json",
