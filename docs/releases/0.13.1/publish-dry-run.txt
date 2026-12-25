@@ -1,0 +1,194 @@
+    Updating crates.io index
+   Packaging scm-sdk v0.13.1 (/home/cdot/development/cdot.io/scm-sdk-rs-wt-rel131/crates/scm-sdk)
+warning: ignoring test `agentguard_contracts` as `tests/agentguard_contracts.rs` is not included in the published package
+warning: ignoring test `configuration_contracts` as `tests/configuration_contracts.rs` is not included in the published package
+warning: ignoring test `dlp_adoption_contracts` as `tests/dlp_adoption_contracts.rs` is not included in the published package
+warning: ignoring test `dlp_contracts` as `tests/dlp_contracts.rs` is not included in the published package
+warning: ignoring test `exception_patterns_contracts` as `tests/exception_patterns_contracts.rs` is not included in the published package
+warning: ignoring test `facade_contracts` as `tests/facade_contracts.rs` is not included in the published package
+warning: ignoring test `g25_response_compatibility` as `tests/g25_response_compatibility.rs` is not included in the published package
+warning: ignoring test `gateway_contracts` as `tests/gateway_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_control_contracts` as `tests/gateway_control_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_diagnostics_api` as `tests/gateway_diagnostics_api.rs` is not included in the published package
+warning: ignoring test `gateway_official_contracts` as `tests/gateway_official_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_provision_contracts` as `tests/gateway_provision_contracts.rs` is not included in the published package
+warning: ignoring test `gateway_runtime_contracts` as `tests/gateway_runtime_contracts.rs` is not included in the published package
+warning: ignoring test `helpers_contracts` as `tests/helpers_contracts.rs` is not included in the published package
+warning: ignoring test `iam_access_policies_contracts` as `tests/iam_access_policies_contracts.rs` is not included in the published package
+warning: ignoring test `iam_contracts` as `tests/iam_contracts.rs` is not included in the published package
+warning: ignoring test `iam_extended_contracts` as `tests/iam_extended_contracts.rs` is not included in the published package
+warning: ignoring test `management_contracts` as `tests/management_contracts.rs` is not included in the published package
+warning: ignoring test `management_workspace_contracts` as `tests/management_workspace_contracts.rs` is not included in the published package
+warning: ignoring test `model_security_contracts` as `tests/model_security_contracts.rs` is not included in the published package
+warning: ignoring test `model_security_supply_chain_contracts` as `tests/model_security_supply_chain_contracts.rs` is not included in the published package
+warning: ignoring test `native_export_probes` as `tests/native_export_probes.rs` is not included in the published package
+warning: ignoring test `native_realtime` as `tests/native_realtime.rs` is not included in the published package
+warning: ignoring test `oauth_management_contracts` as `tests/oauth_management_contracts.rs` is not included in the published package
+warning: ignoring test `parser_qualification` as `tests/parser_qualification.rs` is not included in the published package
+warning: ignoring test `portkey_access_contracts` as `tests/portkey_access_contracts.rs` is not included in the published package
+warning: ignoring test `portkey_mcp_tags_contracts` as `tests/portkey_mcp_tags_contracts.rs` is not included in the published package
+warning: ignoring test `portkey_mcp_tags_models` as `tests/portkey_mcp_tags_models.rs` is not included in the published package
+warning: ignoring test `prisma_access_deployment_contracts` as `tests/prisma_access_deployment_contracts.rs` is not included in the published package
+warning: ignoring test `prisma_access_insights_contracts` as `tests/prisma_access_insights_contracts.rs` is not included in the published package
+warning: ignoring test `prisma_access_mobile_agent_contracts` as `tests/prisma_access_mobile_agent_contracts.rs` is not included in the published package
+warning: ignoring test `prisma_access_ztna_adem_contracts` as `tests/prisma_access_ztna_adem_contracts.rs` is not included in the published package
+warning: ignoring test `prisma_browser_contracts` as `tests/prisma_browser_contracts.rs` is not included in the published package
+warning: ignoring test `realtime_contracts` as `tests/realtime_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_contracts` as `tests/red_team_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_management_contracts` as `tests/red_team_management_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_management_fixtures` as `tests/red_team_management_fixtures.rs` is not included in the published package
+warning: ignoring test `red_team_management_models` as `tests/red_team_management_models.rs` is not included in the published package
+warning: ignoring test `red_team_resources_contracts` as `tests/red_team_resources_contracts.rs` is not included in the published package
+warning: ignoring test `red_team_vendor_models_generated` as `tests/red_team_vendor_models_generated.rs` is not included in the published package
+warning: ignoring test `red_team_workspace_contracts` as `tests/red_team_workspace_contracts.rs` is not included in the published package
+warning: ignoring test `representative_clients` as `tests/representative_clients.rs` is not included in the published package
+warning: ignoring test `scan_contracts` as `tests/scan_contracts.rs` is not included in the published package
+warning: ignoring test `schema_contracts` as `tests/schema_contracts.rs` is not included in the published package
+warning: ignoring test `strata_foundation_contracts` as `tests/strata_foundation_contracts.rs` is not included in the published package
+warning: ignoring test `strata_network_core_contracts` as `tests/strata_network_core_contracts.rs` is not included in the published package
+warning: ignoring test `strata_network_routing_interfaces_contracts` as `tests/strata_network_routing_interfaces_contracts.rs` is not included in the published package
+warning: ignoring test `strata_objects_contracts` as `tests/strata_objects_contracts.rs` is not included in the published package
+warning: ignoring test `strata_security_identity_contracts` as `tests/strata_security_identity_contracts.rs` is not included in the published package
+warning: ignoring test `strata_setup_ops_incidents_contracts` as `tests/strata_setup_ops_incidents_contracts.rs` is not included in the published package
+warning: ignoring test `tenancy_subscription_contracts` as `tests/tenancy_subscription_contracts.rs` is not included in the published package
+warning: ignoring test `typescript035_models` as `tests/typescript035_models.rs` is not included in the published package
+    Updating crates.io index
+    Packaged 332 files, 17.6MiB (1.6MiB compressed)
+   Verifying scm-sdk v0.13.1 (/home/cdot/development/cdot.io/scm-sdk-rs-wt-rel131/crates/scm-sdk)
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.190
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.19
+   Compiling find-msvc-tools v0.1.14
+   Compiling bytes v1.12.1
+   Compiling shlex v2.0.1
+   Compiling fs_extra v1.3.0
+   Compiling futures-core v0.3.34
+   Compiling pkg-config v0.3.34
+   Compiling dunce v1.0.5
+   Compiling itoa v1.0.18
+   Compiling once_cell v1.21.4
+   Compiling litemap v0.8.3
+   Compiling smallvec v1.16.3
+   Compiling zeroize v1.9.1
+   Compiling aws-lc-rs v1.18.2
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling syn v3.0.9
+   Compiling writeable v0.6.4
+   Compiling futures-sink v0.3.34
+   Compiling http v1.5.0
+   Compiling icu_normalizer_data v2.3.0
+   Compiling utf8_iter v1.0.4
+   Compiling memchr v2.8.3
+   Compiling icu_properties_data v2.3.0
+   Compiling subtle v2.6.1
+   Compiling version_check v0.9.5
+   Compiling rustls-pki-types v1.15.1
+   Compiling generic-array v0.14.7
+   Compiling jobserver v0.1.35
+   Compiling socket2 v0.6.5
+   Compiling cc v1.8.0
+   Compiling mio v1.2.4
+   Compiling crc32fast v1.5.2
+   Compiling cfg-if v1.0.5
+   Compiling http-body v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling httparse v1.10.1
+   Compiling typenum v1.20.1
+   Compiling rustls v0.23.46
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling untrusted v0.9.0
+   Compiling percent-encoding v2.3.2
+   Compiling miniz_oxide v0.9.1
+   Compiling indexmap v2.14.2
+   Compiling tracing v0.1.44
+   Compiling cmake v0.1.58
+   Compiling tower-service v0.3.3
+   Compiling fnv v1.0.7
+   Compiling try-lock v0.2.5
+   Compiling atomic-waker v1.1.2
+   Compiling flate2 v1.1.10
+   Compiling want v0.3.2
+   Compiling futures-channel v0.3.34
+   Compiling serde_core v1.0.230
+   Compiling compression-core v0.4.33
+   Compiling block-buffer v0.10.4
+   Compiling aws-lc-sys v0.46.0
+   Compiling crypto-common v0.1.7
+   Compiling compression-codecs v0.4.45
+   Compiling form_urlencoded v1.2.3
+   Compiling sync_wrapper v1.0.2
+   Compiling openssl-probe v0.2.1
+   Compiling ipnet v2.12.2
+   Compiling base64 v0.23.1
+   Compiling zmij v1.0.23
+   Compiling tower-layer v0.3.3
+   Compiling rustls-native-certs v0.8.5
+   Compiling digest v0.10.7
+   Compiling http-body-util v0.1.5
+   Compiling aho-corasick v1.1.5
+   Compiling log v0.4.34
+   Compiling serde_json v1.0.157
+   Compiling synstructure v0.14.0
+   Compiling regex-syntax v0.8.11
+   Compiling bitflags v2.13.2
+   Compiling serde v1.0.230
+   Compiling deranged v0.5.9
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.6
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling yoke v0.8.3
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.53.3
+   Compiling zerovec v0.11.8
+   Compiling regex-automata v0.4.18
+   Compiling serde_derive v1.0.230
+   Compiling futures-util v0.3.34
+   Compiling tinystr v0.8.4
+   Compiling icu_locale_core v2.3.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.3.0
+   Compiling icu_provider v2.3.1
+   Compiling icu_properties v2.3.0
+   Compiling icu_normalizer v2.3.0
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.1
+   Compiling num-conv v0.2.2
+   Compiling cpufeatures v0.2.17
+   Compiling time v0.3.55
+   Compiling sha2 v0.10.9
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tokio-util v0.7.20
+   Compiling url v2.5.9
+   Compiling h2 v0.4.20
+   Compiling async-compression v0.4.50
+   Compiling tower v0.5.3
+   Compiling regex v1.13.1
+   Compiling tower-http v0.6.11
+   Compiling hmac v0.12.1
+   Compiling mime v0.3.17
+   Compiling httpdate v1.0.3
+   Compiling base64 v0.22.1
+   Compiling ryu-js v1.0.3
+   Compiling hyper v1.12.0
+   Compiling hyper-util v0.1.21
+   Compiling rustls-webpki v0.103.16
+   Compiling tokio-rustls v0.26.6
+   Compiling rustls-platform-verifier v0.7.1
+   Compiling hyper-rustls v0.27.10
+   Compiling reqwest v0.13.5
+   Compiling scm-sdk v0.13.1 (/home/cdot/development/cdot.io/scm-sdk-rs-wt-rel131/target/track-b/package/scm-sdk-0.13.1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.22s
+   Uploading scm-sdk v0.13.1 (/home/cdot/development/cdot.io/scm-sdk-rs-wt-rel131/crates/scm-sdk)
+warning: aborting upload due to dry run

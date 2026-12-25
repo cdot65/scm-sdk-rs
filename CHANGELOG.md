@@ -1,19 +1,24 @@
 # Changelog
 
-## Unreleased
+## 0.13.1 — Refusals in the `_errors` Form of SCM
 
-Nothing breaks for callers: no signature changed, and the other error forms are read as
-before. The calls were not tried against the real service.
+Reads the code, the request ID and the documented message of an error answer in the
+`_errors` form. Nothing breaks for callers: no signature changed, and the other error
+forms are read as before. Nobody has seen the body of a real refusal, so it is not proven
+that refusals have this form, and nothing was tried against the real service; see
+[0.13.1 release qualification](docs/releases/0.13.1/README.md).
 
 ### Fixed
 
 - **`Error::service_code`, `Error::request_id` and `Error::problem`** (#46): The `_errors`
-  form, with which SCM configuration and operations services refuse a request, is now
-  read, where a caller learned only the HTTP status before. The code is that of the first
-  entry, and `_request_id` counts if no header gave an ID. `problem()` has the message as
-  its detail only if the frozen SCM specifications document exactly that message; any
-  other is withheld and marked as redacted. `details` and `help` are never retained.
-  `ProblemDetails::from_value` and `parse` recognize the form too. See
+  form, which the frozen specifications document for refusals of the SCM configuration and
+  operations services, is now read. Before, its code, its message and an ID given only in
+  the body were lost. The code is that of the first entry, and `_request_id` counts if no
+  header gave an ID. `problem()` has the message as its detail only if the frozen
+  specifications document exactly that message; any other is withheld and marked as
+  redacted. `details` and `help` are never retained.
+  `ProblemDetails::from_value` and `parse` recognize the form too. The presence flags in
+  `Debug` of `Error`, and `has_correlation` of the `tracing` events, follow the new values. See
   [The `_errors` form of SCM](docs/ERRORS.md#the-_errors-form-of-scm).
 
 ## 0.13.0 — Guardrails With Unset Fields and Unknown Events of a Responses Stream
