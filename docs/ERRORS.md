@@ -84,8 +84,10 @@ Allowlisted service codes include the SCM `data.errorCode` envelope.
 
 ### The `_errors` form of SCM
 
-SCM configuration and operations services answer a refused request with
-`{"_errors": [{"code", "message", "details", "help"}], "_request_id"}`. Of this form:
+According to the frozen specifications, SCM configuration and operations services answer
+a refused request with
+`{"_errors": [{"code", "message", "details", "help"}], "_request_id"}`. This has not been
+confirmed with the body of a real refusal. Of this form:
 
 - `service_code()` is the `code` of the first entry.
 - `request_id()` is `_request_id`, unless a response header gave an ID.

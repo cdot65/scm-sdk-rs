@@ -70,8 +70,8 @@ of the host.
   real refusals have another form, 0.13.1 gives no more than 0.13.0 did.
 - **The real service.** Nothing was tried against it as part of this qualification.
 - The source generator check `tools/spec_adoption.py --check`. It needs npm tooling
-  (`tools/node_modules`) that is not prepared in this checkout. Neither that generator
-  nor its contracts changed since 0.13.0.
+  (`tools/node_modules`) that is not prepared in this checkout. That generator did
+  not change since 0.13.0.
 - Private-material admission.
 - Native macOS ARM64, Linux ARM64, and Windows x86-64 execution (compile-only
   cross-target checks only).
