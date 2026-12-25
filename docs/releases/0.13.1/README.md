@@ -11,8 +11,8 @@ contains no breaking change:
   `details` and `help` are never retained.
 - An answer that has a key of another error form is read as before.
 
-The [changelog](../../../CHANGELOG.md) has the full list. This record was made before
-publication and does not show that 0.13.1 is published.
+The [changelog](../../../CHANGELOG.md) has the full list. The
+[registry receipt](registry.json) records the publication.
 
 These are new qualification checks on one Linux x86-64 development host.
 Historical private-material, fleet, and live-service receipts remain historical
@@ -39,6 +39,15 @@ Compare the file contents then.
 
 Also checked:
 
+- **Publish workflow and registry verification.** Published to crates.io on
+  2026-12-25 via `.forgejo/workflows/publish.yml`
+  ([Run #56](https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/56)) on
+  annotated tag `v0.13.1` (`efdb47f2911547ed5beaf3d299c75c9882b8d53b`). The
+  downloaded `.crate` archive (`1,637,884` bytes, 332 files) matches the
+  crates.io SHA-256 checksum
+  `07bff8fb0d9ad6443ae751e3b7dd20a62dfa0621889b5205adb3061168375d3b` and matches
+  the qualified package contents aside from `.cargo_vcs_info.json`, which names
+  the merge commit ([registry receipt](registry.json)).
 - **Rust matrix.** `scripts/check-rust-matrix.py` for `all` on 1.99.0 and 1.89.0
   (format, check, Clippy with `-D warnings`, tests, examples, and rustdoc with
   `-D warnings`). On each version, 703 tests and doctests passed, and then 12
