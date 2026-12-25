@@ -354,6 +354,7 @@
         "crates/scm-sdk/src/engine.rs",
         "crates/scm-sdk/src/engine/tests.rs",
         "crates/scm-sdk/src/error.rs",
+        "crates/scm-sdk/src/error/problem.rs",
         "crates/scm-sdk/src/helpers.rs",
         "crates/scm-sdk/src/json_decode.rs",
         "crates/scm-sdk/src/json_decode/tests.rs",
@@ -397,7 +398,7 @@
         "tools/verify_gateway_bindings.py"
       ],
       "removed": [],
-      "unchanged": 416
+      "unchanged": 415
     },
     "rust_readset": {
       "added": [
@@ -663,6 +664,7 @@
         "crates/scm-sdk/src/engine.rs",
         "crates/scm-sdk/src/engine/tests.rs",
         "crates/scm-sdk/src/error.rs",
+        "crates/scm-sdk/src/error/problem.rs",
         "crates/scm-sdk/src/helpers.rs",
         "crates/scm-sdk/src/json_decode.rs",
         "crates/scm-sdk/src/json_decode/tests.rs",
@@ -698,7 +700,7 @@
         "scripts/check-rust.py"
       ],
       "removed": [],
-      "unchanged": 97
+      "unchanged": 96
     }
   },
   "kind": "current_product_readset_not_privileged_authority",
@@ -3044,7 +3046,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "b718a226593633ce76cab24fc2e345cefe872ae8406e8bf70df4fb70378bcb0d"
+      "sha256": "ca5849abe5727df0c4b94bb57128dfcba90e9807a4d601d5a22e1438c4150105"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -3064,7 +3066,7 @@
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
-      "sha256": "a519b25ef84c2fbb45868b148ad061e880b55dc89e9b8d78739d633d4d19476c"
+      "sha256": "43e720f9d46cd90eccb742914a178a00bb17f56b3692c32c45dae532817980de"
     },
     {
       "path": "crates/scm-sdk/src/fixtures/gateway-contracts.json",
@@ -4589,7 +4591,7 @@
   ],
   "rust_evidence_reuse": {
     "added_rust_inputs": 209,
-    "changed_rust_inputs": 84,
+    "changed_rust_inputs": 85,
     "meaning": "The 48 original Linux Rust results remain a historical record of the selected original source. They are not evidence for this source once any Rust input differs. The affected checks named by this change are local evidence only: not fleet, package, release, private-material or live-service acceptance.",
     "original_record": "docs/evidence-reuse.json",
     "removed_rust_inputs": 0,
@@ -5086,7 +5088,7 @@
     },
     {
       "path": "crates/scm-sdk/src/engine.rs",
-      "sha256": "b718a226593633ce76cab24fc2e345cefe872ae8406e8bf70df4fb70378bcb0d"
+      "sha256": "ca5849abe5727df0c4b94bb57128dfcba90e9807a4d601d5a22e1438c4150105"
     },
     {
       "path": "crates/scm-sdk/src/engine/tests.rs",
@@ -5106,7 +5108,7 @@
     },
     {
       "path": "crates/scm-sdk/src/error/problem.rs",
-      "sha256": "a519b25ef84c2fbb45868b148ad061e880b55dc89e9b8d78739d633d4d19476c"
+      "sha256": "43e720f9d46cd90eccb742914a178a00bb17f56b3692c32c45dae532817980de"
     },
     {
       "path": "crates/scm-sdk/src/fixtures/gateway-contracts.json",

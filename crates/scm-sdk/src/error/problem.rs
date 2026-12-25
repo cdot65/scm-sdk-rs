@@ -1,7 +1,7 @@
 //! Small allowlisted diagnostics. Arbitrary service text and extensions never survive.
 use super::{Error, ErrorKind, Result};
 use serde::Serialize;
-use serde_json::Value;
+use serde_json::{Map, Value};
 use std::{fmt, time::Duration};
 
 const WITHHELD: &str = "[withheld]";
@@ -30,6 +30,45 @@ const SAFE_TEXT: &[&str] = &[
     "Required request part 'file' is not present",
     "Content-Type 'application/octet-stream' is not supported",
     "Content-Type 'text/plain' is not supported",
+];
+/// Every message that the frozen SCM specifications document for an entry of `_errors`.
+/// Apart from `SAFE_TEXT`, so that the texts of other services stay as they are.
+const SCM_TEXT: &[&str] = &[
+    "Action Not Supported: move",
+    "Bad XPath",
+    "Input Format Mismatch: input-format=json",
+    "Invalid Command",
+    "Invalid Credential",
+    "Invalid Object",
+    "Invalid Query Parameter: location=invalid",
+    "Key Expired",
+    "Key Too Long",
+    "Malformed Command",
+    "Method Not Supported",
+    "Missing Body",
+    "Missing Query Parameter: folder",
+    "Missing Query Parameter: name",
+    "Name Not Unique",
+    "Not Authenticated",
+    "Object Not Present",
+    "Object Not Unique",
+    "Output Format Mismatch: output-format=json Accept=xml",
+    "Reference Not Zero",
+    "Session Timeout",
+    "The password needs to be changed.",
+    "Unauthorized",
+    "Version Not Supported",
+];
+/// Keys of the other error forms. An answer that has one of them is not read as `_errors`.
+const OTHER_FORMS: &[&str] = &[
+    "errors",
+    "message",
+    "error_message",
+    "msg",
+    "data",
+    "error",
+    "code",
+    "errorCode",
 ];
 const SAFE_PROPERTIES: &[&str] = &[
     "name",
@@ -122,6 +161,12 @@ pub struct ProblemDetails {
     redacted: bool,
 }
 impl ProblemDetails {
+    const EMPTY: Self = Self {
+        title: None,
+        detail: None,
+        errors: None,
+        redacted: false,
+    };
     /// Recognize a problem envelope and preserve only exact frozen protocol vocabulary.
     pub fn from_value(value: &Value) -> Option<Self> {
         let record = value.as_object()?;
@@ -132,14 +177,9 @@ impl ProblemDetails {
                     .iter()
                     .any(|key| record.contains_key(*key)))
         {
-            return None;
+            return Self::from_scm_errors(record);
         }
-        let mut result = Self {
-            title: None,
-            detail: None,
-            errors: None,
-            redacted: false,
-        };
+        let mut result = Self::EMPTY;
         if let Some(value) = record.get("title").filter(|value| !value.is_null()) {
             result.title = Some(sanitize(value, SAFE_TEXT, &mut result.redacted));
         }
@@ -169,6 +209,19 @@ impl ProblemDetails {
         } else if record.get("errors").is_some_and(|value| !value.is_null()) {
             result.redacted = true;
         }
+        Some(result)
+    }
+    /// The message of the first entry of `_errors`; its `details` and `help` never survive.
+    fn from_scm_errors(record: &Map<String, Value>) -> Option<Self> {
+        if OTHER_FORMS.iter().any(|key| record.contains_key(*key)) {
+            return None;
+        }
+        let message = record.get("_errors")?.get(0)?.get("message")?;
+        if message.is_null() {
+            return None;
+        }
+        let mut result = Self::EMPTY;
+        result.detail = Some(sanitize(message, SCM_TEXT, &mut result.redacted));
         Some(result)
     }
     /// Parse at most 1 MiB; malformed or unrelated JSON is not a problem envelope.
