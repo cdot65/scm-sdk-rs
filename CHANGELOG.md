@@ -1,9 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.13.1 — Refusals in the `_errors` Form of SCM
 
-Nothing breaks for callers: no signature changed, and the other error forms are read as
-before. The calls were not tried against the real service.
+Reads the code, the request ID and the documented message of an error answer in the
+`_errors` form. Nothing breaks for callers: no signature changed, and the other error
+forms are read as before. Nobody has seen the body of a real refusal, so it is not proven
+that refusals have this form, and nothing was tried against the real service; see
+[0.13.1 release qualification](docs/releases/0.13.1/README.md).
 
 ### Fixed
 
