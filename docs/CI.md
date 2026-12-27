@@ -3,9 +3,11 @@
 ## Active `cdot.io/scm-sdk-rs` workflows
 
 `cdot.io/scm-sdk-rs` runs two Forgejo Actions workflows on its dedicated
-repository-scoped runners (`runs-on: scm-sdk-rs`: `talos-scm-sdk-rs-0` and
-`-1`, 4 slots each; not the shared `talos-legacy-cdot-io` org runner), plus
-the GitHub Pages deploy workflow on the `docs/scm-github-pages` branch:
+repository-scoped runner (`runs-on: scm-sdk-rs`: `enterprise-scm-sdk-rs` on the
+maintainer's workstation, two jobs at once, each with up to 6 CPUs and 12 GB of
+memory), plus the GitHub Pages deploy workflow on the `docs/scm-github-pages`
+branch. Jobs, including the publish job, wait while that machine is off or
+asleep. The runner's setup is in `guests/rust-ci` of `cdot/proxmox`.
 
 - **`.forgejo/workflows/ci.yml` (`SCM SDK CI`)** — runs on `push` to `main`,
   `pull_request` targeting `main`, and `workflow_dispatch` with
