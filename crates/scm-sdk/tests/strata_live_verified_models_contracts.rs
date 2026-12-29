@@ -77,23 +77,52 @@ fn decode<T: DeserializeOwned>(wire: &Value) -> T {
     serde_json::from_str(&wire.to_string()).unwrap()
 }
 
-/// Adds an unknown field to every object of `value`.
+/// An unknown field, whose name sorts before all others.
+const UNKNOWN_FIELD: &str = r#"" later_field":{"kept":[1,"two"]}"#;
+
+/// Fields that are an open map in the models, so nothing in them is typed.
+const OPEN_MAPS: [&str; 2] = ["operator", "encryption_state"];
+
+/// Adds the unknown field to every object of `value` that is not in an open map.
 fn with_unknown_fields(value: &mut Value) {
     match value {
         Value::Object(fields) => {
-            fields.values_mut().for_each(with_unknown_fields);
-            fields.insert("later_field".into(), json!({"kept": [1, "two"]}));
+            for (name, field) in fields.iter_mut() {
+                if !OPEN_MAPS.contains(&name.as_str()) {
+                    with_unknown_fields(field);
+                }
+            }
+            fields.insert(" later_field".into(), json!({"kept": [1, "two"]}));
         }
         Value::Array(items) => items.iter_mut().for_each(with_unknown_fields),
         _ => {}
     }
 }
 
-/// Reads `item`, checks that nothing is lost, also not an unknown field at any depth, and gives the typed answer.
-fn survives<T: DeserializeOwned + Serialize>(item: &Value) -> T {
+/// The first field of each object of `item`, at any depth, that `T` does not type.
+///
+/// A model writes its own fields first and then its extensions, sorted. So a field behind the unknown one is untyped.
+fn untyped<T: DeserializeOwned + Serialize>(item: &Value) -> Vec<String> {
     let mut more = item.clone();
     with_unknown_fields(&mut more);
-    assert_eq!(serde_json::to_value(decode::<T>(&more)).unwrap(), more);
+    let written = serde_json::to_string(&decode::<T>(&more)).unwrap();
+    assert_eq!(serde_json::from_str::<Value>(&written).unwrap(), more);
+    written
+        .split(UNKNOWN_FIELD)
+        .skip(1)
+        .filter_map(|rest| rest.strip_prefix(",\""))
+        .map(|rest| rest.split('"').next().unwrap().to_owned())
+        .collect()
+}
+
+/// Reads `item`, checks that every field at any depth is typed and that nothing is lost, and gives the typed answer.
+fn survives<T: DeserializeOwned + Serialize>(item: &Value) -> T {
+    survives_with::<T>(item, &[])
+}
+
+/// Like `survives`, for an item that has fields which `T` does not type.
+fn survives_with<T: DeserializeOwned + Serialize>(item: &Value, expected: &[&str]) -> T {
+    assert_eq!(untyped::<T>(item), expected);
     let typed = decode::<T>(item);
     assert_eq!(serde_json::to_value(&typed).unwrap(), *item);
     typed
@@ -111,10 +140,6 @@ macro_rules! creates {
         let item: &Value = $item;
         let (strata, transport) = answering(item.clone());
         let body: $create = survives(&without_id(item));
-        assert!(
-            body.extensions.is_empty(),
-            "a field of the item is not typed"
-        );
         let created = strata.$client().create(&body, None).await.unwrap();
         assert!(
             created.extensions.is_empty(),
@@ -196,7 +221,7 @@ async fn route_prefix_lists_have_their_entries_below_type() {
 
     // The service speaks of IPv6 entries too, which nobody has seen.
     let other = json!({"id": ID, "name": "six", "type": {"ipv6": {"ipv6_entry": []}}});
-    let _: RoutePrefixListResponseModel = survives(&other);
+    let _: RoutePrefixListResponseModel = survives_with(&other, &["ipv6", "ipv6_entry"]);
 }
 
 #[tokio::test]
@@ -378,6 +403,8 @@ async fn applications_have_the_names_of_the_specification() {
     ] {
         let mut item = item.clone();
         item["default"] = default;
+        let _: ApplicationResponseModel = survives(&item);
+        let _: ApplicationUpdateModel = survives(&item);
         creates!(applications, ApplicationCreateModel, &item);
     }
 }
@@ -396,7 +423,7 @@ fn an_application_with_values_of_other_types_is_read() {
         item[name] = unexpected;
     }
     item["tag"] = json!({"entry": ["web"]});
-    let read: ApplicationResponseModel = survives(&item);
+    let read: ApplicationResponseModel = survives_with(&item, &["entry", "entry"]);
     assert!(matches!(read.timeout, Patch::Value(OpenValue::Unknown(_))));
 }
 
@@ -421,6 +448,9 @@ async fn hip_objects_have_comparisons_and_malware_as_objects() {
     for (severity, malware) in [
         (json!({"greater_equal": 3}), json!({"no": {}})),
         (json!({"is_not": 0}), json!({"yes": {}})),
+        (json!({"is": 1}), json!({"yes": {"excludes": []}})),
+        (json!({"greater_than": 2}), json!({"no": {}})),
+        (json!({"less_equal": 4}), json!({"no": {}})),
         (
             json!({"less_than": 5}),
             json!({"yes": {"excludes": [{"name": "agent", "package": "com.example.agent"}]}}),
@@ -479,7 +509,7 @@ async fn regions_have_no_description_and_no_tag() {
     let mut more = item.clone();
     more["description"] = "The plant".into();
     more["tag"] = json!(["own"]);
-    let read: RegionResponseModel = survives(&more);
+    let read: RegionResponseModel = survives_with(&more, &["description"]);
     assert_eq!(read.extensions.len(), 2);
 }
 
@@ -497,7 +527,7 @@ async fn http_profiles_keep_user_and_password_but_no_description() {
 
     let mut more = item.clone();
     more["description"] = "Logs".into();
-    let read: HTTPServerProfileResponseModel = survives(&more);
+    let read: HTTPServerProfileResponseModel = survives_with(&more, &["description"]);
     assert_eq!(value(&read.server[0].username), "writer");
     assert_eq!(read.extensions.len(), 1);
 }

@@ -4075,7 +4075,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/strata_live_verified_models_contracts.rs",
-      "sha256": "c58cc2efa794ef248a280155c207a357b26841bfd20d1bc03b4cbfd738e8ea1f"
+      "sha256": "a7598d587cbdbdfe1cb5f09a302663573c4926edf2dc6bc15788a1b0b28c79ad"
     },
     {
       "path": "crates/scm-sdk/tests/strata_network_core_contracts.rs",
@@ -6121,7 +6121,7 @@
     },
     {
       "path": "crates/scm-sdk/tests/strata_live_verified_models_contracts.rs",
-      "sha256": "c58cc2efa794ef248a280155c207a357b26841bfd20d1bc03b4cbfd738e8ea1f"
+      "sha256": "a7598d587cbdbdfe1cb5f09a302663573c4926edf2dc6bc15788a1b0b28c79ad"
     },
     {
       "path": "crates/scm-sdk/tests/strata_network_core_contracts.rs",
