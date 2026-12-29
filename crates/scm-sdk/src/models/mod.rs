@@ -2,7 +2,7 @@
 mod generated;
 mod support;
 pub use support::BinaryFile;
-pub use support::{Extensions, TypedMap};
+pub use support::{Extensions, OpenValue, TypedMap};
 #[cfg(feature = "models-agentguard")]
 pub mod agentguard;
 #[cfg(feature = "models-dlp")]

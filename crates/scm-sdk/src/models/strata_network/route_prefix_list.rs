@@ -5,7 +5,82 @@ use super::super::support::{Extensions, TypedMap};
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct RoutePrefixListType {
+    #[serde(rename = "ipv4", default)]
+    pub ipv4: Patch<RoutePrefixListIpv4>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for RoutePrefixListType {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["ipv4"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.ipv4.is_unset() {
+            map.serialize_entry("ipv4", &self.ipv4)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl RoutePrefixListType {
+    pub fn builder() -> RoutePrefixListTypeBuilder {
+        <RoutePrefixListTypeBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct RoutePrefixListTypeBuilder {
+    ipv4: Patch<RoutePrefixListIpv4>,
+    extensions: Extensions<JsonValue>,
+}
+impl RoutePrefixListTypeBuilder {
+    pub fn ipv4(mut self, value: Patch<RoutePrefixListIpv4>) -> Self {
+        self.ipv4 = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<RoutePrefixListType> {
+        Ok(RoutePrefixListType {
+            ipv4: self.ipv4,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for RoutePrefixListTypeBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("RoutePrefixListTypeBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for RoutePrefixListType {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("RoutePrefixListType([REDACTED])")
+    }
+}
+
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.route_prefix_list.RoutePrefixListBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RoutePrefixListBaseModel {
@@ -15,12 +90,12 @@ pub struct RoutePrefixListBaseModel {
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
     pub folder: Patch<String>,
-    #[serde(rename = "ipv4", default)]
-    pub ipv4: Patch<RoutePrefixListIpv4>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: Patch<RoutePrefixListType>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -29,7 +104,7 @@ impl Serialize for RoutePrefixListBaseModel {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["description", "device", "folder", "ipv4", "name", "snippet"];
+        const KNOWN: &[&str] = &["description", "device", "folder", "name", "snippet", "type"];
         if self
             .extensions
             .keys()
@@ -49,12 +124,12 @@ impl Serialize for RoutePrefixListBaseModel {
         if !self.folder.is_unset() {
             map.serialize_entry("folder", &self.folder)?;
         }
-        if !self.ipv4.is_unset() {
-            map.serialize_entry("ipv4", &self.ipv4)?;
-        }
         map.serialize_entry("name", &self.name)?;
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
+        }
+        if !self.r#type.is_unset() {
+            map.serialize_entry("type", &self.r#type)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -72,9 +147,9 @@ pub struct RoutePrefixListBaseModelBuilder {
     description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
-    ipv4: Patch<RoutePrefixListIpv4>,
     name: Option<String>,
     snippet: Patch<String>,
+    r#type: Patch<RoutePrefixListType>,
     extensions: Extensions<JsonValue>,
 }
 impl RoutePrefixListBaseModelBuilder {
@@ -90,16 +165,16 @@ impl RoutePrefixListBaseModelBuilder {
         self.folder = value;
         self
     }
-    pub fn ipv4(mut self, value: Patch<RoutePrefixListIpv4>) -> Self {
-        self.ipv4 = value;
-        self
-    }
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
     pub fn snippet(mut self, value: Patch<String>) -> Self {
         self.snippet = value;
+        self
+    }
+    pub fn r#type(mut self, value: Patch<RoutePrefixListType>) -> Self {
+        self.r#type = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -111,11 +186,11 @@ impl RoutePrefixListBaseModelBuilder {
             description: self.description,
             device: self.device,
             folder: self.folder,
-            ipv4: self.ipv4,
             name: self
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
+            r#type: self.r#type,
             extensions: self.extensions,
         })
     }
@@ -132,6 +207,9 @@ impl fmt::Debug for RoutePrefixListBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.route_prefix_list.RoutePrefixListCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RoutePrefixListCreateModel {
@@ -141,12 +219,12 @@ pub struct RoutePrefixListCreateModel {
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
     pub folder: Patch<String>,
-    #[serde(rename = "ipv4", default)]
-    pub ipv4: Patch<RoutePrefixListIpv4>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: Patch<RoutePrefixListType>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -155,7 +233,7 @@ impl Serialize for RoutePrefixListCreateModel {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["description", "device", "folder", "ipv4", "name", "snippet"];
+        const KNOWN: &[&str] = &["description", "device", "folder", "name", "snippet", "type"];
         if self
             .extensions
             .keys()
@@ -175,12 +253,12 @@ impl Serialize for RoutePrefixListCreateModel {
         if !self.folder.is_unset() {
             map.serialize_entry("folder", &self.folder)?;
         }
-        if !self.ipv4.is_unset() {
-            map.serialize_entry("ipv4", &self.ipv4)?;
-        }
         map.serialize_entry("name", &self.name)?;
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
+        }
+        if !self.r#type.is_unset() {
+            map.serialize_entry("type", &self.r#type)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -198,9 +276,9 @@ pub struct RoutePrefixListCreateModelBuilder {
     description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
-    ipv4: Patch<RoutePrefixListIpv4>,
     name: Option<String>,
     snippet: Patch<String>,
+    r#type: Patch<RoutePrefixListType>,
     extensions: Extensions<JsonValue>,
 }
 impl RoutePrefixListCreateModelBuilder {
@@ -216,16 +294,16 @@ impl RoutePrefixListCreateModelBuilder {
         self.folder = value;
         self
     }
-    pub fn ipv4(mut self, value: Patch<RoutePrefixListIpv4>) -> Self {
-        self.ipv4 = value;
-        self
-    }
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
     pub fn snippet(mut self, value: Patch<String>) -> Self {
         self.snippet = value;
+        self
+    }
+    pub fn r#type(mut self, value: Patch<RoutePrefixListType>) -> Self {
+        self.r#type = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -237,11 +315,11 @@ impl RoutePrefixListCreateModelBuilder {
             description: self.description,
             device: self.device,
             folder: self.folder,
-            ipv4: self.ipv4,
             name: self
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
+            r#type: self.r#type,
             extensions: self.extensions,
         })
     }
@@ -597,6 +675,9 @@ impl fmt::Debug for RoutePrefixListPrefixEntry {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.route_prefix_list.RoutePrefixListResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RoutePrefixListResponseModel {
@@ -608,12 +689,12 @@ pub struct RoutePrefixListResponseModel {
     pub folder: Patch<String>,
     #[serde(rename = "id")]
     pub id: String,
-    #[serde(rename = "ipv4", default)]
-    pub ipv4: Patch<RoutePrefixListIpv4>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: Patch<RoutePrefixListType>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -627,9 +708,9 @@ impl Serialize for RoutePrefixListResponseModel {
             "device",
             "folder",
             "id",
-            "ipv4",
             "name",
             "snippet",
+            "type",
         ];
         if self
             .extensions
@@ -651,12 +732,12 @@ impl Serialize for RoutePrefixListResponseModel {
             map.serialize_entry("folder", &self.folder)?;
         }
         map.serialize_entry("id", &self.id)?;
-        if !self.ipv4.is_unset() {
-            map.serialize_entry("ipv4", &self.ipv4)?;
-        }
         map.serialize_entry("name", &self.name)?;
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
+        }
+        if !self.r#type.is_unset() {
+            map.serialize_entry("type", &self.r#type)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -675,9 +756,9 @@ pub struct RoutePrefixListResponseModelBuilder {
     device: Patch<String>,
     folder: Patch<String>,
     id: Option<String>,
-    ipv4: Patch<RoutePrefixListIpv4>,
     name: Option<String>,
     snippet: Patch<String>,
+    r#type: Patch<RoutePrefixListType>,
     extensions: Extensions<JsonValue>,
 }
 impl RoutePrefixListResponseModelBuilder {
@@ -697,16 +778,16 @@ impl RoutePrefixListResponseModelBuilder {
         self.id = Some(value);
         self
     }
-    pub fn ipv4(mut self, value: Patch<RoutePrefixListIpv4>) -> Self {
-        self.ipv4 = value;
-        self
-    }
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
     pub fn snippet(mut self, value: Patch<String>) -> Self {
         self.snippet = value;
+        self
+    }
+    pub fn r#type(mut self, value: Patch<RoutePrefixListType>) -> Self {
+        self.r#type = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -721,11 +802,11 @@ impl RoutePrefixListResponseModelBuilder {
             id: self
                 .id
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            ipv4: self.ipv4,
             name: self
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
+            r#type: self.r#type,
             extensions: self.extensions,
         })
     }
@@ -742,6 +823,9 @@ impl fmt::Debug for RoutePrefixListResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.route_prefix_list.RoutePrefixListUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RoutePrefixListUpdateModel {
@@ -753,12 +837,12 @@ pub struct RoutePrefixListUpdateModel {
     pub folder: Patch<String>,
     #[serde(rename = "id")]
     pub id: String,
-    #[serde(rename = "ipv4", default)]
-    pub ipv4: Patch<RoutePrefixListIpv4>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
+    #[serde(rename = "type", default)]
+    pub r#type: Patch<RoutePrefixListType>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -772,9 +856,9 @@ impl Serialize for RoutePrefixListUpdateModel {
             "device",
             "folder",
             "id",
-            "ipv4",
             "name",
             "snippet",
+            "type",
         ];
         if self
             .extensions
@@ -796,12 +880,12 @@ impl Serialize for RoutePrefixListUpdateModel {
             map.serialize_entry("folder", &self.folder)?;
         }
         map.serialize_entry("id", &self.id)?;
-        if !self.ipv4.is_unset() {
-            map.serialize_entry("ipv4", &self.ipv4)?;
-        }
         map.serialize_entry("name", &self.name)?;
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
+        }
+        if !self.r#type.is_unset() {
+            map.serialize_entry("type", &self.r#type)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -820,9 +904,9 @@ pub struct RoutePrefixListUpdateModelBuilder {
     device: Patch<String>,
     folder: Patch<String>,
     id: Option<String>,
-    ipv4: Patch<RoutePrefixListIpv4>,
     name: Option<String>,
     snippet: Patch<String>,
+    r#type: Patch<RoutePrefixListType>,
     extensions: Extensions<JsonValue>,
 }
 impl RoutePrefixListUpdateModelBuilder {
@@ -842,16 +926,16 @@ impl RoutePrefixListUpdateModelBuilder {
         self.id = Some(value);
         self
     }
-    pub fn ipv4(mut self, value: Patch<RoutePrefixListIpv4>) -> Self {
-        self.ipv4 = value;
-        self
-    }
     pub fn name(mut self, value: String) -> Self {
         self.name = Some(value);
         self
     }
     pub fn snippet(mut self, value: Patch<String>) -> Self {
         self.snippet = value;
+        self
+    }
+    pub fn r#type(mut self, value: Patch<RoutePrefixListType>) -> Self {
+        self.r#type = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -866,11 +950,11 @@ impl RoutePrefixListUpdateModelBuilder {
             id: self
                 .id
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            ipv4: self.ipv4,
             name: self
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
+            r#type: self.r#type,
             extensions: self.extensions,
         })
     }

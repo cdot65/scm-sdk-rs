@@ -5,7 +5,93 @@ use super::super::support::{Extensions, TypedMap};
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct ApplicationFiltersTagging {
+    #[serde(rename = "no_tag", default)]
+    pub no_tag: Patch<bool>,
+    #[serde(rename = "tag", default)]
+    pub tag: Patch<Vec<String>>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for ApplicationFiltersTagging {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["no_tag", "tag"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.no_tag.is_unset() {
+            map.serialize_entry("no_tag", &self.no_tag)?;
+        }
+        if !self.tag.is_unset() {
+            map.serialize_entry("tag", &self.tag)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl ApplicationFiltersTagging {
+    pub fn builder() -> ApplicationFiltersTaggingBuilder {
+        <ApplicationFiltersTaggingBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct ApplicationFiltersTaggingBuilder {
+    no_tag: Patch<bool>,
+    tag: Patch<Vec<String>>,
+    extensions: Extensions<JsonValue>,
+}
+impl ApplicationFiltersTaggingBuilder {
+    pub fn no_tag(mut self, value: Patch<bool>) -> Self {
+        self.no_tag = value;
+        self
+    }
+    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
+        self.tag = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<ApplicationFiltersTagging> {
+        Ok(ApplicationFiltersTagging {
+            no_tag: self.no_tag,
+            tag: self.tag,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for ApplicationFiltersTaggingBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("ApplicationFiltersTaggingBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for ApplicationFiltersTagging {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("ApplicationFiltersTagging([REDACTED])")
+    }
+}
+
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.application_filters.ApplicationFiltersBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct ApplicationFiltersBaseModel {
@@ -39,10 +125,10 @@ pub struct ApplicationFiltersBaseModel {
     pub saas_risk: Patch<Vec<String>>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "sub_category", default)]
-    pub sub_category: Patch<Vec<String>>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
+    #[serde(rename = "subcategory", default)]
+    pub subcategory: Patch<Vec<String>>,
+    #[serde(rename = "tagging", default)]
+    pub tagging: Patch<ApplicationFiltersTagging>,
     #[serde(rename = "technology", default)]
     pub technology: Patch<Vec<String>>,
     #[serde(rename = "transfers_files", default)]
@@ -75,8 +161,8 @@ impl Serialize for ApplicationFiltersBaseModel {
             "saas_certifications",
             "saas_risk",
             "snippet",
-            "sub_category",
-            "tag",
+            "subcategory",
+            "tagging",
             "technology",
             "transfers_files",
             "tunnels_other_apps",
@@ -135,11 +221,11 @@ impl Serialize for ApplicationFiltersBaseModel {
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
         }
-        if !self.sub_category.is_unset() {
-            map.serialize_entry("sub_category", &self.sub_category)?;
+        if !self.subcategory.is_unset() {
+            map.serialize_entry("subcategory", &self.subcategory)?;
         }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
+        if !self.tagging.is_unset() {
+            map.serialize_entry("tagging", &self.tagging)?;
         }
         if !self.technology.is_unset() {
             map.serialize_entry("technology", &self.technology)?;
@@ -181,8 +267,8 @@ pub struct ApplicationFiltersBaseModelBuilder {
     saas_certifications: Patch<Vec<String>>,
     saas_risk: Patch<Vec<String>>,
     snippet: Patch<String>,
-    sub_category: Patch<Vec<String>>,
-    tag: Patch<Vec<String>>,
+    subcategory: Patch<Vec<String>>,
+    tagging: Patch<ApplicationFiltersTagging>,
     technology: Patch<Vec<String>>,
     transfers_files: Patch<bool>,
     tunnels_other_apps: Patch<bool>,
@@ -250,12 +336,12 @@ impl ApplicationFiltersBaseModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn sub_category(mut self, value: Patch<Vec<String>>) -> Self {
-        self.sub_category = value;
+    pub fn subcategory(mut self, value: Patch<Vec<String>>) -> Self {
+        self.subcategory = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
+    pub fn tagging(mut self, value: Patch<ApplicationFiltersTagging>) -> Self {
+        self.tagging = value;
         self
     }
     pub fn technology(mut self, value: Patch<Vec<String>>) -> Self {
@@ -297,8 +383,8 @@ impl ApplicationFiltersBaseModelBuilder {
             saas_certifications: self.saas_certifications,
             saas_risk: self.saas_risk,
             snippet: self.snippet,
-            sub_category: self.sub_category,
-            tag: self.tag,
+            subcategory: self.subcategory,
+            tagging: self.tagging,
             technology: self.technology,
             transfers_files: self.transfers_files,
             tunnels_other_apps: self.tunnels_other_apps,
@@ -319,6 +405,9 @@ impl fmt::Debug for ApplicationFiltersBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.application_filters.ApplicationFiltersCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct ApplicationFiltersCreateModel {
@@ -352,10 +441,10 @@ pub struct ApplicationFiltersCreateModel {
     pub saas_risk: Patch<Vec<String>>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "sub_category", default)]
-    pub sub_category: Patch<Vec<String>>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
+    #[serde(rename = "subcategory", default)]
+    pub subcategory: Patch<Vec<String>>,
+    #[serde(rename = "tagging", default)]
+    pub tagging: Patch<ApplicationFiltersTagging>,
     #[serde(rename = "technology", default)]
     pub technology: Patch<Vec<String>>,
     #[serde(rename = "transfers_files", default)]
@@ -388,8 +477,8 @@ impl Serialize for ApplicationFiltersCreateModel {
             "saas_certifications",
             "saas_risk",
             "snippet",
-            "sub_category",
-            "tag",
+            "subcategory",
+            "tagging",
             "technology",
             "transfers_files",
             "tunnels_other_apps",
@@ -448,11 +537,11 @@ impl Serialize for ApplicationFiltersCreateModel {
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
         }
-        if !self.sub_category.is_unset() {
-            map.serialize_entry("sub_category", &self.sub_category)?;
+        if !self.subcategory.is_unset() {
+            map.serialize_entry("subcategory", &self.subcategory)?;
         }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
+        if !self.tagging.is_unset() {
+            map.serialize_entry("tagging", &self.tagging)?;
         }
         if !self.technology.is_unset() {
             map.serialize_entry("technology", &self.technology)?;
@@ -494,8 +583,8 @@ pub struct ApplicationFiltersCreateModelBuilder {
     saas_certifications: Patch<Vec<String>>,
     saas_risk: Patch<Vec<String>>,
     snippet: Patch<String>,
-    sub_category: Patch<Vec<String>>,
-    tag: Patch<Vec<String>>,
+    subcategory: Patch<Vec<String>>,
+    tagging: Patch<ApplicationFiltersTagging>,
     technology: Patch<Vec<String>>,
     transfers_files: Patch<bool>,
     tunnels_other_apps: Patch<bool>,
@@ -563,12 +652,12 @@ impl ApplicationFiltersCreateModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn sub_category(mut self, value: Patch<Vec<String>>) -> Self {
-        self.sub_category = value;
+    pub fn subcategory(mut self, value: Patch<Vec<String>>) -> Self {
+        self.subcategory = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
+    pub fn tagging(mut self, value: Patch<ApplicationFiltersTagging>) -> Self {
+        self.tagging = value;
         self
     }
     pub fn technology(mut self, value: Patch<Vec<String>>) -> Self {
@@ -610,8 +699,8 @@ impl ApplicationFiltersCreateModelBuilder {
             saas_certifications: self.saas_certifications,
             saas_risk: self.saas_risk,
             snippet: self.snippet,
-            sub_category: self.sub_category,
-            tag: self.tag,
+            subcategory: self.subcategory,
+            tagging: self.tagging,
             technology: self.technology,
             transfers_files: self.transfers_files,
             tunnels_other_apps: self.tunnels_other_apps,
@@ -632,6 +721,9 @@ impl fmt::Debug for ApplicationFiltersCreateModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.application_filters.ApplicationFiltersResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct ApplicationFiltersResponseModel {
@@ -667,12 +759,10 @@ pub struct ApplicationFiltersResponseModel {
     pub saas_risk: Patch<Vec<String>>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "sub_category", default)]
-    pub sub_category: Patch<Vec<String>>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
+    #[serde(rename = "subcategory", default)]
+    pub subcategory: Patch<Vec<String>>,
     #[serde(rename = "tagging", default)]
-    pub tagging: Patch<TypedMap<JsonValue>>,
+    pub tagging: Patch<ApplicationFiltersTagging>,
     #[serde(rename = "technology", default)]
     pub technology: Patch<Vec<String>>,
     #[serde(rename = "transfers_files", default)]
@@ -706,8 +796,7 @@ impl Serialize for ApplicationFiltersResponseModel {
             "saas_certifications",
             "saas_risk",
             "snippet",
-            "sub_category",
-            "tag",
+            "subcategory",
             "tagging",
             "technology",
             "transfers_files",
@@ -770,11 +859,8 @@ impl Serialize for ApplicationFiltersResponseModel {
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
         }
-        if !self.sub_category.is_unset() {
-            map.serialize_entry("sub_category", &self.sub_category)?;
-        }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
+        if !self.subcategory.is_unset() {
+            map.serialize_entry("subcategory", &self.subcategory)?;
         }
         if !self.tagging.is_unset() {
             map.serialize_entry("tagging", &self.tagging)?;
@@ -820,9 +906,8 @@ pub struct ApplicationFiltersResponseModelBuilder {
     saas_certifications: Patch<Vec<String>>,
     saas_risk: Patch<Vec<String>>,
     snippet: Patch<String>,
-    sub_category: Patch<Vec<String>>,
-    tag: Patch<Vec<String>>,
-    tagging: Patch<TypedMap<JsonValue>>,
+    subcategory: Patch<Vec<String>>,
+    tagging: Patch<ApplicationFiltersTagging>,
     technology: Patch<Vec<String>>,
     transfers_files: Patch<bool>,
     tunnels_other_apps: Patch<bool>,
@@ -894,15 +979,11 @@ impl ApplicationFiltersResponseModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn sub_category(mut self, value: Patch<Vec<String>>) -> Self {
-        self.sub_category = value;
+    pub fn subcategory(mut self, value: Patch<Vec<String>>) -> Self {
+        self.subcategory = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
-        self
-    }
-    pub fn tagging(mut self, value: Patch<TypedMap<JsonValue>>) -> Self {
+    pub fn tagging(mut self, value: Patch<ApplicationFiltersTagging>) -> Self {
         self.tagging = value;
         self
     }
@@ -946,8 +1027,7 @@ impl ApplicationFiltersResponseModelBuilder {
             saas_certifications: self.saas_certifications,
             saas_risk: self.saas_risk,
             snippet: self.snippet,
-            sub_category: self.sub_category,
-            tag: self.tag,
+            subcategory: self.subcategory,
             tagging: self.tagging,
             technology: self.technology,
             transfers_files: self.transfers_files,
@@ -969,6 +1049,9 @@ impl fmt::Debug for ApplicationFiltersResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.application_filters.ApplicationFiltersUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct ApplicationFiltersUpdateModel {
@@ -1004,10 +1087,10 @@ pub struct ApplicationFiltersUpdateModel {
     pub saas_risk: Patch<Vec<String>>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "sub_category", default)]
-    pub sub_category: Patch<Vec<String>>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
+    #[serde(rename = "subcategory", default)]
+    pub subcategory: Patch<Vec<String>>,
+    #[serde(rename = "tagging", default)]
+    pub tagging: Patch<ApplicationFiltersTagging>,
     #[serde(rename = "technology", default)]
     pub technology: Patch<Vec<String>>,
     #[serde(rename = "transfers_files", default)]
@@ -1041,8 +1124,8 @@ impl Serialize for ApplicationFiltersUpdateModel {
             "saas_certifications",
             "saas_risk",
             "snippet",
-            "sub_category",
-            "tag",
+            "subcategory",
+            "tagging",
             "technology",
             "transfers_files",
             "tunnels_other_apps",
@@ -1104,11 +1187,11 @@ impl Serialize for ApplicationFiltersUpdateModel {
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
         }
-        if !self.sub_category.is_unset() {
-            map.serialize_entry("sub_category", &self.sub_category)?;
+        if !self.subcategory.is_unset() {
+            map.serialize_entry("subcategory", &self.subcategory)?;
         }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
+        if !self.tagging.is_unset() {
+            map.serialize_entry("tagging", &self.tagging)?;
         }
         if !self.technology.is_unset() {
             map.serialize_entry("technology", &self.technology)?;
@@ -1151,8 +1234,8 @@ pub struct ApplicationFiltersUpdateModelBuilder {
     saas_certifications: Patch<Vec<String>>,
     saas_risk: Patch<Vec<String>>,
     snippet: Patch<String>,
-    sub_category: Patch<Vec<String>>,
-    tag: Patch<Vec<String>>,
+    subcategory: Patch<Vec<String>>,
+    tagging: Patch<ApplicationFiltersTagging>,
     technology: Patch<Vec<String>>,
     transfers_files: Patch<bool>,
     tunnels_other_apps: Patch<bool>,
@@ -1224,12 +1307,12 @@ impl ApplicationFiltersUpdateModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn sub_category(mut self, value: Patch<Vec<String>>) -> Self {
-        self.sub_category = value;
+    pub fn subcategory(mut self, value: Patch<Vec<String>>) -> Self {
+        self.subcategory = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
+    pub fn tagging(mut self, value: Patch<ApplicationFiltersTagging>) -> Self {
+        self.tagging = value;
         self
     }
     pub fn technology(mut self, value: Patch<Vec<String>>) -> Self {
@@ -1272,8 +1355,8 @@ impl ApplicationFiltersUpdateModelBuilder {
             saas_certifications: self.saas_certifications,
             saas_risk: self.saas_risk,
             snippet: self.snippet,
-            sub_category: self.sub_category,
-            tag: self.tag,
+            subcategory: self.subcategory,
+            tagging: self.tagging,
             technology: self.technology,
             transfers_files: self.transfers_files,
             tunnels_other_apps: self.tunnels_other_apps,

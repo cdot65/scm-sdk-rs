@@ -6,6 +6,9 @@ use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyBaseModel {
@@ -15,7 +18,7 @@ pub struct DnsProxyBaseModel {
     pub default: Patch<DnsProxyDefaultServer>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
-    #[serde(rename = "domain-servers", default)]
+    #[serde(rename = "domain_servers", default)]
     pub domain_servers: Patch<Vec<DnsProxyDomainServer>>,
     #[serde(rename = "enabled", default)]
     pub enabled: Patch<bool>,
@@ -27,11 +30,11 @@ pub struct DnsProxyBaseModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "static-entries", default)]
+    #[serde(rename = "static_entries", default)]
     pub static_entries: Patch<Vec<DnsProxyStaticEntry>>,
-    #[serde(rename = "tcp-queries", default)]
+    #[serde(rename = "tcp_queries", default)]
     pub tcp_queries: Patch<DnsProxyTcpQueries>,
-    #[serde(rename = "udp-queries", default)]
+    #[serde(rename = "udp_queries", default)]
     pub udp_queries: Patch<DnsProxyUdpQueries>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -45,15 +48,15 @@ impl Serialize for DnsProxyBaseModel {
             "cache",
             "default",
             "device",
-            "domain-servers",
+            "domain_servers",
             "enabled",
             "folder",
             "interface",
             "name",
             "snippet",
-            "static-entries",
-            "tcp-queries",
-            "udp-queries",
+            "static_entries",
+            "tcp_queries",
+            "udp_queries",
         ];
         if self
             .extensions
@@ -75,7 +78,7 @@ impl Serialize for DnsProxyBaseModel {
             map.serialize_entry("device", &self.device)?;
         }
         if !self.domain_servers.is_unset() {
-            map.serialize_entry("domain-servers", &self.domain_servers)?;
+            map.serialize_entry("domain_servers", &self.domain_servers)?;
         }
         if !self.enabled.is_unset() {
             map.serialize_entry("enabled", &self.enabled)?;
@@ -91,13 +94,13 @@ impl Serialize for DnsProxyBaseModel {
             map.serialize_entry("snippet", &self.snippet)?;
         }
         if !self.static_entries.is_unset() {
-            map.serialize_entry("static-entries", &self.static_entries)?;
+            map.serialize_entry("static_entries", &self.static_entries)?;
         }
         if !self.tcp_queries.is_unset() {
-            map.serialize_entry("tcp-queries", &self.tcp_queries)?;
+            map.serialize_entry("tcp_queries", &self.tcp_queries)?;
         }
         if !self.udp_queries.is_unset() {
-            map.serialize_entry("udp-queries", &self.udp_queries)?;
+            map.serialize_entry("udp_queries", &self.udp_queries)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -211,14 +214,17 @@ impl fmt::Debug for DnsProxyBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyCache`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyCache {
-    #[serde(rename = "cache-edns", default)]
+    #[serde(rename = "cache_edns", default)]
     pub cache_edns: Patch<bool>,
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    #[serde(rename = "max-ttl", default)]
+    #[serde(rename = "max_ttl", default)]
     pub max_ttl: Patch<DnsProxyCacheMaxTtl>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -228,7 +234,7 @@ impl Serialize for DnsProxyCache {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["cache-edns", "enabled", "max-ttl"];
+        const KNOWN: &[&str] = &["cache_edns", "enabled", "max_ttl"];
         if self
             .extensions
             .keys()
@@ -240,11 +246,11 @@ impl Serialize for DnsProxyCache {
         }
         let mut map = serializer.serialize_map(None)?;
         if !self.cache_edns.is_unset() {
-            map.serialize_entry("cache-edns", &self.cache_edns)?;
+            map.serialize_entry("cache_edns", &self.cache_edns)?;
         }
         map.serialize_entry("enabled", &self.enabled)?;
         if !self.max_ttl.is_unset() {
-            map.serialize_entry("max-ttl", &self.max_ttl)?;
+            map.serialize_entry("max_ttl", &self.max_ttl)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -304,12 +310,15 @@ impl fmt::Debug for DnsProxyCache {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyCacheMaxTtl`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyCacheMaxTtl {
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    #[serde(rename = "time-to-live", default)]
+    #[serde(rename = "time_to_live", default)]
     pub time_to_live: Patch<i64>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -319,7 +328,7 @@ impl Serialize for DnsProxyCacheMaxTtl {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["enabled", "time-to-live"];
+        const KNOWN: &[&str] = &["enabled", "time_to_live"];
         if self
             .extensions
             .keys()
@@ -332,7 +341,7 @@ impl Serialize for DnsProxyCacheMaxTtl {
         let mut map = serializer.serialize_map(None)?;
         map.serialize_entry("enabled", &self.enabled)?;
         if !self.time_to_live.is_unset() {
-            map.serialize_entry("time-to-live", &self.time_to_live)?;
+            map.serialize_entry("time_to_live", &self.time_to_live)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -386,6 +395,9 @@ impl fmt::Debug for DnsProxyCacheMaxTtl {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyCreateModel {
@@ -395,7 +407,7 @@ pub struct DnsProxyCreateModel {
     pub default: Patch<DnsProxyDefaultServer>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
-    #[serde(rename = "domain-servers", default)]
+    #[serde(rename = "domain_servers", default)]
     pub domain_servers: Patch<Vec<DnsProxyDomainServer>>,
     #[serde(rename = "enabled", default)]
     pub enabled: Patch<bool>,
@@ -407,11 +419,11 @@ pub struct DnsProxyCreateModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "static-entries", default)]
+    #[serde(rename = "static_entries", default)]
     pub static_entries: Patch<Vec<DnsProxyStaticEntry>>,
-    #[serde(rename = "tcp-queries", default)]
+    #[serde(rename = "tcp_queries", default)]
     pub tcp_queries: Patch<DnsProxyTcpQueries>,
-    #[serde(rename = "udp-queries", default)]
+    #[serde(rename = "udp_queries", default)]
     pub udp_queries: Patch<DnsProxyUdpQueries>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -425,15 +437,15 @@ impl Serialize for DnsProxyCreateModel {
             "cache",
             "default",
             "device",
-            "domain-servers",
+            "domain_servers",
             "enabled",
             "folder",
             "interface",
             "name",
             "snippet",
-            "static-entries",
-            "tcp-queries",
-            "udp-queries",
+            "static_entries",
+            "tcp_queries",
+            "udp_queries",
         ];
         if self
             .extensions
@@ -455,7 +467,7 @@ impl Serialize for DnsProxyCreateModel {
             map.serialize_entry("device", &self.device)?;
         }
         if !self.domain_servers.is_unset() {
-            map.serialize_entry("domain-servers", &self.domain_servers)?;
+            map.serialize_entry("domain_servers", &self.domain_servers)?;
         }
         if !self.enabled.is_unset() {
             map.serialize_entry("enabled", &self.enabled)?;
@@ -471,13 +483,13 @@ impl Serialize for DnsProxyCreateModel {
             map.serialize_entry("snippet", &self.snippet)?;
         }
         if !self.static_entries.is_unset() {
-            map.serialize_entry("static-entries", &self.static_entries)?;
+            map.serialize_entry("static_entries", &self.static_entries)?;
         }
         if !self.tcp_queries.is_unset() {
-            map.serialize_entry("tcp-queries", &self.tcp_queries)?;
+            map.serialize_entry("tcp_queries", &self.tcp_queries)?;
         }
         if !self.udp_queries.is_unset() {
-            map.serialize_entry("udp-queries", &self.udp_queries)?;
+            map.serialize_entry("udp_queries", &self.udp_queries)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -684,12 +696,15 @@ impl fmt::Debug for DnsProxyDefaultServer {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyDomainServer`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyDomainServer {
     #[serde(rename = "cacheable", default)]
     pub cacheable: Patch<bool>,
-    #[serde(rename = "domain-name", default)]
+    #[serde(rename = "domain_name", default)]
     pub domain_name: Patch<Vec<String>>,
     #[serde(rename = "name")]
     pub name: String,
@@ -705,7 +720,7 @@ impl Serialize for DnsProxyDomainServer {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["cacheable", "domain-name", "name", "primary", "secondary"];
+        const KNOWN: &[&str] = &["cacheable", "domain_name", "name", "primary", "secondary"];
         if self
             .extensions
             .keys()
@@ -720,7 +735,7 @@ impl Serialize for DnsProxyDomainServer {
             map.serialize_entry("cacheable", &self.cacheable)?;
         }
         if !self.domain_name.is_unset() {
-            map.serialize_entry("domain-name", &self.domain_name)?;
+            map.serialize_entry("domain_name", &self.domain_name)?;
         }
         map.serialize_entry("name", &self.name)?;
         map.serialize_entry("primary", &self.primary)?;
@@ -799,6 +814,9 @@ impl fmt::Debug for DnsProxyDomainServer {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyResponseModel {
@@ -808,7 +826,7 @@ pub struct DnsProxyResponseModel {
     pub default: Patch<DnsProxyDefaultServer>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
-    #[serde(rename = "domain-servers", default)]
+    #[serde(rename = "domain_servers", default)]
     pub domain_servers: Patch<Vec<DnsProxyDomainServer>>,
     #[serde(rename = "enabled", default)]
     pub enabled: Patch<bool>,
@@ -822,11 +840,11 @@ pub struct DnsProxyResponseModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "static-entries", default)]
+    #[serde(rename = "static_entries", default)]
     pub static_entries: Patch<Vec<DnsProxyStaticEntry>>,
-    #[serde(rename = "tcp-queries", default)]
+    #[serde(rename = "tcp_queries", default)]
     pub tcp_queries: Patch<DnsProxyTcpQueries>,
-    #[serde(rename = "udp-queries", default)]
+    #[serde(rename = "udp_queries", default)]
     pub udp_queries: Patch<DnsProxyUdpQueries>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -840,16 +858,16 @@ impl Serialize for DnsProxyResponseModel {
             "cache",
             "default",
             "device",
-            "domain-servers",
+            "domain_servers",
             "enabled",
             "folder",
             "id",
             "interface",
             "name",
             "snippet",
-            "static-entries",
-            "tcp-queries",
-            "udp-queries",
+            "static_entries",
+            "tcp_queries",
+            "udp_queries",
         ];
         if self
             .extensions
@@ -871,7 +889,7 @@ impl Serialize for DnsProxyResponseModel {
             map.serialize_entry("device", &self.device)?;
         }
         if !self.domain_servers.is_unset() {
-            map.serialize_entry("domain-servers", &self.domain_servers)?;
+            map.serialize_entry("domain_servers", &self.domain_servers)?;
         }
         if !self.enabled.is_unset() {
             map.serialize_entry("enabled", &self.enabled)?;
@@ -888,13 +906,13 @@ impl Serialize for DnsProxyResponseModel {
             map.serialize_entry("snippet", &self.snippet)?;
         }
         if !self.static_entries.is_unset() {
-            map.serialize_entry("static-entries", &self.static_entries)?;
+            map.serialize_entry("static_entries", &self.static_entries)?;
         }
         if !self.tcp_queries.is_unset() {
-            map.serialize_entry("tcp-queries", &self.tcp_queries)?;
+            map.serialize_entry("tcp_queries", &self.tcp_queries)?;
         }
         if !self.udp_queries.is_unset() {
-            map.serialize_entry("udp-queries", &self.udp_queries)?;
+            map.serialize_entry("udp_queries", &self.udp_queries)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -1109,12 +1127,15 @@ impl fmt::Debug for DnsProxyStaticEntry {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyTcpQueries`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyTcpQueries {
     #[serde(rename = "enabled")]
     pub enabled: bool,
-    #[serde(rename = "max-pending-requests", default)]
+    #[serde(rename = "max_pending_requests", default)]
     pub max_pending_requests: Patch<i64>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -1124,7 +1145,7 @@ impl Serialize for DnsProxyTcpQueries {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["enabled", "max-pending-requests"];
+        const KNOWN: &[&str] = &["enabled", "max_pending_requests"];
         if self
             .extensions
             .keys()
@@ -1137,7 +1158,7 @@ impl Serialize for DnsProxyTcpQueries {
         let mut map = serializer.serialize_map(None)?;
         map.serialize_entry("enabled", &self.enabled)?;
         if !self.max_pending_requests.is_unset() {
-            map.serialize_entry("max-pending-requests", &self.max_pending_requests)?;
+            map.serialize_entry("max_pending_requests", &self.max_pending_requests)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -1344,6 +1365,9 @@ impl fmt::Debug for DnsProxyUdpRetries {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.dns_proxy.DnsProxyUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DnsProxyUpdateModel {
@@ -1353,7 +1377,7 @@ pub struct DnsProxyUpdateModel {
     pub default: Patch<DnsProxyDefaultServer>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
-    #[serde(rename = "domain-servers", default)]
+    #[serde(rename = "domain_servers", default)]
     pub domain_servers: Patch<Vec<DnsProxyDomainServer>>,
     #[serde(rename = "enabled", default)]
     pub enabled: Patch<bool>,
@@ -1367,11 +1391,11 @@ pub struct DnsProxyUpdateModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "static-entries", default)]
+    #[serde(rename = "static_entries", default)]
     pub static_entries: Patch<Vec<DnsProxyStaticEntry>>,
-    #[serde(rename = "tcp-queries", default)]
+    #[serde(rename = "tcp_queries", default)]
     pub tcp_queries: Patch<DnsProxyTcpQueries>,
-    #[serde(rename = "udp-queries", default)]
+    #[serde(rename = "udp_queries", default)]
     pub udp_queries: Patch<DnsProxyUdpQueries>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -1385,16 +1409,16 @@ impl Serialize for DnsProxyUpdateModel {
             "cache",
             "default",
             "device",
-            "domain-servers",
+            "domain_servers",
             "enabled",
             "folder",
             "id",
             "interface",
             "name",
             "snippet",
-            "static-entries",
-            "tcp-queries",
-            "udp-queries",
+            "static_entries",
+            "tcp_queries",
+            "udp_queries",
         ];
         if self
             .extensions
@@ -1416,7 +1440,7 @@ impl Serialize for DnsProxyUpdateModel {
             map.serialize_entry("device", &self.device)?;
         }
         if !self.domain_servers.is_unset() {
-            map.serialize_entry("domain-servers", &self.domain_servers)?;
+            map.serialize_entry("domain_servers", &self.domain_servers)?;
         }
         if !self.enabled.is_unset() {
             map.serialize_entry("enabled", &self.enabled)?;
@@ -1433,13 +1457,13 @@ impl Serialize for DnsProxyUpdateModel {
             map.serialize_entry("snippet", &self.snippet)?;
         }
         if !self.static_entries.is_unset() {
-            map.serialize_entry("static-entries", &self.static_entries)?;
+            map.serialize_entry("static_entries", &self.static_entries)?;
         }
         if !self.tcp_queries.is_unset() {
-            map.serialize_entry("tcp-queries", &self.tcp_queries)?;
+            map.serialize_entry("tcp_queries", &self.tcp_queries)?;
         }
         if !self.udp_queries.is_unset() {
-            map.serialize_entry("udp-queries", &self.udp_queries)?;
+            map.serialize_entry("udp_queries", &self.udp_queries)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;

@@ -6,6 +6,9 @@ use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.setup.device.DeviceBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DeviceBaseModel {
@@ -13,7 +16,7 @@ pub struct DeviceBaseModel {
     pub description: Patch<String>,
     #[serde(rename = "device_only", default)]
     pub device_only: Patch<bool>,
-    #[serde(rename = "displayName", default)]
+    #[serde(rename = "display_name", default)]
     pub display_name: Patch<String>,
     #[serde(rename = "family", default)]
     pub family: Patch<String>,
@@ -21,7 +24,7 @@ pub struct DeviceBaseModel {
     pub folder: Patch<String>,
     #[serde(rename = "hostname", default)]
     pub hostname: Patch<String>,
-    #[serde(rename = "isConnected", default)]
+    #[serde(rename = "is_connected", default)]
     pub is_connected: Patch<bool>,
     #[serde(rename = "labels", default)]
     pub labels: Patch<Vec<String>>,
@@ -29,7 +32,7 @@ pub struct DeviceBaseModel {
     pub model: Patch<String>,
     #[serde(rename = "name", default)]
     pub name: Patch<String>,
-    #[serde(rename = "serialNumber", default)]
+    #[serde(rename = "serial_number", default)]
     pub serial_number: Patch<String>,
     #[serde(rename = "snippets", default)]
     pub snippets: Patch<Vec<String>>,
@@ -46,15 +49,15 @@ impl Serialize for DeviceBaseModel {
         const KNOWN: &[&str] = &[
             "description",
             "device_only",
-            "displayName",
+            "display_name",
             "family",
             "folder",
             "hostname",
-            "isConnected",
+            "is_connected",
             "labels",
             "model",
             "name",
-            "serialNumber",
+            "serial_number",
             "snippets",
             "type",
         ];
@@ -75,7 +78,7 @@ impl Serialize for DeviceBaseModel {
             map.serialize_entry("device_only", &self.device_only)?;
         }
         if !self.display_name.is_unset() {
-            map.serialize_entry("displayName", &self.display_name)?;
+            map.serialize_entry("display_name", &self.display_name)?;
         }
         if !self.family.is_unset() {
             map.serialize_entry("family", &self.family)?;
@@ -87,7 +90,7 @@ impl Serialize for DeviceBaseModel {
             map.serialize_entry("hostname", &self.hostname)?;
         }
         if !self.is_connected.is_unset() {
-            map.serialize_entry("isConnected", &self.is_connected)?;
+            map.serialize_entry("is_connected", &self.is_connected)?;
         }
         if !self.labels.is_unset() {
             map.serialize_entry("labels", &self.labels)?;
@@ -99,7 +102,7 @@ impl Serialize for DeviceBaseModel {
             map.serialize_entry("name", &self.name)?;
         }
         if !self.serial_number.is_unset() {
-            map.serialize_entry("serialNumber", &self.serial_number)?;
+            map.serialize_entry("serial_number", &self.serial_number)?;
         }
         if !self.snippets.is_unset() {
             map.serialize_entry("snippets", &self.snippets)?;
@@ -223,6 +226,9 @@ impl fmt::Debug for DeviceBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.setup.device.DeviceCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DeviceCreateModel {
@@ -230,7 +236,7 @@ pub struct DeviceCreateModel {
     pub description: Patch<String>,
     #[serde(rename = "device_only", default)]
     pub device_only: Patch<bool>,
-    #[serde(rename = "displayName", default)]
+    #[serde(rename = "display_name", default)]
     pub display_name: Patch<String>,
     #[serde(rename = "family", default)]
     pub family: Patch<String>,
@@ -238,7 +244,7 @@ pub struct DeviceCreateModel {
     pub folder: Patch<String>,
     #[serde(rename = "hostname", default)]
     pub hostname: Patch<String>,
-    #[serde(rename = "isConnected", default)]
+    #[serde(rename = "is_connected", default)]
     pub is_connected: Patch<bool>,
     #[serde(rename = "labels", default)]
     pub labels: Patch<Vec<String>>,
@@ -246,7 +252,7 @@ pub struct DeviceCreateModel {
     pub model: Patch<String>,
     #[serde(rename = "name", default)]
     pub name: Patch<String>,
-    #[serde(rename = "serialNumber", default)]
+    #[serde(rename = "serial_number", default)]
     pub serial_number: Patch<String>,
     #[serde(rename = "snippets", default)]
     pub snippets: Patch<Vec<String>>,
@@ -263,15 +269,15 @@ impl Serialize for DeviceCreateModel {
         const KNOWN: &[&str] = &[
             "description",
             "device_only",
-            "displayName",
+            "display_name",
             "family",
             "folder",
             "hostname",
-            "isConnected",
+            "is_connected",
             "labels",
             "model",
             "name",
-            "serialNumber",
+            "serial_number",
             "snippets",
             "type",
         ];
@@ -292,7 +298,7 @@ impl Serialize for DeviceCreateModel {
             map.serialize_entry("device_only", &self.device_only)?;
         }
         if !self.display_name.is_unset() {
-            map.serialize_entry("displayName", &self.display_name)?;
+            map.serialize_entry("display_name", &self.display_name)?;
         }
         if !self.family.is_unset() {
             map.serialize_entry("family", &self.family)?;
@@ -304,7 +310,7 @@ impl Serialize for DeviceCreateModel {
             map.serialize_entry("hostname", &self.hostname)?;
         }
         if !self.is_connected.is_unset() {
-            map.serialize_entry("isConnected", &self.is_connected)?;
+            map.serialize_entry("is_connected", &self.is_connected)?;
         }
         if !self.labels.is_unset() {
             map.serialize_entry("labels", &self.labels)?;
@@ -316,7 +322,7 @@ impl Serialize for DeviceCreateModel {
             map.serialize_entry("name", &self.name)?;
         }
         if !self.serial_number.is_unset() {
-            map.serialize_entry("serialNumber", &self.serial_number)?;
+            map.serialize_entry("serial_number", &self.serial_number)?;
         }
         if !self.snippets.is_unset() {
             map.serialize_entry("snippets", &self.snippets)?;
@@ -440,6 +446,9 @@ impl fmt::Debug for DeviceCreateModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.setup.device.DeviceLicenseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DeviceLicenseModel {
@@ -447,12 +456,12 @@ pub struct DeviceLicenseModel {
     pub authcode: Patch<String>,
     #[serde(rename = "expired", default)]
     pub expired: Patch<String>,
-    #[serde(rename = "expires")]
-    pub expires: String,
-    #[serde(rename = "feature")]
-    pub feature: String,
-    #[serde(rename = "issued")]
-    pub issued: String,
+    #[serde(rename = "expires", default)]
+    pub expires: Patch<String>,
+    #[serde(rename = "feature", default)]
+    pub feature: Patch<String>,
+    #[serde(rename = "issued", default)]
+    pub issued: Patch<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -478,9 +487,15 @@ impl Serialize for DeviceLicenseModel {
         if !self.expired.is_unset() {
             map.serialize_entry("expired", &self.expired)?;
         }
-        map.serialize_entry("expires", &self.expires)?;
-        map.serialize_entry("feature", &self.feature)?;
-        map.serialize_entry("issued", &self.issued)?;
+        if !self.expires.is_unset() {
+            map.serialize_entry("expires", &self.expires)?;
+        }
+        if !self.feature.is_unset() {
+            map.serialize_entry("feature", &self.feature)?;
+        }
+        if !self.issued.is_unset() {
+            map.serialize_entry("issued", &self.issued)?;
+        }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
         }
@@ -496,9 +511,9 @@ impl DeviceLicenseModel {
 pub struct DeviceLicenseModelBuilder {
     authcode: Patch<String>,
     expired: Patch<String>,
-    expires: Option<String>,
-    feature: Option<String>,
-    issued: Option<String>,
+    expires: Patch<String>,
+    feature: Patch<String>,
+    issued: Patch<String>,
     extensions: Extensions<JsonValue>,
 }
 impl DeviceLicenseModelBuilder {
@@ -510,16 +525,16 @@ impl DeviceLicenseModelBuilder {
         self.expired = value;
         self
     }
-    pub fn expires(mut self, value: String) -> Self {
-        self.expires = Some(value);
+    pub fn expires(mut self, value: Patch<String>) -> Self {
+        self.expires = value;
         self
     }
-    pub fn feature(mut self, value: String) -> Self {
-        self.feature = Some(value);
+    pub fn feature(mut self, value: Patch<String>) -> Self {
+        self.feature = value;
         self
     }
-    pub fn issued(mut self, value: String) -> Self {
-        self.issued = Some(value);
+    pub fn issued(mut self, value: Patch<String>) -> Self {
+        self.issued = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -530,15 +545,9 @@ impl DeviceLicenseModelBuilder {
         Ok(DeviceLicenseModel {
             authcode: self.authcode,
             expired: self.expired,
-            expires: self
-                .expires
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            feature: self
-                .feature
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
-            issued: self
-                .issued
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            expires: self.expires,
+            feature: self.feature,
+            issued: self.issued,
             extensions: self.extensions,
         })
     }
@@ -659,6 +668,9 @@ impl fmt::Debug for DeviceListResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.setup.device.DeviceResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DeviceResponseModel {
@@ -670,9 +682,9 @@ pub struct DeviceResponseModel {
     pub app_version: Patch<String>,
     #[serde(rename = "av_release_date", default)]
     pub av_release_date: Patch<String>,
-    #[serde(rename = "availableLicenses", default)]
-    pub available_licenses: Patch<Vec<DeviceLicenseModel>>,
-    #[serde(rename = "connectedSince", default)]
+    #[serde(rename = "available_licensess", default)]
+    pub available_licensess: Patch<Vec<DeviceLicenseModel>>,
+    #[serde(rename = "connected_since", default)]
     pub connected_since: Patch<String>,
     #[serde(rename = "deactivate_wait_hrs", default)]
     pub deactivate_wait_hrs: Patch<i64>,
@@ -686,7 +698,7 @@ pub struct DeviceResponseModel {
     pub dev_cert_expiry_date: Patch<String>,
     #[serde(rename = "device_only", default)]
     pub device_only: Patch<bool>,
-    #[serde(rename = "displayName", default)]
+    #[serde(rename = "display_name", default)]
     pub display_name: Patch<String>,
     #[serde(rename = "family", default)]
     pub family: Patch<String>,
@@ -706,7 +718,7 @@ pub struct DeviceResponseModel {
     pub hostname: Patch<String>,
     #[serde(rename = "id")]
     pub id: String,
-    #[serde(rename = "installedLicenses", default)]
+    #[serde(rename = "installed_licenses", default)]
     pub installed_licenses: Patch<Vec<DeviceLicenseModel>>,
     #[serde(rename = "iot_release_date", default)]
     pub iot_release_date: Patch<String>,
@@ -716,7 +728,7 @@ pub struct DeviceResponseModel {
     pub ip_v6_address: Patch<String>,
     #[serde(rename = "ip_address", default)]
     pub ip_address: Patch<String>,
-    #[serde(rename = "isConnected", default)]
+    #[serde(rename = "is_connected", default)]
     pub is_connected: Patch<bool>,
     #[serde(rename = "labels", default)]
     pub labels: Patch<Vec<String>>,
@@ -736,7 +748,7 @@ pub struct DeviceResponseModel {
     pub model: Patch<String>,
     #[serde(rename = "name", default)]
     pub name: Patch<String>,
-    #[serde(rename = "serialNumber", default)]
+    #[serde(rename = "serial_number", default)]
     pub serial_number: Patch<String>,
     #[serde(rename = "snippets", default)]
     pub snippets: Patch<Vec<String>>,
@@ -775,15 +787,15 @@ impl Serialize for DeviceResponseModel {
             "app_release_date",
             "app_version",
             "av_release_date",
-            "availableLicenses",
-            "connectedSince",
+            "available_licensess",
+            "connected_since",
             "deactivate_wait_hrs",
             "deactivated_by",
             "description",
             "dev_cert_detail",
             "dev_cert_expiry_date",
             "device_only",
-            "displayName",
+            "display_name",
             "family",
             "folder",
             "gp_client_verion",
@@ -793,12 +805,12 @@ impl Serialize for DeviceResponseModel {
             "ha_state",
             "hostname",
             "id",
-            "installedLicenses",
+            "installed_licenses",
             "iot_release_date",
             "iot_version",
             "ipV6_address",
             "ip_address",
-            "isConnected",
+            "is_connected",
             "labels",
             "last_das_update_time",
             "last_device_update_time",
@@ -808,7 +820,7 @@ impl Serialize for DeviceResponseModel {
             "mac_address",
             "model",
             "name",
-            "serialNumber",
+            "serial_number",
             "snippets",
             "software_version",
             "threat_release_date",
@@ -844,11 +856,11 @@ impl Serialize for DeviceResponseModel {
         if !self.av_release_date.is_unset() {
             map.serialize_entry("av_release_date", &self.av_release_date)?;
         }
-        if !self.available_licenses.is_unset() {
-            map.serialize_entry("availableLicenses", &self.available_licenses)?;
+        if !self.available_licensess.is_unset() {
+            map.serialize_entry("available_licensess", &self.available_licensess)?;
         }
         if !self.connected_since.is_unset() {
-            map.serialize_entry("connectedSince", &self.connected_since)?;
+            map.serialize_entry("connected_since", &self.connected_since)?;
         }
         if !self.deactivate_wait_hrs.is_unset() {
             map.serialize_entry("deactivate_wait_hrs", &self.deactivate_wait_hrs)?;
@@ -869,7 +881,7 @@ impl Serialize for DeviceResponseModel {
             map.serialize_entry("device_only", &self.device_only)?;
         }
         if !self.display_name.is_unset() {
-            map.serialize_entry("displayName", &self.display_name)?;
+            map.serialize_entry("display_name", &self.display_name)?;
         }
         if !self.family.is_unset() {
             map.serialize_entry("family", &self.family)?;
@@ -897,7 +909,7 @@ impl Serialize for DeviceResponseModel {
         }
         map.serialize_entry("id", &self.id)?;
         if !self.installed_licenses.is_unset() {
-            map.serialize_entry("installedLicenses", &self.installed_licenses)?;
+            map.serialize_entry("installed_licenses", &self.installed_licenses)?;
         }
         if !self.iot_release_date.is_unset() {
             map.serialize_entry("iot_release_date", &self.iot_release_date)?;
@@ -912,7 +924,7 @@ impl Serialize for DeviceResponseModel {
             map.serialize_entry("ip_address", &self.ip_address)?;
         }
         if !self.is_connected.is_unset() {
-            map.serialize_entry("isConnected", &self.is_connected)?;
+            map.serialize_entry("is_connected", &self.is_connected)?;
         }
         if !self.labels.is_unset() {
             map.serialize_entry("labels", &self.labels)?;
@@ -942,7 +954,7 @@ impl Serialize for DeviceResponseModel {
             map.serialize_entry("name", &self.name)?;
         }
         if !self.serial_number.is_unset() {
-            map.serialize_entry("serialNumber", &self.serial_number)?;
+            map.serialize_entry("serial_number", &self.serial_number)?;
         }
         if !self.snippets.is_unset() {
             map.serialize_entry("snippets", &self.snippets)?;
@@ -997,7 +1009,7 @@ pub struct DeviceResponseModelBuilder {
     app_release_date: Patch<String>,
     app_version: Patch<String>,
     av_release_date: Patch<String>,
-    available_licenses: Patch<Vec<DeviceLicenseModel>>,
+    available_licensess: Patch<Vec<DeviceLicenseModel>>,
     connected_since: Patch<String>,
     deactivate_wait_hrs: Patch<i64>,
     deactivated_by: Patch<String>,
@@ -1062,8 +1074,8 @@ impl DeviceResponseModelBuilder {
         self.av_release_date = value;
         self
     }
-    pub fn available_licenses(mut self, value: Patch<Vec<DeviceLicenseModel>>) -> Self {
-        self.available_licenses = value;
+    pub fn available_licensess(mut self, value: Patch<Vec<DeviceLicenseModel>>) -> Self {
+        self.available_licensess = value;
         self
     }
     pub fn connected_since(mut self, value: Patch<String>) -> Self {
@@ -1256,7 +1268,7 @@ impl DeviceResponseModelBuilder {
             app_release_date: self.app_release_date,
             app_version: self.app_version,
             av_release_date: self.av_release_date,
-            available_licenses: self.available_licenses,
+            available_licensess: self.available_licensess,
             connected_since: self.connected_since,
             deactivate_wait_hrs: self.deactivate_wait_hrs,
             deactivated_by: self.deactivated_by,
@@ -1320,12 +1332,15 @@ impl fmt::Debug for DeviceResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.setup.device.DeviceUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct DeviceUpdateModel {
     #[serde(rename = "description", default)]
     pub description: Patch<String>,
-    #[serde(rename = "displayName", default)]
+    #[serde(rename = "display_name", default)]
     pub display_name: Patch<String>,
     #[serde(rename = "folder", default)]
     pub folder: Patch<String>,
@@ -1345,7 +1360,7 @@ impl Serialize for DeviceUpdateModel {
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
             "description",
-            "displayName",
+            "display_name",
             "folder",
             "id",
             "labels",
@@ -1365,7 +1380,7 @@ impl Serialize for DeviceUpdateModel {
             map.serialize_entry("description", &self.description)?;
         }
         if !self.display_name.is_unset() {
-            map.serialize_entry("displayName", &self.display_name)?;
+            map.serialize_entry("display_name", &self.display_name)?;
         }
         if !self.folder.is_unset() {
             map.serialize_entry("folder", &self.folder)?;

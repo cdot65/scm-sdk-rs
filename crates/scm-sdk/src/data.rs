@@ -9,7 +9,7 @@ use std::fmt;
 /// models, for example MCP `tags`. Construct with `collect()` or `From<BTreeMap>`;
 /// ordinary formatting redacts keys and values.
 #[cfg(feature = "models-core")]
-pub use crate::models::{Extensions, TypedMap};
+pub use crate::models::{Extensions, OpenValue, TypedMap};
 
 /// An omitted or present nonnull field. Omission requires serde(default) and
 /// skip_serializing_if = "Optional::is_unset" on the containing field.

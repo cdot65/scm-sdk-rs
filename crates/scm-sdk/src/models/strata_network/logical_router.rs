@@ -1810,6 +1810,9 @@ impl fmt::Debug for BgpPeerBfd {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.logical_router.BgpPeerConnectionOptions`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpPeerConnectionOptions {
@@ -1818,13 +1821,13 @@ pub struct BgpPeerConnectionOptions {
     #[serde(rename = "dampening", default)]
     pub dampening: Patch<String>,
     #[serde(rename = "hold_time", default)]
-    pub hold_time: Patch<String>,
+    pub hold_time: Patch<i64>,
     #[serde(rename = "idle_hold_time", default)]
     pub idle_hold_time: Patch<i64>,
     #[serde(rename = "incoming_bgp_connection", default)]
     pub incoming_bgp_connection: Patch<BgpPeerIncomingBgpConnection>,
     #[serde(rename = "keep_alive_interval", default)]
-    pub keep_alive_interval: Patch<String>,
+    pub keep_alive_interval: Patch<i64>,
     #[serde(rename = "min_route_adv_interval", default)]
     pub min_route_adv_interval: Patch<i64>,
     #[serde(rename = "multihop", default)]
@@ -1914,10 +1917,10 @@ impl BgpPeerConnectionOptions {
 pub struct BgpPeerConnectionOptionsBuilder {
     authentication: Patch<String>,
     dampening: Patch<String>,
-    hold_time: Patch<String>,
+    hold_time: Patch<i64>,
     idle_hold_time: Patch<i64>,
     incoming_bgp_connection: Patch<BgpPeerIncomingBgpConnection>,
-    keep_alive_interval: Patch<String>,
+    keep_alive_interval: Patch<i64>,
     min_route_adv_interval: Patch<i64>,
     multihop: Patch<String>,
     open_delay_time: Patch<i64>,
@@ -1934,7 +1937,7 @@ impl BgpPeerConnectionOptionsBuilder {
         self.dampening = value;
         self
     }
-    pub fn hold_time(mut self, value: Patch<String>) -> Self {
+    pub fn hold_time(mut self, value: Patch<i64>) -> Self {
         self.hold_time = value;
         self
     }
@@ -1946,7 +1949,7 @@ impl BgpPeerConnectionOptionsBuilder {
         self.incoming_bgp_connection = value;
         self
     }
-    pub fn keep_alive_interval(mut self, value: Patch<String>) -> Self {
+    pub fn keep_alive_interval(mut self, value: Patch<i64>) -> Self {
         self.keep_alive_interval = value;
         self
     }
@@ -8079,13 +8082,16 @@ impl fmt::Debug for OspfLinkType {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.logical_router.OspfMd5Key`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct OspfMd5Key {
     #[serde(rename = "key", default)]
     pub key: Patch<String>,
     #[serde(rename = "name")]
-    pub name: String,
+    pub name: i64,
     #[serde(rename = "preferred", default)]
     pub preferred: Patch<bool>,
     #[serde(flatten)]
@@ -8128,7 +8134,7 @@ impl OspfMd5Key {
 #[derive(Default)]
 pub struct OspfMd5KeyBuilder {
     key: Patch<String>,
-    name: Option<String>,
+    name: Option<i64>,
     preferred: Patch<bool>,
     extensions: Extensions<JsonValue>,
 }
@@ -8137,7 +8143,7 @@ impl OspfMd5KeyBuilder {
         self.key = value;
         self
     }
-    pub fn name(mut self, value: String) -> Self {
+    pub fn name(mut self, value: i64) -> Self {
         self.name = Some(value);
         self
     }

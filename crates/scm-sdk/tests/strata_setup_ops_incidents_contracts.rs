@@ -111,7 +111,7 @@ async fn all_five_setup_clients_support_crud_list_fetch_and_array_envelope_quirk
         ),
         (
             StatusCode::OK,
-            r#"[{"id":"012345678901234","name":"fw-nyc-01","displayName":"NYC Core","folder":"Shared"}]"#,
+            r#"[{"id":"012345678901234","name":"fw-nyc-01","display_name":"NYC Core","folder":"Shared"}]"#,
         ),
         (
             StatusCode::OK,

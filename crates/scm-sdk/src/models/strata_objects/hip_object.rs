@@ -5,6 +5,295 @@ use super::super::support::{Extensions, TypedMap};
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct HasMalwareModel {
+    #[serde(rename = "no", default)]
+    pub no: Patch<TypedMap<JsonValue>>,
+    #[serde(rename = "yes", default)]
+    pub yes: Patch<HasMalwareYesModel>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for HasMalwareModel {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["no", "yes"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.no.is_unset() {
+            map.serialize_entry("no", &self.no)?;
+        }
+        if !self.yes.is_unset() {
+            map.serialize_entry("yes", &self.yes)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl HasMalwareModel {
+    pub fn builder() -> HasMalwareModelBuilder {
+        <HasMalwareModelBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct HasMalwareModelBuilder {
+    no: Patch<TypedMap<JsonValue>>,
+    yes: Patch<HasMalwareYesModel>,
+    extensions: Extensions<JsonValue>,
+}
+impl HasMalwareModelBuilder {
+    pub fn no(mut self, value: Patch<TypedMap<JsonValue>>) -> Self {
+        self.no = value;
+        self
+    }
+    pub fn yes(mut self, value: Patch<HasMalwareYesModel>) -> Self {
+        self.yes = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<HasMalwareModel> {
+        Ok(HasMalwareModel {
+            no: self.no,
+            yes: self.yes,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for HasMalwareModelBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("HasMalwareModelBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for HasMalwareModel {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("HasMalwareModel([REDACTED])")
+    }
+}
+
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct HasMalwareYesModel {
+    #[serde(rename = "excludes", default)]
+    pub excludes: Patch<Vec<MobileApplicationModel>>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for HasMalwareYesModel {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["excludes"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.excludes.is_unset() {
+            map.serialize_entry("excludes", &self.excludes)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl HasMalwareYesModel {
+    pub fn builder() -> HasMalwareYesModelBuilder {
+        <HasMalwareYesModelBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct HasMalwareYesModelBuilder {
+    excludes: Patch<Vec<MobileApplicationModel>>,
+    extensions: Extensions<JsonValue>,
+}
+impl HasMalwareYesModelBuilder {
+    pub fn excludes(mut self, value: Patch<Vec<MobileApplicationModel>>) -> Self {
+        self.excludes = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<HasMalwareYesModel> {
+        Ok(HasMalwareYesModel {
+            excludes: self.excludes,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for HasMalwareYesModelBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("HasMalwareYesModelBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for HasMalwareYesModel {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("HasMalwareYesModel([REDACTED])")
+    }
+}
+
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct MissingPatchesSeverityModel {
+    #[serde(rename = "greater_equal", default)]
+    pub greater_equal: Patch<i64>,
+    #[serde(rename = "greater_than", default)]
+    pub greater_than: Patch<i64>,
+    #[serde(rename = "is", default)]
+    pub is: Patch<i64>,
+    #[serde(rename = "is_not", default)]
+    pub is_not: Patch<i64>,
+    #[serde(rename = "less_equal", default)]
+    pub less_equal: Patch<i64>,
+    #[serde(rename = "less_than", default)]
+    pub less_than: Patch<i64>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for MissingPatchesSeverityModel {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &[
+            "greater_equal",
+            "greater_than",
+            "is",
+            "is_not",
+            "less_equal",
+            "less_than",
+        ];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.greater_equal.is_unset() {
+            map.serialize_entry("greater_equal", &self.greater_equal)?;
+        }
+        if !self.greater_than.is_unset() {
+            map.serialize_entry("greater_than", &self.greater_than)?;
+        }
+        if !self.is.is_unset() {
+            map.serialize_entry("is", &self.is)?;
+        }
+        if !self.is_not.is_unset() {
+            map.serialize_entry("is_not", &self.is_not)?;
+        }
+        if !self.less_equal.is_unset() {
+            map.serialize_entry("less_equal", &self.less_equal)?;
+        }
+        if !self.less_than.is_unset() {
+            map.serialize_entry("less_than", &self.less_than)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl MissingPatchesSeverityModel {
+    pub fn builder() -> MissingPatchesSeverityModelBuilder {
+        <MissingPatchesSeverityModelBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct MissingPatchesSeverityModelBuilder {
+    greater_equal: Patch<i64>,
+    greater_than: Patch<i64>,
+    is: Patch<i64>,
+    is_not: Patch<i64>,
+    less_equal: Patch<i64>,
+    less_than: Patch<i64>,
+    extensions: Extensions<JsonValue>,
+}
+impl MissingPatchesSeverityModelBuilder {
+    pub fn greater_equal(mut self, value: Patch<i64>) -> Self {
+        self.greater_equal = value;
+        self
+    }
+    pub fn greater_than(mut self, value: Patch<i64>) -> Self {
+        self.greater_than = value;
+        self
+    }
+    pub fn is(mut self, value: Patch<i64>) -> Self {
+        self.is = value;
+        self
+    }
+    pub fn is_not(mut self, value: Patch<i64>) -> Self {
+        self.is_not = value;
+        self
+    }
+    pub fn less_equal(mut self, value: Patch<i64>) -> Self {
+        self.less_equal = value;
+        self
+    }
+    pub fn less_than(mut self, value: Patch<i64>) -> Self {
+        self.less_than = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<MissingPatchesSeverityModel> {
+        Ok(MissingPatchesSeverityModel {
+            greater_equal: self.greater_equal,
+            greater_than: self.greater_than,
+            is: self.is,
+            is_not: self.is_not,
+            less_equal: self.less_equal,
+            less_than: self.less_than,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for MissingPatchesSeverityModelBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("MissingPatchesSeverityModelBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for MissingPatchesSeverityModel {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("MissingPatchesSeverityModel([REDACTED])")
+    }
+}
+
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.hip_object.AppleOSModel`).
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
@@ -829,11 +1118,14 @@ impl fmt::Debug for DiskEncryptionModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.hip_object.EncryptionLocationModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct EncryptionLocationModel {
-    #[serde(rename = "encryption_state")]
-    pub encryption_state: TypedMap<JsonValue>,
+    #[serde(rename = "encryption_state", default)]
+    pub encryption_state: Patch<TypedMap<JsonValue>>,
     #[serde(rename = "name")]
     pub name: String,
     #[serde(flatten)]
@@ -855,7 +1147,9 @@ impl Serialize for EncryptionLocationModel {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        map.serialize_entry("encryption_state", &self.encryption_state)?;
+        if !self.encryption_state.is_unset() {
+            map.serialize_entry("encryption_state", &self.encryption_state)?;
+        }
         map.serialize_entry("name", &self.name)?;
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -870,13 +1164,13 @@ impl EncryptionLocationModel {
 }
 #[derive(Default)]
 pub struct EncryptionLocationModelBuilder {
-    encryption_state: Option<TypedMap<JsonValue>>,
+    encryption_state: Patch<TypedMap<JsonValue>>,
     name: Option<String>,
     extensions: Extensions<JsonValue>,
 }
 impl EncryptionLocationModelBuilder {
-    pub fn encryption_state(mut self, value: TypedMap<JsonValue>) -> Self {
-        self.encryption_state = Some(value);
+    pub fn encryption_state(mut self, value: Patch<TypedMap<JsonValue>>) -> Self {
+        self.encryption_state = value;
         self
     }
     pub fn name(mut self, value: String) -> Self {
@@ -889,9 +1183,7 @@ impl EncryptionLocationModelBuilder {
     }
     pub fn build(self) -> crate::Result<EncryptionLocationModel> {
         Ok(EncryptionLocationModel {
-            encryption_state: self
-                .encryption_state
-                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            encryption_state: self.encryption_state,
             name: self
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
@@ -2692,6 +2984,9 @@ impl fmt::Debug for MissingPatchesModelCheck {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.hip_object.MissingPatchesModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct MissingPatchesModel {
@@ -2700,7 +2995,7 @@ pub struct MissingPatchesModel {
     #[serde(rename = "patches", default)]
     pub patches: Patch<Vec<String>>,
     #[serde(rename = "severity", default)]
-    pub severity: Patch<i64>,
+    pub severity: Patch<MissingPatchesSeverityModel>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -2744,7 +3039,7 @@ impl MissingPatchesModel {
 pub struct MissingPatchesModelBuilder {
     check: Optional<MissingPatchesModelCheck>,
     patches: Patch<Vec<String>>,
-    severity: Patch<i64>,
+    severity: Patch<MissingPatchesSeverityModel>,
     extensions: Extensions<JsonValue>,
 }
 impl MissingPatchesModelBuilder {
@@ -2756,7 +3051,7 @@ impl MissingPatchesModelBuilder {
         self.patches = value;
         self
     }
-    pub fn severity(mut self, value: Patch<i64>) -> Self {
+    pub fn severity(mut self, value: Patch<MissingPatchesSeverityModel>) -> Self {
         self.severity = value;
         self
     }
@@ -2878,11 +3173,14 @@ impl fmt::Debug for MobileApplicationModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.hip_object.MobileApplicationsModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct MobileApplicationsModel {
     #[serde(rename = "has_malware", default)]
-    pub has_malware: Patch<bool>,
+    pub has_malware: Patch<HasMalwareModel>,
     #[serde(rename = "has_unmanaged_app", default)]
     pub has_unmanaged_app: Patch<bool>,
     #[serde(rename = "includes", default)]
@@ -2928,13 +3226,13 @@ impl MobileApplicationsModel {
 }
 #[derive(Default)]
 pub struct MobileApplicationsModelBuilder {
-    has_malware: Patch<bool>,
+    has_malware: Patch<HasMalwareModel>,
     has_unmanaged_app: Patch<bool>,
     includes: Patch<Vec<MobileApplicationModel>>,
     extensions: Extensions<JsonValue>,
 }
 impl MobileApplicationsModelBuilder {
-    pub fn has_malware(mut self, value: Patch<bool>) -> Self {
+    pub fn has_malware(mut self, value: Patch<HasMalwareModel>) -> Self {
         self.has_malware = value;
         self
     }

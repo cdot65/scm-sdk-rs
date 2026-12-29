@@ -88,13 +88,14 @@ impl fmt::Debug for GeoLocation {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.regions.RegionBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RegionBaseModel {
     #[serde(rename = "address", default)]
     pub address: Patch<Vec<String>>,
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -105,8 +106,6 @@ pub struct RegionBaseModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -117,13 +116,11 @@ impl Serialize for RegionBaseModel {
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
             "address",
-            "description",
             "device",
             "folder",
             "geo_location",
             "name",
             "snippet",
-            "tag",
         ];
         if self
             .extensions
@@ -138,9 +135,6 @@ impl Serialize for RegionBaseModel {
         if !self.address.is_unset() {
             map.serialize_entry("address", &self.address)?;
         }
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
-        }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
@@ -153,9 +147,6 @@ impl Serialize for RegionBaseModel {
         map.serialize_entry("name", &self.name)?;
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
-        }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -171,22 +162,16 @@ impl RegionBaseModel {
 #[derive(Default)]
 pub struct RegionBaseModelBuilder {
     address: Patch<Vec<String>>,
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     geo_location: Patch<GeoLocation>,
     name: Option<String>,
     snippet: Patch<String>,
-    tag: Patch<Vec<String>>,
     extensions: Extensions<JsonValue>,
 }
 impl RegionBaseModelBuilder {
     pub fn address(mut self, value: Patch<Vec<String>>) -> Self {
         self.address = value;
-        self
-    }
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
         self
     }
     pub fn device(mut self, value: Patch<String>) -> Self {
@@ -209,10 +194,6 @@ impl RegionBaseModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
-        self
-    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -220,7 +201,6 @@ impl RegionBaseModelBuilder {
     pub fn build(self) -> crate::Result<RegionBaseModel> {
         Ok(RegionBaseModel {
             address: self.address,
-            description: self.description,
             device: self.device,
             folder: self.folder,
             geo_location: self.geo_location,
@@ -228,7 +208,6 @@ impl RegionBaseModelBuilder {
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
-            tag: self.tag,
             extensions: self.extensions,
         })
     }
@@ -245,13 +224,14 @@ impl fmt::Debug for RegionBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.regions.RegionCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RegionCreateModel {
     #[serde(rename = "address", default)]
     pub address: Patch<Vec<String>>,
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -262,8 +242,6 @@ pub struct RegionCreateModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -274,13 +252,11 @@ impl Serialize for RegionCreateModel {
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
             "address",
-            "description",
             "device",
             "folder",
             "geo_location",
             "name",
             "snippet",
-            "tag",
         ];
         if self
             .extensions
@@ -295,9 +271,6 @@ impl Serialize for RegionCreateModel {
         if !self.address.is_unset() {
             map.serialize_entry("address", &self.address)?;
         }
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
-        }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
@@ -310,9 +283,6 @@ impl Serialize for RegionCreateModel {
         map.serialize_entry("name", &self.name)?;
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
-        }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -328,22 +298,16 @@ impl RegionCreateModel {
 #[derive(Default)]
 pub struct RegionCreateModelBuilder {
     address: Patch<Vec<String>>,
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     geo_location: Patch<GeoLocation>,
     name: Option<String>,
     snippet: Patch<String>,
-    tag: Patch<Vec<String>>,
     extensions: Extensions<JsonValue>,
 }
 impl RegionCreateModelBuilder {
     pub fn address(mut self, value: Patch<Vec<String>>) -> Self {
         self.address = value;
-        self
-    }
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
         self
     }
     pub fn device(mut self, value: Patch<String>) -> Self {
@@ -366,10 +330,6 @@ impl RegionCreateModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
-        self
-    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -377,7 +337,6 @@ impl RegionCreateModelBuilder {
     pub fn build(self) -> crate::Result<RegionCreateModel> {
         Ok(RegionCreateModel {
             address: self.address,
-            description: self.description,
             device: self.device,
             folder: self.folder,
             geo_location: self.geo_location,
@@ -385,7 +344,6 @@ impl RegionCreateModelBuilder {
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
-            tag: self.tag,
             extensions: self.extensions,
         })
     }
@@ -402,13 +360,14 @@ impl fmt::Debug for RegionCreateModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.regions.RegionResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RegionResponseModel {
     #[serde(rename = "address", default)]
     pub address: Patch<Vec<String>>,
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -421,8 +380,6 @@ pub struct RegionResponseModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -433,14 +390,12 @@ impl Serialize for RegionResponseModel {
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
             "address",
-            "description",
             "device",
             "folder",
             "geo_location",
             "id",
             "name",
             "snippet",
-            "tag",
         ];
         if self
             .extensions
@@ -454,9 +409,6 @@ impl Serialize for RegionResponseModel {
         let mut map = serializer.serialize_map(None)?;
         if !self.address.is_unset() {
             map.serialize_entry("address", &self.address)?;
-        }
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
         }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
@@ -474,9 +426,6 @@ impl Serialize for RegionResponseModel {
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
         }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
-        }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
         }
@@ -491,23 +440,17 @@ impl RegionResponseModel {
 #[derive(Default)]
 pub struct RegionResponseModelBuilder {
     address: Patch<Vec<String>>,
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     geo_location: Patch<GeoLocation>,
     id: Patch<String>,
     name: Option<String>,
     snippet: Patch<String>,
-    tag: Patch<Vec<String>>,
     extensions: Extensions<JsonValue>,
 }
 impl RegionResponseModelBuilder {
     pub fn address(mut self, value: Patch<Vec<String>>) -> Self {
         self.address = value;
-        self
-    }
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
         self
     }
     pub fn device(mut self, value: Patch<String>) -> Self {
@@ -534,10 +477,6 @@ impl RegionResponseModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
-        self
-    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -545,7 +484,6 @@ impl RegionResponseModelBuilder {
     pub fn build(self) -> crate::Result<RegionResponseModel> {
         Ok(RegionResponseModel {
             address: self.address,
-            description: self.description,
             device: self.device,
             folder: self.folder,
             geo_location: self.geo_location,
@@ -554,7 +492,6 @@ impl RegionResponseModelBuilder {
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
-            tag: self.tag,
             extensions: self.extensions,
         })
     }
@@ -571,13 +508,14 @@ impl fmt::Debug for RegionResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.regions.RegionUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct RegionUpdateModel {
     #[serde(rename = "address", default)]
     pub address: Patch<Vec<String>>,
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -590,8 +528,6 @@ pub struct RegionUpdateModel {
     pub name: String,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
-    #[serde(rename = "tag", default)]
-    pub tag: Patch<Vec<String>>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -602,14 +538,12 @@ impl Serialize for RegionUpdateModel {
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
             "address",
-            "description",
             "device",
             "folder",
             "geo_location",
             "id",
             "name",
             "snippet",
-            "tag",
         ];
         if self
             .extensions
@@ -623,9 +557,6 @@ impl Serialize for RegionUpdateModel {
         let mut map = serializer.serialize_map(None)?;
         if !self.address.is_unset() {
             map.serialize_entry("address", &self.address)?;
-        }
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
         }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
@@ -641,9 +572,6 @@ impl Serialize for RegionUpdateModel {
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
         }
-        if !self.tag.is_unset() {
-            map.serialize_entry("tag", &self.tag)?;
-        }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
         }
@@ -658,23 +586,17 @@ impl RegionUpdateModel {
 #[derive(Default)]
 pub struct RegionUpdateModelBuilder {
     address: Patch<Vec<String>>,
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     geo_location: Patch<GeoLocation>,
     id: Option<String>,
     name: Option<String>,
     snippet: Patch<String>,
-    tag: Patch<Vec<String>>,
     extensions: Extensions<JsonValue>,
 }
 impl RegionUpdateModelBuilder {
     pub fn address(mut self, value: Patch<Vec<String>>) -> Self {
         self.address = value;
-        self
-    }
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
         self
     }
     pub fn device(mut self, value: Patch<String>) -> Self {
@@ -701,10 +623,6 @@ impl RegionUpdateModelBuilder {
         self.snippet = value;
         self
     }
-    pub fn tag(mut self, value: Patch<Vec<String>>) -> Self {
-        self.tag = value;
-        self
-    }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
         self.extensions.insert(key.into(), value);
         self
@@ -712,7 +630,6 @@ impl RegionUpdateModelBuilder {
     pub fn build(self) -> crate::Result<RegionUpdateModel> {
         Ok(RegionUpdateModel {
             address: self.address,
-            description: self.description,
             device: self.device,
             folder: self.folder,
             geo_location: self.geo_location,
@@ -723,7 +640,6 @@ impl RegionUpdateModelBuilder {
                 .name
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             snippet: self.snippet,
-            tag: self.tag,
             extensions: self.extensions,
         })
     }

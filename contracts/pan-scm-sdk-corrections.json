@@ -24,14 +24,531 @@
     "integer_or_text": "A required whole number that may come as a text with its digits."
   },
   "modules": {
-    "objects/application": {
+    "network/dns_proxy": {
       "corrections": [
+        {
+          "models": ["DnsProxyBaseModel", "DnsProxyCreateModel", "DnsProxyResponseModel", "DnsProxyUpdateModel"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml dns-proxies",
+          "reason": "The service has underscores everywhere, and drops `domain-servers`, `static-entries` and `tcp-queries` without an error.",
+          "rename": {
+            "domain-servers": "domain_servers",
+            "static-entries": "static_entries",
+            "tcp-queries": "tcp_queries",
+            "udp-queries": "udp_queries"
+          }
+        },
+        {
+          "models": ["DnsProxyCache"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml dns-proxies",
+          "reason": "Underscores, as above.",
+          "rename": {"cache-edns": "cache_edns", "max-ttl": "max_ttl"}
+        },
+        {
+          "models": ["DnsProxyCacheMaxTtl"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml dns-proxies",
+          "reason": "Underscores, as above.",
+          "rename": {"time-to-live": "time_to_live"}
+        },
+        {
+          "models": ["DnsProxyDomainServer"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml dns-proxies",
+          "reason": "Underscores, as above. The comment says so of all names, and does not list this one.",
+          "rename": {"domain-name": "domain_name"}
+        },
+        {
+          "models": ["DnsProxyTcpQueries"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml dns-proxies",
+          "reason": "Underscores, as above. The comment says so of all names, and does not list this one.",
+          "rename": {"max-pending-requests": "max_pending_requests"}
+        }
+      ]
+    },
+    "network/interface_management_profile": {
+      "define": {
+        "InterfaceManagementProfilePermittedIp": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]}
+      },
+      "corrections": [
+        {
+          "models": [
+            "InterfaceManagementProfileBaseModel",
+            "InterfaceManagementProfileCreateModel",
+            "InterfaceManagementProfileResponseModel",
+            "InterfaceManagementProfileUpdateModel"
+          ],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml interface-management-profiles",
+          "reason": "The service has underscores, and drops `http-ocsp`, `response-pages`, `userid-service` and `permitted-ip` without an error. It keeps `snmp`, which the specification does not have, so `snmp` stays.",
+          "rename": {
+            "http-ocsp": "http_ocsp",
+            "permitted-ip": "permitted_ip",
+            "response-pages": "response_pages",
+            "userid-service": "userid_service",
+            "userid-syslog-listener-ssl": "userid_syslog_listener_ssl",
+            "userid-syslog-listener-udp": "userid_syslog_listener_udp"
+          }
+        },
+        {
+          "models": [
+            "InterfaceManagementProfileBaseModel",
+            "InterfaceManagementProfileCreateModel",
+            "InterfaceManagementProfileResponseModel",
+            "InterfaceManagementProfileUpdateModel"
+          ],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml interface-management-profiles",
+          "reason": "A list of texts is HTTP 400.",
+          "retype": {
+            "permitted_ip": {
+              "from": {"type": "array", "items": {"type": "string"}},
+              "to": {"type": "array", "items": {"$ref": "#/$defs/InterfaceManagementProfilePermittedIp"}}
+            }
+          }
+        }
+      ]
+    },
+    "network/route_prefix_list": {
+      "define": {"RoutePrefixListType": {"type": "object", "properties": {"ipv4": {"$ref": "#/$defs/RoutePrefixListIpv4"}}}},
+      "corrections": [
+        {
+          "models": [
+            "RoutePrefixListBaseModel",
+            "RoutePrefixListCreateModel",
+            "RoutePrefixListResponseModel",
+            "RoutePrefixListUpdateModel"
+          ],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml route-prefix-lists",
+          "reason": "`ipv4` at the top is HTTP 400. `type.ipv4` is not required here, so that a list for another family can be read.",
+          "remove": ["ipv4"],
+          "add": {"type": {"$ref": "#/$defs/RoutePrefixListType"}}
+        }
+      ]
+    },
+    "network/bgp_route_map": {
+      "define": {
+        "BgpRouteMapMatchList": {"type": "object", "properties": {"access_list": {"type": "string"}, "prefix_list": {"type": "string"}}},
+        "BgpRouteMapAsPathNumber": {"anyOf": [{"type": "integer"}, {"type": "string"}]}
+      },
+      "corrections": [
+        {
+          "models": ["BgpRouteMapMatchIpv4"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-maps",
+          "reason": "Each is an object. Only `prefix_list` was tried; `access_list` is from the specification.",
+          "retype": {
+            "address": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapMatchList"}},
+            "next_hop": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapMatchList"}},
+            "route_source": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapMatchList"}}
+          }
+        },
+        {
+          "models": ["BgpRouteMapSet"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-maps",
+          "reason": "Each is a list, and a text is HTTP 400. For `aspath_prepend` the service takes whole numbers and texts in it, and gives back whole numbers.",
+          "retype": {
+            "aspath_exclude": {
+              "from": {"type": "string"},
+              "to": {"type": "array", "items": {"$ref": "#/$defs/BgpRouteMapAsPathNumber"}}
+            },
+            "aspath_prepend": {
+              "from": {"type": "string"},
+              "to": {"type": "array", "items": {"$ref": "#/$defs/BgpRouteMapAsPathNumber"}}
+            }
+          }
+        }
+      ]
+    },
+    "network/bgp_route_map_redistribution": {
+      "define": {
+        "BgpRouteMapRedistMatchList": {"type": "object", "properties": {"access_list": {"type": "string"}, "prefix_list": {"type": "string"}}},
+        "BgpRouteMapRedistOspfMatch": {
+          "type": "object",
+          "properties": {
+            "address": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"},
+            "interface": {"type": "string"},
+            "metric": {"type": "integer"},
+            "next_hop": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"},
+            "tag": {"type": "integer"}
+          }
+        },
+        "BgpRouteMapRedistAsPathNumber": {"anyOf": [{"type": "integer"}, {"type": "string"}]}
+      },
+      "corrections": [
+        {
+          "models": ["BgpRouteMapRedistBgpMatchIpv4"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-map-redistributions",
+          "reason": "Each is an object. Only `prefix_list` was tried; `access_list` is from the specification.",
+          "retype": {
+            "address": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"}},
+            "next_hop": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"}},
+            "route_source": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"}}
+          }
+        },
+        {
+          "models": ["BgpRouteMapRedistSimpleMatchIpv4"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-map-redistributions",
+          "reason": "As for `bgp`. This is the match of `connected_static` only: that of `ospf` has another form.",
+          "retype": {
+            "address": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"}},
+            "next_hop": {"from": {"type": "string"}, "to": {"$ref": "#/$defs/BgpRouteMapRedistMatchList"}}
+          }
+        },
+        {
+          "models": ["BgpRouteMapRedistOspfToBgpEntry", "BgpRouteMapRedistOspfToRibEntry"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-map-redistributions",
+          "reason": "In `ospf`, `address` and `next_hop` stand directly in `match`, and the service drops `match.ipv4` without an error.",
+          "retype": {
+            "match": {
+              "from": {"$ref": "#/$defs/BgpRouteMapRedistSimpleMatch"},
+              "to": {"$ref": "#/$defs/BgpRouteMapRedistOspfMatch"}
+            }
+          }
+        },
+        {
+          "models": ["BgpRouteMapRedistSetToRib"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-map-redistributions",
+          "reason": "For `rib`, `source_address` stands directly in `set`.",
+          "remove": ["ipv4"],
+          "add": {"source_address": {"type": "string"}}
+        },
+        {
+          "models": ["BgpRouteMapRedistSetToBgp"],
+          "basis": "tried",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-map-redistributions",
+          "reason": "A list, and a text is HTTP 400. The service takes whole numbers and texts in it, and gives back texts.",
+          "retype": {
+            "aspath_prepend": {
+              "from": {"type": "string"},
+              "to": {"type": "array", "items": {"$ref": "#/$defs/BgpRouteMapRedistAsPathNumber"}}
+            }
+          }
+        },
+        {
+          "models": ["BgpRouteMapRedistSetToBgp"],
+          "basis": "analogy",
+          "source": "#35, comments of 2026-12-29; network-services.yaml bgp-route-map-redistributions",
+          "reason": "Neither tried nor in the specification of redistributions. It gets the form of `aspath_prepend`, which it has in route maps.",
+          "retype": {
+            "aspath_exclude": {
+              "from": {"type": "string"},
+              "to": {"type": "array", "items": {"$ref": "#/$defs/BgpRouteMapRedistAsPathNumber"}}
+            }
+          }
+        }
+      ]
+    },
+    "network/logical_router": {
+      "corrections": [
+        {
+          "models": ["BgpPeerConnectionOptions"],
+          "basis": "tried",
+          "source": "#35, comment of 2026-12-29; logical-routers-R3-v1.1.yaml Bgp",
+          "reason": "Whole numbers. A text is HTTP 400.",
+          "retype": {
+            "hold_time": {"from": {"type": "string"}, "to": {"type": "integer"}},
+            "keep_alive_interval": {"from": {"type": "string"}, "to": {"type": "integer"}}
+          }
+        },
+        {
+          "models": ["OspfMd5Key"],
+          "basis": "tried",
+          "source": "#35, comment of 2026-12-29; logical-routers-R3-v1.1.yaml Ospf",
+          "reason": "The key ID is a whole number.",
+          "retype": {"name": {"from": {"type": "string"}, "to": {"type": "integer"}}}
+        }
+      ]
+    },
+    "objects/application": {
+      "define": {
+        "ApplicationDefault": {
+          "type": "object",
+          "properties": {
+            "ident_by_icmp6_type": {"$ref": "#/$defs/ApplicationIcmpType"},
+            "ident_by_icmp_type": {"$ref": "#/$defs/ApplicationIcmpType"},
+            "ident_by_ip_protocol": {"type": "string"},
+            "port": {"type": "array", "items": {"type": "string"}}
+          }
+        },
+        "ApplicationIcmpType": {
+          "type": "object",
+          "properties": {"code": {"type": "string"}, "type": {"type": "string"}},
+          "required": ["type"]
+        },
+        "ApplicationSignature": {
+          "type": "object",
+          "properties": {
+            "and_condition": {"type": "array", "items": {"$ref": "#/$defs/ApplicationSignatureAndCondition"}},
+            "comment": {"type": "string"},
+            "name": {"type": "string"},
+            "order_free": {"type": "boolean"},
+            "scope": {"enum": ["protocol-data-unit", "session"]}
+          },
+          "required": ["name"]
+        },
+        "ApplicationSignatureAndCondition": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "or_condition": {"type": "array", "items": {"$ref": "#/$defs/ApplicationSignatureOrCondition"}}
+          },
+          "required": ["name"]
+        },
+        "ApplicationSignatureOrCondition": {
+          "type": "object",
+          "properties": {"name": {"type": "string"}, "operator": {"type": "object"}},
+          "required": ["name", "operator"]
+        }
+      },
+      "corrections": [
+        {
+          "models": ["ApplicationBaseModel", "ApplicationCreateModel", "ApplicationResponseModel", "ApplicationUpdateModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml applications",
+          "reason": "The service drops the names of pan-scm-sdk without an error: those renamed here, `ports` and `no_certifications`.",
+          "rename": {
+            "evasive": "evasive_behavior",
+            "excessive_bandwidth_use": "consume_big_bandwidth",
+            "transfers_files": "able_to_transfer_file",
+            "has_known_vulnerabilities": "has_known_vulnerability",
+            "tunnels_other_apps": "tunnel_other_application",
+            "pervasive": "pervasive_use"
+          },
+          "remove": ["no_certifications", "ports"]
+        },
+        {
+          "models": ["ApplicationBaseModel", "ApplicationCreateModel", "ApplicationUpdateModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml applications",
+          "reason": "`tag` is HTTP 400. The answer keeps it, because pan-scm-sdk has another form of it there than in a request.",
+          "remove": ["tag"]
+        },
+        {
+          "models": ["ApplicationBaseModel", "ApplicationCreateModel", "ApplicationResponseModel", "ApplicationUpdateModel"],
+          "basis": "specification",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml applications",
+          "reason": "The comment says that the service has the names of the specification. It does not name these fields one by one, and nothing says what was tried of their types.",
+          "add": {
+            "default": {"$ref": "#/$defs/ApplicationDefault"},
+            "timeout": {"type": "integer"},
+            "tcp_timeout": {"type": "integer"},
+            "udp_timeout": {"type": "integer"},
+            "tcp_half_closed_timeout": {"type": "integer"},
+            "tcp_time_wait_timeout": {"type": "integer"},
+            "parent_app": {"type": "string"},
+            "signature": {"type": "array", "items": {"$ref": "#/$defs/ApplicationSignature"}},
+            "alg_disable_capability": {"type": "string"},
+            "tunnel_applications": {"type": "boolean"},
+            "file_type_ident": {"type": "boolean"},
+            "virus_ident": {"type": "boolean"},
+            "data_ident": {"type": "boolean"},
+            "no_appid_caching": {"type": "boolean"}
+          }
+        },
+        {
+          "models": ["ApplicationResponseModel"],
+          "basis": "caution",
+          "source": "CHANGELOG 0.8.0 (`risk` as a text); no source for the other fields",
+          "reason": "The answer also describes thousands of applications of the vendor, for which nobody wrote down the types of these fields. One unexpected type must not make the whole list fail, so such a value is kept as it is.",
+          "open": [
+            "evasive_behavior",
+            "consume_big_bandwidth",
+            "able_to_transfer_file",
+            "has_known_vulnerability",
+            "tunnel_other_application",
+            "pervasive_use",
+            "default",
+            "timeout",
+            "tcp_timeout",
+            "udp_timeout",
+            "tcp_half_closed_timeout",
+            "tcp_time_wait_timeout",
+            "parent_app",
+            "signature",
+            "alg_disable_capability",
+            "tunnel_applications",
+            "file_type_ident",
+            "virus_ident",
+            "data_ident",
+            "no_appid_caching"
+          ]
+        },
         {
           "models": ["ApplicationResponseModel"],
           "basis": "seen",
           "source": "commit 0783675; CHANGELOG 0.8.0",
           "reason": "The service sends the risk of its own applications as a text, such as \"4\".",
           "integer_or_text": ["risk"]
+        }
+      ]
+    },
+    "objects/application_filters": {
+      "define": {
+        "ApplicationFiltersTagging": {
+          "type": "object",
+          "properties": {"no_tag": {"type": "boolean"}, "tag": {"type": "array", "items": {"type": "string"}}}
+        }
+      },
+      "corrections": [
+        {
+          "models": [
+            "ApplicationFiltersBaseModel",
+            "ApplicationFiltersCreateModel",
+            "ApplicationFiltersResponseModel",
+            "ApplicationFiltersUpdateModel"
+          ],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml application-filters",
+          "reason": "The service drops `sub_category` without an error, and refuses `tag` with HTTP 400.",
+          "rename": {"sub_category": "subcategory"},
+          "remove": ["tag"]
+        },
+        {
+          "models": ["ApplicationFiltersBaseModel", "ApplicationFiltersCreateModel", "ApplicationFiltersUpdateModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml application-filters",
+          "reason": "`tagging` takes the place of `tag`. `no_tag` in it is from the specification.",
+          "add": {"tagging": {"$ref": "#/$defs/ApplicationFiltersTagging"}}
+        },
+        {
+          "models": ["ApplicationFiltersResponseModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml application-filters",
+          "reason": "As above. The answer had it without its fields.",
+          "retype": {"tagging": {"from": {"type": "object"}, "to": {"$ref": "#/$defs/ApplicationFiltersTagging"}}}
+        }
+      ]
+    },
+    "objects/hip_object": {
+      "define": {
+        "MissingPatchesSeverityModel": {
+          "type": "object",
+          "properties": {
+            "greater_equal": {"type": "integer"},
+            "greater_than": {"type": "integer"},
+            "is": {"type": "integer"},
+            "is_not": {"type": "integer"},
+            "less_equal": {"type": "integer"},
+            "less_than": {"type": "integer"}
+          }
+        },
+        "HasMalwareModel": {"type": "object", "properties": {"no": {"type": "object"}, "yes": {"$ref": "#/$defs/HasMalwareYesModel"}}},
+        "HasMalwareYesModel": {
+          "type": "object",
+          "properties": {"excludes": {"type": "array", "items": {"$ref": "#/$defs/MobileApplicationModel"}}}
+        }
+      },
+      "corrections": [
+        {
+          "models": ["MissingPatchesModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml hip-objects",
+          "reason": "An object with one comparison. A number is HTTP 400. Only `greater_equal` is named in the comment; the others are from the specification.",
+          "retype": {"severity": {"from": {"type": "integer"}, "to": {"$ref": "#/$defs/MissingPatchesSeverityModel"}}}
+        },
+        {
+          "models": ["MobileApplicationsModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml hip-objects",
+          "reason": "An object with `no` or `yes`. A boolean is HTTP 400. `excludes` is from the specification.",
+          "retype": {"has_malware": {"from": {"type": "boolean"}, "to": {"$ref": "#/$defs/HasMalwareModel"}}}
+        },
+        {
+          "models": ["EncryptionLocationModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml hip-objects",
+          "reason": "The service takes an encrypted location without it.",
+          "optional": ["encryption_state"]
+        }
+      ]
+    },
+    "objects/service": {
+      "corrections": [
+        {
+          "models": ["TCPProtocol", "UDPProtocol"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml services",
+          "reason": "The service takes `source_port` and gives it back.",
+          "add": {"source_port": {"type": "string"}}
+        }
+      ]
+    },
+    "objects/regions": {
+      "corrections": [
+        {
+          "models": ["RegionBaseModel", "RegionCreateModel", "RegionResponseModel", "RegionUpdateModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml regions",
+          "reason": "The service drops `description` without an error.",
+          "remove": ["description"]
+        },
+        {
+          "models": ["RegionBaseModel", "RegionCreateModel", "RegionResponseModel", "RegionUpdateModel"],
+          "basis": "specification",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml regions",
+          "reason": "The specification has no `tag`. It was not tried.",
+          "remove": ["tag"]
+        }
+      ]
+    },
+    "objects/http_server_profiles": {
+      "corrections": [
+        {
+          "models": [
+            "HTTPServerProfileBaseModel",
+            "HTTPServerProfileCreateModel",
+            "HTTPServerProfileResponseModel",
+            "HTTPServerProfileUpdateModel"
+          ],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml http-server-profiles",
+          "reason": "The service drops `description` without an error. It takes `username` of a server, which the specification does not have, so `username` and `password` stay.",
+          "remove": ["description"]
+        }
+      ]
+    },
+    "setup/device": {
+      "corrections": [
+        {
+          "models": ["DeviceBaseModel", "DeviceCreateModel", "DeviceResponseModel"],
+          "basis": "tried",
+          "source": "#40, comment of 2026-12-29; config-setup_R3.yaml devices",
+          "reason": "The list of a real tenant has these names, and not `displayName`.",
+          "rename": {"displayName": "display_name", "isConnected": "is_connected", "serialNumber": "serial_number"}
+        },
+        {
+          "models": ["DeviceUpdateModel"],
+          "basis": "specification",
+          "source": "#40, comment of 2026-12-29; config-setup_R3.yaml devices-put",
+          "reason": "A change of a device was not tried.",
+          "rename": {"displayName": "display_name"}
+        },
+        {
+          "models": ["DeviceResponseModel"],
+          "basis": "tried",
+          "source": "#40, comment of 2026-12-29; config-setup_R3.yaml devices",
+          "reason": "The list of a real tenant has the names of the specification, with `available_licensess` spelled like this. The comment does not name `connected_since` and `installed_licenses` one by one.",
+          "rename": {
+            "availableLicenses": "available_licensess",
+            "connectedSince": "connected_since",
+            "installedLicenses": "installed_licenses"
+          }
+        },
+        {
+          "models": ["DeviceLicenseModel"],
+          "basis": "specification",
+          "source": "#40, comment of 2026-12-29; config-setup_R3.yaml devices",
+          "reason": "The specification requires none of them, and one licence without a date must not make the whole list fail.",
+          "optional": ["expires", "feature", "issued"]
         }
       ]
     },

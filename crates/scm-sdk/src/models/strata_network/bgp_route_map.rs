@@ -5,6 +5,104 @@ use super::super::support::{Extensions, TypedMap};
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
+/// Native typed union derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map.BgpRouteMapAsPathNumber`).
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum BgpRouteMapAsPathNumber {
+    Integer(i64),
+    String(String),
+    Unknown(JsonValue),
+}
+impl fmt::Debug for BgpRouteMapAsPathNumber {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapAsPathNumber([REDACTED])")
+    }
+}
+
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct BgpRouteMapMatchList {
+    #[serde(rename = "access_list", default)]
+    pub access_list: Patch<String>,
+    #[serde(rename = "prefix_list", default)]
+    pub prefix_list: Patch<String>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for BgpRouteMapMatchList {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["access_list", "prefix_list"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.access_list.is_unset() {
+            map.serialize_entry("access_list", &self.access_list)?;
+        }
+        if !self.prefix_list.is_unset() {
+            map.serialize_entry("prefix_list", &self.prefix_list)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl BgpRouteMapMatchList {
+    pub fn builder() -> BgpRouteMapMatchListBuilder {
+        <BgpRouteMapMatchListBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct BgpRouteMapMatchListBuilder {
+    access_list: Patch<String>,
+    prefix_list: Patch<String>,
+    extensions: Extensions<JsonValue>,
+}
+impl BgpRouteMapMatchListBuilder {
+    pub fn access_list(mut self, value: Patch<String>) -> Self {
+        self.access_list = value;
+        self
+    }
+    pub fn prefix_list(mut self, value: Patch<String>) -> Self {
+        self.prefix_list = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<BgpRouteMapMatchList> {
+        Ok(BgpRouteMapMatchList {
+            access_list: self.access_list,
+            prefix_list: self.prefix_list,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for BgpRouteMapMatchListBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapMatchListBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for BgpRouteMapMatchList {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapMatchList([REDACTED])")
+    }
+}
+
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map.BgpRouteMapBaseModel`).
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
@@ -544,15 +642,18 @@ impl fmt::Debug for BgpRouteMapMatch {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map.BgpRouteMapMatchIpv4`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapMatchIpv4 {
     #[serde(rename = "address", default)]
-    pub address: Patch<String>,
+    pub address: Patch<BgpRouteMapMatchList>,
     #[serde(rename = "next_hop", default)]
-    pub next_hop: Patch<String>,
+    pub next_hop: Patch<BgpRouteMapMatchList>,
     #[serde(rename = "route_source", default)]
-    pub route_source: Patch<String>,
+    pub route_source: Patch<BgpRouteMapMatchList>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -594,21 +695,21 @@ impl BgpRouteMapMatchIpv4 {
 }
 #[derive(Default)]
 pub struct BgpRouteMapMatchIpv4Builder {
-    address: Patch<String>,
-    next_hop: Patch<String>,
-    route_source: Patch<String>,
+    address: Patch<BgpRouteMapMatchList>,
+    next_hop: Patch<BgpRouteMapMatchList>,
+    route_source: Patch<BgpRouteMapMatchList>,
     extensions: Extensions<JsonValue>,
 }
 impl BgpRouteMapMatchIpv4Builder {
-    pub fn address(mut self, value: Patch<String>) -> Self {
+    pub fn address(mut self, value: Patch<BgpRouteMapMatchList>) -> Self {
         self.address = value;
         self
     }
-    pub fn next_hop(mut self, value: Patch<String>) -> Self {
+    pub fn next_hop(mut self, value: Patch<BgpRouteMapMatchList>) -> Self {
         self.next_hop = value;
         self
     }
-    pub fn route_source(mut self, value: Patch<String>) -> Self {
+    pub fn route_source(mut self, value: Patch<BgpRouteMapMatchList>) -> Self {
         self.route_source = value;
         self
     }
@@ -763,15 +864,18 @@ impl fmt::Debug for BgpRouteMapResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map.BgpRouteMapSet`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapSet {
     #[serde(rename = "aggregator", default)]
     pub aggregator: Patch<BgpRouteMapSetAggregator>,
     #[serde(rename = "aspath_exclude", default)]
-    pub aspath_exclude: Patch<String>,
+    pub aspath_exclude: Patch<Vec<BgpRouteMapAsPathNumber>>,
     #[serde(rename = "aspath_prepend", default)]
-    pub aspath_prepend: Patch<String>,
+    pub aspath_prepend: Patch<Vec<BgpRouteMapAsPathNumber>>,
     #[serde(rename = "atomic_aggregate", default)]
     pub atomic_aggregate: Patch<bool>,
     #[serde(rename = "ipv4", default)]
@@ -905,8 +1009,8 @@ impl BgpRouteMapSet {
 #[derive(Default)]
 pub struct BgpRouteMapSetBuilder {
     aggregator: Patch<BgpRouteMapSetAggregator>,
-    aspath_exclude: Patch<String>,
-    aspath_prepend: Patch<String>,
+    aspath_exclude: Patch<Vec<BgpRouteMapAsPathNumber>>,
+    aspath_prepend: Patch<Vec<BgpRouteMapAsPathNumber>>,
     atomic_aggregate: Patch<bool>,
     ipv4: Patch<BgpRouteMapSetIpv4>,
     large_community: Patch<Vec<String>>,
@@ -928,11 +1032,11 @@ impl BgpRouteMapSetBuilder {
         self.aggregator = value;
         self
     }
-    pub fn aspath_exclude(mut self, value: Patch<String>) -> Self {
+    pub fn aspath_exclude(mut self, value: Patch<Vec<BgpRouteMapAsPathNumber>>) -> Self {
         self.aspath_exclude = value;
         self
     }
-    pub fn aspath_prepend(mut self, value: Patch<String>) -> Self {
+    pub fn aspath_prepend(mut self, value: Patch<Vec<BgpRouteMapAsPathNumber>>) -> Self {
         self.aspath_prepend = value;
         self
     }

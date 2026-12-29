@@ -5,7 +5,82 @@ use super::super::support::{Extensions, TypedMap};
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct InterfaceManagementProfilePermittedIp {
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for InterfaceManagementProfilePermittedIp {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["name"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("name", &self.name)?;
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl InterfaceManagementProfilePermittedIp {
+    pub fn builder() -> InterfaceManagementProfilePermittedIpBuilder {
+        <InterfaceManagementProfilePermittedIpBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct InterfaceManagementProfilePermittedIpBuilder {
+    name: Option<String>,
+    extensions: Extensions<JsonValue>,
+}
+impl InterfaceManagementProfilePermittedIpBuilder {
+    pub fn name(mut self, value: String) -> Self {
+        self.name = Some(value);
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<InterfaceManagementProfilePermittedIp> {
+        Ok(InterfaceManagementProfilePermittedIp {
+            name: self
+                .name
+                .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for InterfaceManagementProfilePermittedIpBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("InterfaceManagementProfilePermittedIpBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for InterfaceManagementProfilePermittedIp {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("InterfaceManagementProfilePermittedIp([REDACTED])")
+    }
+}
+
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.interface_management_profile.InterfaceManagementProfileBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct InterfaceManagementProfileBaseModel {
@@ -15,17 +90,17 @@ pub struct InterfaceManagementProfileBaseModel {
     pub folder: Patch<String>,
     #[serde(rename = "http", default)]
     pub http: Patch<bool>,
-    #[serde(rename = "http-ocsp", default)]
+    #[serde(rename = "http_ocsp", default)]
     pub http_ocsp: Patch<bool>,
     #[serde(rename = "https", default)]
     pub https: Patch<bool>,
     #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "permitted-ip", default)]
-    pub permitted_ip: Patch<Vec<String>>,
+    #[serde(rename = "permitted_ip", default)]
+    pub permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     #[serde(rename = "ping", default)]
     pub ping: Patch<bool>,
-    #[serde(rename = "response-pages", default)]
+    #[serde(rename = "response_pages", default)]
     pub response_pages: Patch<bool>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
@@ -35,11 +110,11 @@ pub struct InterfaceManagementProfileBaseModel {
     pub ssh: Patch<bool>,
     #[serde(rename = "telnet", default)]
     pub telnet: Patch<bool>,
-    #[serde(rename = "userid-service", default)]
+    #[serde(rename = "userid_service", default)]
     pub userid_service: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-ssl", default)]
+    #[serde(rename = "userid_syslog_listener_ssl", default)]
     pub userid_syslog_listener_ssl: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-udp", default)]
+    #[serde(rename = "userid_syslog_listener_udp", default)]
     pub userid_syslog_listener_udp: Patch<bool>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -53,19 +128,19 @@ impl Serialize for InterfaceManagementProfileBaseModel {
             "device",
             "folder",
             "http",
-            "http-ocsp",
+            "http_ocsp",
             "https",
             "name",
-            "permitted-ip",
+            "permitted_ip",
             "ping",
-            "response-pages",
+            "response_pages",
             "snippet",
             "snmp",
             "ssh",
             "telnet",
-            "userid-service",
-            "userid-syslog-listener-ssl",
-            "userid-syslog-listener-udp",
+            "userid_service",
+            "userid_syslog_listener_ssl",
+            "userid_syslog_listener_udp",
         ];
         if self
             .extensions
@@ -87,20 +162,20 @@ impl Serialize for InterfaceManagementProfileBaseModel {
             map.serialize_entry("http", &self.http)?;
         }
         if !self.http_ocsp.is_unset() {
-            map.serialize_entry("http-ocsp", &self.http_ocsp)?;
+            map.serialize_entry("http_ocsp", &self.http_ocsp)?;
         }
         if !self.https.is_unset() {
             map.serialize_entry("https", &self.https)?;
         }
         map.serialize_entry("name", &self.name)?;
         if !self.permitted_ip.is_unset() {
-            map.serialize_entry("permitted-ip", &self.permitted_ip)?;
+            map.serialize_entry("permitted_ip", &self.permitted_ip)?;
         }
         if !self.ping.is_unset() {
             map.serialize_entry("ping", &self.ping)?;
         }
         if !self.response_pages.is_unset() {
-            map.serialize_entry("response-pages", &self.response_pages)?;
+            map.serialize_entry("response_pages", &self.response_pages)?;
         }
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
@@ -115,17 +190,17 @@ impl Serialize for InterfaceManagementProfileBaseModel {
             map.serialize_entry("telnet", &self.telnet)?;
         }
         if !self.userid_service.is_unset() {
-            map.serialize_entry("userid-service", &self.userid_service)?;
+            map.serialize_entry("userid_service", &self.userid_service)?;
         }
         if !self.userid_syslog_listener_ssl.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-ssl",
+                "userid_syslog_listener_ssl",
                 &self.userid_syslog_listener_ssl,
             )?;
         }
         if !self.userid_syslog_listener_udp.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-udp",
+                "userid_syslog_listener_udp",
                 &self.userid_syslog_listener_udp,
             )?;
         }
@@ -148,7 +223,7 @@ pub struct InterfaceManagementProfileBaseModelBuilder {
     http_ocsp: Patch<bool>,
     https: Patch<bool>,
     name: Option<String>,
-    permitted_ip: Patch<Vec<String>>,
+    permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     ping: Patch<bool>,
     response_pages: Patch<bool>,
     snippet: Patch<String>,
@@ -185,7 +260,10 @@ impl InterfaceManagementProfileBaseModelBuilder {
         self.name = Some(value);
         self
     }
-    pub fn permitted_ip(mut self, value: Patch<Vec<String>>) -> Self {
+    pub fn permitted_ip(
+        mut self,
+        value: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
+    ) -> Self {
         self.permitted_ip = value;
         self
     }
@@ -265,6 +343,9 @@ impl fmt::Debug for InterfaceManagementProfileBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.interface_management_profile.InterfaceManagementProfileCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct InterfaceManagementProfileCreateModel {
@@ -274,17 +355,17 @@ pub struct InterfaceManagementProfileCreateModel {
     pub folder: Patch<String>,
     #[serde(rename = "http", default)]
     pub http: Patch<bool>,
-    #[serde(rename = "http-ocsp", default)]
+    #[serde(rename = "http_ocsp", default)]
     pub http_ocsp: Patch<bool>,
     #[serde(rename = "https", default)]
     pub https: Patch<bool>,
     #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "permitted-ip", default)]
-    pub permitted_ip: Patch<Vec<String>>,
+    #[serde(rename = "permitted_ip", default)]
+    pub permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     #[serde(rename = "ping", default)]
     pub ping: Patch<bool>,
-    #[serde(rename = "response-pages", default)]
+    #[serde(rename = "response_pages", default)]
     pub response_pages: Patch<bool>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
@@ -294,11 +375,11 @@ pub struct InterfaceManagementProfileCreateModel {
     pub ssh: Patch<bool>,
     #[serde(rename = "telnet", default)]
     pub telnet: Patch<bool>,
-    #[serde(rename = "userid-service", default)]
+    #[serde(rename = "userid_service", default)]
     pub userid_service: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-ssl", default)]
+    #[serde(rename = "userid_syslog_listener_ssl", default)]
     pub userid_syslog_listener_ssl: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-udp", default)]
+    #[serde(rename = "userid_syslog_listener_udp", default)]
     pub userid_syslog_listener_udp: Patch<bool>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -312,19 +393,19 @@ impl Serialize for InterfaceManagementProfileCreateModel {
             "device",
             "folder",
             "http",
-            "http-ocsp",
+            "http_ocsp",
             "https",
             "name",
-            "permitted-ip",
+            "permitted_ip",
             "ping",
-            "response-pages",
+            "response_pages",
             "snippet",
             "snmp",
             "ssh",
             "telnet",
-            "userid-service",
-            "userid-syslog-listener-ssl",
-            "userid-syslog-listener-udp",
+            "userid_service",
+            "userid_syslog_listener_ssl",
+            "userid_syslog_listener_udp",
         ];
         if self
             .extensions
@@ -346,20 +427,20 @@ impl Serialize for InterfaceManagementProfileCreateModel {
             map.serialize_entry("http", &self.http)?;
         }
         if !self.http_ocsp.is_unset() {
-            map.serialize_entry("http-ocsp", &self.http_ocsp)?;
+            map.serialize_entry("http_ocsp", &self.http_ocsp)?;
         }
         if !self.https.is_unset() {
             map.serialize_entry("https", &self.https)?;
         }
         map.serialize_entry("name", &self.name)?;
         if !self.permitted_ip.is_unset() {
-            map.serialize_entry("permitted-ip", &self.permitted_ip)?;
+            map.serialize_entry("permitted_ip", &self.permitted_ip)?;
         }
         if !self.ping.is_unset() {
             map.serialize_entry("ping", &self.ping)?;
         }
         if !self.response_pages.is_unset() {
-            map.serialize_entry("response-pages", &self.response_pages)?;
+            map.serialize_entry("response_pages", &self.response_pages)?;
         }
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
@@ -374,17 +455,17 @@ impl Serialize for InterfaceManagementProfileCreateModel {
             map.serialize_entry("telnet", &self.telnet)?;
         }
         if !self.userid_service.is_unset() {
-            map.serialize_entry("userid-service", &self.userid_service)?;
+            map.serialize_entry("userid_service", &self.userid_service)?;
         }
         if !self.userid_syslog_listener_ssl.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-ssl",
+                "userid_syslog_listener_ssl",
                 &self.userid_syslog_listener_ssl,
             )?;
         }
         if !self.userid_syslog_listener_udp.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-udp",
+                "userid_syslog_listener_udp",
                 &self.userid_syslog_listener_udp,
             )?;
         }
@@ -407,7 +488,7 @@ pub struct InterfaceManagementProfileCreateModelBuilder {
     http_ocsp: Patch<bool>,
     https: Patch<bool>,
     name: Option<String>,
-    permitted_ip: Patch<Vec<String>>,
+    permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     ping: Patch<bool>,
     response_pages: Patch<bool>,
     snippet: Patch<String>,
@@ -444,7 +525,10 @@ impl InterfaceManagementProfileCreateModelBuilder {
         self.name = Some(value);
         self
     }
-    pub fn permitted_ip(mut self, value: Patch<Vec<String>>) -> Self {
+    pub fn permitted_ip(
+        mut self,
+        value: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
+    ) -> Self {
         self.permitted_ip = value;
         self
     }
@@ -524,6 +608,9 @@ impl fmt::Debug for InterfaceManagementProfileCreateModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.interface_management_profile.InterfaceManagementProfileResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct InterfaceManagementProfileResponseModel {
@@ -533,7 +620,7 @@ pub struct InterfaceManagementProfileResponseModel {
     pub folder: Patch<String>,
     #[serde(rename = "http", default)]
     pub http: Patch<bool>,
-    #[serde(rename = "http-ocsp", default)]
+    #[serde(rename = "http_ocsp", default)]
     pub http_ocsp: Patch<bool>,
     #[serde(rename = "https", default)]
     pub https: Patch<bool>,
@@ -541,11 +628,11 @@ pub struct InterfaceManagementProfileResponseModel {
     pub id: String,
     #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "permitted-ip", default)]
-    pub permitted_ip: Patch<Vec<String>>,
+    #[serde(rename = "permitted_ip", default)]
+    pub permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     #[serde(rename = "ping", default)]
     pub ping: Patch<bool>,
-    #[serde(rename = "response-pages", default)]
+    #[serde(rename = "response_pages", default)]
     pub response_pages: Patch<bool>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
@@ -555,11 +642,11 @@ pub struct InterfaceManagementProfileResponseModel {
     pub ssh: Patch<bool>,
     #[serde(rename = "telnet", default)]
     pub telnet: Patch<bool>,
-    #[serde(rename = "userid-service", default)]
+    #[serde(rename = "userid_service", default)]
     pub userid_service: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-ssl", default)]
+    #[serde(rename = "userid_syslog_listener_ssl", default)]
     pub userid_syslog_listener_ssl: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-udp", default)]
+    #[serde(rename = "userid_syslog_listener_udp", default)]
     pub userid_syslog_listener_udp: Patch<bool>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -573,20 +660,20 @@ impl Serialize for InterfaceManagementProfileResponseModel {
             "device",
             "folder",
             "http",
-            "http-ocsp",
+            "http_ocsp",
             "https",
             "id",
             "name",
-            "permitted-ip",
+            "permitted_ip",
             "ping",
-            "response-pages",
+            "response_pages",
             "snippet",
             "snmp",
             "ssh",
             "telnet",
-            "userid-service",
-            "userid-syslog-listener-ssl",
-            "userid-syslog-listener-udp",
+            "userid_service",
+            "userid_syslog_listener_ssl",
+            "userid_syslog_listener_udp",
         ];
         if self
             .extensions
@@ -608,7 +695,7 @@ impl Serialize for InterfaceManagementProfileResponseModel {
             map.serialize_entry("http", &self.http)?;
         }
         if !self.http_ocsp.is_unset() {
-            map.serialize_entry("http-ocsp", &self.http_ocsp)?;
+            map.serialize_entry("http_ocsp", &self.http_ocsp)?;
         }
         if !self.https.is_unset() {
             map.serialize_entry("https", &self.https)?;
@@ -616,13 +703,13 @@ impl Serialize for InterfaceManagementProfileResponseModel {
         map.serialize_entry("id", &self.id)?;
         map.serialize_entry("name", &self.name)?;
         if !self.permitted_ip.is_unset() {
-            map.serialize_entry("permitted-ip", &self.permitted_ip)?;
+            map.serialize_entry("permitted_ip", &self.permitted_ip)?;
         }
         if !self.ping.is_unset() {
             map.serialize_entry("ping", &self.ping)?;
         }
         if !self.response_pages.is_unset() {
-            map.serialize_entry("response-pages", &self.response_pages)?;
+            map.serialize_entry("response_pages", &self.response_pages)?;
         }
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
@@ -637,17 +724,17 @@ impl Serialize for InterfaceManagementProfileResponseModel {
             map.serialize_entry("telnet", &self.telnet)?;
         }
         if !self.userid_service.is_unset() {
-            map.serialize_entry("userid-service", &self.userid_service)?;
+            map.serialize_entry("userid_service", &self.userid_service)?;
         }
         if !self.userid_syslog_listener_ssl.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-ssl",
+                "userid_syslog_listener_ssl",
                 &self.userid_syslog_listener_ssl,
             )?;
         }
         if !self.userid_syslog_listener_udp.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-udp",
+                "userid_syslog_listener_udp",
                 &self.userid_syslog_listener_udp,
             )?;
         }
@@ -671,7 +758,7 @@ pub struct InterfaceManagementProfileResponseModelBuilder {
     https: Patch<bool>,
     id: Option<String>,
     name: Option<String>,
-    permitted_ip: Patch<Vec<String>>,
+    permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     ping: Patch<bool>,
     response_pages: Patch<bool>,
     snippet: Patch<String>,
@@ -712,7 +799,10 @@ impl InterfaceManagementProfileResponseModelBuilder {
         self.name = Some(value);
         self
     }
-    pub fn permitted_ip(mut self, value: Patch<Vec<String>>) -> Self {
+    pub fn permitted_ip(
+        mut self,
+        value: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
+    ) -> Self {
         self.permitted_ip = value;
         self
     }
@@ -795,6 +885,9 @@ impl fmt::Debug for InterfaceManagementProfileResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.interface_management_profile.InterfaceManagementProfileUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct InterfaceManagementProfileUpdateModel {
@@ -804,7 +897,7 @@ pub struct InterfaceManagementProfileUpdateModel {
     pub folder: Patch<String>,
     #[serde(rename = "http", default)]
     pub http: Patch<bool>,
-    #[serde(rename = "http-ocsp", default)]
+    #[serde(rename = "http_ocsp", default)]
     pub http_ocsp: Patch<bool>,
     #[serde(rename = "https", default)]
     pub https: Patch<bool>,
@@ -812,11 +905,11 @@ pub struct InterfaceManagementProfileUpdateModel {
     pub id: String,
     #[serde(rename = "name")]
     pub name: String,
-    #[serde(rename = "permitted-ip", default)]
-    pub permitted_ip: Patch<Vec<String>>,
+    #[serde(rename = "permitted_ip", default)]
+    pub permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     #[serde(rename = "ping", default)]
     pub ping: Patch<bool>,
-    #[serde(rename = "response-pages", default)]
+    #[serde(rename = "response_pages", default)]
     pub response_pages: Patch<bool>,
     #[serde(rename = "snippet", default)]
     pub snippet: Patch<String>,
@@ -826,11 +919,11 @@ pub struct InterfaceManagementProfileUpdateModel {
     pub ssh: Patch<bool>,
     #[serde(rename = "telnet", default)]
     pub telnet: Patch<bool>,
-    #[serde(rename = "userid-service", default)]
+    #[serde(rename = "userid_service", default)]
     pub userid_service: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-ssl", default)]
+    #[serde(rename = "userid_syslog_listener_ssl", default)]
     pub userid_syslog_listener_ssl: Patch<bool>,
-    #[serde(rename = "userid-syslog-listener-udp", default)]
+    #[serde(rename = "userid_syslog_listener_udp", default)]
     pub userid_syslog_listener_udp: Patch<bool>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
@@ -844,20 +937,20 @@ impl Serialize for InterfaceManagementProfileUpdateModel {
             "device",
             "folder",
             "http",
-            "http-ocsp",
+            "http_ocsp",
             "https",
             "id",
             "name",
-            "permitted-ip",
+            "permitted_ip",
             "ping",
-            "response-pages",
+            "response_pages",
             "snippet",
             "snmp",
             "ssh",
             "telnet",
-            "userid-service",
-            "userid-syslog-listener-ssl",
-            "userid-syslog-listener-udp",
+            "userid_service",
+            "userid_syslog_listener_ssl",
+            "userid_syslog_listener_udp",
         ];
         if self
             .extensions
@@ -879,7 +972,7 @@ impl Serialize for InterfaceManagementProfileUpdateModel {
             map.serialize_entry("http", &self.http)?;
         }
         if !self.http_ocsp.is_unset() {
-            map.serialize_entry("http-ocsp", &self.http_ocsp)?;
+            map.serialize_entry("http_ocsp", &self.http_ocsp)?;
         }
         if !self.https.is_unset() {
             map.serialize_entry("https", &self.https)?;
@@ -887,13 +980,13 @@ impl Serialize for InterfaceManagementProfileUpdateModel {
         map.serialize_entry("id", &self.id)?;
         map.serialize_entry("name", &self.name)?;
         if !self.permitted_ip.is_unset() {
-            map.serialize_entry("permitted-ip", &self.permitted_ip)?;
+            map.serialize_entry("permitted_ip", &self.permitted_ip)?;
         }
         if !self.ping.is_unset() {
             map.serialize_entry("ping", &self.ping)?;
         }
         if !self.response_pages.is_unset() {
-            map.serialize_entry("response-pages", &self.response_pages)?;
+            map.serialize_entry("response_pages", &self.response_pages)?;
         }
         if !self.snippet.is_unset() {
             map.serialize_entry("snippet", &self.snippet)?;
@@ -908,17 +1001,17 @@ impl Serialize for InterfaceManagementProfileUpdateModel {
             map.serialize_entry("telnet", &self.telnet)?;
         }
         if !self.userid_service.is_unset() {
-            map.serialize_entry("userid-service", &self.userid_service)?;
+            map.serialize_entry("userid_service", &self.userid_service)?;
         }
         if !self.userid_syslog_listener_ssl.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-ssl",
+                "userid_syslog_listener_ssl",
                 &self.userid_syslog_listener_ssl,
             )?;
         }
         if !self.userid_syslog_listener_udp.is_unset() {
             map.serialize_entry(
-                "userid-syslog-listener-udp",
+                "userid_syslog_listener_udp",
                 &self.userid_syslog_listener_udp,
             )?;
         }
@@ -942,7 +1035,7 @@ pub struct InterfaceManagementProfileUpdateModelBuilder {
     https: Patch<bool>,
     id: Option<String>,
     name: Option<String>,
-    permitted_ip: Patch<Vec<String>>,
+    permitted_ip: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
     ping: Patch<bool>,
     response_pages: Patch<bool>,
     snippet: Patch<String>,
@@ -983,7 +1076,10 @@ impl InterfaceManagementProfileUpdateModelBuilder {
         self.name = Some(value);
         self
     }
-    pub fn permitted_ip(mut self, value: Patch<Vec<String>>) -> Self {
+    pub fn permitted_ip(
+        mut self,
+        value: Patch<Vec<InterfaceManagementProfilePermittedIp>>,
+    ) -> Self {
         self.permitted_ip = value;
         self
     }
