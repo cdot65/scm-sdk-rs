@@ -6,10 +6,17 @@
     "A correction that does not fit the frozen schema, or that nothing uses, is an error.",
     "`source` names an issue of cdot.io/scm-sdk-rs and the schema of the specification in contracts/vendor/pan-dev/fdd6556."
   ],
+  "models_tried": [
+    "On 2026-12-29 the corrected models themselves were tried on one real tenant, with the raw request client and not with the resource clients such as `applications()`.",
+    "Test items were made, read and sent back unchanged through the Create, Response and Update models, in snippets that nothing used: DNS proxies, interface management profiles, route prefix lists, BGP route maps, all seven forms of their redistributions, logical routers, applications and application filters.",
+    "HIP objects, HTTP server profiles, regions and services were only made and read, not updated. Devices were only read, never changed.",
+    "Lists read: 568 regions, 27 HIP objects, 6 application filters, 2 services, 1 logical router, 1 device, 3 interface management profiles, and about 3,350 of 5,630 applications of the vendor, 1,000 of which were counted for the types of their fields.",
+    "Nothing sent or read was lost but what is documented here. That does not say that every field was in a test item, so the basis of each correction stays as it was."
+  ],
   "basis": {
     "tried": "Tried on one real tenant on 2026-12-28/29 with raw requests, as the comment of the issue says, or seen there in an answer.",
     "specification": "From the vendor's specification. Not tried, or not known to have been tried.",
-    "seen": "Seen in an answer of the real service before, as the source says.",
+    "seen": "Seen in an answer of the real service, as the source says.",
     "analogy": "Neither tried nor in the specification.",
     "caution": "Not a fact about the service: it only keeps an answer readable."
   },
@@ -311,7 +318,7 @@
       },
       "corrections": [
         {
-          "models": ["ApplicationBaseModel", "ApplicationCreateModel", "ApplicationResponseModel", "ApplicationUpdateModel"],
+          "models": ["ApplicationBaseModel", "ApplicationCreateModel", "ApplicationUpdateModel"],
           "basis": "tried",
           "source": "#36, comment of 2026-12-29; objects_R3.yaml applications",
           "reason": "The service drops the names of pan-scm-sdk without an error: those renamed here, `ports` and `no_certifications`.",
@@ -326,10 +333,31 @@
           "remove": ["no_certifications", "ports"]
         },
         {
+          "models": ["ApplicationResponseModel"],
+          "basis": "tried",
+          "source": "#36, comment of 2026-12-29; objects_R3.yaml applications",
+          "reason": "An application that somebody made comes back with these names. The names of pan-scm-sdk stay beside them, because the applications of the vendor come back with those.",
+          "add": {
+            "evasive_behavior": {"type": "boolean"},
+            "consume_big_bandwidth": {"type": "boolean"},
+            "able_to_transfer_file": {"type": "boolean"},
+            "has_known_vulnerability": {"type": "boolean"},
+            "tunnel_other_application": {"type": "boolean"},
+            "pervasive_use": {"type": "boolean"}
+          }
+        },
+        {
+          "models": ["ApplicationResponseModel"],
+          "basis": "seen",
+          "source": "1,000 of the 5,630 applications of the vendor (snippet predefined-snippet) in the list of one real tenant, 2026-12-29",
+          "reason": "Some applications of the vendor have it at the top level, as a text, and none has `default`.",
+          "add": {"ident_by_ip_protocol": {"type": "string"}}
+        },
+        {
           "models": ["ApplicationBaseModel", "ApplicationCreateModel", "ApplicationUpdateModel"],
           "basis": "tried",
           "source": "#36, comment of 2026-12-29; objects_R3.yaml applications",
-          "reason": "`tag` is HTTP 400. The answer keeps it, because pan-scm-sdk has another form of it there than in a request.",
+          "reason": "`tag` is HTTP 400. The answer keeps it, because the applications of the vendor have it, as an object with `member`.",
           "remove": ["tag"]
         },
         {
@@ -357,9 +385,18 @@
         {
           "models": ["ApplicationResponseModel"],
           "basis": "caution",
-          "source": "CHANGELOG 0.8.0 (`risk` as a text); no source for the other fields",
-          "reason": "The answer also describes thousands of applications of the vendor, for which nobody wrote down the types of these fields. One unexpected type must not make the whole list fail, so such a value is kept as it is.",
+          "source": "The same 1,000 applications of the vendor for the old names; no source for the new ones",
+          "reason": "The old names had the types of pan-scm-sdk in all applications of the vendor that were counted, but not all were. No type of the new names was counted. One unexpected type must not make a whole list of thousands fail, so such a value is kept as it is, in both forms.",
           "open": [
+            "evasive",
+            "excessive_bandwidth_use",
+            "transfers_files",
+            "has_known_vulnerabilities",
+            "tunnels_other_apps",
+            "pervasive",
+            "no_certifications",
+            "ports",
+            "ident_by_ip_protocol",
             "evasive_behavior",
             "consume_big_bandwidth",
             "able_to_transfer_file",

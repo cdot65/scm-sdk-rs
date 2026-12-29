@@ -1441,8 +1441,12 @@ pub struct ApplicationResponseModel {
     pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
+    #[serde(rename = "evasive", default)]
+    pub evasive: Patch<OpenValue<bool>>,
     #[serde(rename = "evasive_behavior", default)]
     pub evasive_behavior: Patch<OpenValue<bool>>,
+    #[serde(rename = "excessive_bandwidth_use", default)]
+    pub excessive_bandwidth_use: Patch<OpenValue<bool>>,
     #[serde(rename = "file_type_ident", default)]
     pub file_type_ident: Patch<OpenValue<bool>>,
     #[serde(rename = "folder", default)]
@@ -1451,10 +1455,14 @@ pub struct ApplicationResponseModel {
     pub functional_appids: Patch<Vec<String>>,
     #[serde(rename = "functional_type", default)]
     pub functional_type: Patch<String>,
+    #[serde(rename = "has_known_vulnerabilities", default)]
+    pub has_known_vulnerabilities: Patch<OpenValue<bool>>,
     #[serde(rename = "has_known_vulnerability", default)]
     pub has_known_vulnerability: Patch<OpenValue<bool>>,
     #[serde(rename = "id", default)]
     pub id: Patch<String>,
+    #[serde(rename = "ident_by_ip_protocol", default)]
+    pub ident_by_ip_protocol: Patch<OpenValue<String>>,
     #[serde(rename = "implicit_use_applications", default)]
     pub implicit_use_applications: Patch<Vec<String>>,
     #[serde(rename = "is_data_breaches", default)]
@@ -1479,10 +1487,16 @@ pub struct ApplicationResponseModel {
     pub new_appid: Patch<String>,
     #[serde(rename = "no_appid_caching", default)]
     pub no_appid_caching: Patch<OpenValue<bool>>,
+    #[serde(rename = "no_certifications", default)]
+    pub no_certifications: Patch<OpenValue<bool>>,
     #[serde(rename = "parent_app", default)]
     pub parent_app: Patch<OpenValue<String>>,
+    #[serde(rename = "pervasive", default)]
+    pub pervasive: Patch<OpenValue<bool>>,
     #[serde(rename = "pervasive_use", default)]
     pub pervasive_use: Patch<OpenValue<bool>>,
+    #[serde(rename = "ports", default)]
+    pub ports: Patch<OpenValue<Vec<String>>>,
     #[serde(rename = "product_name", default)]
     pub product_name: Patch<String>,
     #[serde(rename = "prone_to_misuse", default)]
@@ -1510,10 +1524,14 @@ pub struct ApplicationResponseModel {
     pub technology: Patch<String>,
     #[serde(rename = "timeout", default)]
     pub timeout: Patch<OpenValue<i64>>,
+    #[serde(rename = "transfers_files", default)]
+    pub transfers_files: Patch<OpenValue<bool>>,
     #[serde(rename = "tunnel_applications", default)]
     pub tunnel_applications: Patch<OpenValue<bool>>,
     #[serde(rename = "tunnel_other_application", default)]
     pub tunnel_other_application: Patch<OpenValue<bool>>,
+    #[serde(rename = "tunnels_other_apps", default)]
+    pub tunnels_other_apps: Patch<OpenValue<bool>>,
     #[serde(rename = "udp_timeout", default)]
     pub udp_timeout: Patch<OpenValue<i64>>,
     #[serde(rename = "used_by_malware", default)]
@@ -1541,13 +1559,17 @@ impl Serialize for ApplicationResponseModel {
             "depends_on",
             "description",
             "device",
+            "evasive",
             "evasive_behavior",
+            "excessive_bandwidth_use",
             "file_type_ident",
             "folder",
             "functional_appids",
             "functional_type",
+            "has_known_vulnerabilities",
             "has_known_vulnerability",
             "id",
+            "ident_by_ip_protocol",
             "implicit_use_applications",
             "is_data_breaches",
             "is_hipaa",
@@ -1560,8 +1582,11 @@ impl Serialize for ApplicationResponseModel {
             "name",
             "new_appid",
             "no_appid_caching",
+            "no_certifications",
             "parent_app",
+            "pervasive",
             "pervasive_use",
+            "ports",
             "product_name",
             "prone_to_misuse",
             "risk",
@@ -1574,8 +1599,10 @@ impl Serialize for ApplicationResponseModel {
             "tcp_timeout",
             "technology",
             "timeout",
+            "transfers_files",
             "tunnel_applications",
             "tunnel_other_application",
+            "tunnels_other_apps",
             "udp_timeout",
             "used_by_malware",
             "virus_ident",
@@ -1624,8 +1651,14 @@ impl Serialize for ApplicationResponseModel {
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
+        if !self.evasive.is_unset() {
+            map.serialize_entry("evasive", &self.evasive)?;
+        }
         if !self.evasive_behavior.is_unset() {
             map.serialize_entry("evasive_behavior", &self.evasive_behavior)?;
+        }
+        if !self.excessive_bandwidth_use.is_unset() {
+            map.serialize_entry("excessive_bandwidth_use", &self.excessive_bandwidth_use)?;
         }
         if !self.file_type_ident.is_unset() {
             map.serialize_entry("file_type_ident", &self.file_type_ident)?;
@@ -1639,11 +1672,17 @@ impl Serialize for ApplicationResponseModel {
         if !self.functional_type.is_unset() {
             map.serialize_entry("functional_type", &self.functional_type)?;
         }
+        if !self.has_known_vulnerabilities.is_unset() {
+            map.serialize_entry("has_known_vulnerabilities", &self.has_known_vulnerabilities)?;
+        }
         if !self.has_known_vulnerability.is_unset() {
             map.serialize_entry("has_known_vulnerability", &self.has_known_vulnerability)?;
         }
         if !self.id.is_unset() {
             map.serialize_entry("id", &self.id)?;
+        }
+        if !self.ident_by_ip_protocol.is_unset() {
+            map.serialize_entry("ident_by_ip_protocol", &self.ident_by_ip_protocol)?;
         }
         if !self.implicit_use_applications.is_unset() {
             map.serialize_entry("implicit_use_applications", &self.implicit_use_applications)?;
@@ -1682,11 +1721,20 @@ impl Serialize for ApplicationResponseModel {
         if !self.no_appid_caching.is_unset() {
             map.serialize_entry("no_appid_caching", &self.no_appid_caching)?;
         }
+        if !self.no_certifications.is_unset() {
+            map.serialize_entry("no_certifications", &self.no_certifications)?;
+        }
         if !self.parent_app.is_unset() {
             map.serialize_entry("parent_app", &self.parent_app)?;
         }
+        if !self.pervasive.is_unset() {
+            map.serialize_entry("pervasive", &self.pervasive)?;
+        }
         if !self.pervasive_use.is_unset() {
             map.serialize_entry("pervasive_use", &self.pervasive_use)?;
+        }
+        if !self.ports.is_unset() {
+            map.serialize_entry("ports", &self.ports)?;
         }
         if !self.product_name.is_unset() {
             map.serialize_entry("product_name", &self.product_name)?;
@@ -1722,11 +1770,17 @@ impl Serialize for ApplicationResponseModel {
         if !self.timeout.is_unset() {
             map.serialize_entry("timeout", &self.timeout)?;
         }
+        if !self.transfers_files.is_unset() {
+            map.serialize_entry("transfers_files", &self.transfers_files)?;
+        }
         if !self.tunnel_applications.is_unset() {
             map.serialize_entry("tunnel_applications", &self.tunnel_applications)?;
         }
         if !self.tunnel_other_application.is_unset() {
             map.serialize_entry("tunnel_other_application", &self.tunnel_other_application)?;
+        }
+        if !self.tunnels_other_apps.is_unset() {
+            map.serialize_entry("tunnels_other_apps", &self.tunnels_other_apps)?;
         }
         if !self.udp_timeout.is_unset() {
             map.serialize_entry("udp_timeout", &self.udp_timeout)?;
@@ -1762,13 +1816,17 @@ pub struct ApplicationResponseModelBuilder {
     depends_on: Patch<Vec<String>>,
     description: Patch<String>,
     device: Patch<String>,
+    evasive: Patch<OpenValue<bool>>,
     evasive_behavior: Patch<OpenValue<bool>>,
+    excessive_bandwidth_use: Patch<OpenValue<bool>>,
     file_type_ident: Patch<OpenValue<bool>>,
     folder: Patch<String>,
     functional_appids: Patch<Vec<String>>,
     functional_type: Patch<String>,
+    has_known_vulnerabilities: Patch<OpenValue<bool>>,
     has_known_vulnerability: Patch<OpenValue<bool>>,
     id: Patch<String>,
+    ident_by_ip_protocol: Patch<OpenValue<String>>,
     implicit_use_applications: Patch<Vec<String>>,
     is_data_breaches: Patch<bool>,
     is_hipaa: Patch<bool>,
@@ -1781,8 +1839,11 @@ pub struct ApplicationResponseModelBuilder {
     name: Option<String>,
     new_appid: Patch<String>,
     no_appid_caching: Patch<OpenValue<bool>>,
+    no_certifications: Patch<OpenValue<bool>>,
     parent_app: Patch<OpenValue<String>>,
+    pervasive: Patch<OpenValue<bool>>,
     pervasive_use: Patch<OpenValue<bool>>,
+    ports: Patch<OpenValue<Vec<String>>>,
     product_name: Patch<String>,
     prone_to_misuse: Patch<bool>,
     risk: Option<i64>,
@@ -1795,8 +1856,10 @@ pub struct ApplicationResponseModelBuilder {
     tcp_timeout: Patch<OpenValue<i64>>,
     technology: Patch<String>,
     timeout: Patch<OpenValue<i64>>,
+    transfers_files: Patch<OpenValue<bool>>,
     tunnel_applications: Patch<OpenValue<bool>>,
     tunnel_other_application: Patch<OpenValue<bool>>,
+    tunnels_other_apps: Patch<OpenValue<bool>>,
     udp_timeout: Patch<OpenValue<i64>>,
     used_by_malware: Patch<bool>,
     virus_ident: Patch<OpenValue<bool>>,
@@ -1851,8 +1914,16 @@ impl ApplicationResponseModelBuilder {
         self.device = value;
         self
     }
+    pub fn evasive(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.evasive = value;
+        self
+    }
     pub fn evasive_behavior(mut self, value: Patch<OpenValue<bool>>) -> Self {
         self.evasive_behavior = value;
+        self
+    }
+    pub fn excessive_bandwidth_use(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.excessive_bandwidth_use = value;
         self
     }
     pub fn file_type_ident(mut self, value: Patch<OpenValue<bool>>) -> Self {
@@ -1871,12 +1942,20 @@ impl ApplicationResponseModelBuilder {
         self.functional_type = value;
         self
     }
+    pub fn has_known_vulnerabilities(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.has_known_vulnerabilities = value;
+        self
+    }
     pub fn has_known_vulnerability(mut self, value: Patch<OpenValue<bool>>) -> Self {
         self.has_known_vulnerability = value;
         self
     }
     pub fn id(mut self, value: Patch<String>) -> Self {
         self.id = value;
+        self
+    }
+    pub fn ident_by_ip_protocol(mut self, value: Patch<OpenValue<String>>) -> Self {
+        self.ident_by_ip_protocol = value;
         self
     }
     pub fn implicit_use_applications(mut self, value: Patch<Vec<String>>) -> Self {
@@ -1927,12 +2006,24 @@ impl ApplicationResponseModelBuilder {
         self.no_appid_caching = value;
         self
     }
+    pub fn no_certifications(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.no_certifications = value;
+        self
+    }
     pub fn parent_app(mut self, value: Patch<OpenValue<String>>) -> Self {
         self.parent_app = value;
         self
     }
+    pub fn pervasive(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.pervasive = value;
+        self
+    }
     pub fn pervasive_use(mut self, value: Patch<OpenValue<bool>>) -> Self {
         self.pervasive_use = value;
+        self
+    }
+    pub fn ports(mut self, value: Patch<OpenValue<Vec<String>>>) -> Self {
+        self.ports = value;
         self
     }
     pub fn product_name(mut self, value: Patch<String>) -> Self {
@@ -1983,12 +2074,20 @@ impl ApplicationResponseModelBuilder {
         self.timeout = value;
         self
     }
+    pub fn transfers_files(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.transfers_files = value;
+        self
+    }
     pub fn tunnel_applications(mut self, value: Patch<OpenValue<bool>>) -> Self {
         self.tunnel_applications = value;
         self
     }
     pub fn tunnel_other_application(mut self, value: Patch<OpenValue<bool>>) -> Self {
         self.tunnel_other_application = value;
+        self
+    }
+    pub fn tunnels_other_apps(mut self, value: Patch<OpenValue<bool>>) -> Self {
+        self.tunnels_other_apps = value;
         self
     }
     pub fn udp_timeout(mut self, value: Patch<OpenValue<i64>>) -> Self {
@@ -2023,13 +2122,17 @@ impl ApplicationResponseModelBuilder {
             depends_on: self.depends_on,
             description: self.description,
             device: self.device,
+            evasive: self.evasive,
             evasive_behavior: self.evasive_behavior,
+            excessive_bandwidth_use: self.excessive_bandwidth_use,
             file_type_ident: self.file_type_ident,
             folder: self.folder,
             functional_appids: self.functional_appids,
             functional_type: self.functional_type,
+            has_known_vulnerabilities: self.has_known_vulnerabilities,
             has_known_vulnerability: self.has_known_vulnerability,
             id: self.id,
+            ident_by_ip_protocol: self.ident_by_ip_protocol,
             implicit_use_applications: self.implicit_use_applications,
             is_data_breaches: self.is_data_breaches,
             is_hipaa: self.is_hipaa,
@@ -2044,8 +2147,11 @@ impl ApplicationResponseModelBuilder {
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
             new_appid: self.new_appid,
             no_appid_caching: self.no_appid_caching,
+            no_certifications: self.no_certifications,
             parent_app: self.parent_app,
+            pervasive: self.pervasive,
             pervasive_use: self.pervasive_use,
+            ports: self.ports,
             product_name: self.product_name,
             prone_to_misuse: self.prone_to_misuse,
             risk: self
@@ -2060,8 +2166,10 @@ impl ApplicationResponseModelBuilder {
             tcp_timeout: self.tcp_timeout,
             technology: self.technology,
             timeout: self.timeout,
+            transfers_files: self.transfers_files,
             tunnel_applications: self.tunnel_applications,
             tunnel_other_application: self.tunnel_other_application,
+            tunnels_other_apps: self.tunnels_other_apps,
             udp_timeout: self.udp_timeout,
             used_by_malware: self.used_by_malware,
             virus_ident: self.virus_ident,

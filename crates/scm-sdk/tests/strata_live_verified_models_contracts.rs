@@ -81,7 +81,7 @@ fn decode<T: DeserializeOwned>(wire: &Value) -> T {
 const UNKNOWN_FIELD: &str = r#"" later_field":{"kept":[1,"two"]}"#;
 
 /// Fields that are an open map in the models, so nothing in them is typed.
-const OPEN_MAPS: [&str; 2] = ["operator", "encryption_state"];
+const OPEN_MAPS: [&str; 3] = ["operator", "encryption_state", "tag"];
 
 /// Adds the unknown field to every object of `value` that is not in an open map.
 fn with_unknown_fields(value: &mut Value) {
@@ -409,9 +409,106 @@ async fn applications_have_the_names_of_the_specification() {
     }
 }
 
-/// Nobody wrote down the types of these fields for an application of the vendor.
+/// An application of the vendor, which has the old names in an answer.
+fn vendor_application() -> Value {
+    json!({
+        "id": ID, "name": "invented-share", "snippet": "predefined-snippet", "category": "media",
+        "subcategory": "file-sharing", "technology": "peer-to-peer", "risk": "4",
+        "description": "Invented", "evasive": true, "excessive_bandwidth_use": true,
+        "has_known_vulnerabilities": false, "pervasive": true, "transfers_files": true,
+        "tunnels_other_apps": false, "no_certifications": true, "prone_to_misuse": true,
+        "used_by_malware": false, "ports": ["tcp/80,8443", "udp/dynamic"],
+        "ident_by_ip_protocol": "47", "tag": {"member": ["web", "own"]},
+    })
+}
+
+#[tokio::test]
+async fn applications_of_the_vendor_have_the_old_names() {
+    let vendor = vendor_application();
+    // Only the risk changes on the way back: from a text to a number.
+    let mut written = vendor.clone();
+    written["risk"] = json!(4);
+    let read: ApplicationResponseModel = survives(&written);
+    for switch in [
+        &read.evasive,
+        &read.excessive_bandwidth_use,
+        &read.pervasive,
+        &read.transfers_files,
+        &read.no_certifications,
+    ] {
+        assert!(matches!(switch, Patch::Value(OpenValue::Known(true))));
+    }
+    for switch in [&read.has_known_vulnerabilities, &read.tunnels_other_apps] {
+        assert!(matches!(switch, Patch::Value(OpenValue::Known(false))));
+    }
+    assert!(matches!(value(&read.ports), OpenValue::Known(ports) if ports[1] == "udp/dynamic"));
+    assert!(matches!(
+        value(&read.ident_by_ip_protocol),
+        OpenValue::Known(protocol) if protocol == "47"
+    ));
+    assert!(matches!(
+        value(&read.tag),
+        ApplicationResponseModelTag::Map(_)
+    ));
+    assert!(read.evasive_behavior.is_unset() && read.default.is_unset());
+
+    // One list has both forms, and neither fills in the names of the other.
+    let own = application();
+    let page = json!({"data": [vendor, own], "limit": 200, "offset": 0, "total": 2});
+    let (strata, _) = answering(page);
+    let page = strata.applications().list(&Default::default(), None).await;
+    let read = page.unwrap().data;
+    assert!(read.iter().all(|item| item.extensions.is_empty()));
+    assert!(read[1].evasive.is_unset() && read[1].ports.is_unset());
+    assert_eq!(serde_json::to_value(&read).unwrap(), json!([written, own]));
+}
+
+/// The service drops the old names without an error, so no model for a request has them.
+#[test]
+fn the_old_names_of_an_application_are_only_in_answers() {
+    let mut item = vendor_application();
+    item["risk"] = json!(4);
+    let old = [
+        "evasive",
+        "excessive_bandwidth_use",
+        "has_known_vulnerabilities",
+        "ident_by_ip_protocol",
+        "no_certifications",
+        "pervasive",
+        "ports",
+        "tag",
+        "transfers_files",
+        "tunnels_other_apps",
+    ];
+    let create: ApplicationCreateModel = decode(&without_id(&item));
+    let update: ApplicationUpdateModel = decode(&item);
+    for extensions in [&create.extensions, &update.extensions] {
+        assert!(extensions.iter().map(|(name, _)| name).eq(old));
+    }
+}
+
+/// One value of another type must not make a whole list fail.
 #[test]
 fn an_application_with_values_of_other_types_is_read() {
+    let mut item = vendor_application();
+    for (name, unexpected) in [
+        ("risk", json!(4)),
+        ("evasive", json!("yes")),
+        ("excessive_bandwidth_use", json!("no")),
+        ("has_known_vulnerabilities", json!(0)),
+        ("pervasive", json!([])),
+        ("transfers_files", json!("yes")),
+        ("tunnels_other_apps", json!(1)),
+        ("no_certifications", json!("no")),
+        ("ports", json!({"member": ["tcp/80"]})),
+        ("ident_by_ip_protocol", json!(47)),
+        ("tag", json!("web")),
+    ] {
+        item[name] = unexpected;
+    }
+    let read: ApplicationResponseModel = survives_with(&item, &["member"]);
+    assert!(matches!(read.evasive, Patch::Value(OpenValue::Unknown(_))));
+
     let mut item = application();
     for (name, unexpected) in [
         ("evasive_behavior", json!("yes")),
@@ -423,7 +520,7 @@ fn an_application_with_values_of_other_types_is_read() {
         item[name] = unexpected;
     }
     item["tag"] = json!({"entry": ["web"]});
-    let read: ApplicationResponseModel = survives_with(&item, &["entry", "entry"]);
+    let read: ApplicationResponseModel = survives_with(&item, &["entry"]);
     assert!(matches!(read.timeout, Patch::Value(OpenValue::Unknown(_))));
 }
 

@@ -7,11 +7,20 @@ service. It dropped such a field without an error, refused it, or sent an answer
 model could not decode or did not type. Contains breaking changes. Not yet published.
 
 What the service does was tried on one real tenant on 2026-12-28/29 with raw requests, as
-the comments of #35, #36 and #40 say. **The corrected models themselves were not tried
-against the real service**, only with invented answers. Every correction, with its reason,
-its source and whether it was tried, is in
-[`contracts/pan-scm-sdk-corrections.json`](contracts/pan-scm-sdk-corrections.json). What is
-only from the vendor's specification is marked as such there and below.
+the comments of #35, #36 and #40 say. The corrected models were then tried there on
+2026-12-29: test items were made, read and sent back unchanged, and nothing was lost but
+what is documented. The limits of that trial:
+
+- HIP objects, HTTP server profiles, regions and services were made and read, but not
+  updated. Of devices, only reading was tried, never a change.
+- The requests went through the models, but with the raw request client and not with the
+  resource clients such as `applications()` and `dns_proxies()`. Through those, the
+  corrected models were tried only with invented answers.
+- It does not show that every field was in a test item. What is only from the vendor's
+  specification is still marked as such.
+
+Every correction, with its reason, its source and whether it was tried, is in
+[`contracts/pan-scm-sdk-corrections.json`](contracts/pan-scm-sdk-corrections.json).
 
 ### Changed (Breaking in `0.x`)
 
@@ -41,9 +50,12 @@ An answer that still has a field which is gone from a model keeps it in `extensi
   now `evasive_behavior`, `consume_big_bandwidth`, `able_to_transfer_file`,
   `has_known_vulnerability`, `tunnel_other_application` and `pervasive_use`. `ports` is now
   `port` of `default`, an `ApplicationDefault`. `no_certifications` is gone, and so is `tag`
-  from what is sent. In `ApplicationResponseModel`, the renamed and the added fields are an
-  `OpenValue`: match `OpenValue::Known(value)`. A value of another type is
-  `OpenValue::Unknown`, so that one application of the vendor cannot make a whole list fail.
+  from what is sent. `ApplicationResponseModel` has the new names and keeps all old ones,
+  because the vendor's own applications come back with the old names, and those that
+  somebody made with the new ones. Read both: the names of the other form are unset. All of
+  these and the added fields are an `OpenValue` there, also the old names, which were plain
+  values before: match `OpenValue::Known(value)`. A value of another type is
+  `OpenValue::Unknown`, so that one application cannot make a whole list fail.
 - **`strata::objects::models::application_filters`** (#36): `sub_category` is now
   `subcategory`, and `tag` is now `tag` of `tagging`, an `ApplicationFiltersTagging`.
   `tagging` of an answer was an open map and is now this type too.
@@ -66,6 +78,8 @@ An answer that still has a field which is gone from a model keeps it in `extensi
   ICMP type, five timeouts, `parent_app`, `signature`, `alg_disable_capability`,
   `tunnel_applications`, `file_type_ident`, `virus_ident`, `data_ident` and
   `no_appid_caching`, from the specification. The operator of a signature is an open map.
+  `ApplicationResponseModel` also has `ident_by_ip_protocol` itself, as some applications of
+  the vendor do.
 - **`strata::objects::models::service`** (#36): `source_port` for TCP and UDP.
 - **`data::OpenValue`**: A value of the known type, or any other one as it came.
 
