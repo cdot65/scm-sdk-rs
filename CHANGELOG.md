@@ -1,5 +1,96 @@
 # Changelog
 
+## 0.14.0 — Strata Models That Follow the Real Service
+
+Corrects the models of thirteen Strata resources that name or type fields unlike the
+service. It dropped such a field without an error, refused it, or sent an answer that the
+model could not decode or did not type. Contains breaking changes. See
+[0.14.0 release qualification](docs/releases/0.14.0/README.md).
+
+What the service does was tried on one real tenant on 2026-12-28/29 with raw requests, as
+the comments of #35, #36 and #40 say. The corrected models were then tried there on
+2026-12-29: test items were made, read and sent back unchanged, and nothing was lost but
+what is documented. The limits of that trial:
+
+- HIP objects, HTTP server profiles, regions and services were made and read, but not
+  updated. Of devices, only reading was tried, never a change.
+- The requests went through the models, but with the raw request client and not with the
+  resource clients such as `applications()` and `dns_proxies()`. Through those, the
+  corrected models were tried only with invented answers.
+- All 5,630 applications of the vendor were read through the final model. The other lists
+  were short.
+- It does not show that every field was in a test item. What is only from the vendor's
+  specification is still marked as such.
+
+Every correction, with its reason, its source and whether it was tried, is in
+[`contracts/pan-scm-sdk-corrections.json`](contracts/pan-scm-sdk-corrections.json).
+
+### Changed (Breaking in `0.x`)
+
+An answer that still has a field which is gone from a model keeps it in `extensions`.
+
+- **`strata::network::models::dns_proxy`** and **`interface_management_profile`** (#35): All
+  names are sent and read with underscores, such as `domain_servers`, `cache_edns` and
+  `http_ocsp`. The Rust names did not change, but the JSON did. `permitted_ip` is a
+  `Vec<InterfaceManagementProfilePermittedIp>`, whose items have a `name`. `snmp` stays,
+  because the service keeps it.
+- **`strata::network::models::route_prefix_list`** (#35): `ipv4` is now below `r#type`, a
+  `RoutePrefixListType`.
+- **`strata::network::models::bgp_route_map`** (#35): `address`, `next_hop` and
+  `route_source` of `match.ipv4` are a `BgpRouteMapMatchList` with `prefix_list` or
+  `access_list` (the latter only from the specification). `aspath_prepend` and
+  `aspath_exclude` are lists of `BgpRouteMapAsPathNumber`, which is `Integer` or `String`.
+- **`strata::network::models::bgp_route_map_redistribution`** (#35): The same, with
+  `BgpRouteMapRedistMatchList` and `BgpRouteMapRedistAsPathNumber`. The service takes
+  `aspath_prepend` as whole numbers and gives it back as texts. In `ospf`, `match` is a
+  `BgpRouteMapRedistOspfMatch`, which has `address` and `next_hop` itself. For `rib`, `set`
+  has `source_address` itself, and its `ipv4` is gone, with `next_hop` in it. The list form
+  of `aspath_exclude` was not tried here, and the specification does not have the field.
+- **`strata::network::models::logical_router`** (#35): `hold_time` and
+  `keep_alive_interval` of a BGP peer and `name` of an `OspfMd5Key`, its key ID, are `i64`.
+- **`strata::objects::models::application`** (#36): `evasive`, `excessive_bandwidth_use`,
+  `transfers_files`, `has_known_vulnerabilities`, `tunnels_other_apps` and `pervasive` are
+  now `evasive_behavior`, `consume_big_bandwidth`, `able_to_transfer_file`,
+  `has_known_vulnerability`, `tunnel_other_application` and `pervasive_use`. `ports` is now
+  `port` of `default`, an `ApplicationDefault`. `no_certifications` is gone, and so is `tag`
+  from what is sent. `ApplicationResponseModel` has the new names and keeps all old ones,
+  because the vendor's own applications come back with the old names, and those that
+  somebody made with the new ones. Read both: the names of the other form are unset. All of
+  these and the added fields are an `OpenValue` there, also the old names, which were plain
+  values before: match `OpenValue::Known(value)`. A value of another type is
+  `OpenValue::Unknown`, so that one application cannot make a whole list fail.
+- **`strata::objects::models::application_filters`** (#36): `sub_category` is now
+  `subcategory`, and `tag` is now `tag` of `tagging`, an `ApplicationFiltersTagging`.
+  `tagging` of an answer was an open map and is now this type too.
+- **`strata::objects::models::hip_object`** (#36): `severity` of `MissingPatchesModel` is a
+  `MissingPatchesSeverityModel` with a comparison such as `greater_equal`, and `has_malware`
+  of `MobileApplicationsModel` a `HasMalwareModel` with `no` or `yes`. `encryption_state` of
+  an encrypted location is a `Patch` and no longer required.
+- **`strata::objects::models::regions`** and **`http_server_profiles`** (#36): `description`
+  is gone, because the service drops it. `tag` of a region is gone too, which is only from
+  the specification. `username` and `password` of an HTTP server stay.
+- **`strata::setup::models::device`** (#40): The names of the service, such as
+  `display_name`, `serial_number` and `is_connected`. `available_licenses` is now
+  `available_licensess`, as the service spells it. `expires`, `feature` and `issued` of a
+  licence are a `Patch`, from the specification: a licence without one of them no longer
+  makes the list fail. A change of a device was not tried.
+
+### Added
+
+- **`strata::objects::models::application`** (#36): `default` also with an IP protocol or an
+  ICMP type, five timeouts, `parent_app`, `signature`, `alg_disable_capability`,
+  `tunnel_applications`, `file_type_ident`, `virus_ident`, `data_ident` and
+  `no_appid_caching`, from the specification. The operator of a signature is an open map.
+  `ApplicationResponseModel` also has `ident_by_ip_protocol` itself, as some applications of
+  the vendor do.
+- **`strata::objects::models::service`** (#36): `source_port` for TCP and UDP.
+- **`data::OpenValue`**: A value of the known type, or any other one as it came.
+
+### Unchanged
+
+- `applications()` and `application_filters()` still refuse `Container::Device` before
+  sending. The specification allows it, but nobody has tried it.
+
 ## 0.13.1 — Refusals in the `_errors` Form of SCM
 
 Reads the code, the request ID and the documented message of an error answer in the

@@ -5,6 +5,220 @@ use super::super::support::{Extensions, TypedMap};
 use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
+/// Native typed union derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistAsPathNumber`).
+#[derive(Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum BgpRouteMapRedistAsPathNumber {
+    Integer(i64),
+    String(String),
+    Unknown(JsonValue),
+}
+impl fmt::Debug for BgpRouteMapRedistAsPathNumber {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapRedistAsPathNumber([REDACTED])")
+    }
+}
+
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct BgpRouteMapRedistMatchList {
+    #[serde(rename = "access_list", default)]
+    pub access_list: Patch<String>,
+    #[serde(rename = "prefix_list", default)]
+    pub prefix_list: Patch<String>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for BgpRouteMapRedistMatchList {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["access_list", "prefix_list"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.access_list.is_unset() {
+            map.serialize_entry("access_list", &self.access_list)?;
+        }
+        if !self.prefix_list.is_unset() {
+            map.serialize_entry("prefix_list", &self.prefix_list)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl BgpRouteMapRedistMatchList {
+    pub fn builder() -> BgpRouteMapRedistMatchListBuilder {
+        <BgpRouteMapRedistMatchListBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct BgpRouteMapRedistMatchListBuilder {
+    access_list: Patch<String>,
+    prefix_list: Patch<String>,
+    extensions: Extensions<JsonValue>,
+}
+impl BgpRouteMapRedistMatchListBuilder {
+    pub fn access_list(mut self, value: Patch<String>) -> Self {
+        self.access_list = value;
+        self
+    }
+    pub fn prefix_list(mut self, value: Patch<String>) -> Self {
+        self.prefix_list = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<BgpRouteMapRedistMatchList> {
+        Ok(BgpRouteMapRedistMatchList {
+            access_list: self.access_list,
+            prefix_list: self.prefix_list,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for BgpRouteMapRedistMatchListBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapRedistMatchListBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for BgpRouteMapRedistMatchList {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapRedistMatchList([REDACTED])")
+    }
+}
+
+/// Native typed contract that pan-scm-sdk does not have. See
+/// `contracts/pan-scm-sdk-corrections.json` for its source.
+#[derive(Clone, PartialEq, Deserialize)]
+#[non_exhaustive]
+pub struct BgpRouteMapRedistOspfMatch {
+    #[serde(rename = "address", default)]
+    pub address: Patch<BgpRouteMapRedistMatchList>,
+    #[serde(rename = "interface", default)]
+    pub interface: Patch<String>,
+    #[serde(rename = "metric", default)]
+    pub metric: Patch<i64>,
+    #[serde(rename = "next_hop", default)]
+    pub next_hop: Patch<BgpRouteMapRedistMatchList>,
+    #[serde(rename = "tag", default)]
+    pub tag: Patch<i64>,
+    #[serde(flatten)]
+    pub extensions: Extensions<JsonValue>,
+}
+impl Serialize for BgpRouteMapRedistOspfMatch {
+    fn serialize<S: serde::Serializer>(
+        &self,
+        serializer: S,
+    ) -> std::result::Result<S::Ok, S::Error> {
+        const KNOWN: &[&str] = &["address", "interface", "metric", "next_hop", "tag"];
+        if self
+            .extensions
+            .keys()
+            .any(|key| KNOWN.contains(&key.as_str()))
+        {
+            return Err(serde::ser::Error::custom(
+                "extension collides with a known model field",
+            ));
+        }
+        let mut map = serializer.serialize_map(None)?;
+        if !self.address.is_unset() {
+            map.serialize_entry("address", &self.address)?;
+        }
+        if !self.interface.is_unset() {
+            map.serialize_entry("interface", &self.interface)?;
+        }
+        if !self.metric.is_unset() {
+            map.serialize_entry("metric", &self.metric)?;
+        }
+        if !self.next_hop.is_unset() {
+            map.serialize_entry("next_hop", &self.next_hop)?;
+        }
+        if !self.tag.is_unset() {
+            map.serialize_entry("tag", &self.tag)?;
+        }
+        for (key, value) in self.extensions.iter() {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl BgpRouteMapRedistOspfMatch {
+    pub fn builder() -> BgpRouteMapRedistOspfMatchBuilder {
+        <BgpRouteMapRedistOspfMatchBuilder as Default>::default()
+    }
+}
+#[derive(Default)]
+pub struct BgpRouteMapRedistOspfMatchBuilder {
+    address: Patch<BgpRouteMapRedistMatchList>,
+    interface: Patch<String>,
+    metric: Patch<i64>,
+    next_hop: Patch<BgpRouteMapRedistMatchList>,
+    tag: Patch<i64>,
+    extensions: Extensions<JsonValue>,
+}
+impl BgpRouteMapRedistOspfMatchBuilder {
+    pub fn address(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
+        self.address = value;
+        self
+    }
+    pub fn interface(mut self, value: Patch<String>) -> Self {
+        self.interface = value;
+        self
+    }
+    pub fn metric(mut self, value: Patch<i64>) -> Self {
+        self.metric = value;
+        self
+    }
+    pub fn next_hop(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
+        self.next_hop = value;
+        self
+    }
+    pub fn tag(mut self, value: Patch<i64>) -> Self {
+        self.tag = value;
+        self
+    }
+    pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
+        self.extensions.insert(key.into(), value);
+        self
+    }
+    pub fn build(self) -> crate::Result<BgpRouteMapRedistOspfMatch> {
+        Ok(BgpRouteMapRedistOspfMatch {
+            address: self.address,
+            interface: self.interface,
+            metric: self.metric,
+            next_hop: self.next_hop,
+            tag: self.tag,
+            extensions: self.extensions,
+        })
+    }
+}
+impl fmt::Debug for BgpRouteMapRedistOspfMatchBuilder {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapRedistOspfMatchBuilder([REDACTED])")
+    }
+}
+impl fmt::Debug for BgpRouteMapRedistOspfMatch {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("BgpRouteMapRedistOspfMatch([REDACTED])")
+    }
+}
+
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistBgpMatch`).
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
@@ -199,15 +413,18 @@ impl fmt::Debug for BgpRouteMapRedistBgpMatch {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistBgpMatchIpv4`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapRedistBgpMatchIpv4 {
     #[serde(rename = "address", default)]
-    pub address: Patch<String>,
+    pub address: Patch<BgpRouteMapRedistMatchList>,
     #[serde(rename = "next_hop", default)]
-    pub next_hop: Patch<String>,
+    pub next_hop: Patch<BgpRouteMapRedistMatchList>,
     #[serde(rename = "route_source", default)]
-    pub route_source: Patch<String>,
+    pub route_source: Patch<BgpRouteMapRedistMatchList>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -249,21 +466,21 @@ impl BgpRouteMapRedistBgpMatchIpv4 {
 }
 #[derive(Default)]
 pub struct BgpRouteMapRedistBgpMatchIpv4Builder {
-    address: Patch<String>,
-    next_hop: Patch<String>,
-    route_source: Patch<String>,
+    address: Patch<BgpRouteMapRedistMatchList>,
+    next_hop: Patch<BgpRouteMapRedistMatchList>,
+    route_source: Patch<BgpRouteMapRedistMatchList>,
     extensions: Extensions<JsonValue>,
 }
 impl BgpRouteMapRedistBgpMatchIpv4Builder {
-    pub fn address(mut self, value: Patch<String>) -> Self {
+    pub fn address(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
         self.address = value;
         self
     }
-    pub fn next_hop(mut self, value: Patch<String>) -> Self {
+    pub fn next_hop(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
         self.next_hop = value;
         self
     }
-    pub fn route_source(mut self, value: Patch<String>) -> Self {
+    pub fn route_source(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
         self.route_source = value;
         self
     }
@@ -1550,6 +1767,9 @@ impl fmt::Debug for BgpRouteMapRedistOspfToBgp {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistOspfToBgpEntry`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapRedistOspfToBgpEntry {
@@ -1558,7 +1778,7 @@ pub struct BgpRouteMapRedistOspfToBgpEntry {
     #[serde(rename = "description", default)]
     pub description: Patch<String>,
     #[serde(rename = "match", default)]
-    pub r#match: Patch<BgpRouteMapRedistSimpleMatch>,
+    pub r#match: Patch<BgpRouteMapRedistOspfMatch>,
     #[serde(rename = "name")]
     pub name: i64,
     #[serde(rename = "set", default)]
@@ -1610,7 +1830,7 @@ impl BgpRouteMapRedistOspfToBgpEntry {
 pub struct BgpRouteMapRedistOspfToBgpEntryBuilder {
     action: Patch<String>,
     description: Patch<String>,
-    r#match: Patch<BgpRouteMapRedistSimpleMatch>,
+    r#match: Patch<BgpRouteMapRedistOspfMatch>,
     name: Option<i64>,
     set: Patch<BgpRouteMapRedistSetToBgp>,
     extensions: Extensions<JsonValue>,
@@ -1624,7 +1844,7 @@ impl BgpRouteMapRedistOspfToBgpEntryBuilder {
         self.description = value;
         self
     }
-    pub fn r#match(mut self, value: Patch<BgpRouteMapRedistSimpleMatch>) -> Self {
+    pub fn r#match(mut self, value: Patch<BgpRouteMapRedistOspfMatch>) -> Self {
         self.r#match = value;
         self
     }
@@ -1736,6 +1956,9 @@ impl fmt::Debug for BgpRouteMapRedistOspfToRib {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistOspfToRibEntry`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapRedistOspfToRibEntry {
@@ -1744,7 +1967,7 @@ pub struct BgpRouteMapRedistOspfToRibEntry {
     #[serde(rename = "description", default)]
     pub description: Patch<String>,
     #[serde(rename = "match", default)]
-    pub r#match: Patch<BgpRouteMapRedistSimpleMatch>,
+    pub r#match: Patch<BgpRouteMapRedistOspfMatch>,
     #[serde(rename = "name")]
     pub name: i64,
     #[serde(rename = "set", default)]
@@ -1796,7 +2019,7 @@ impl BgpRouteMapRedistOspfToRibEntry {
 pub struct BgpRouteMapRedistOspfToRibEntryBuilder {
     action: Patch<String>,
     description: Patch<String>,
-    r#match: Patch<BgpRouteMapRedistSimpleMatch>,
+    r#match: Patch<BgpRouteMapRedistOspfMatch>,
     name: Option<i64>,
     set: Patch<BgpRouteMapRedistSetToRib>,
     extensions: Extensions<JsonValue>,
@@ -1810,7 +2033,7 @@ impl BgpRouteMapRedistOspfToRibEntryBuilder {
         self.description = value;
         self
     }
-    pub fn r#match(mut self, value: Patch<BgpRouteMapRedistSimpleMatch>) -> Self {
+    pub fn r#match(mut self, value: Patch<BgpRouteMapRedistOspfMatch>) -> Self {
         self.r#match = value;
         self
     }
@@ -2097,15 +2320,18 @@ impl fmt::Debug for BgpRouteMapRedistSetMetric {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistSetToBgp`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapRedistSetToBgp {
     #[serde(rename = "aggregator", default)]
     pub aggregator: Patch<BgpRouteMapRedistSetAggregator>,
     #[serde(rename = "aspath_exclude", default)]
-    pub aspath_exclude: Patch<String>,
+    pub aspath_exclude: Patch<Vec<BgpRouteMapRedistAsPathNumber>>,
     #[serde(rename = "aspath_prepend", default)]
-    pub aspath_prepend: Patch<String>,
+    pub aspath_prepend: Patch<Vec<BgpRouteMapRedistAsPathNumber>>,
     #[serde(rename = "atomic_aggregate", default)]
     pub atomic_aggregate: Patch<bool>,
     #[serde(rename = "ipv4", default)]
@@ -2239,8 +2465,8 @@ impl BgpRouteMapRedistSetToBgp {
 #[derive(Default)]
 pub struct BgpRouteMapRedistSetToBgpBuilder {
     aggregator: Patch<BgpRouteMapRedistSetAggregator>,
-    aspath_exclude: Patch<String>,
-    aspath_prepend: Patch<String>,
+    aspath_exclude: Patch<Vec<BgpRouteMapRedistAsPathNumber>>,
+    aspath_prepend: Patch<Vec<BgpRouteMapRedistAsPathNumber>>,
     atomic_aggregate: Patch<bool>,
     ipv4: Patch<BgpRouteMapRedistSetIpv4>,
     large_community: Patch<Vec<String>>,
@@ -2262,11 +2488,11 @@ impl BgpRouteMapRedistSetToBgpBuilder {
         self.aggregator = value;
         self
     }
-    pub fn aspath_exclude(mut self, value: Patch<String>) -> Self {
+    pub fn aspath_exclude(mut self, value: Patch<Vec<BgpRouteMapRedistAsPathNumber>>) -> Self {
         self.aspath_exclude = value;
         self
     }
-    pub fn aspath_prepend(mut self, value: Patch<String>) -> Self {
+    pub fn aspath_prepend(mut self, value: Patch<Vec<BgpRouteMapRedistAsPathNumber>>) -> Self {
         self.aspath_prepend = value;
         self
     }
@@ -2458,11 +2684,14 @@ impl fmt::Debug for BgpRouteMapRedistSetToOspf {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistSetToRib`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapRedistSetToRib {
-    #[serde(rename = "ipv4", default)]
-    pub ipv4: Patch<BgpRouteMapRedistSetIpv4>,
+    #[serde(rename = "source_address", default)]
+    pub source_address: Patch<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -2471,7 +2700,7 @@ impl Serialize for BgpRouteMapRedistSetToRib {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["ipv4"];
+        const KNOWN: &[&str] = &["source_address"];
         if self
             .extensions
             .keys()
@@ -2482,8 +2711,8 @@ impl Serialize for BgpRouteMapRedistSetToRib {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        if !self.ipv4.is_unset() {
-            map.serialize_entry("ipv4", &self.ipv4)?;
+        if !self.source_address.is_unset() {
+            map.serialize_entry("source_address", &self.source_address)?;
         }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
@@ -2498,12 +2727,12 @@ impl BgpRouteMapRedistSetToRib {
 }
 #[derive(Default)]
 pub struct BgpRouteMapRedistSetToRibBuilder {
-    ipv4: Patch<BgpRouteMapRedistSetIpv4>,
+    source_address: Patch<String>,
     extensions: Extensions<JsonValue>,
 }
 impl BgpRouteMapRedistSetToRibBuilder {
-    pub fn ipv4(mut self, value: Patch<BgpRouteMapRedistSetIpv4>) -> Self {
-        self.ipv4 = value;
+    pub fn source_address(mut self, value: Patch<String>) -> Self {
+        self.source_address = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -2512,7 +2741,7 @@ impl BgpRouteMapRedistSetToRibBuilder {
     }
     pub fn build(self) -> crate::Result<BgpRouteMapRedistSetToRib> {
         Ok(BgpRouteMapRedistSetToRib {
-            ipv4: self.ipv4,
+            source_address: self.source_address,
             extensions: self.extensions,
         })
     }
@@ -2633,13 +2862,16 @@ impl fmt::Debug for BgpRouteMapRedistSimpleMatch {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.network.bgp_route_map_redistribution.BgpRouteMapRedistSimpleMatchIpv4`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct BgpRouteMapRedistSimpleMatchIpv4 {
     #[serde(rename = "address", default)]
-    pub address: Patch<String>,
+    pub address: Patch<BgpRouteMapRedistMatchList>,
     #[serde(rename = "next_hop", default)]
-    pub next_hop: Patch<String>,
+    pub next_hop: Patch<BgpRouteMapRedistMatchList>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -2678,16 +2910,16 @@ impl BgpRouteMapRedistSimpleMatchIpv4 {
 }
 #[derive(Default)]
 pub struct BgpRouteMapRedistSimpleMatchIpv4Builder {
-    address: Patch<String>,
-    next_hop: Patch<String>,
+    address: Patch<BgpRouteMapRedistMatchList>,
+    next_hop: Patch<BgpRouteMapRedistMatchList>,
     extensions: Extensions<JsonValue>,
 }
 impl BgpRouteMapRedistSimpleMatchIpv4Builder {
-    pub fn address(mut self, value: Patch<String>) -> Self {
+    pub fn address(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
         self.address = value;
         self
     }
-    pub fn next_hop(mut self, value: Patch<String>) -> Self {
+    pub fn next_hop(mut self, value: Patch<BgpRouteMapRedistMatchList>) -> Self {
         self.next_hop = value;
         self
     }

@@ -785,6 +785,9 @@ impl fmt::Debug for ServiceUpdateModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.service.TCPProtocol`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct TCPProtocol {
@@ -792,6 +795,8 @@ pub struct TCPProtocol {
     pub r#override: Patch<Override>,
     #[serde(rename = "port")]
     pub port: String,
+    #[serde(rename = "source_port", default)]
+    pub source_port: Patch<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -800,7 +805,7 @@ impl Serialize for TCPProtocol {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["override", "port"];
+        const KNOWN: &[&str] = &["override", "port", "source_port"];
         if self
             .extensions
             .keys()
@@ -815,6 +820,9 @@ impl Serialize for TCPProtocol {
             map.serialize_entry("override", &self.r#override)?;
         }
         map.serialize_entry("port", &self.port)?;
+        if !self.source_port.is_unset() {
+            map.serialize_entry("source_port", &self.source_port)?;
+        }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
         }
@@ -830,6 +838,7 @@ impl TCPProtocol {
 pub struct TCPProtocolBuilder {
     r#override: Patch<Override>,
     port: Option<String>,
+    source_port: Patch<String>,
     extensions: Extensions<JsonValue>,
 }
 impl TCPProtocolBuilder {
@@ -839,6 +848,10 @@ impl TCPProtocolBuilder {
     }
     pub fn port(mut self, value: String) -> Self {
         self.port = Some(value);
+        self
+    }
+    pub fn source_port(mut self, value: Patch<String>) -> Self {
+        self.source_port = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -851,6 +864,7 @@ impl TCPProtocolBuilder {
             port: self
                 .port
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            source_port: self.source_port,
             extensions: self.extensions,
         })
     }
@@ -867,6 +881,9 @@ impl fmt::Debug for TCPProtocol {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.service.UDPProtocol`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct UDPProtocol {
@@ -874,6 +891,8 @@ pub struct UDPProtocol {
     pub r#override: Patch<Override>,
     #[serde(rename = "port")]
     pub port: String,
+    #[serde(rename = "source_port", default)]
+    pub source_port: Patch<String>,
     #[serde(flatten)]
     pub extensions: Extensions<JsonValue>,
 }
@@ -882,7 +901,7 @@ impl Serialize for UDPProtocol {
         &self,
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
-        const KNOWN: &[&str] = &["override", "port"];
+        const KNOWN: &[&str] = &["override", "port", "source_port"];
         if self
             .extensions
             .keys()
@@ -897,6 +916,9 @@ impl Serialize for UDPProtocol {
             map.serialize_entry("override", &self.r#override)?;
         }
         map.serialize_entry("port", &self.port)?;
+        if !self.source_port.is_unset() {
+            map.serialize_entry("source_port", &self.source_port)?;
+        }
         for (key, value) in self.extensions.iter() {
             map.serialize_entry(key, value)?;
         }
@@ -912,6 +934,7 @@ impl UDPProtocol {
 pub struct UDPProtocolBuilder {
     r#override: Patch<Override>,
     port: Option<String>,
+    source_port: Patch<String>,
     extensions: Extensions<JsonValue>,
 }
 impl UDPProtocolBuilder {
@@ -921,6 +944,10 @@ impl UDPProtocolBuilder {
     }
     pub fn port(mut self, value: String) -> Self {
         self.port = Some(value);
+        self
+    }
+    pub fn source_port(mut self, value: Patch<String>) -> Self {
+        self.source_port = value;
         self
     }
     pub fn extension(mut self, key: impl Into<String>, value: JsonValue) -> Self {
@@ -933,6 +960,7 @@ impl UDPProtocolBuilder {
             port: self
                 .port
                 .ok_or_else(|| crate::Error::new(crate::ErrorKind::Validation))?,
+            source_port: self.source_port,
             extensions: self.extensions,
         })
     }

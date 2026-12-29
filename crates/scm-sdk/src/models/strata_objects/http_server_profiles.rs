@@ -6,11 +6,12 @@ use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};
 use serde::{Deserialize, Serialize, ser::SerializeMap};
 use std::fmt;
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.http_server_profiles.HTTPServerProfileBaseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct HTTPServerProfileBaseModel {
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -34,7 +35,6 @@ impl Serialize for HTTPServerProfileBaseModel {
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
-            "description",
             "device",
             "folder",
             "format",
@@ -53,9 +53,6 @@ impl Serialize for HTTPServerProfileBaseModel {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
-        }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
@@ -86,7 +83,6 @@ impl HTTPServerProfileBaseModel {
 }
 #[derive(Default)]
 pub struct HTTPServerProfileBaseModelBuilder {
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     format: Patch<TypedMap<PayloadFormatModel>>,
@@ -97,10 +93,6 @@ pub struct HTTPServerProfileBaseModelBuilder {
     extensions: Extensions<JsonValue>,
 }
 impl HTTPServerProfileBaseModelBuilder {
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
-        self
-    }
     pub fn device(mut self, value: Patch<String>) -> Self {
         self.device = value;
         self
@@ -135,7 +127,6 @@ impl HTTPServerProfileBaseModelBuilder {
     }
     pub fn build(self) -> crate::Result<HTTPServerProfileBaseModel> {
         Ok(HTTPServerProfileBaseModel {
-            description: self.description,
             device: self.device,
             folder: self.folder,
             format: self.format,
@@ -163,11 +154,12 @@ impl fmt::Debug for HTTPServerProfileBaseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.http_server_profiles.HTTPServerProfileCreateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct HTTPServerProfileCreateModel {
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -191,7 +183,6 @@ impl Serialize for HTTPServerProfileCreateModel {
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
-            "description",
             "device",
             "folder",
             "format",
@@ -210,9 +201,6 @@ impl Serialize for HTTPServerProfileCreateModel {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
-        }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
@@ -243,7 +231,6 @@ impl HTTPServerProfileCreateModel {
 }
 #[derive(Default)]
 pub struct HTTPServerProfileCreateModelBuilder {
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     format: Patch<TypedMap<PayloadFormatModel>>,
@@ -254,10 +241,6 @@ pub struct HTTPServerProfileCreateModelBuilder {
     extensions: Extensions<JsonValue>,
 }
 impl HTTPServerProfileCreateModelBuilder {
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
-        self
-    }
     pub fn device(mut self, value: Patch<String>) -> Self {
         self.device = value;
         self
@@ -292,7 +275,6 @@ impl HTTPServerProfileCreateModelBuilder {
     }
     pub fn build(self) -> crate::Result<HTTPServerProfileCreateModel> {
         Ok(HTTPServerProfileCreateModel {
-            description: self.description,
             device: self.device,
             folder: self.folder,
             format: self.format,
@@ -320,11 +302,12 @@ impl fmt::Debug for HTTPServerProfileCreateModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.http_server_profiles.HTTPServerProfileResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct HTTPServerProfileResponseModel {
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -350,7 +333,6 @@ impl Serialize for HTTPServerProfileResponseModel {
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
-            "description",
             "device",
             "folder",
             "format",
@@ -370,9 +352,6 @@ impl Serialize for HTTPServerProfileResponseModel {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
-        }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
@@ -404,7 +383,6 @@ impl HTTPServerProfileResponseModel {
 }
 #[derive(Default)]
 pub struct HTTPServerProfileResponseModelBuilder {
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     format: Patch<TypedMap<PayloadFormatModel>>,
@@ -416,10 +394,6 @@ pub struct HTTPServerProfileResponseModelBuilder {
     extensions: Extensions<JsonValue>,
 }
 impl HTTPServerProfileResponseModelBuilder {
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
-        self
-    }
     pub fn device(mut self, value: Patch<String>) -> Self {
         self.device = value;
         self
@@ -458,7 +432,6 @@ impl HTTPServerProfileResponseModelBuilder {
     }
     pub fn build(self) -> crate::Result<HTTPServerProfileResponseModel> {
         Ok(HTTPServerProfileResponseModel {
-            description: self.description,
             device: self.device,
             folder: self.folder,
             format: self.format,
@@ -489,11 +462,12 @@ impl fmt::Debug for HTTPServerProfileResponseModel {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.http_server_profiles.HTTPServerProfileUpdateModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct HTTPServerProfileUpdateModel {
-    #[serde(rename = "description", default)]
-    pub description: Patch<String>,
     #[serde(rename = "device", default)]
     pub device: Patch<String>,
     #[serde(rename = "folder", default)]
@@ -519,7 +493,6 @@ impl Serialize for HTTPServerProfileUpdateModel {
         serializer: S,
     ) -> std::result::Result<S::Ok, S::Error> {
         const KNOWN: &[&str] = &[
-            "description",
             "device",
             "folder",
             "format",
@@ -539,9 +512,6 @@ impl Serialize for HTTPServerProfileUpdateModel {
             ));
         }
         let mut map = serializer.serialize_map(None)?;
-        if !self.description.is_unset() {
-            map.serialize_entry("description", &self.description)?;
-        }
         if !self.device.is_unset() {
             map.serialize_entry("device", &self.device)?;
         }
@@ -573,7 +543,6 @@ impl HTTPServerProfileUpdateModel {
 }
 #[derive(Default)]
 pub struct HTTPServerProfileUpdateModelBuilder {
-    description: Patch<String>,
     device: Patch<String>,
     folder: Patch<String>,
     format: Patch<TypedMap<PayloadFormatModel>>,
@@ -585,10 +554,6 @@ pub struct HTTPServerProfileUpdateModelBuilder {
     extensions: Extensions<JsonValue>,
 }
 impl HTTPServerProfileUpdateModelBuilder {
-    pub fn description(mut self, value: Patch<String>) -> Self {
-        self.description = value;
-        self
-    }
     pub fn device(mut self, value: Patch<String>) -> Self {
         self.device = value;
         self
@@ -627,7 +592,6 @@ impl HTTPServerProfileUpdateModelBuilder {
     }
     pub fn build(self) -> crate::Result<HTTPServerProfileUpdateModel> {
         Ok(HTTPServerProfileUpdateModel {
-            description: self.description,
             device: self.device,
             folder: self.folder,
             format: self.format,
