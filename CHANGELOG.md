@@ -32,8 +32,8 @@ An answer that still has a field which is gone from a model keeps it in `extensi
   `BgpRouteMapRedistMatchList` and `BgpRouteMapRedistAsPathNumber`. The service takes
   `aspath_prepend` as whole numbers and gives it back as texts. In `ospf`, `match` is a
   `BgpRouteMapRedistOspfMatch`, which has `address` and `next_hop` itself. For `rib`, `set`
-  has `source_address` itself. The list form of `aspath_exclude` was not tried here, and
-  the specification does not have the field.
+  has `source_address` itself, and its `ipv4` is gone, with `next_hop` in it. The list form
+  of `aspath_exclude` was not tried here, and the specification does not have the field.
 - **`strata::network::models::logical_router`** (#35): `hold_time` and
   `keep_alive_interval` of a BGP peer and `name` of an `OspfMd5Key`, its key ID, are `i64`.
 - **`strata::objects::models::application`** (#36): `evasive`, `excessive_bandwidth_use`,
@@ -46,6 +46,7 @@ An answer that still has a field which is gone from a model keeps it in `extensi
   `OpenValue::Unknown`, so that one application of the vendor cannot make a whole list fail.
 - **`strata::objects::models::application_filters`** (#36): `sub_category` is now
   `subcategory`, and `tag` is now `tag` of `tagging`, an `ApplicationFiltersTagging`.
+  `tagging` of an answer was an open map and is now this type too.
 - **`strata::objects::models::hip_object`** (#36): `severity` of `MissingPatchesModel` is a
   `MissingPatchesSeverityModel` with a comparison such as `greater_equal`, and `has_malware`
   of `MobileApplicationsModel` a `HasMalwareModel` with `no` or `yes`. `encryption_state` of
