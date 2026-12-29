@@ -52,7 +52,8 @@ going at an unknown event type, with breaking changes, and is also
 `_errors` form of the SCM configuration and operations services, without breaking
 changes, and is also [published and verified](releases/0.13.1/registry.json)
 ([qualification](releases/0.13.1/README.md)). 0.14.0 corrects the models of thirteen
-Strata resources that named or typed fields unlike the service, with breaking changes
+Strata resources that named or typed fields unlike the service, with breaking changes,
+and is also [published and verified](releases/0.14.0/registry.json)
 ([qualification](releases/0.14.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 

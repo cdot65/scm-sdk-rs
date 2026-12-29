@@ -7,7 +7,8 @@ applications and application filters, HIP objects, HTTP server profiles, regions
 services, and devices. It contains breaking changes. The
 [changelog](../../../CHANGELOG.md) has the full list, and
 [`pan-scm-sdk-corrections.json`](../../../contracts/pan-scm-sdk-corrections.json) the
-reason and the source of each correction.
+reason and the source of each correction. The [registry receipt](registry.json) records
+the publication.
 
 These are new qualification checks on one Linux x86-64 development host.
 Historical private-material, fleet, and live-service receipts remain historical
@@ -29,6 +30,14 @@ names the commit. Compare the file contents then.
 
 Also checked:
 
+- **Publish workflow and registry verification.** Published to crates.io on 2026-12-29 via
+  `.forgejo/workflows/publish.yml`
+  ([Run #64](https://git.cdot.io/cdot.io/scm-sdk-rs/actions/runs/64)) on annotated tag
+  `v0.14.0` (`d8e52c3e91e0009a19ad2dcf7d977cb6af7b82ae`). The downloaded `.crate` archive
+  (`1,644,415` bytes, 332 files) matches the crates.io SHA-256 checksum
+  `d4e452bdca6a96d46d0dbbce21815ec016c5305071efbb9ad9a747fefd1ff82e`, and the contents of the
+  package qualified with Cargo 1.99.0 aside from `.cargo_vcs_info.json`, which names the
+  merge commit ([registry receipt](registry.json)).
 - **The real service.** On 2026-12-29, on one real tenant, with the raw request client:
   - Test items of twelve kinds were made and read through the Create and Response models,
     in snippets that nothing used and that are deleted again. Eight kinds were also sent
