@@ -51,7 +51,9 @@ going at an unknown event type, with breaking changes, and is also
 ([qualification](releases/0.13.0/README.md)). 0.13.1 reads an error answer in the
 `_errors` form of the SCM configuration and operations services, without breaking
 changes, and is also [published and verified](releases/0.13.1/registry.json)
-([qualification](releases/0.13.1/README.md)). The desktop
+([qualification](releases/0.13.1/README.md)). 0.14.0 corrects the models of thirteen
+Strata resources that named or typed fields unlike the service, with breaking changes
+([qualification](releases/0.14.0/README.md)). The desktop
 consumer remains pinned to published =0.2.4; source migration does not upgrade it.
 
 Release publication to crates.io is automated via `.forgejo/workflows/publish.yml`

@@ -4,7 +4,8 @@
 
 Corrects the models of thirteen Strata resources that name or type fields unlike the
 service. It dropped such a field without an error, refused it, or sent an answer that the
-model could not decode or did not type. Contains breaking changes. Not yet published.
+model could not decode or did not type. Contains breaking changes. See
+[0.14.0 release qualification](docs/releases/0.14.0/README.md).
 
 What the service does was tried on one real tenant on 2026-12-28/29 with raw requests, as
 the comments of #35, #36 and #40 say. The corrected models were then tried there on
@@ -16,6 +17,8 @@ what is documented. The limits of that trial:
 - The requests went through the models, but with the raw request client and not with the
   resource clients such as `applications()` and `dns_proxies()`. Through those, the
   corrected models were tried only with invented answers.
+- All 5,630 applications of the vendor were read through the final model. The other lists
+  were short.
 - It does not show that every field was in a test item. What is only from the vendor's
   specification is still marked as such.
 

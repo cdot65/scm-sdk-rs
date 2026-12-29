@@ -10,7 +10,7 @@
     "On 2026-12-29 the corrected models themselves were tried on one real tenant, with the raw request client and not with the resource clients such as `applications()`.",
     "Test items were made, read and sent back unchanged through the Create, Response and Update models, in snippets that nothing used: DNS proxies, interface management profiles, route prefix lists, BGP route maps, all seven forms of their redistributions, logical routers, applications and application filters.",
     "HIP objects, HTTP server profiles, regions and services were only made and read, not updated. Devices were only read, never changed.",
-    "Lists read: 568 regions, 27 HIP objects, 6 application filters, 2 services, 1 logical router, 1 device, 3 interface management profiles, and about 3,350 of 5,630 applications of the vendor, 1,000 of which were counted for the types of their fields.",
+    "Lists read: 568 regions, 27 HIP objects, 6 application filters, 2 services, 1 logical router, 1 device, 3 interface management profiles, and all 5,630 applications of the vendor, after the model had both forms of their names.",
     "Nothing sent or read was lost but what is documented here. That does not say that every field was in a test item, so the basis of each correction stays as it was."
   ],
   "basis": {
