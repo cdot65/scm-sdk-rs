@@ -11,6 +11,7 @@ Generated Rust modules preserve every scm-sdk invariant:
 - Ergonomic builders and redacted `fmt::Debug` on every struct, builder, and enum
 """
 import argparse
+import copy
 import json
 import pathlib
 import re
@@ -52,20 +53,10 @@ RAW_KEYWORDS = {
 # Identifiers reserved by generated struct/builder APIs.
 BUILDER_RESERVED = {"extensions", "extension", "build", "builder"}
 
-# Live-verified Palo Alto SCM / Prisma Access wire-compatibility overlays:
-#
-# 1. Fields marked required in pinned pan-scm-sdk 0.15.1 schemas that live API
-#    responses omit in valid 200 OK payloads (modeled losslessly as Patch<T>).
-LIVE_OPTIONAL_FIELDS: dict[tuple[str, str, str], set[str]] = {
-    ("insights", "common", "InsightsResponseHeader"): {"queryInput"},
-}
-
-# 2. Integer response fields that live SCM may return as base-10 numeric strings
-#    (e.g. predefined applications returning `"risk": "4"`), which Python Pydantic
-#    coerces implicitly. Rust keeps `pub <field>: i64` and accepts either wire type.
-LIVE_STRING_OR_INT_FIELDS: dict[tuple[str, str, str], set[str]] = {
-    ("objects", "application", "ApplicationResponseModel"): {"risk"},
-}
+# The only place where the models may differ from the frozen schemas. Each correction has its reason and source.
+CORRECTIONS_PATH = ROOT / "contracts/pan-scm-sdk-corrections.json"
+CORRECTION_BASES = {"tried", "seen", "specification", "analogy", "caution"}
+CORRECTION_OPERATIONS = {"rename", "remove", "add", "retype", "optional", "open", "integer_or_text"}
 
 
 def rust_string_literal(value: str) -> str:
@@ -181,6 +172,117 @@ def _variant_label_for_rust_type(rust_type: str, schema: dict) -> str:
     if rust_type in simple:
         return simple[rust_type]
     return to_pascal_case(rust_type)
+
+
+def _nullable(schema: dict) -> dict:
+    return {"anyOf": [schema, {"type": "null"}]}
+
+
+def _bare_type(schema: dict) -> dict:
+    """The type alone, without `null`, limits and descriptions."""
+    branches = [branch for branch in schema.get("anyOf", []) if branch.get("type") != "null"]
+    if len(branches) == 1:
+        return _bare_type(branches[0])
+    if branches:
+        return {"anyOf": [_bare_type(branch) for branch in branches]}
+    bare = {key: schema[key] for key in ("$ref", "type", "enum") if key in schema}
+    if "items" in schema:
+        bare["items"] = _bare_type(schema["items"])
+    return bare
+
+
+def load_corrections(path: pathlib.Path = CORRECTIONS_PATH) -> dict[str, dict]:
+    """Read the corrections by module, such as `network/dns_proxy`."""
+    return json.loads(path.read_text(encoding="utf-8"))["modules"]
+
+
+def correct_module(label: str, module_spec: dict, corrections: dict) -> dict:
+    """Apply `corrections` to a copy of one frozen module. One that does not fit is an error."""
+    def need(condition: bool, message: str) -> None:
+        if not condition:
+            raise ValueError(f"Correction of {label}: {message}")
+
+    module_spec = copy.deepcopy(module_spec)
+    models = module_spec["models"]
+    # A type that is both a model and a `$defs` entry is rendered from the model.
+    schemas: dict[str, dict] = {name: model["schema"] for name, model in models.items()}
+    # `ModuleRenderer` takes the first schema of a name, so that one is corrected.
+    for model in models.values():
+        for name, schema in model["schema"].get("$defs", {}).items():
+            schemas.setdefault(name, schema)
+    defined = copy.deepcopy(corrections.get("define", {}))
+    for name, schema in defined.items():
+        need(name not in schemas and name not in module_spec.get("enums", {}), f"{name} exists already")
+        for field, prop in schema.get("properties", {}).items():
+            if field not in schema.get("required", []):
+                schema["properties"][field] = _nullable(prop)
+        schema["x-corrected"] = "added"
+
+    for entry in corrections["corrections"]:
+        need(bool(entry.get("reason")) and bool(entry.get("source")), "a reason or a source is missing")
+        need(entry.get("basis") in CORRECTION_BASES, f"unknown basis {entry.get('basis')}")
+        operations = set(entry) - {"models", "basis", "source", "reason"}
+        need(bool(operations) and operations <= CORRECTION_OPERATIONS, f"unknown or no operation: {sorted(operations)}")
+        need(bool(entry["models"]), "no model")
+        for name in entry["models"]:
+            need(name in schemas, f"{name} is not in the frozen schema")
+            schema = schemas[name]
+            props = schema.setdefault("properties", {})
+            required = schema.setdefault("required", [])
+
+            def existing(field: str) -> dict:
+                need(field in props, f"{name} has no field {field}")
+                return props[field]
+
+            for old, new in entry.get("rename", {}).items():
+                existing(old)
+                need(new not in props, f"{name} has {new} already")
+                props[new] = props.pop(old)
+                schema["required"] = required = [new if field == old else field for field in required]
+            for field in entry.get("remove", []):
+                existing(field)
+                del props[field]
+                schema["required"] = required = [other for other in required if other != field]
+            for field, prop in entry.get("add", {}).items():
+                need(field not in props, f"{name} has {field} already")
+                props[field] = _nullable(copy.deepcopy(prop))
+            for field, change in entry.get("retype", {}).items():
+                old = existing(field)
+                need(_bare_type(old) == change["from"], f"{name}.{field} is {_bare_type(old)}, not {change['from']}")
+                need(change["from"] != change["to"], f"{name}.{field} does not change")
+                can_be_null = any(branch.get("type") == "null" for branch in old.get("anyOf", []))
+                new_type = copy.deepcopy(change["to"])
+                props[field] = _nullable(new_type) if can_be_null else new_type
+            for field in entry.get("optional", []):
+                old = existing(field)
+                need(field in required, f"{name}.{field} is not required")
+                required.remove(field)
+                props[field] = _nullable(old)
+            for field in entry.get("open", []):
+                existing(field)["x-open"] = True
+            for field in entry.get("integer_or_text", []):
+                need(existing(field).get("type") == "integer" and field in required,
+                     f"{name}.{field} is not a required whole number")
+                props[field]["x-integer-or-text"] = True
+            schema["properties"] = dict(sorted(props.items()))
+            schema["x-corrected"] = "corrected"
+
+    if defined:
+        next(iter(models.values()))["schema"].setdefault("$defs", {}).update(defined)
+    known = set(schemas) | set(defined) | set(module_spec.get("enums", {}))
+    used = set()
+    pending = [*(schemas[name] for name in schemas), *defined.values()]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, dict):
+            if isinstance(node.get("$ref"), str):
+                used.add(node["$ref"].split("/")[-1])
+            pending.extend(node.values())
+        elif isinstance(node, list):
+            pending.extend(node)
+    need(used <= known, f"unknown types: {sorted(used - known)}")
+    need(set(defined) <= used, f"unused types: {sorted(set(defined) - used)}")
+    return module_spec
 
 
 class ModuleRenderer:
@@ -389,13 +491,22 @@ class ModuleRenderer:
 
         return ("JsonValue", False)
 
+    @staticmethod
+    def provenance(schema: dict, source_label: str) -> list[str]:
+        if schema.get("x-corrected") == "added":
+            return ["/// Native typed contract that pan-scm-sdk does not have. See",
+                    "/// `contracts/pan-scm-sdk-corrections.json` for its source."]
+        lines = [f"/// Native typed contract derived from pan-scm-sdk {PAN_SCM_VERSION} (`{source_label}`)."]
+        if schema.get("x-corrected"):
+            lines += ["///", "/// Corrected to what the service or the vendor's specification has. See",
+                      "/// `contracts/pan-scm-sdk-corrections.json`."]
+        return lines
+
     def emit_struct(self, name: str, schema: dict, source_label: str) -> None:
         if name in self.emitted_code:
             return
         props = schema.get("properties") or {}
         required_set = set(schema.get("required") or [])
-        live_optional = LIVE_OPTIONAL_FIELDS.get((self.domain, self.mod_stem, name), set())
-        live_int_or_str = LIVE_STRING_OR_INT_FIELDS.get((self.domain, self.mod_stem, name), set())
 
         fields = []
         used_idents = {"extensions"}
@@ -409,9 +520,9 @@ class ModuleRenderer:
             used_idents.add(ident)
 
             inner_ty, is_nullable = self.resolve_type(name, wire_name, prop_schema)
-            is_required = wire_name in required_set and wire_name not in live_optional
-            if wire_name in live_optional:
-                is_nullable = True
+            if prop_schema.get("x-open"):
+                inner_ty = f"OpenValue<{inner_ty}>"
+            is_required = wire_name in required_set
 
             if is_required:
                 if is_nullable:
@@ -428,13 +539,13 @@ class ModuleRenderer:
                     kind = "optional"
             deserialize_with = (
                 "super::super::support::deserialize_i64_or_string"
-                if wire_name in live_int_or_str and field_ty == "i64"
+                if prop_schema.get("x-integer-or-text")
                 else None
             )
             fields.append((wire_name, ident, field_ty, kind, deserialize_with))
 
         lines = [
-            f"/// Native typed contract derived from pan-scm-sdk {PAN_SCM_VERSION} (`{source_label}`).",
+            *self.provenance(schema, source_label),
             "#[derive(Clone, PartialEq, Deserialize)]",
             "#[non_exhaustive]",
             f"pub struct {name} {{",
@@ -542,6 +653,12 @@ class ModuleRenderer:
                 continue
             if "enum" in dschema:
                 self.emit_string_enum(dname, [str(v) for v in dschema["enum"]], f"{self.python_module}.{dname}")
+            elif "anyOf" in dschema:
+                branches = []
+                for branch in sorted(dschema["anyOf"], key=_branch_priority):
+                    rust_type, _ = self.resolve_type(dname, "", branch)
+                    branches.append((_variant_label_for_rust_type(rust_type, branch), rust_type))
+                self.emit_untagged_union(dname, branches, f"{self.python_module}.{dname}")
             else:
                 self.emit_struct(dname, dschema, f"{self.python_module}.{dname}")
 
@@ -549,17 +666,18 @@ class ModuleRenderer:
         for mname, mspec in self.top_models.items():
             self.emit_struct(mname, mspec["schema"], f"{self.python_module}.{mname}")
 
+        body = "\n".join(self.emitted_code[name] for name in self.emitted_order)
+        imports = "Extensions, OpenValue, TypedMap" if "OpenValue<" in body else "Extensions, TypedMap"
         header = [
             f"//! Generated from pinned pan-scm-sdk {PAN_SCM_VERSION} schema (`{self.python_module}`).",
             "//! Regenerate with `python3 tools/generate_scm_models.py`; see package NOTICE.",
             "#![allow(clippy::large_enum_variant, unused_imports)]",
-            "use super::super::support::{Extensions, TypedMap};",
+            f"use super::super::support::{{{imports}}};",
             "use crate::data::{FiniteNumber, JsonValue, Nullable, Optional, Patch};",
             "use serde::{Deserialize, Serialize, ser::SerializeMap};",
             "use std::fmt;",
             "",
         ]
-        body = "\n".join(self.emitted_code[name] for name in self.emitted_order)
         return "\n".join(header) + body
 
 
@@ -587,11 +705,19 @@ def render_domain_files(domain: str, format_rust: bool = True) -> dict[pathlib.P
     schema_path = SCHEMA_DIR / f"{domain}.json"
     doc = json.loads(schema_path.read_text(encoding="utf-8"))
 
+    corrections = load_corrections()
+    for label in corrections:
+        corrected_domain, _, mod_stem = label.partition("/")
+        if corrected_domain not in DOMAINS or (corrected_domain == domain and mod_stem not in doc["modules"]):
+            raise ValueError(f"Correction of {label}: there is no such module")
+
     rel_files: dict[pathlib.Path, str] = {}
     mod_names = []
     for mod_stem, module_spec in sorted(doc["modules"].items()):
         rust_mod = rust_module_ident(mod_stem)
         mod_names.append(rust_mod)
+        if f"{domain}/{mod_stem}" in corrections:
+            module_spec = correct_module(f"{domain}/{mod_stem}", module_spec, corrections[f"{domain}/{mod_stem}"])
         raw = render_resource_module(domain, mod_stem, module_spec)
         formatted = rustfmt_source(raw, f"{dir_name}/{rust_mod}.rs") if format_rust else raw
         rel_files[pathlib.Path(dir_name) / f"{rust_mod}.rs"] = formatted

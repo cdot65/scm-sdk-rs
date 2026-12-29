@@ -623,6 +623,9 @@ impl fmt::Debug for ApplicationResponseModelTag {
 }
 
 /// Native typed contract derived from pan-scm-sdk 0.15.1 (`scm.models.objects.application.ApplicationResponseModel`).
+///
+/// Corrected to what the service or the vendor's specification has. See
+/// `contracts/pan-scm-sdk-corrections.json`.
 #[derive(Clone, PartialEq, Deserialize)]
 #[non_exhaustive]
 pub struct ApplicationResponseModel {

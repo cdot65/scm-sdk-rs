@@ -52,6 +52,18 @@ and product-plane guides) before changing public behavior. Retain all licensed
 source notices and required license-exclusion evidence. New dependency upgrades
 need their own reviewed inputs and affected verification.
 
+The Strata and Prisma Access models come from the frozen `pan-scm-sdk 0.15.1` schemas
+through `tools/generate_scm_models.py`. Where the service or the vendor's specification
+differs, add a correction with its reason, source and basis to
+`contracts/pan-scm-sdk-corrections.json`; never edit the schemas or the generated files.
+A correction that does not fit the frozen schema fails the generator. Then run:
+
+```sh
+python3 tools/generate_scm_models.py --all
+python3 tools/generate_scm_models.py --all --check
+python3 -m unittest discover -s tools -p test_generate_scm_models.py -v
+```
+
 Historical phase suites remain source material but are disabled for admission in
 this new history. [Coverage](verification-coverage.json) keeps their assertions
 visible; [status](verification-status.json) lists blockers. Follow [PHASES.md](PHASES.md)

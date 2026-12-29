@@ -13,6 +13,7 @@
         "contracts/inputs/typescript-reference.json",
         "contracts/inputs/uv-linux-amd64.json",
         "contracts/licenses/pan-scm-sdk-0.15.1.LICENSE",
+        "contracts/pan-scm-sdk-corrections.json",
         "contracts/spec-adoption/2026-12/adoption.json",
         "contracts/spec-adoption/2026-12/red-team-workspace-scope.json",
         "contracts/spec-adoption/2026-12/wire-fixtures.json",
@@ -848,6 +849,7 @@
       "contracts/native-semantics.json",
       "contracts/native-union-variants.json",
       "contracts/operations.json",
+      "contracts/pan-scm-sdk-corrections.json",
       "contracts/portkey-drift.json",
       "contracts/portkey-mcp-tags-overlay.json",
       "contracts/qualification.json",
@@ -1967,6 +1969,10 @@
     {
       "path": "contracts/operations.json",
       "sha256": "028acb96f9740018f2fbdf699d7a110688553e667433e63abf7a137ab67d8abf"
+    },
+    {
+      "path": "contracts/pan-scm-sdk-corrections.json",
+      "sha256": "c50338aefc2fd12d85e603ac4127b68a409302c88f3016cb677ced3b3c4f8fdf"
     },
     {
       "path": "contracts/portkey-drift.json",
@@ -3262,7 +3268,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
-      "sha256": "33274e8b4288d48cdfaeaf0a9058ead00296ec686f049a04ed39ddf7e25e0244"
+      "sha256": "744d2857fa8fd9d75df3ca5b352f3fa5384d1658db77ae1d940b88284782a034"
     },
     {
       "path": "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
@@ -3518,7 +3524,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/strata_objects/application.rs",
-      "sha256": "ab908a9679613b73a36a139602c56a1b04c4afc3fb83fca61d5de85fc4a1d455"
+      "sha256": "a396a68267d3bd60b96120426919ef1d2c5583018224753cef8089f4d0730e07"
     },
     {
       "path": "crates/scm-sdk/src/models/strata_objects/application_filters.rs",
@@ -4234,7 +4240,7 @@
     },
     {
       "path": "tools/generate_scm_models.py",
-      "sha256": "41d0307f3a2fd1d0cf1eb83ba0be0fdacea1117d758c98860f14661b6095e94f"
+      "sha256": "bd69299998508e9a84f4be89b844ed324f7d5c9cfd6377d004827cac7068f6c6"
     },
     {
       "path": "tools/generate_validation.py",
@@ -4398,7 +4404,7 @@
     },
     {
       "path": "tools/test_generate_scm_models.py",
-      "sha256": "f9d254bc35291ebbdd0ce73e486e1dbf8835ae147e34aa73f11c3bde5e385f52"
+      "sha256": "f0cfa0116df40d56a7ade5b0e18f7561d49c2222161126812cb00d84eca5562d"
     },
     {
       "path": "tools/test_historical_delivery.py",
@@ -5304,7 +5310,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/prisma_access_insights/common.rs",
-      "sha256": "33274e8b4288d48cdfaeaf0a9058ead00296ec686f049a04ed39ddf7e25e0244"
+      "sha256": "744d2857fa8fd9d75df3ca5b352f3fa5384d1658db77ae1d940b88284782a034"
     },
     {
       "path": "crates/scm-sdk/src/models/prisma_access_insights/mod.rs",
@@ -5560,7 +5566,7 @@
     },
     {
       "path": "crates/scm-sdk/src/models/strata_objects/application.rs",
-      "sha256": "ab908a9679613b73a36a139602c56a1b04c4afc3fb83fca61d5de85fc4a1d455"
+      "sha256": "a396a68267d3bd60b96120426919ef1d2c5583018224753cef8089f4d0730e07"
     },
     {
       "path": "crates/scm-sdk/src/models/strata_objects/application_filters.rs",

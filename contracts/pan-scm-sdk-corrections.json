@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "about": [
+    "Corrections of the frozen pan-scm-sdk 0.15.1 schemas, applied by tools/generate_scm_models.py before it writes the Rust models.",
+    "The frozen schemas stay as they are. This is the only place for a difference; the generated files are never edited by hand.",
+    "A correction that does not fit the frozen schema, or that nothing uses, is an error.",
+    "`source` names an issue of cdot.io/scm-sdk-rs and the schema of the specification in contracts/vendor/pan-dev/fdd6556."
+  ],
+  "basis": {
+    "tried": "Tried on one real tenant on 2026-12-28/29 with raw requests, as the comment of the issue says, or seen there in an answer.",
+    "specification": "From the vendor's specification. Not tried, or not known to have been tried.",
+    "seen": "Seen in an answer of the real service before, as the source says.",
+    "analogy": "Neither tried nor in the specification.",
+    "caution": "Not a fact about the service: it only keeps an answer readable."
+  },
+  "operations": {
+    "define": "New types. A field that is not required may be null or left out.",
+    "rename": "Wire names, old to new.",
+    "remove": "Fields that the service drops or refuses. In an answer they survive as extensions.",
+    "add": "New fields. None is required, and each may be null.",
+    "retype": "The exact frozen type, and the one that takes its place. What may be null stays so.",
+    "optional": "No longer required, and may be null.",
+    "open": "A value of an unexpected type is kept as OpenValue::Unknown instead of failing.",
+    "integer_or_text": "A required whole number that may come as a text with its digits."
+  },
+  "modules": {
+    "objects/application": {
+      "corrections": [
+        {
+          "models": ["ApplicationResponseModel"],
+          "basis": "seen",
+          "source": "commit 0783675; CHANGELOG 0.8.0",
+          "reason": "The service sends the risk of its own applications as a text, such as \"4\".",
+          "integer_or_text": ["risk"]
+        }
+      ]
+    },
+    "insights/common": {
+      "corrections": [
+        {
+          "models": ["InsightsResponseHeader"],
+          "basis": "seen",
+          "source": "commit 0783675; CHANGELOG 0.8.0",
+          "reason": "The service leaves it out if the query has no filter.",
+          "optional": ["queryInput"]
+        }
+      ]
+    }
+  }
+}

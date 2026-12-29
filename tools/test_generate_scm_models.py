@@ -256,5 +256,107 @@ class CodeGenerationTests(unittest.TestCase):
             self.assertEqual(gsm.check_domains(sorted(gsm.DOMAINS.keys()), output_root=out_dir), [])
 
 
+class CorrectionTests(unittest.TestCase):
+    """`contracts/pan-scm-sdk-corrections.json`: every difference from the frozen schemas is stated and still fits."""
+
+    MODULE = {
+        "python_module": "scm.models.test.item",
+        "enums": {},
+        "models": {
+            "Item": {
+                "schema": {
+                    "type": "object",
+                    "required": ["name", "state", "risk"],
+                    "properties": {
+                        "name": {"type": "string", "maxLength": 31},
+                        "risk": {"type": "integer"},
+                        "state": {"type": "object"},
+                        "time-out": {"anyOf": [{"type": "string"}, {"type": "null"}], "default": None},
+                        "inner": {"$ref": "#/$defs/Inner"},
+                    },
+                    "$defs": {"Inner": {"type": "object", "properties": {"old": {"type": "string"}}}},
+                }
+            }
+        },
+    }
+
+    def correct(self, define=None, **operations):
+        entry = {"models": ["Item"], "basis": "tried", "source": "#1", "reason": "It is so.", **operations}
+        return gsm.correct_module("test/item", self.MODULE, {"define": define or {}, "corrections": [entry]})
+
+    def render(self, **arguments):
+        return gsm.render_resource_module("test", "item", self.correct(**arguments))
+
+    def test_every_operation_changes_the_model_and_leaves_the_frozen_schema_alone(self):
+        before = json.dumps(self.MODULE)
+        code = self.render(
+            define={
+                "Number": {"anyOf": [{"type": "integer"}, {"type": "string"}]},
+                "Extra": {"type": "object", "required": ["id"],
+                          "properties": {"id": {"type": "string"}, "numbers": {"type": "array", "items": {"$ref": "Number"}}}},
+            },
+            rename={"time-out": "time_out"},
+            retype={"time_out": {"from": {"type": "string"}, "to": {"type": "integer"}}},
+            add={"extra": {"$ref": "Extra"}, "late": {"type": "boolean"}},
+            optional=["state"],
+            open=["late"],
+            integer_or_text=["risk"],
+        )
+        self.assertEqual(json.dumps(self.MODULE), before)
+        self.assertIn('#[serde(rename = "time_out", default)]\n    pub time_out: Patch<i64>,', code)
+        self.assertNotIn("time-out", code)
+        self.assertIn("pub extra: Patch<Extra>,", code)
+        self.assertIn("pub late: Patch<OpenValue<bool>>,", code)
+        self.assertIn("use super::super::support::{Extensions, OpenValue, TypedMap};", code)
+        self.assertIn("pub state: Patch<TypedMap<JsonValue>>,", code)
+        self.assertIn('deserialize_i64_or_string")]\n    pub risk: i64,', code)
+        self.assertIn("pub enum Number {\n    Integer(i64),\n    String(String),\n    Unknown(JsonValue),", code)
+        self.assertIn("pub id: String,", code)
+        self.assertIn("pub numbers: Patch<Vec<Number>>,", code)
+        self.assertIn("/// Corrected to what the service or the vendor's specification has.", code)
+        removed = self.render(remove=["name"])
+        self.assertNotIn('"name"', removed)
+
+    def test_a_correction_that_does_not_fit_is_an_error(self):
+        text, number = {"type": "string"}, {"type": "integer"}
+        for message, operations in [
+            ("no field gone", {"rename": {"gone": "new"}}),
+            ("has risk already", {"rename": {"name": "risk"}}),
+            ("no field gone", {"remove": ["gone"]}),
+            ("has risk already", {"add": {"risk": number}}),
+            ("no field gone", {"retype": {"gone": {"from": text, "to": number}}}),
+            ("Item.risk is", {"retype": {"risk": {"from": text, "to": number}}}),
+            ("does not change", {"retype": {"risk": {"from": number, "to": number}}}),
+            ("is not required", {"optional": ["inner"]}),
+            ("no field gone", {"open": ["gone"]}),
+            ("not a required whole number", {"integer_or_text": ["name"]}),
+            ("unknown types", {"add": {"new": {"$ref": "Gone"}}}),
+            ("unused types", {"define": {"Extra": {"properties": {}}}, "remove": ["name"]}),
+            ("exists already", {"define": {"Inner": {"properties": {}}}, "remove": ["name"]}),
+            ("not in the frozen schema", {"models": ["Gone"], "remove": ["name"]}),
+            ("unknown or no operation", {}),
+            ("unknown or no operation", {"change": ["name"]}),
+            ("a reason or a source", {"remove": ["name"], "source": ""}),
+            ("a reason or a source", {"remove": ["name"], "reason": ""}),
+            ("unknown basis", {"remove": ["name"], "basis": "guessed"}),
+        ]:
+            with self.subTest(message=message, operations=operations):
+                with self.assertRaisesRegex(ValueError, message):
+                    self.correct(**operations)
+
+    def test_a_correction_of_an_unknown_module_is_an_error(self):
+        original = gsm.load_corrections
+        self.addCleanup(setattr, gsm, "load_corrections", original)
+        for label in ("network/gone", "gone/dns_proxy"):
+            gsm.load_corrections = lambda label=label: {label: {"corrections": []}}
+            with self.assertRaisesRegex(ValueError, "no such module"):
+                gsm.render_domain_files("network", format_rust=False)
+
+    def test_the_file_explains_every_basis_and_operation(self):
+        document = json.loads(gsm.CORRECTIONS_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(set(document["basis"]), gsm.CORRECTION_BASES)
+        self.assertEqual(set(document["operations"]), gsm.CORRECTION_OPERATIONS | {"define"})
+
+
 if __name__ == "__main__":
     unittest.main()
